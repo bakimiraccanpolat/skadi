@@ -1,0 +1,5 @@
+{
+  "lever": ["trendyol", "dreamgames", "getmidas", "insiderone", "commencis", "cypher-games", "picus", "dataroid", "iyzico", "codeway", "palantir", "spotify"],
+  "greenhouse": ["rollic", "udemybedi", "stripe", "datadog", "cloudflare", "gitlab", "databricks", "figma", "mongodb", "elastic", "twilio", "airbnb", "coinbase", "reddit", "discord", "dropbox", "robinhood", "okta", "duolingo", "grafanalabs", "canonical", "lyft", "pinterest", "asana", "intercom", "monzo", "adyen", "n26", "contentful", "bybit"],
+  "ashby": ["appnation", "fal-ai", "openai", "notion", "ramp", "linear", "supabase", "cohere", "elevenlabs", "vanta", "sentry", "posthog", "replit", "deel"]
+}
