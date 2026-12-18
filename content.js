@@ -45,3 +45,24 @@ const FIELDS = {
   mobil: { name: "Mobil ve oyun", wonder: "Cebimde taşıyacağım bir şey yapmayı", trial: "Tek ekranlı bir sayaç uygulaması yap ve kendi telefonunda çalıştır.", like: "Yaptığın şeyi elinde tutmak seni heyecanlandırdı mı?" },
   devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
 };
+
+// Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
+const MENU = [
+  { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"]] },
+  { t: "Gelecek kaygısı", items: WORRIES.map(w => [w.say, "soru-" + w.id]) },
+  { t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) },
+  { t: "Destek", go: "destek" },
+  { t: "Ekip", go: "ekip" },
+];
+const PAGES = {
+  hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısı yaşayan üniversite öğrencileri için hazırlanan bir site.</p>
+    <p>Mezuniyet yaklaştıkça aynı sorular dönüp duruyor: İş bulabilecek miyim? Doğru bölümde miyim? Herkes benden ileride mi?</p>
+    <p>Skadi bu soruları küçümsemeden ele alır. Alanı bilenlerin ne dediğini ve güvenilir kaynakların ne gösterdiğini bir araya getirir.</p>
+    <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
+  neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
+    <p>Bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
+  destek: { group: "Destek", h: "Bunu tek başına taşımak zorunda değilsin", body: `<p class="lead">Kaygı uykunu, derslerini veya günlük hayatını etkiliyorsa biriyle konuşmanın zamanı gelmiş olabilir.</p>
+    <h2>Üniversitende</h2><p>Üniversitelerin psikolojik danışma birimleri öğrencilerle görüşür. Nasıl randevu alacağını üniversitenin sitesinden veya öğrenci işlerinden öğrenebilirsin.</p>
+    <h2>Yakınında</h2><p>Güvendiğin bir arkadaşına, ailenden birine veya danışman hocana tek bir cümleyle başlayabilirsin: “Bu aralar geleceği çok düşünüyorum.”</p>
+    <h2>Acil durumda</h2><p>Kendine zarar verme düşüncen varsa bekleme, <a href="tel:112">112</a>'yi ara.</p>` },
+};

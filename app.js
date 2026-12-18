@@ -60,6 +60,11 @@ const POPS = {
   yuzde: ["Bu yüzde ne demek?", "<p>O alandaki her ilanın istediği becerilerden kaçını bildiğine bakıp ortalamasını alıyoruz.</p><p>İşe alınma ihtimalin <b>değil</b>. İlanlar çoğu zaman birbirinin yerine geçen becerileri birlikte sayar: “Python, Java veya Go” gibi. Bu yüzden kimseden %100 beklenmez.</p>"],
 };
 
+const worryBody = w => `<p class="said">“${w.say}”</p><h1>${w.ask}</h1><p class="lead">${w.answer}</p>
+    ${(w.voices || []).map(k => { const v = VOICES[k]; return `<div class="voice"><img src="${commons(PHOTOS[k].file, 500)}" alt="${PHOTOS[k].alt}" loading="lazy"><div><p>${v.gist}</p><p class="by"><b>${v.who}</b>Görüşünün özeti. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p></div></div>`; }).join("")}
+    <div class="facts">${w.facts.map(fact).join("")}</div>`;
+const others = (title, items, now) => `<section class="extra"><h2>${title}</h2><ul class="more">${items.filter(x => x[1] !== now).map(([l, v]) => `<li><a href="#${v}">${l}</a></li>`).join("")}</ul></section>`;
+
 const views = {
   ana() {
     const scene = (k, n) => { const v = VOICES[k], p = PHOTOS[k];
@@ -77,13 +82,9 @@ const views = {
     <button class="go" data-go="bakis" ${state.worry && state.before ? "" : "disabled"}>Devam et</button>`;
   },
   bakis() {
-    const w = WORRIES.find(x => x.id === state.worry);
-    return `${steps(1)}<p class="said">“${w.say}”</p><h1>${w.ask}</h1><p class="lead">${w.answer}</p>
-    ${(w.voices || []).map(k => { const v = VOICES[k]; return `<div class="voice"><img src="${commons(PHOTOS[k].file, 500)}" alt="${PHOTOS[k].alt}" loading="lazy"><div><p>${v.gist}</p><p class="by"><b>${v.who}</b>Görüşünün özeti. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p></div></div>`; }).join("")}
-    <div class="facts">${w.facts.map(fact).join("")}</div>
+    return `${steps(1)}${worryBody(WORRIES.find(x => x.id === state.worry))}
     <button class="go" data-go="dene">Küçük bir adım at</button>`;
-  },
-  dene() {
+  },  dene() {
     const F = FIELDS[state.trial];
     return `${steps(2)}<h1>Bir saatliğine neyi merak edersin?</h1><p class="lead">Seçtiğin şey bir kariyer kararı değil. Yalnızca bir saat.</p>
     <div class="trials">${Object.entries(FIELDS).map(([k, x]) => `<button type="button" data-trial="${k}" aria-pressed="${state.trial === k}">${x.wonder}</button>`).join("")}</div>
@@ -144,6 +145,40 @@ const views = {
     <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez.</p><h2>Sözler ve fotoğraflar</h2><p>Her sözün kaynağı yanında yazar. Fotoğraflar 2024 Nobel konferansından. Adı geçen kişilerin bu projeyle bağlantısı yoktur.</p></div><button class="go" data-go="kaygi">Başla</button>`;
   },
 };
+for (const [k, p] of Object.entries(PAGES)) views[k] = () => `<p class="said">${p.group}</p><h1>${p.h}</h1><div class="prose">${p.body}</div>${p.facts ? `<div class="facts">${p.facts.map(fact).join("")}</div>` : ""}`;
+for (const w of WORRIES) views["soru-" + w.id] = () => worryBody(w) + others("Diğer sorular", MENU[1].items, "soru-" + w.id);
+for (const [k, v] of Object.entries(VOICES)) views["kisi-" + k] = () => `<div class="person"><img src="${commons(PHOTOS[k].file, 1280)}" alt="${PHOTOS[k].alt}" style="object-position:${PHOTOS[k].at}"><div><p class="said">Konuşanlar</p><h1>${v.who}</h1><p class="lead">${v.role}</p></div></div>
+  <blockquote class="quote">“${v.quote}”</blockquote><p class="by">${v.where}. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p>
+  <h2>Görüşünün özeti</h2><p class="prose">${v.gist}</p>
+  <p class="note">Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTOS[k].file)}" target="_blank" rel="noopener">${PHOTOS[k].by}, 2024 Nobel konferansı</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Adı geçen kişilerin bu projeyle bağlantısı yoktur.</p>${others("Diğer konuşanlar", MENU[2].items, "kisi-" + k)}`;
+
+/* ---------- üst menü ---------- */
+const menu = (() => {
+  const nav = $("#menu"), burger = $(".burger"), wide = matchMedia("(min-width:901px)");
+  nav.innerHTML = MENU.map((m, i) => m.items
+    ? `<div class="m"><button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button><div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
+    : `<div class="m"><a href="#${m.go}" data-t="menu-${i}">${m.t}</a></div>`).join("");
+  const groups = [...nav.querySelectorAll(".m")];
+  const open = g => groups.forEach(x => { x.classList.toggle("open", x === g); x.querySelector("button")?.setAttribute("aria-expanded", x === g); });
+  const drawer = on => { nav.classList.toggle("show", on); burger.setAttribute("aria-expanded", on); burger.textContent = on ? "Kapat" : "Menü"; };
+  const close = () => { open(null); drawer(false); };
+  groups.forEach(g => {
+    g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && wide.matches) open(g); });
+    g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && wide.matches) open(null); });
+    g.querySelector("button")?.addEventListener("click", e => open(e.pointerType === "mouse" && wide.matches || !g.classList.contains("open") ? g : null));
+  });
+  burger.addEventListener("click", () => drawer(!nav.classList.contains("show")));
+  nav.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    if (a.hash === "#ekip") { e.preventDefault(); $("#ekip").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+    close();
+  });
+  document.addEventListener("click", e => { if (!e.target.closest("header")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const b = $(".m.open button"); close(); if (b && b.parentNode.contains(document.activeElement)) b.focus(); } });
+  nav.addEventListener("focusout", e => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && wide.matches) open(null); });
+  return { mark: v => nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + v; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); a.closest(".m").classList.toggle("here", !!a.closest(".m").querySelector("[aria-current]")); }) };
+})();
+
 function delta() {
   if (!state.after) return "";
   const d = state.after - state.before;
@@ -186,7 +221,7 @@ function render(focus) {
   document.body.dataset.view = v;
   app.innerHTML = views[v]();
   document.title = v === "ana" ? "Skadi" : `${$("#app h1").textContent} | Skadi`;
-  slider.start(v === "ana");
+  slider.start(v === "ana"); menu.mark(v);
   document.dispatchEvent(new Event("skadi:render"));
   if (focus) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }

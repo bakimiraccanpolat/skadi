@@ -11,8 +11,9 @@
   const FONT_NAMES = { modern: "Modern", klasik: "Klasik", yuvarlak: "Yumuşak", guclu: "Güçlü", elyazisi: "El yazısı" };
   const ROWS = [
     ["Giriş sahneleri", [["s1", "1. sahne zemini", "color"], ["s2", "2. sahne zemini", "color"], ["wait", "Sahnede kalma", [3, 20, 1, " sn"]], ["slide", "Geçiş süresi", [200, 2000, 100, " ms"]]]],
+    ["Arka plan", [["back", "Arkadaki görüntü", { kar: "Dağlar ve kar", daglar: "Dağlar", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
     ["Renkler", [["hero", "Giriş yazısı", "color"], ["paper", "Kart zemini", "color"], ["ink", "Kart yazısı", "color"], ["btn", "Düğmeler", "color"], ["accent", "Vurgu", "color"]]],
-    ["İç sayfaların arka planı", [["c1", "Başlangıç rengi", "color"], ["c2", "Orta renk", "color"], ["c3", "Bitiş rengi", "color"], ["shape", "Geçiş türü", { linear: "Düz", radial: "Dairesel" }], ["angle", "Geçiş açısı", [0, 360, 5, "°"]], ["move", "Yavaşça hareket etsin", "check"]]],
+    ["Arka plan renkleri", [["c1", "Başlangıç rengi", "color"], ["c2", "Orta renk", "color"], ["c3", "Bitiş rengi", "color"], ["shape", "Geçiş türü", { linear: "Düz", radial: "Dairesel" }], ["angle", "Geçiş açısı", [0, 360, 5, "°"]], ["move", "Yavaşça hareket etsin", "check"]]],
     ["Biçim", [["font", "Başlık yazı tipi", FONT_NAMES], ["radius", "Köşe yuvarlaklığı", [0, 48, 1, "px"]]]],
     ["Açılır pencere", [["popup", "Nereden açılsın", { center: "Ortada", bottom: "Alttan", side: "Yandan" }], ["speed", "Açılma süresi", [0, 800, 20, " ms"]], ["dim", "Arka plan karartma", [0, 90, 5, "%"]]]],
   ];
@@ -54,7 +55,7 @@
 
   /* ---------- yazı seçme ve taşıma ---------- */
   let editing = false, selKey = null, drag = null;
-  const PICK = "h1,h2,h3,p,a,b,button,legend,li,figcaption,small";
+  const PICK = "h1,h2,h3,[data-t],p,a,b,button,legend,li,figcaption,small";
   const pickable = t => { if (!(t instanceof Element) || t.closest(".d-box,.d-open,[data-noedit]")) return null; const el = t.closest(PICK); return el && el.closest("main,header,footer") ? el : null; };
   const hex = c => { const m = c.match(/[\d.]+/g); return c.startsWith("rgb") && m ? "#" + m.slice(0, 3).map(n => Math.round(+n).toString(16).padStart(2, "0")).join("") : "#27324d"; };
   const setText = (p, fresh) => change({ ...theme, texts: { ...theme.texts, [selKey]: { ...theme.texts[selKey], ...p } } }, fresh);
@@ -128,7 +129,7 @@
   });
   box.addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.preset) { const { font, radius, popup: p, dim, speed, slide, wait, texts, angle, shape, move, ...colors } = { ...THEME, ...PRESETS[d.preset] }; change({ ...theme, ...colors }, true); }
+    if (d.preset) { const { font, radius, popup: p, dim, speed, slide, wait, texts, angle, shape, move, back, glass, ...colors } = { ...THEME, ...PRESETS[d.preset] }; change({ ...theme, ...colors }, true); }
     if ("edit" in d) setEditing(!editing);
     if ("undo" in d) undo();
     if ("close" in d) toggle(false);
