@@ -151,6 +151,15 @@ function veriView() {
     ["data/postings.csv", "Sitenin eşleştirmede kullandığı örneklem (en az 3 beceri, şirket başına en çok 60).", "source, company, title, location, date, url, region, field, junior, senior, skills"],
     ["data/ai_analiz.json", "NPMI beceri birliktelik ağı, alan imza becerileri, öğrenme yolları ve Bernoulli NB modeli.", "JSON (skillGraph, fieldSignatures, learningPaths, nbModel, modelMeta)"],
     ["data/datapackage.json", "Frictionless Data Package standardında makinece okunabilir veri şeması.", "JSON Schema (tabular-data-package)"],
+    ["data/extended/kanit.csv", "Genişletilmiş pilot 111 becerinin bölge, grup, alan ve şirket ağırlığına göre ham hesaplamaları.", "CSV"],
+    ["data/extended/kaynak_durumu.csv", "Genişletilmiş pilot pano erişimi ve gözlem sayıları.", "CSV"],
+    ["data/research.json", "Dış araştırmalar, yöntem, payda, ölçüm, sınır ve uzman görüşleri.", "JSON"],
+    ["data/academic.json", "CS2023 bilgi alanlarıyla eşleştirilmiş beceriler ve özgün uygulama görevleri.", "JSON"],
+    ["data/bls-skills.json", "BLS 2025–2035 istihdam projeksiyonu ve en yüksek üç beceri grubu.", "JSON"],
+    ["data/onet-yetkinlik.csv", "O*NET 31.1 ABD meslek önem/düzey puanları ve örneklem bilgileri.", "CSV"],
+    ["data/onet-yazilim.csv", "O*NET 31.1 yazılım örnekleri ve talep işaretleri.", "CSV"],
+    ["data/RESEARCH.md", "Dış araştırma ve akademik referans yöntemi, lisans ve veri erişim sınırları.", "Markdown"],
+    ["data/research-manifest.json", "Dış kanıt dosyalarının SHA-256 özetleri.", "JSON"],
     ["data/manifest.json", "Tüm veri dosyalarının SHA-256 doğrulama özetleri ve üretim üstverisi.", "JSON (sha256, bytes, generatedAtUtc, run)"],
     ["data/DATASHEET.md", "Akademik veri kartı (Gebru et al., 2021): kapsam, seçim yanlılığı ve sınırlar.", "Markdown"],
   ];
@@ -161,7 +170,7 @@ function veriView() {
       ${vcard("İstenen deneyim", `Yıl yazan ${nf(A.deneyim.n)} ilanda anılan en düşük yıl`, yrs)}${vcard("Anılan en düşük derece", `${nf(withDeg)} ilan derece anıyor; bunların %${pct(A.dengi, withDeg)} kadarı “veya dengi deneyim” de kabul ediyor`, dg)}
       ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}${aiCard}${srcCard}${wilsonCard}
       ${vcard("Alanlara göre özet", "Bütün sütunlar bugünkü ilanlardan", table, "wide")}${sigCard}</div>
-    <h2>Dosyalar</h2><p>Hepsi UTF-8 CSV. Doğrudan indirilebilir ya da repodan geçmişiyle birlikte alınabilir.</p>
+    <p class="rs-callout"><a href="#arastirma">Dış araştırma kütüphanesi</a> · <a href="#kanit">Genişletilmiş pilot</a> · <a href="#akademik">Akademik beceriler ve O*NET</a>. Dış araştırma kapsamları günlük ilan örneklemine dahil edilmez.</p><h2>Dosyalar</h2><p>CSV, sıkıştırılmış arşiv, JSON ve Markdown dosyaları doğrudan indirilebilir veya depodan geçmişiyle alınabilir.</p>
     <div class="lb-wrap"><table class="lb vt files"><thead><tr><th scope="col">Dosya</th><th scope="col">İçerik</th><th scope="col">Sütunlar</th></tr></thead><tbody>
       ${files.map(([f, d, c]) => `<tr><th scope="row"><a href="${f}" download>${f}</a></th><td>${d}</td><td><code>${c}</code></td></tr>`).join("")}</tbody></table></div>
     <h2>Yöntem ve sınırlar</h2>

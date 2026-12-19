@@ -1,0 +1,1089 @@
+﻿O*NET-SOC Code,Title,Element ID,Element Name,Scale ID,Scale Name,Data Value,N,Standard Error,Lower CI Bound,Upper CI Bound,Recommend Suppress,Not Relevant,Date,Domain Source,Source Table
+15-1212.00,Information Security Analysts,2.A.1.a,Reading Comprehension,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.a,Reading Comprehension,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.b,Active Listening,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.b,Active Listening,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.c,Writing,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.c,Writing,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.d,Speaking,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.d,Speaking,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.e,Mathematics,IM,Importance,2.25,8,0.1637,1.9292,2.5708,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.e,Mathematics,LV,Level,2.38,8,0.2631,1.8594,2.8906,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.f,Science,IM,Importance,1.88,8,0.2266,1.4309,2.3191,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.1.f,Science,LV,Level,1.62,8,0.3750,0.8900,2.3600,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.a,Critical Thinking,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.a,Critical Thinking,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.b,Active Learning,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.b,Active Learning,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.c,Learning Strategies,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.c,Learning Strategies,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.d,Monitoring,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.A.2.d,Monitoring,LV,Level,3.88,8,0.2266,3.4309,4.3191,N,N,08/2018,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.a,Reading Comprehension,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.a,Reading Comprehension,LV,Level,4.50,8,0.2673,3.9762,5.0238,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.b,Active Listening,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.b,Active Listening,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.c,Writing,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.c,Writing,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.d,Speaking,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.d,Speaking,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.e,Mathematics,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.e,Mathematics,LV,Level,4.38,8,0.2631,3.8594,4.8906,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.f,Science,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.1.f,Science,LV,Level,3.38,8,0.2631,2.8594,3.8906,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.a,Critical Thinking,IM,Importance,4.00,8,0.1890,3.6296,4.3704,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.a,Critical Thinking,LV,Level,4.25,8,0.1637,3.9292,4.5708,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.b,Active Learning,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.b,Active Learning,LV,Level,4.88,8,0.2266,4.4309,5.3191,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.c,Learning Strategies,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.c,Learning Strategies,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.d,Monitoring,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2019,Analyst,essential_skills
+15-1221.00,Computer and Information Research Scientists,2.A.2.d,Monitoring,LV,Level,4.00,8,0.1890,3.6296,4.3704,N,N,08/2019,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.a,Reading Comprehension,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.a,Reading Comprehension,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.b,Active Listening,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.b,Active Listening,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.c,Writing,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.c,Writing,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.d,Speaking,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.d,Speaking,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.e,Mathematics,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.e,Mathematics,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.f,Science,IM,Importance,2.12,8,0.2266,1.6809,2.5691,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.1.f,Science,LV,Level,2.00,8,0.3273,1.3584,2.6416,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.a,Critical Thinking,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.a,Critical Thinking,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.b,Active Learning,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.b,Active Learning,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.c,Learning Strategies,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.c,Learning Strategies,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.d,Monitoring,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2026,Analyst,essential_skills
+15-1244.00,Network and Computer Systems Administrators,2.A.2.d,Monitoring,LV,Level,4.00,8,0.1890,3.6296,4.3704,N,N,08/2026,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.a,Reading Comprehension,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.a,Reading Comprehension,LV,Level,4.25,8,0.2500,3.7600,4.7400,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.b,Active Listening,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.b,Active Listening,LV,Level,3.88,8,0.2266,3.4309,4.3191,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.c,Writing,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.c,Writing,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.d,Speaking,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.d,Speaking,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.e,Mathematics,IM,Importance,2.75,8,0.2500,2.2600,3.2400,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.e,Mathematics,LV,Level,3.25,8,0.3134,2.6358,3.8642,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.f,Science,IM,Importance,2.12,8,0.3981,1.3447,2.9053,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.1.f,Science,LV,Level,1.88,8,0.6105,0.6783,3.0717,Y,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.a,Critical Thinking,IM,Importance,3.88,8,0.2266,3.4309,4.3191,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.a,Critical Thinking,LV,Level,4.12,8,0.2266,3.6809,4.5691,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.b,Active Learning,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.b,Active Learning,LV,Level,3.62,8,0.2631,3.1094,4.1406,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.c,Learning Strategies,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.c,Learning Strategies,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.d,Monitoring,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2025,Analyst,essential_skills
+15-1252.00,Software Developers,2.A.2.d,Monitoring,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2025,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.a,Reading Comprehension,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.a,Reading Comprehension,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.b,Active Listening,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.b,Active Listening,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.c,Writing,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.c,Writing,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.d,Speaking,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.d,Speaking,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.e,Mathematics,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.e,Mathematics,LV,Level,2.75,8,0.2500,2.2600,3.2400,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.f,Science,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.1.f,Science,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.a,Critical Thinking,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.a,Critical Thinking,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.b,Active Learning,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.b,Active Learning,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.c,Learning Strategies,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.c,Learning Strategies,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.d,Monitoring,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2022,Analyst,essential_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.A.2.d,Monitoring,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2022,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.a,Reading Comprehension,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.a,Reading Comprehension,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.b,Active Listening,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.b,Active Listening,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.c,Writing,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.c,Writing,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.d,Speaking,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.d,Speaking,LV,Level,3.25,8,0.1637,2.9292,3.5708,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.e,Mathematics,IM,Importance,2.75,8,0.2500,2.2600,3.2400,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.e,Mathematics,LV,Level,2.88,8,0.2266,2.4309,3.3191,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.f,Science,IM,Importance,2.00,8,0.1890,1.6296,2.3704,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.1.f,Science,LV,Level,2.25,8,0.3660,1.5327,2.9673,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.a,Critical Thinking,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.a,Critical Thinking,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.b,Active Learning,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.b,Active Learning,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.c,Learning Strategies,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.c,Learning Strategies,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.d,Monitoring,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,07/2017,Analyst,essential_skills
+15-1254.00,Web Developers,2.A.2.d,Monitoring,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,07/2017,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.a,Reading Comprehension,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.a,Reading Comprehension,LV,Level,4.62,8,0.2631,4.1094,5.1406,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.b,Active Listening,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.b,Active Listening,LV,Level,3.75,8,0.2500,3.2600,4.2400,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.c,Writing,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.c,Writing,LV,Level,4.12,8,0.2266,3.6809,4.5691,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.d,Speaking,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.d,Speaking,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.e,Mathematics,IM,Importance,4.38,8,0.2631,3.8594,4.8906,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.e,Mathematics,LV,Level,5.00,8,0.4226,4.1717,5.8283,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.f,Science,IM,Importance,2.50,8,0.4226,1.6717,3.3283,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.1.f,Science,LV,Level,2.12,8,0.5154,1.1148,3.1352,Y,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.a,Critical Thinking,IM,Importance,4.25,8,0.1637,3.9292,4.5708,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.a,Critical Thinking,LV,Level,4.62,8,0.1830,4.2664,4.9836,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.b,Active Learning,IM,Importance,3.62,8,0.2631,3.1094,4.1406,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.b,Active Learning,LV,Level,4.38,8,0.3750,3.6400,5.1100,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.c,Learning Strategies,IM,Importance,2.75,8,0.2500,2.2600,3.2400,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.c,Learning Strategies,LV,Level,3.00,8,0.3273,2.3584,3.6416,N,N,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.d,Monitoring,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2026,Analyst,essential_skills
+15-2051.00,Data Scientists,2.A.2.d,Monitoring,LV,Level,3.62,8,0.3750,2.8900,4.3600,N,N,08/2026,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.a,Reading Comprehension,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.a,Reading Comprehension,LV,Level,4.88,8,0.1250,4.6300,5.1200,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.b,Active Listening,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.b,Active Listening,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.c,Writing,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.c,Writing,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.d,Speaking,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.d,Speaking,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.e,Mathematics,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.e,Mathematics,LV,Level,4.62,8,0.2631,4.1094,5.1406,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.f,Science,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.1.f,Science,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.a,Critical Thinking,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.a,Critical Thinking,LV,Level,4.62,8,0.1830,4.2664,4.9836,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.b,Active Learning,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.b,Active Learning,LV,Level,4.50,8,0.2673,3.9762,5.0238,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.c,Learning Strategies,IM,Importance,3.38,8,0.2631,2.8594,3.8906,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.c,Learning Strategies,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.d,Monitoring,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,essential_skills
+17-2199.08,Robotics Engineers,2.A.2.d,Monitoring,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2018,Analyst,essential_skills
+15-1212.00,Information Security Analysts,2.B.1.a,Social Perceptiveness,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.a,Social Perceptiveness,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.b,Coordination,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.b,Coordination,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.c,Persuasion,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.c,Persuasion,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.d,Negotiation,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.d,Negotiation,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.e,Instructing,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.e,Instructing,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.f,Service Orientation,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.1.f,Service Orientation,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.2.i,Complex Problem Solving,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.2.i,Complex Problem Solving,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.a,Operations Analysis,IM,Importance,2.50,8,0.2673,1.9762,3.0238,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.a,Operations Analysis,LV,Level,2.50,8,0.3780,1.7592,3.2408,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.b,Technology Design,IM,Importance,2.12,8,0.1250,1.8800,2.3700,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.b,Technology Design,LV,Level,2.12,8,0.1250,1.8800,2.3700,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.c,Equipment Selection,IM,Importance,1.75,8,0.2500,1.2600,2.2400,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.c,Equipment Selection,LV,Level,1.00,8,0.3780,0.2592,1.7408,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.d,Installation,IM,Importance,1.50,8,0.1890,1.1296,1.8704,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.d,Installation,LV,Level,0.50,8,0.1890,0.1296,0.8704,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.e,Programming,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.e,Programming,LV,Level,2.25,8,0.1637,1.9292,2.5708,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.g,Operations Monitoring,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.g,Operations Monitoring,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.h,Operation and Control,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.h,Operation and Control,LV,Level,0.88,8,0.2266,0.4309,1.3191,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.j,Equipment Maintenance,IM,Importance,1.62,8,0.1830,1.2664,1.9836,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.j,Equipment Maintenance,LV,Level,0.88,8,0.2950,0.2967,1.4533,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.k,Troubleshooting,IM,Importance,2.12,8,0.1250,1.8800,2.3700,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.k,Troubleshooting,LV,Level,1.88,8,0.2266,1.4309,2.3191,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.l,Repairing,IM,Importance,1.62,8,0.1830,1.2664,1.9836,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.l,Repairing,LV,Level,0.75,8,0.2500,0.2600,1.2400,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.m,Quality Control Analysis,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.3.m,Quality Control Analysis,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.4.e,Judgment and Decision Making,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.4.e,Judgment and Decision Making,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.4.g,Systems Analysis,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.4.g,Systems Analysis,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.4.h,Systems Evaluation,IM,Importance,3.00,8,0.1890,2.6296,3.3704,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.4.h,Systems Evaluation,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.a,Time Management,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.a,Time Management,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.b,Management of Financial Resources,LV,Level,1.12,8,0.2950,0.5467,1.7033,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.c,Management of Material Resources,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.c,Management of Material Resources,LV,Level,1.00,8,0.2673,0.4762,1.5238,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.B.5.d,Management of Personnel Resources,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2018,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.a,Social Perceptiveness,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.a,Social Perceptiveness,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.b,Coordination,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.b,Coordination,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.c,Persuasion,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.c,Persuasion,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.d,Negotiation,IM,Importance,2.50,8,0.1890,2.1296,2.8704,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.d,Negotiation,LV,Level,2.62,8,0.1830,2.2664,2.9836,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.e,Instructing,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.e,Instructing,LV,Level,3.38,8,0.2631,2.8594,3.8906,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.f,Service Orientation,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.1.f,Service Orientation,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.2.i,Complex Problem Solving,IM,Importance,4.00,8,0.1890,3.6296,4.3704,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.2.i,Complex Problem Solving,LV,Level,4.38,8,0.2631,3.8594,4.8906,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.a,Operations Analysis,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.a,Operations Analysis,LV,Level,3.88,8,0.2266,3.4309,4.3191,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.b,Technology Design,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.b,Technology Design,LV,Level,4.12,8,0.2950,3.5467,4.7033,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.c,Equipment Selection,IM,Importance,1.88,8,0.1250,1.6300,2.1200,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.c,Equipment Selection,LV,Level,1.75,8,0.3134,1.1358,2.3642,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.d,Installation,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.d,Installation,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.e,Programming,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.e,Programming,LV,Level,4.50,8,0.1890,4.1296,4.8704,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.g,Operations Monitoring,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.g,Operations Monitoring,LV,Level,2.75,8,0.2500,2.2600,3.2400,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.h,Operation and Control,IM,Importance,2.00,8,0.0000,2.0000,2.0000,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.h,Operation and Control,LV,Level,1.75,8,0.1637,1.4292,2.0708,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.j,Equipment Maintenance,IM,Importance,1.12,8,0.1250,1.0000,1.3700,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.j,Equipment Maintenance,LV,Level,0.25,8,0.2500,0.0000,0.7400,N,Y,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.k,Troubleshooting,IM,Importance,2.38,8,0.2631,1.8594,2.8906,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.k,Troubleshooting,LV,Level,3.00,8,0.5000,2.0200,3.9800,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.l,Repairing,IM,Importance,1.12,8,0.1250,1.0000,1.3700,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.l,Repairing,LV,Level,0.25,8,0.2500,0.0000,0.7400,N,Y,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.m,Quality Control Analysis,IM,Importance,2.38,8,0.1830,2.0164,2.7336,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.3.m,Quality Control Analysis,LV,Level,2.62,8,0.2631,2.1094,3.1406,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.4.e,Judgment and Decision Making,IM,Importance,4.00,8,0.1890,3.6296,4.3704,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.4.e,Judgment and Decision Making,LV,Level,4.62,8,0.2631,4.1094,5.1406,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.4.g,Systems Analysis,IM,Importance,3.75,8,0.1637,3.4292,4.0708,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.4.g,Systems Analysis,LV,Level,4.38,8,0.1830,4.0164,4.7336,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.4.h,Systems Evaluation,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.4.h,Systems Evaluation,LV,Level,4.88,8,0.2266,4.4309,5.3191,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.a,Time Management,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.a,Time Management,LV,Level,3.88,8,0.1250,3.6300,4.1200,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.b,Management of Financial Resources,IM,Importance,2.50,8,0.1890,2.1296,2.8704,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.b,Management of Financial Resources,LV,Level,2.88,8,0.2266,2.4309,3.3191,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.c,Management of Material Resources,IM,Importance,2.25,8,0.1637,1.9292,2.5708,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.c,Management of Material Resources,LV,Level,2.62,8,0.1830,2.2664,2.9836,N,N,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2019,Analyst,transferable_skills
+15-1221.00,Computer and Information Research Scientists,2.B.5.d,Management of Personnel Resources,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2019,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,8,0.2266,2.4309,3.3191,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.a,Social Perceptiveness,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.b,Coordination,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.b,Coordination,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.c,Persuasion,IM,Importance,2.50,8,0.1890,2.1296,2.8704,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.c,Persuasion,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.d,Negotiation,IM,Importance,2.38,8,0.1830,2.0164,2.7336,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.d,Negotiation,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.e,Instructing,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.e,Instructing,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.f,Service Orientation,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.1.f,Service Orientation,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.2.i,Complex Problem Solving,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.2.i,Complex Problem Solving,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.a,Operations Analysis,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.a,Operations Analysis,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.b,Technology Design,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.b,Technology Design,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.c,Equipment Selection,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.c,Equipment Selection,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.d,Installation,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.d,Installation,LV,Level,2.62,8,0.2631,2.1094,3.1406,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.e,Programming,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.e,Programming,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.g,Operations Monitoring,IM,Importance,3.50,8,0.1890,3.1296,3.8704,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.g,Operations Monitoring,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.h,Operation and Control,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.h,Operation and Control,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.j,Equipment Maintenance,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.j,Equipment Maintenance,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.k,Troubleshooting,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.k,Troubleshooting,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.l,Repairing,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.l,Repairing,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.m,Quality Control Analysis,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.3.m,Quality Control Analysis,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.4.e,Judgment and Decision Making,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.4.e,Judgment and Decision Making,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.4.g,Systems Analysis,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.4.g,Systems Analysis,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.4.h,Systems Evaluation,IM,Importance,4.00,8,0.0000,4.0000,4.0000,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.4.h,Systems Evaluation,LV,Level,4.38,8,0.1830,4.0164,4.7336,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.a,Time Management,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.a,Time Management,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.b,Management of Financial Resources,LV,Level,1.38,8,0.3239,0.7402,2.0098,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.c,Management of Material Resources,IM,Importance,2.25,8,0.2500,1.7600,2.7400,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.c,Management of Material Resources,LV,Level,2.25,8,0.3660,1.5327,2.9673,N,N,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2026,Analyst,transferable_skills
+15-1244.00,Network and Computer Systems Administrators,2.B.5.d,Management of Personnel Resources,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2026,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,8,0.2266,2.4309,3.3191,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.a,Social Perceptiveness,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.b,Coordination,IM,Importance,3.00,8,0.1890,2.6296,3.3704,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.b,Coordination,LV,Level,3.12,8,0.2266,2.6809,3.5691,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.c,Persuasion,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.c,Persuasion,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.d,Negotiation,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.d,Negotiation,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.e,Instructing,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.e,Instructing,LV,Level,3.12,8,0.2266,2.6809,3.5691,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.f,Service Orientation,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.1.f,Service Orientation,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.2.i,Complex Problem Solving,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.2.i,Complex Problem Solving,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.a,Operations Analysis,IM,Importance,3.25,8,0.4532,2.3618,4.1382,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.a,Operations Analysis,LV,Level,3.12,8,0.5154,2.1148,4.1352,Y,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.b,Technology Design,IM,Importance,3.38,8,0.3239,2.7402,4.0098,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.b,Technology Design,LV,Level,3.62,8,0.4605,2.7224,4.5276,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.c,Equipment Selection,IM,Importance,2.12,8,0.4795,1.1852,3.0648,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.c,Equipment Selection,LV,Level,1.75,8,0.5590,0.6543,2.8457,Y,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.d,Installation,IM,Importance,1.88,8,0.3504,1.1883,2.5617,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.d,Installation,LV,Level,1.00,8,0.3780,0.2592,1.7408,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.e,Programming,IM,Importance,4.00,8,0.3780,3.2592,4.7408,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.e,Programming,LV,Level,4.12,8,0.5154,3.1148,5.1352,Y,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.g,Operations Monitoring,IM,Importance,2.75,8,0.2500,2.2600,3.2400,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.g,Operations Monitoring,LV,Level,2.38,8,0.2631,1.8594,2.8906,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.h,Operation and Control,IM,Importance,2.00,8,0.3273,1.3584,2.6416,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.h,Operation and Control,LV,Level,1.75,8,0.5590,0.6543,2.8457,Y,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.j,Equipment Maintenance,IM,Importance,1.25,8,0.2500,1.0000,1.7400,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.j,Equipment Maintenance,LV,Level,0.25,8,0.2500,0.0000,0.7400,N,Y,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.k,Troubleshooting,IM,Importance,2.62,8,0.2631,2.1094,3.1406,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.k,Troubleshooting,LV,Level,2.38,8,0.4978,1.3994,3.3506,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.l,Repairing,IM,Importance,1.12,8,0.1250,1.0000,1.3700,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.l,Repairing,LV,Level,0.25,8,0.2500,0.0000,0.7400,N,Y,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.m,Quality Control Analysis,IM,Importance,2.75,8,0.4910,1.7877,3.7123,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.3.m,Quality Control Analysis,LV,Level,2.75,8,0.7258,1.3274,4.1726,Y,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.4.e,Judgment and Decision Making,LV,Level,3.75,8,0.3134,3.1358,4.3642,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.4.g,Systems Analysis,IM,Importance,3.50,8,0.3273,2.8584,4.1416,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.4.g,Systems Analysis,LV,Level,3.88,8,0.3504,3.1883,4.5617,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.4.h,Systems Evaluation,IM,Importance,3.38,8,0.3750,2.6400,4.1100,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.4.h,Systems Evaluation,LV,Level,4.12,8,0.4407,3.2613,4.9887,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.a,Time Management,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.a,Time Management,LV,Level,3.25,8,0.2500,2.7600,3.7400,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,8,0.2500,1.2600,2.2400,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.b,Management of Financial Resources,LV,Level,1.00,8,0.3273,0.3584,1.6416,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.c,Management of Material Resources,IM,Importance,1.62,8,0.1830,1.2664,1.9836,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.c,Management of Material Resources,LV,Level,1.00,8,0.3273,0.3584,1.6416,N,N,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.25,8,0.1637,1.9292,2.5708,N,,08/2025,Analyst,transferable_skills
+15-1252.00,Software Developers,2.B.5.d,Management of Personnel Resources,LV,Level,2.62,8,0.1830,2.2664,2.9836,N,N,08/2025,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.a,Social Perceptiveness,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.b,Coordination,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.b,Coordination,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.c,Persuasion,IM,Importance,2.50,8,0.2673,1.9762,3.0238,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.c,Persuasion,LV,Level,2.62,8,0.3750,1.8900,3.3600,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.d,Negotiation,IM,Importance,2.12,8,0.1250,1.8800,2.3700,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.d,Negotiation,LV,Level,2.12,8,0.1250,1.8800,2.3700,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.e,Instructing,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.e,Instructing,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.f,Service Orientation,IM,Importance,2.50,8,0.1890,2.1296,2.8704,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.f,Service Orientation,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.2.i,Complex Problem Solving,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.2.i,Complex Problem Solving,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.a,Operations Analysis,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.a,Operations Analysis,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.b,Technology Design,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.b,Technology Design,LV,Level,2.62,8,0.1830,2.2664,2.9836,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.c,Equipment Selection,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.c,Equipment Selection,LV,Level,1.12,8,0.2950,0.5467,1.7033,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.d,Installation,IM,Importance,2.00,8,0.2673,1.4762,2.5238,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.d,Installation,LV,Level,1.75,8,0.4119,0.9427,2.5573,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.e,Programming,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.e,Programming,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.g,Operations Monitoring,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.g,Operations Monitoring,LV,Level,2.62,8,0.1830,2.2664,2.9836,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.h,Operation and Control,IM,Importance,1.88,8,0.1250,1.6300,2.1200,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.h,Operation and Control,LV,Level,1.38,8,0.2631,0.8594,1.8906,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.j,Equipment Maintenance,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.k,Troubleshooting,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.k,Troubleshooting,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.l,Repairing,IM,Importance,1.12,8,0.1250,1.0000,1.3700,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.l,Repairing,LV,Level,0.12,8,0.1250,0.0000,0.3700,N,Y,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.m,Quality Control Analysis,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.m,Quality Control Analysis,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.e,Judgment and Decision Making,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.g,Systems Analysis,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.g,Systems Analysis,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.h,Systems Evaluation,IM,Importance,3.25,8,0.1637,2.9292,3.5708,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.h,Systems Evaluation,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.a,Time Management,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.a,Time Management,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.b,Management of Financial Resources,IM,Importance,1.50,8,0.1890,1.1296,1.8704,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.b,Management of Financial Resources,LV,Level,0.62,8,0.2631,0.1094,1.1406,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.c,Management of Material Resources,IM,Importance,1.50,8,0.1890,1.1296,1.8704,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.c,Management of Material Resources,LV,Level,0.62,8,0.2631,0.1094,1.1406,N,N,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.12,8,0.2266,1.6809,2.5691,N,,08/2022,Analyst,transferable_skills
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.d,Management of Personnel Resources,LV,Level,2.00,8,0.3273,1.3584,2.6416,N,N,08/2022,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.a,Social Perceptiveness,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.b,Coordination,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.b,Coordination,LV,Level,3.00,8,0.0000,3.0000,3.0000,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.c,Persuasion,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.c,Persuasion,LV,Level,3.12,8,0.1250,2.8800,3.3700,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.d,Negotiation,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.d,Negotiation,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.e,Instructing,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.e,Instructing,LV,Level,3.25,8,0.1637,2.9292,3.5708,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.f,Service Orientation,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.1.f,Service Orientation,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.2.i,Complex Problem Solving,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.2.i,Complex Problem Solving,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.a,Operations Analysis,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.a,Operations Analysis,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.b,Technology Design,IM,Importance,2.50,8,0.2673,1.9762,3.0238,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.b,Technology Design,LV,Level,2.38,8,0.3750,1.6400,3.1100,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.c,Equipment Selection,IM,Importance,2.00,8,0.1890,1.6296,2.3704,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.c,Equipment Selection,LV,Level,2.00,8,0.3273,1.3584,2.6416,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.d,Installation,IM,Importance,1.25,8,0.1637,1.0000,1.5708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.d,Installation,LV,Level,0.50,8,0.3780,0.0000,1.2408,N,Y,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.e,Programming,IM,Importance,4.12,8,0.1250,3.8800,4.3700,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.e,Programming,LV,Level,4.25,8,0.1637,3.9292,4.5708,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.g,Operations Monitoring,IM,Importance,2.25,8,0.1637,1.9292,2.5708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.g,Operations Monitoring,LV,Level,2.12,8,0.1250,1.8800,2.3700,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.h,Operation and Control,IM,Importance,1.62,8,0.1830,1.2664,1.9836,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.h,Operation and Control,LV,Level,0.62,8,0.1830,0.2664,0.9836,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.j,Equipment Maintenance,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.k,Troubleshooting,IM,Importance,2.12,8,0.2266,1.6809,2.5691,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.k,Troubleshooting,LV,Level,2.62,8,0.3750,1.8900,3.3600,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.l,Repairing,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.l,Repairing,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.m,Quality Control Analysis,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.3.m,Quality Control Analysis,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.4.e,Judgment and Decision Making,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.4.g,Systems Analysis,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.4.g,Systems Analysis,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.4.h,Systems Evaluation,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.4.h,Systems Evaluation,LV,Level,3.25,8,0.1637,2.9292,3.5708,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.a,Time Management,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.a,Time Management,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.b,Management of Financial Resources,LV,Level,1.25,8,0.3134,0.6358,1.8642,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.c,Management of Material Resources,IM,Importance,1.75,8,0.1637,1.4292,2.0708,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.c,Management of Material Resources,LV,Level,1.50,8,0.3273,0.8584,2.1416,N,N,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.38,8,0.2631,1.8594,2.8906,N,,07/2017,Analyst,transferable_skills
+15-1254.00,Web Developers,2.B.5.d,Management of Personnel Resources,LV,Level,2.25,8,0.3660,1.5327,2.9673,N,N,07/2017,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,8,0.2266,2.4309,3.3191,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.a,Social Perceptiveness,LV,Level,2.88,8,0.2950,2.2967,3.4533,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.b,Coordination,IM,Importance,2.88,8,0.2266,2.4309,3.3191,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.b,Coordination,LV,Level,3.00,8,0.1890,2.6296,3.3704,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.c,Persuasion,IM,Importance,2.75,8,0.1637,2.4292,3.0708,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.c,Persuasion,LV,Level,3.00,8,0.1890,2.6296,3.3704,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.d,Negotiation,IM,Importance,2.25,8,0.1637,1.9292,2.5708,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.d,Negotiation,LV,Level,2.25,8,0.1637,1.9292,2.5708,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.e,Instructing,IM,Importance,2.75,8,0.2500,2.2600,3.2400,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.e,Instructing,LV,Level,3.12,8,0.2950,2.5467,3.7033,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.f,Service Orientation,IM,Importance,2.50,8,0.1890,2.1296,2.8704,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.1.f,Service Orientation,LV,Level,2.75,8,0.1637,2.4292,3.0708,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.2.i,Complex Problem Solving,IM,Importance,3.75,8,0.2500,3.2600,4.2400,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.2.i,Complex Problem Solving,LV,Level,4.12,8,0.2266,3.6809,4.5691,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.a,Operations Analysis,IM,Importance,1.50,8,0.3273,1.0000,2.1416,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.a,Operations Analysis,LV,Level,0.75,8,0.4910,0.0000,1.7123,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.b,Technology Design,IM,Importance,1.62,8,0.2631,1.1094,2.1406,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.b,Technology Design,LV,Level,1.00,8,0.4226,0.1717,1.8283,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.c,Equipment Selection,IM,Importance,1.12,8,0.1250,1.0000,1.3700,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.c,Equipment Selection,LV,Level,0.12,8,0.1250,0.0000,0.3700,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.d,Installation,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.d,Installation,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.e,Programming,IM,Importance,3.75,8,0.4532,2.8618,4.6382,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.e,Programming,LV,Level,3.88,8,0.5489,2.7991,4.9509,Y,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.g,Operations Monitoring,IM,Importance,1.88,8,0.2950,1.2967,2.4533,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.g,Operations Monitoring,LV,Level,1.38,8,0.4605,0.4724,2.2776,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.h,Operation and Control,IM,Importance,1.25,8,0.1637,1.0000,1.5708,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.h,Operation and Control,LV,Level,0.38,8,0.2631,0.0000,0.8906,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.j,Equipment Maintenance,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.k,Troubleshooting,IM,Importance,1.12,8,0.1250,1.0000,1.3700,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.k,Troubleshooting,LV,Level,0.12,8,0.1250,0.0000,0.3700,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.l,Repairing,IM,Importance,1.00,8,0.0000,1.0000,1.0000,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.l,Repairing,LV,Level,0.00,8,0.0000,0.0000,0.0000,N,Y,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.m,Quality Control Analysis,IM,Importance,1.88,8,0.2950,1.2967,2.4533,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.3.m,Quality Control Analysis,LV,Level,1.38,8,0.4199,0.5519,2.1981,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.4.e,Judgment and Decision Making,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.4.e,Judgment and Decision Making,LV,Level,4.00,8,0.2673,3.4762,4.5238,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.4.g,Systems Analysis,IM,Importance,2.75,8,0.3660,2.0327,3.4673,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.4.g,Systems Analysis,LV,Level,2.88,8,0.5154,1.8648,3.8852,Y,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.4.h,Systems Evaluation,IM,Importance,2.75,8,0.3660,2.0327,3.4673,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.4.h,Systems Evaluation,LV,Level,3.00,8,0.5669,1.8888,4.1112,Y,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.a,Time Management,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.a,Time Management,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.b,Management of Financial Resources,IM,Importance,1.38,8,0.1830,1.0164,1.7336,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.b,Management of Financial Resources,LV,Level,0.50,8,0.2673,0.0000,1.0238,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.c,Management of Material Resources,IM,Importance,1.50,8,0.1890,1.1296,1.8704,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.c,Management of Material Resources,LV,Level,0.75,8,0.3134,0.1358,1.3642,N,N,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.d,Management of Personnel Resources,IM,Importance,2.38,8,0.1830,2.0164,2.7336,N,,08/2026,Analyst,transferable_skills
+15-2051.00,Data Scientists,2.B.5.d,Management of Personnel Resources,LV,Level,2.38,8,0.2631,1.8594,2.8906,N,N,08/2026,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.a,Social Perceptiveness,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.a,Social Perceptiveness,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.b,Coordination,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.b,Coordination,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.c,Persuasion,IM,Importance,3.00,8,0.0000,3.0000,3.0000,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.c,Persuasion,LV,Level,3.38,8,0.1830,3.0164,3.7336,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.d,Negotiation,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.d,Negotiation,LV,Level,2.88,8,0.1250,2.6300,3.1200,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.e,Instructing,IM,Importance,3.00,8,0.1890,2.6296,3.3704,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.e,Instructing,LV,Level,3.50,8,0.1890,3.1296,3.8704,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.f,Service Orientation,IM,Importance,2.38,8,0.1830,2.0164,2.7336,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.1.f,Service Orientation,LV,Level,2.25,8,0.1637,1.9292,2.5708,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.2.i,Complex Problem Solving,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.2.i,Complex Problem Solving,LV,Level,4.12,8,0.2266,3.6809,4.5691,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.a,Operations Analysis,IM,Importance,3.25,8,0.2500,2.7600,3.7400,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.a,Operations Analysis,LV,Level,4.00,8,0.1890,3.6296,4.3704,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.b,Technology Design,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.b,Technology Design,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.c,Equipment Selection,IM,Importance,3.12,8,0.2266,2.6809,3.5691,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.c,Equipment Selection,LV,Level,4.12,8,0.3504,3.4383,4.8117,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.d,Installation,IM,Importance,2.50,8,0.2673,1.9762,3.0238,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.d,Installation,LV,Level,3.25,8,0.4910,2.2877,4.2123,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.e,Programming,IM,Importance,3.12,8,0.2266,2.6809,3.5691,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.e,Programming,LV,Level,3.88,8,0.2950,3.2967,4.4533,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.g,Operations Monitoring,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.g,Operations Monitoring,LV,Level,3.75,8,0.1637,3.4292,4.0708,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.h,Operation and Control,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.h,Operation and Control,LV,Level,3.38,8,0.2631,2.8594,3.8906,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.j,Equipment Maintenance,IM,Importance,3.38,8,0.2631,2.8594,3.8906,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.j,Equipment Maintenance,LV,Level,3.75,8,0.2500,3.2600,4.2400,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.k,Troubleshooting,IM,Importance,3.62,8,0.2631,3.1094,4.1406,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.k,Troubleshooting,LV,Level,3.88,8,0.2950,3.2967,4.4533,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.l,Repairing,IM,Importance,2.88,8,0.1250,2.6300,3.1200,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.l,Repairing,LV,Level,3.75,8,0.2500,3.2600,4.2400,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.m,Quality Control Analysis,IM,Importance,3.62,8,0.2631,3.1094,4.1406,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.3.m,Quality Control Analysis,LV,Level,4.25,8,0.3660,3.5327,4.9673,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.4.e,Judgment and Decision Making,LV,Level,4.12,8,0.1250,3.8800,4.3700,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.4.g,Systems Analysis,IM,Importance,3.88,8,0.1250,3.6300,4.1200,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.4.g,Systems Analysis,LV,Level,4.00,8,0.1890,3.6296,4.3704,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.4.h,Systems Evaluation,IM,Importance,3.38,8,0.1830,3.0164,3.7336,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.4.h,Systems Evaluation,LV,Level,4.12,8,0.2266,3.6809,4.5691,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.a,Time Management,IM,Importance,3.62,8,0.1830,3.2664,3.9836,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.a,Time Management,LV,Level,4.00,8,0.0000,4.0000,4.0000,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.b,Management of Financial Resources,IM,Importance,2.62,8,0.1830,2.2664,2.9836,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.b,Management of Financial Resources,LV,Level,2.62,8,0.1830,2.2664,2.9836,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.c,Management of Material Resources,IM,Importance,2.12,8,0.1250,1.8800,2.3700,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.c,Management of Material Resources,LV,Level,2.25,8,0.1637,1.9292,2.5708,N,N,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.d,Management of Personnel Resources,IM,Importance,3.12,8,0.1250,2.8800,3.3700,N,,08/2018,Analyst,transferable_skills
+17-2199.08,Robotics Engineers,2.B.5.d,Management of Personnel Resources,LV,Level,3.62,8,0.1830,3.2664,3.9836,N,N,08/2018,Analyst,transferable_skills
+15-1212.00,Information Security Analysts,2.C.1.a,Administration and Management,IM,Importance,3.68,26,0.2895,3.0851,4.2776,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.a,Administration and Management,LV,Level,3.79,26,0.3475,3.0719,4.5034,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.b,Administrative,IM,Importance,2.69,26,0.2554,2.1607,3.2126,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.b,Administrative,LV,Level,3.13,25,0.4298,2.2462,4.0203,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.c,Economics and Accounting,IM,Importance,2.29,25,0.2871,1.6974,2.8825,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.c,Economics and Accounting,LV,Level,2.17,25,0.5048,1.1236,3.2073,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.d,Sales and Marketing,IM,Importance,1.51,26,0.1616,1.1796,1.8453,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.d,Sales and Marketing,LV,Level,0.92,26,0.3097,0.2798,1.5555,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.e,Customer and Personal Service,IM,Importance,3.42,26,0.3224,2.7538,4.0818,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.e,Customer and Personal Service,LV,Level,4.14,25,0.5542,2.9913,5.2789,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.f,Personnel and Human Resources,IM,Importance,2.44,25,0.2644,1.8972,2.9888,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.1.f,Personnel and Human Resources,LV,Level,3.02,24,0.4753,2.0409,4.0072,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.2.a,Production and Processing,IM,Importance,2.41,26,0.3490,1.6864,3.1238,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.2.a,Production and Processing,LV,Level,2.24,25,0.5138,1.1787,3.2998,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.2.b,Food Production,IM,Importance,1.02,26,0.0212,1.0000,1.0647,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.2.b,Food Production,LV,Level,0.06,26,0.0635,0.0000,0.1941,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.a,Computers and Electronics,IM,Importance,4.35,26,0.2014,3.9360,4.7655,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.a,Computers and Electronics,LV,Level,5.97,26,0.2882,5.3744,6.5616,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.b,Engineering and Technology,IM,Importance,3.64,26,0.3262,2.9687,4.3124,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.b,Engineering and Technology,LV,Level,3.88,26,0.5620,2.7206,5.0354,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.c,Design,IM,Importance,2.40,26,0.2875,1.8048,2.9890,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.c,Design,LV,Level,2.76,26,0.5729,1.5753,3.9353,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.d,Building and Construction,IM,Importance,1.34,26,0.1266,1.0825,1.6039,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.d,Building and Construction,LV,Level,1.03,26,0.3788,0.2462,1.8064,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.e,Mechanical,IM,Importance,1.68,26,0.1716,1.3231,2.0301,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.3.e,Mechanical,LV,Level,1.34,26,0.3418,0.6329,2.0407,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.a,Mathematics,IM,Importance,2.87,26,0.2751,2.3064,3.4396,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.a,Mathematics,LV,Level,3.53,26,0.4037,2.6947,4.3575,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.b,Physics,IM,Importance,1.37,26,0.1323,1.0972,1.6423,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.b,Physics,LV,Level,0.82,26,0.2964,0.2110,1.4321,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.c,Chemistry,IM,Importance,1.23,26,0.1163,1.0000,1.4725,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.c,Chemistry,LV,Level,0.56,26,0.2730,0.0001,1.1248,N,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.d,Biology,IM,Importance,1.04,26,0.0423,1.0000,1.1294,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.d,Biology,LV,Level,0.08,26,0.0847,0.0000,0.2589,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.e,Psychology,IM,Importance,2.09,26,0.2131,1.6506,2.5285,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.e,Psychology,LV,Level,2.44,26,0.4537,1.5024,3.3711,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.f,Sociology and Anthropology,IM,Importance,1.71,26,0.2116,1.2777,2.1491,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.f,Sociology and Anthropology,LV,Level,1.58,26,0.4795,0.5935,2.5687,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.g,Geography,IM,Importance,1.59,26,0.1868,1.2017,1.9710,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.4.g,Geography,LV,Level,1.25,26,0.3748,0.4821,2.0258,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.5.a,Medicine and Dentistry,IM,Importance,1.06,26,0.0465,1.0000,1.1595,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.5.a,Medicine and Dentistry,LV,Level,0.08,26,0.0590,0.0000,0.2063,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.5.b,Therapy and Counseling,IM,Importance,1.10,26,0.0707,1.0000,1.2490,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.5.b,Therapy and Counseling,LV,Level,0.29,26,0.2077,0.0000,0.7170,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.6,Education and Training,IM,Importance,3.19,26,0.2788,2.6130,3.7612,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.6,Education and Training,LV,Level,4.24,26,0.5333,3.1452,5.3418,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.a,English Language,IM,Importance,4.26,26,0.1406,3.9685,4.5476,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.a,English Language,LV,Level,4.20,26,0.2972,3.5916,4.8159,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.b,Foreign Language,IM,Importance,1.31,26,0.1231,1.0534,1.5603,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.b,Foreign Language,LV,Level,0.67,26,0.2936,0.0684,1.2778,N,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.c,Fine Arts,IM,Importance,1.02,26,0.0212,1.0000,1.0647,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.c,Fine Arts,LV,Level,0.04,26,0.0423,0.0000,0.1294,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.d,History and Archeology,IM,Importance,1.13,26,0.0723,1.0000,1.2746,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.d,History and Archeology,LV,Level,0.30,26,0.1746,0.0000,0.6574,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.e,Philosophy and Theology,IM,Importance,1.19,26,0.0981,1.0000,1.3882,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.7.e,Philosophy and Theology,LV,Level,0.50,26,0.2625,0.0000,1.0397,Y,Y,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.8.a,Public Safety and Security,IM,Importance,3.27,26,0.3718,2.5088,4.0404,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.8.a,Public Safety and Security,LV,Level,3.34,26,0.4949,2.3242,4.3626,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.8.b,Law and Government,IM,Importance,2.70,26,0.2782,2.1283,3.2741,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.8.b,Law and Government,LV,Level,2.82,26,0.4380,1.9185,3.7227,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.9.a,Telecommunications,IM,Importance,3.64,26,0.3306,2.9583,4.3200,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.9.a,Telecommunications,LV,Level,3.95,26,0.5214,2.8763,5.0240,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.9.b,Communications and Media,IM,Importance,2.80,26,0.3061,2.1724,3.4331,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.9.b,Communications and Media,LV,Level,2.61,25,0.4017,1.7796,3.4379,N,N,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.10,Transportation,IM,Importance,1.61,26,0.2264,1.1436,2.0761,N,,08/2018,Incumbent,knowledge
+15-1212.00,Information Security Analysts,2.C.10,Transportation,LV,Level,0.86,26,0.3052,0.2336,1.4907,N,N,08/2018,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.a,Administration and Management,IM,Importance,3.30,16,0.3843,2.4807,4.1187,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.a,Administration and Management,LV,Level,3.76,16,0.5507,2.5885,4.9360,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.b,Administrative,IM,Importance,2.59,16,0.2916,1.9636,3.2067,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.b,Administrative,LV,Level,2.63,16,0.4551,1.6578,3.5979,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.c,Economics and Accounting,IM,Importance,2.17,16,0.4874,1.1305,3.2083,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.c,Economics and Accounting,LV,Level,2.13,16,0.8929,0.2316,4.0379,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.d,Sales and Marketing,IM,Importance,2.71,16,0.5141,1.6137,3.8053,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.d,Sales and Marketing,LV,Level,2.93,16,0.8317,1.1597,4.7051,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.e,Customer and Personal Service,IM,Importance,2.71,15,0.4292,1.7936,3.6348,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.e,Customer and Personal Service,LV,Level,2.84,15,0.7066,1.3222,4.3531,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.f,Personnel and Human Resources,IM,Importance,2.46,15,0.4818,1.4278,3.4947,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.1.f,Personnel and Human Resources,LV,Level,2.70,15,0.7123,1.1700,4.2253,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.2.a,Production and Processing,IM,Importance,2.47,15,0.4134,1.5848,3.3581,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.2.a,Production and Processing,LV,Level,2.47,15,0.7187,0.9273,4.0104,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.2.b,Food Production,IM,Importance,1.05,15,0.0583,1.0000,1.1772,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.2.b,Food Production,LV,Level,0.16,15,0.1748,0.0000,0.5316,Y,Y,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.a,Computers and Electronics,IM,Importance,4.57,16,0.2191,4.1029,5.0000,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.a,Computers and Electronics,LV,Level,6.11,16,0.2230,5.6388,6.5896,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.b,Engineering and Technology,IM,Importance,3.95,16,0.3801,3.1402,4.7606,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.b,Engineering and Technology,LV,Level,4.84,16,0.6415,3.4729,6.2078,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.c,Design,IM,Importance,3.27,16,0.3155,2.5943,3.9394,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.c,Design,LV,Level,4.48,16,0.6367,3.1189,5.8332,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.d,Building and Construction,IM,Importance,1.56,16,0.2266,1.0769,2.0427,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.d,Building and Construction,LV,Level,1.19,16,0.4428,0.2435,2.1311,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.e,Mechanical,IM,Importance,2.07,16,0.3150,1.4035,2.7465,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.3.e,Mechanical,LV,Level,2.22,16,0.5297,1.0953,3.3534,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.a,Mathematics,IM,Importance,4.06,16,0.1730,3.6922,4.4295,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.a,Mathematics,LV,Level,5.43,16,0.3914,4.5959,6.2644,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.b,Physics,IM,Importance,2.84,16,0.2587,2.2888,3.3915,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.b,Physics,LV,Level,3.53,16,0.6051,2.2439,4.8235,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.c,Chemistry,IM,Importance,1.85,16,0.3590,1.0891,2.6197,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.c,Chemistry,LV,Level,1.74,16,0.7243,0.1958,3.2834,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.d,Biology,IM,Importance,1.90,16,0.3213,1.2181,2.5878,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.d,Biology,LV,Level,2.06,16,0.6915,0.5823,3.5302,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.e,Psychology,IM,Importance,2.39,16,0.2407,1.8752,2.9014,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.e,Psychology,LV,Level,2.36,16,0.4393,1.4275,3.3002,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.f,Sociology and Anthropology,IM,Importance,1.89,16,0.2788,1.2951,2.4838,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.f,Sociology and Anthropology,LV,Level,1.91,16,0.6064,0.6193,3.2044,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.g,Geography,IM,Importance,1.85,16,0.2736,1.2678,2.4342,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.4.g,Geography,LV,Level,1.94,16,0.6061,0.6496,3.2332,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.5.a,Medicine and Dentistry,IM,Importance,1.38,16,0.1968,1.0000,1.7958,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.5.a,Medicine and Dentistry,LV,Level,1.03,16,0.5939,0.0000,2.2964,Y,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.5.b,Therapy and Counseling,IM,Importance,1.31,16,0.1350,1.0254,1.6011,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.5.b,Therapy and Counseling,LV,Level,0.81,16,0.3437,0.0779,1.5431,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.6,Education and Training,IM,Importance,2.66,16,0.2728,2.0781,3.2410,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.6,Education and Training,LV,Level,3.68,16,0.6241,2.3455,5.0059,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.a,English Language,IM,Importance,3.89,16,0.2246,3.4123,4.3699,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.a,English Language,LV,Level,4.47,16,0.2920,3.8489,5.0938,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.b,Foreign Language,IM,Importance,1.28,16,0.1425,1.0000,1.5832,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.b,Foreign Language,LV,Level,0.57,16,0.2895,0.0000,1.1859,Y,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.c,Fine Arts,IM,Importance,1.32,16,0.1596,1.0000,1.6602,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.c,Fine Arts,LV,Level,0.70,16,0.3273,0.0001,1.3953,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.d,History and Archeology,IM,Importance,1.43,16,0.1928,1.0222,1.8440,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.d,History and Archeology,LV,Level,1.01,16,0.4760,0.0000,2.0198,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.e,Philosophy and Theology,IM,Importance,1.41,16,0.1586,1.0711,1.7471,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.7.e,Philosophy and Theology,LV,Level,1.21,16,0.4398,0.2720,2.1469,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.8.a,Public Safety and Security,IM,Importance,2.41,16,0.2404,1.8927,2.9174,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.8.a,Public Safety and Security,LV,Level,2.73,16,0.4702,1.7298,3.7342,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.8.b,Law and Government,IM,Importance,2.01,16,0.1680,1.6505,2.3667,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.8.b,Law and Government,LV,Level,2.38,16,0.4247,1.4757,3.2860,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.9.a,Telecommunications,IM,Importance,3.09,15,0.3830,2.2713,3.9144,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.9.a,Telecommunications,LV,Level,3.89,15,0.6392,2.5227,5.2648,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.9.b,Communications and Media,IM,Importance,2.28,16,0.3011,1.6380,2.9214,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.9.b,Communications and Media,LV,Level,2.12,16,0.3255,1.4230,2.8105,N,N,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.10,Transportation,IM,Importance,1.28,16,0.2100,1.0000,1.7326,N,,08/2019,Incumbent,knowledge
+15-1221.00,Computer and Information Research Scientists,2.C.10,Transportation,LV,Level,0.99,16,0.7369,0.0000,2.5573,Y,N,08/2019,Incumbent,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.a,Administration and Management,IM,Importance,3.17,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.a,Administration and Management,LV,Level,3.48,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.b,Administrative,IM,Importance,3.13,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.b,Administrative,LV,Level,4.17,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.c,Economics and Accounting,IM,Importance,1.60,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.c,Economics and Accounting,LV,Level,0.93,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.d,Sales and Marketing,IM,Importance,1.50,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.d,Sales and Marketing,LV,Level,1.27,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.e,Customer and Personal Service,IM,Importance,3.37,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.e,Customer and Personal Service,LV,Level,4.13,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.f,Personnel and Human Resources,IM,Importance,1.90,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.1.f,Personnel and Human Resources,LV,Level,1.83,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.2.a,Production and Processing,IM,Importance,1.73,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.2.a,Production and Processing,LV,Level,1.47,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.2.b,Food Production,IM,Importance,1.10,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.2.b,Food Production,LV,Level,0.07,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.a,Computers and Electronics,IM,Importance,4.63,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.a,Computers and Electronics,LV,Level,5.76,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.b,Engineering and Technology,IM,Importance,2.97,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.b,Engineering and Technology,LV,Level,3.17,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.c,Design,IM,Importance,2.43,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.c,Design,LV,Level,2.90,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.d,Building and Construction,IM,Importance,1.33,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.d,Building and Construction,LV,Level,0.83,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.e,Mechanical,IM,Importance,1.73,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.3.e,Mechanical,LV,Level,1.70,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.a,Mathematics,IM,Importance,2.40,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.a,Mathematics,LV,Level,2.79,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.b,Physics,IM,Importance,1.33,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.b,Physics,LV,Level,0.90,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.c,Chemistry,IM,Importance,1.10,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.c,Chemistry,LV,Level,0.27,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.d,Biology,IM,Importance,1.03,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.d,Biology,LV,Level,0.07,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.e,Psychology,IM,Importance,1.60,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.e,Psychology,LV,Level,1.00,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.f,Sociology and Anthropology,IM,Importance,1.33,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.f,Sociology and Anthropology,LV,Level,0.77,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.g,Geography,IM,Importance,1.48,29,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.4.g,Geography,LV,Level,0.96,28,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.5.a,Medicine and Dentistry,IM,Importance,1.03,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.5.a,Medicine and Dentistry,LV,Level,0.07,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.5.b,Therapy and Counseling,IM,Importance,1.10,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.5.b,Therapy and Counseling,LV,Level,0.17,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.6,Education and Training,IM,Importance,2.13,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.6,Education and Training,LV,Level,2.90,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.a,English Language,IM,Importance,3.37,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.a,English Language,LV,Level,3.48,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.b,Foreign Language,IM,Importance,1.20,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.b,Foreign Language,LV,Level,0.53,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.c,Fine Arts,IM,Importance,1.07,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.c,Fine Arts,LV,Level,0.14,29,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.d,History and Archeology,IM,Importance,1.00,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.d,History and Archeology,LV,Level,0.00,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.e,Philosophy and Theology,IM,Importance,1.00,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.7.e,Philosophy and Theology,LV,Level,0.00,30,,,,,Y,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.8.a,Public Safety and Security,IM,Importance,2.34,29,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.8.a,Public Safety and Security,LV,Level,2.75,28,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.8.b,Law and Government,IM,Importance,2.07,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.8.b,Law and Government,LV,Level,2.00,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.9.a,Telecommunications,IM,Importance,3.57,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.9.a,Telecommunications,LV,Level,4.45,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.9.b,Communications and Media,IM,Importance,2.30,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.9.b,Communications and Media,LV,Level,2.34,29,,,,,N,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.10,Transportation,IM,Importance,1.43,30,,,,,,08/2026,Occupational Expert,knowledge
+15-1244.00,Network and Computer Systems Administrators,2.C.10,Transportation,LV,Level,0.73,30,,,,,N,08/2026,Occupational Expert,knowledge
+15-1252.00,Software Developers,2.C.1.a,Administration and Management,IM,Importance,2.25,22,0.2992,1.6258,2.8703,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.a,Administration and Management,LV,Level,2.68,22,0.6230,1.3796,3.9710,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.b,Administrative,IM,Importance,2.12,22,0.2981,1.5051,2.7449,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.b,Administrative,LV,Level,2.33,22,0.5444,1.1945,3.4587,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.c,Economics and Accounting,IM,Importance,2.47,22,0.2757,1.9005,3.0472,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.c,Economics and Accounting,LV,Level,2.65,22,0.4091,1.8041,3.5055,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.d,Sales and Marketing,IM,Importance,2.19,22,0.4300,1.2930,3.0814,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.d,Sales and Marketing,LV,Level,2.05,22,0.7163,0.5608,3.5401,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.e,Customer and Personal Service,IM,Importance,3.56,22,0.2114,3.1155,3.9948,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.e,Customer and Personal Service,LV,Level,4.12,22,0.3400,3.4176,4.8316,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.f,Personnel and Human Resources,IM,Importance,2.36,22,0.3430,1.6438,3.0705,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.1.f,Personnel and Human Resources,LV,Level,2.55,22,0.5993,1.3071,3.7998,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.2.a,Production and Processing,IM,Importance,2.54,22,0.4313,1.6445,3.4385,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.2.a,Production and Processing,LV,Level,2.10,22,0.6366,0.7743,3.4221,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.2.b,Food Production,IM,Importance,1.12,22,0.1244,1.0000,1.3800,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.2.b,Food Production,LV,Level,0.20,22,0.2073,0.0000,0.6334,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.a,Computers and Electronics,IM,Importance,4.75,22,0.1045,4.5368,4.9715,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.a,Computers and Electronics,LV,Level,6.23,22,0.2131,5.7858,6.6722,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.b,Engineering and Technology,IM,Importance,2.80,21,0.4641,1.8367,3.7730,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.b,Engineering and Technology,LV,Level,3.17,22,0.8153,1.4741,4.8653,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.c,Design,IM,Importance,2.70,22,0.4402,1.7879,3.6188,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.c,Design,LV,Level,3.07,22,0.8014,1.3988,4.7320,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.d,Building and Construction,IM,Importance,1.11,22,0.0685,1.0000,1.2510,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.d,Building and Construction,LV,Level,0.20,22,0.1296,0.0000,0.4668,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.e,Mechanical,IM,Importance,1.41,22,0.3193,1.0000,2.0700,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.3.e,Mechanical,LV,Level,0.68,22,0.5304,0.0000,1.7802,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.a,Mathematics,IM,Importance,3.57,22,0.3834,2.7771,4.3716,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.a,Mathematics,LV,Level,4.55,22,0.4723,3.5676,5.5321,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.b,Physics,IM,Importance,1.28,22,0.2130,1.0000,1.7242,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.b,Physics,LV,Level,0.44,22,0.3240,0.0000,1.1109,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.c,Chemistry,IM,Importance,1.24,22,0.2067,1.0000,1.6718,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.c,Chemistry,LV,Level,0.35,22,0.2478,0.0000,0.8659,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.d,Biology,IM,Importance,1.14,22,0.1100,1.0000,1.3647,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.d,Biology,LV,Level,0.18,22,0.1335,0.0000,0.4549,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.e,Psychology,IM,Importance,1.60,21,0.3171,1.0000,2.2594,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.e,Psychology,LV,Level,1.09,21,0.5865,0.0000,2.3093,Y,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.f,Sociology and Anthropology,IM,Importance,1.33,22,0.2053,1.0000,1.7544,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.f,Sociology and Anthropology,LV,Level,0.55,22,0.3574,0.0000,1.2980,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.g,Geography,IM,Importance,1.27,22,0.1432,1.0000,1.5659,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.4.g,Geography,LV,Level,0.48,22,0.2719,0.0000,1.0447,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.5.a,Medicine and Dentistry,IM,Importance,1.00,22,0.0000,,,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.5.a,Medicine and Dentistry,LV,Level,0.00,22,0.0000,,,N,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.5.b,Therapy and Counseling,IM,Importance,1.04,22,0.0415,1.0000,1.1267,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.5.b,Therapy and Counseling,LV,Level,0.16,22,0.1659,0.0000,0.5067,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.6,Education and Training,IM,Importance,2.84,22,0.2482,2.3265,3.3587,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.6,Education and Training,LV,Level,3.74,22,0.4847,2.7340,4.7502,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.a,English Language,IM,Importance,3.27,22,0.5377,2.1500,4.3865,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.a,English Language,LV,Level,3.63,22,1.0107,1.5304,5.7341,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.b,Foreign Language,IM,Importance,1.14,22,0.0956,1.0000,1.3403,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.b,Foreign Language,LV,Level,0.29,22,0.2026,0.0000,0.7087,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.c,Fine Arts,IM,Importance,1.00,22,0.0000,,,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.c,Fine Arts,LV,Level,0.00,22,0.0000,,,N,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.d,History and Archeology,IM,Importance,1.05,22,0.0429,1.0000,1.1378,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.d,History and Archeology,LV,Level,0.15,22,0.1313,0.0000,0.4266,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.e,Philosophy and Theology,IM,Importance,1.16,22,0.1010,1.0000,1.3721,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.7.e,Philosophy and Theology,LV,Level,0.41,22,0.2552,0.0000,0.9374,Y,Y,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.8.a,Public Safety and Security,IM,Importance,2.57,22,0.3997,1.7374,3.3998,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.8.a,Public Safety and Security,LV,Level,1.80,22,0.5903,0.5734,3.0285,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.8.b,Law and Government,IM,Importance,1.74,22,0.3961,1.0000,2.5661,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.8.b,Law and Government,LV,Level,1.14,22,0.5058,0.0909,2.1946,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.9.a,Telecommunications,IM,Importance,2.62,22,0.4008,1.7891,3.4562,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.9.a,Telecommunications,LV,Level,2.91,22,0.7031,1.4459,4.3704,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.9.b,Communications and Media,IM,Importance,1.74,22,0.2361,1.2454,2.2273,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.9.b,Communications and Media,LV,Level,1.11,22,0.3336,0.4143,1.8016,N,N,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.10,Transportation,IM,Importance,1.72,22,0.2580,1.1877,2.2609,N,,08/2025,Incumbent,knowledge
+15-1252.00,Software Developers,2.C.10,Transportation,LV,Level,1.11,22,0.4560,0.1609,2.0576,N,N,08/2025,Incumbent,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.a,Administration and Management,IM,Importance,2.45,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.a,Administration and Management,LV,Level,3.09,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.b,Administrative,IM,Importance,2.41,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.b,Administrative,LV,Level,3.00,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.c,Economics and Accounting,IM,Importance,1.65,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.c,Economics and Accounting,LV,Level,1.09,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.d,Sales and Marketing,IM,Importance,1.41,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.d,Sales and Marketing,LV,Level,0.97,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.e,Customer and Personal Service,IM,Importance,2.67,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.e,Customer and Personal Service,LV,Level,2.85,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.f,Personnel and Human Resources,IM,Importance,1.91,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.1.f,Personnel and Human Resources,LV,Level,2.18,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.2.a,Production and Processing,IM,Importance,2.00,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.2.a,Production and Processing,LV,Level,1.71,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.2.b,Food Production,IM,Importance,1.03,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.2.b,Food Production,LV,Level,0.09,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.a,Computers and Electronics,IM,Importance,4.41,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.a,Computers and Electronics,LV,Level,5.47,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.b,Engineering and Technology,IM,Importance,3.27,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.b,Engineering and Technology,LV,Level,3.94,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.c,Design,IM,Importance,3.00,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.c,Design,LV,Level,3.68,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.d,Building and Construction,IM,Importance,1.18,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.d,Building and Construction,LV,Level,0.35,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.e,Mechanical,IM,Importance,1.24,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.3.e,Mechanical,LV,Level,0.53,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.a,Mathematics,IM,Importance,3.29,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.a,Mathematics,LV,Level,4.24,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.b,Physics,IM,Importance,1.44,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.b,Physics,LV,Level,0.85,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.c,Chemistry,IM,Importance,1.18,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.c,Chemistry,LV,Level,0.44,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.d,Biology,IM,Importance,1.15,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.d,Biology,LV,Level,0.35,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.e,Psychology,IM,Importance,1.94,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.e,Psychology,LV,Level,1.91,33,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.f,Sociology and Anthropology,IM,Importance,1.65,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.f,Sociology and Anthropology,LV,Level,1.56,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.g,Geography,IM,Importance,1.47,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.4.g,Geography,LV,Level,1.00,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.5.a,Medicine and Dentistry,IM,Importance,1.09,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.5.a,Medicine and Dentistry,LV,Level,0.24,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.5.b,Therapy and Counseling,IM,Importance,1.26,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.5.b,Therapy and Counseling,LV,Level,0.68,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.6,Education and Training,IM,Importance,2.88,33,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.6,Education and Training,LV,Level,3.74,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.a,English Language,IM,Importance,3.79,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.a,English Language,LV,Level,4.09,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.b,Foreign Language,IM,Importance,1.29,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.b,Foreign Language,LV,Level,0.56,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.c,Fine Arts,IM,Importance,1.15,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.c,Fine Arts,LV,Level,0.35,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.d,History and Archeology,IM,Importance,1.09,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.d,History and Archeology,LV,Level,0.18,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.e,Philosophy and Theology,IM,Importance,1.19,32,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.7.e,Philosophy and Theology,LV,Level,0.58,33,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.8.a,Public Safety and Security,IM,Importance,1.76,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.8.a,Public Safety and Security,LV,Level,1.47,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.8.b,Law and Government,IM,Importance,1.59,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.8.b,Law and Government,LV,Level,1.29,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.9.a,Telecommunications,IM,Importance,2.21,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.9.a,Telecommunications,LV,Level,1.88,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.9.b,Communications and Media,IM,Importance,1.97,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.9.b,Communications and Media,LV,Level,1.74,34,,,,,N,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.10,Transportation,IM,Importance,1.26,34,,,,,,08/2022,Occupational Expert,knowledge
+15-1253.00,Software Quality Assurance Analysts and Testers,2.C.10,Transportation,LV,Level,0.50,34,,,,,Y,08/2022,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.a,Administration and Management,IM,Importance,2.38,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.a,Administration and Management,LV,Level,2.92,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.b,Administrative,IM,Importance,2.38,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.b,Administrative,LV,Level,3.25,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.c,Economics and Accounting,IM,Importance,1.75,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.c,Economics and Accounting,LV,Level,1.75,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.d,Sales and Marketing,IM,Importance,2.25,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.d,Sales and Marketing,LV,Level,2.33,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.e,Customer and Personal Service,IM,Importance,2.96,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.e,Customer and Personal Service,LV,Level,3.25,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.f,Personnel and Human Resources,IM,Importance,1.54,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.1.f,Personnel and Human Resources,LV,Level,1.33,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.2.a,Production and Processing,IM,Importance,1.75,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.2.a,Production and Processing,LV,Level,1.33,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.2.b,Food Production,IM,Importance,1.04,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.2.b,Food Production,LV,Level,0.12,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.a,Computers and Electronics,IM,Importance,4.38,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.a,Computers and Electronics,LV,Level,5.75,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.b,Engineering and Technology,IM,Importance,2.58,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.b,Engineering and Technology,LV,Level,2.91,23,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.c,Design,IM,Importance,2.96,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.c,Design,LV,Level,3.22,23,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.d,Building and Construction,IM,Importance,1.00,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.d,Building and Construction,LV,Level,0.00,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.e,Mechanical,IM,Importance,1.08,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.3.e,Mechanical,LV,Level,0.21,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.a,Mathematics,IM,Importance,3.35,23,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.a,Mathematics,LV,Level,3.91,23,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.b,Physics,IM,Importance,1.29,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.b,Physics,LV,Level,0.62,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.c,Chemistry,IM,Importance,1.00,23,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.c,Chemistry,LV,Level,0.00,23,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.d,Biology,IM,Importance,1.08,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.d,Biology,LV,Level,0.21,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.e,Psychology,IM,Importance,1.92,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.e,Psychology,LV,Level,1.62,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.f,Sociology and Anthropology,IM,Importance,1.75,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.f,Sociology and Anthropology,LV,Level,1.58,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.g,Geography,IM,Importance,1.42,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.4.g,Geography,LV,Level,1.12,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.5.a,Medicine and Dentistry,IM,Importance,1.04,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.5.a,Medicine and Dentistry,LV,Level,0.08,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.5.b,Therapy and Counseling,IM,Importance,1.08,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.5.b,Therapy and Counseling,LV,Level,0.25,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.6,Education and Training,IM,Importance,2.25,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.6,Education and Training,LV,Level,2.83,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.a,English Language,IM,Importance,3.54,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.a,English Language,LV,Level,4.00,23,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.b,Foreign Language,IM,Importance,1.33,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.b,Foreign Language,LV,Level,0.58,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.c,Fine Arts,IM,Importance,2.04,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.c,Fine Arts,LV,Level,1.83,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.d,History and Archeology,IM,Importance,1.17,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.d,History and Archeology,LV,Level,0.46,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.e,Philosophy and Theology,IM,Importance,1.58,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.7.e,Philosophy and Theology,LV,Level,1.21,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.8.a,Public Safety and Security,IM,Importance,1.96,23,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.8.a,Public Safety and Security,LV,Level,1.17,23,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.8.b,Law and Government,IM,Importance,1.79,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.8.b,Law and Government,LV,Level,1.46,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.9.a,Telecommunications,IM,Importance,2.46,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.9.a,Telecommunications,LV,Level,2.12,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.9.b,Communications and Media,IM,Importance,3.21,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.9.b,Communications and Media,LV,Level,3.12,24,,,,,N,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.10,Transportation,IM,Importance,1.12,24,,,,,,07/2017,Occupational Expert,knowledge
+15-1254.00,Web Developers,2.C.10,Transportation,LV,Level,0.25,24,,,,,Y,07/2017,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.a,Administration and Management,IM,Importance,2.12,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.a,Administration and Management,LV,Level,3.04,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.b,Administrative,IM,Importance,1.96,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.b,Administrative,LV,Level,2.44,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.c,Economics and Accounting,IM,Importance,1.84,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.c,Economics and Accounting,LV,Level,1.60,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.d,Sales and Marketing,IM,Importance,1.92,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.d,Sales and Marketing,LV,Level,2.08,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.e,Customer and Personal Service,IM,Importance,1.92,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.e,Customer and Personal Service,LV,Level,2.24,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.f,Personnel and Human Resources,IM,Importance,1.80,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.1.f,Personnel and Human Resources,LV,Level,2.16,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.2.a,Production and Processing,IM,Importance,1.84,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.2.a,Production and Processing,LV,Level,2.00,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.2.b,Food Production,IM,Importance,1.20,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.2.b,Food Production,LV,Level,0.48,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.a,Computers and Electronics,IM,Importance,4.24,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.a,Computers and Electronics,LV,Level,5.84,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.b,Engineering and Technology,IM,Importance,2.88,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.b,Engineering and Technology,LV,Level,3.52,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.c,Design,IM,Importance,2.12,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.c,Design,LV,Level,2.48,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.d,Building and Construction,IM,Importance,1.33,24,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.d,Building and Construction,LV,Level,0.67,24,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.e,Mechanical,IM,Importance,1.36,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.3.e,Mechanical,LV,Level,0.50,24,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.a,Mathematics,IM,Importance,4.52,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.a,Mathematics,LV,Level,5.68,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.b,Physics,IM,Importance,1.84,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.b,Physics,LV,Level,1.92,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.c,Chemistry,IM,Importance,1.28,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.c,Chemistry,LV,Level,0.64,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.d,Biology,IM,Importance,1.28,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.d,Biology,LV,Level,0.80,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.e,Psychology,IM,Importance,1.92,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.e,Psychology,LV,Level,2.04,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.f,Sociology and Anthropology,IM,Importance,1.72,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.f,Sociology and Anthropology,LV,Level,1.84,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.g,Geography,IM,Importance,1.52,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.4.g,Geography,LV,Level,1.68,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.5.a,Medicine and Dentistry,IM,Importance,1.44,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.5.a,Medicine and Dentistry,LV,Level,1.00,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.5.b,Therapy and Counseling,IM,Importance,1.20,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.5.b,Therapy and Counseling,LV,Level,0.52,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.6,Education and Training,IM,Importance,2.28,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.6,Education and Training,LV,Level,2.92,24,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.a,English Language,IM,Importance,3.00,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.a,English Language,LV,Level,3.44,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.b,Foreign Language,IM,Importance,1.12,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.b,Foreign Language,LV,Level,0.36,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.c,Fine Arts,IM,Importance,1.12,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.c,Fine Arts,LV,Level,0.20,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.d,History and Archeology,IM,Importance,1.24,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.d,History and Archeology,LV,Level,0.60,25,,,,,Y,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.e,Philosophy and Theology,IM,Importance,1.40,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.7.e,Philosophy and Theology,LV,Level,0.92,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.8.a,Public Safety and Security,IM,Importance,1.56,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.8.a,Public Safety and Security,LV,Level,1.04,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.8.b,Law and Government,IM,Importance,1.68,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.8.b,Law and Government,LV,Level,1.60,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.9.a,Telecommunications,IM,Importance,1.48,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.9.a,Telecommunications,LV,Level,1.24,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.9.b,Communications and Media,IM,Importance,2.20,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.9.b,Communications and Media,LV,Level,2.08,25,,,,,N,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.10,Transportation,IM,Importance,1.28,25,,,,,,08/2026,Occupational Expert,knowledge
+15-2051.00,Data Scientists,2.C.10,Transportation,LV,Level,0.80,25,,,,,Y,08/2026,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.a,Administration and Management,IM,Importance,2.77,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.a,Administration and Management,LV,Level,3.50,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.b,Administrative,IM,Importance,2.50,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.b,Administrative,LV,Level,3.23,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.c,Economics and Accounting,IM,Importance,2.13,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.c,Economics and Accounting,LV,Level,2.30,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.d,Sales and Marketing,IM,Importance,2.27,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.d,Sales and Marketing,LV,Level,2.73,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.e,Customer and Personal Service,IM,Importance,2.83,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.e,Customer and Personal Service,LV,Level,3.40,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.f,Personnel and Human Resources,IM,Importance,2.10,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.1.f,Personnel and Human Resources,LV,Level,2.30,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.2.a,Production and Processing,IM,Importance,3.70,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.2.a,Production and Processing,LV,Level,3.93,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.2.b,Food Production,IM,Importance,1.67,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.2.b,Food Production,LV,Level,1.37,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.a,Computers and Electronics,IM,Importance,4.45,29,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.a,Computers and Electronics,LV,Level,5.69,29,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.b,Engineering and Technology,IM,Importance,4.79,29,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.b,Engineering and Technology,LV,Level,6.13,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.c,Design,IM,Importance,4.63,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.c,Design,LV,Level,5.80,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.d,Building and Construction,IM,Importance,2.30,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.d,Building and Construction,LV,Level,2.43,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.e,Mechanical,IM,Importance,4.21,29,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.3.e,Mechanical,LV,Level,5.63,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.a,Mathematics,IM,Importance,4.20,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.a,Mathematics,LV,Level,5.50,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.b,Physics,IM,Importance,3.93,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.b,Physics,LV,Level,5.07,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.c,Chemistry,IM,Importance,2.60,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.c,Chemistry,LV,Level,3.40,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.d,Biology,IM,Importance,1.87,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.d,Biology,LV,Level,1.53,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.e,Psychology,IM,Importance,1.67,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.e,Psychology,LV,Level,1.33,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.f,Sociology and Anthropology,IM,Importance,1.43,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.f,Sociology and Anthropology,LV,Level,0.83,30,,,,,Y,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.g,Geography,IM,Importance,1.40,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.4.g,Geography,LV,Level,0.73,30,,,,,Y,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.5.a,Medicine and Dentistry,IM,Importance,1.47,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.5.a,Medicine and Dentistry,LV,Level,1.07,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.5.b,Therapy and Counseling,IM,Importance,1.30,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.5.b,Therapy and Counseling,LV,Level,0.60,30,,,,,Y,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.6,Education and Training,IM,Importance,3.30,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.6,Education and Training,LV,Level,4.27,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.a,English Language,IM,Importance,4.00,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.a,English Language,LV,Level,4.27,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.b,Foreign Language,IM,Importance,1.90,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.b,Foreign Language,LV,Level,2.10,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.c,Fine Arts,IM,Importance,1.13,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.c,Fine Arts,LV,Level,0.30,30,,,,,Y,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.d,History and Archeology,IM,Importance,1.23,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.d,History and Archeology,LV,Level,0.53,30,,,,,Y,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.e,Philosophy and Theology,IM,Importance,1.37,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.7.e,Philosophy and Theology,LV,Level,0.90,30,,,,,Y,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.8.a,Public Safety and Security,IM,Importance,2.93,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.8.a,Public Safety and Security,LV,Level,3.20,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.8.b,Law and Government,IM,Importance,2.13,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.8.b,Law and Government,LV,Level,2.20,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.9.a,Telecommunications,IM,Importance,2.83,29,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.9.a,Telecommunications,LV,Level,3.40,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.9.b,Communications and Media,IM,Importance,2.17,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.9.b,Communications and Media,LV,Level,2.20,30,,,,,N,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.10,Transportation,IM,Importance,1.87,30,,,,,,08/2018,Occupational Expert,knowledge
+17-2199.08,Robotics Engineers,2.C.10,Transportation,LV,Level,1.70,30,,,,,N,08/2018,Occupational Expert,knowledge

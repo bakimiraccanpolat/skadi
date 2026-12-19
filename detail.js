@@ -7,8 +7,8 @@ const SRC = {
   bolum: ["Tercih Rehberim, TÜİK 2025 bölüm geneli (ikincil kaynak)", "https://tercihrehberim.com/universite/istanbul-teknik-universitesi/bilgisayar-muhendisligi-105510608"],
   emin: ["Youthall anketi, BirGün", FACTS.emin.u],
   ilo: ["ILO 2024", FACTS.ilo.u],
-  burning: ["Burning Glass Institute ve Girls Who Code, Fortune, 8 Aralık 2026", "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/"],
-  stanford: ["Stanford araştırması, AI Weekly, 25 Ağustos 2026", "https://aiweekly.co/alerts/stanfords-brynjolfsson-study-entry-level-employment-in-ai-exposed-jobs-now-19"],
+  burning: ["Burning Glass Institute ve Girls Who Code, 8 Aralık 2026", "https://www.burningglassinstitute.org/research/computer-science-still-matters"],
+  stanford: ["Stanford Digital Economy Lab, Ağustos 2026", "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/"],
   so: ["Stack Overflow Geliştirici Anketi 2026", "https://survey.stackoverflow.co/2026/ai"],
   octo: ["GitHub Octoverse, 28 Ekim 2026", "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/"],
   signalfire: ["SignalFire State of Talent 2026", "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026"],
@@ -137,12 +137,13 @@ const DETAILS = {
     const liveN = G ? G.items.length : 0;
     const upd = G && G.updated ? when(G.updated) : when(NEWS_DATE);
     return tiles([
-      [STUDIES.length, "bir araya getirilen araştırma (2019–2035)"],
-      [POSTS.length, "ileri gelenin röportaj ve X paylaşımı"],
+      [RESEARCH.reports.length, "ayrıntılı dış araştırma kaydı"],
+      [combinedVoices().length, "kaynaklı uzman görüşü ve paylaşım"],
       [liveN || NEWS.length, liveN ? "otomatik toplanan gündem kaydı" : "öne çıkan gelişme"],
       [upd, "son güncelleme"],
     ])
     + `<p class="src">Geçmiş veriler ve araştırmalar kaynağından doğrulandı; günlük akış her sabah otomatik yenilenir. Türkçe özetler bize ait, aslı bağlantılarda.</p>`
+    + `<p class="rs-callout"><a href="#arastirma">Yeni araştırma kütüphanesine geç →</a> IMF 700 milyon+ ilan, WEF 2027, Burning Glass, TÜİK ve diğer kaynaklar; kapsam, dönem ve sınırlarıyla. <a href="#akademik">Akademik beceriler</a></p>`
     + part("haber", "Son gelişmeler ve günlük akış",
       `<p>Üstte son ayların kalıcı kırılımları, altında ise her sabah otomatik taranan haberler, lider açıklamaları ve geliştirici tartışmaları yer alıyor.</p>`,
       `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`
@@ -180,14 +181,14 @@ const DETAILS = {
   }
 };
 const STANCE = { uyari: "Uyarı", firsat: "Fırsat", yontem: "Nasıl öğrenmeli?" };
-const POST_FILTERS = [["all", "Hepsi"], ["roportaj", "Röportaj & açıklama"], ["x", "X paylaşımları"], ["uyari", "Uyaranlar"], ["firsat", "Fırsat görenler"], ["tr", "Türkiye"]];
+const POST_FILTERS = [["all", "Hepsi"], ["arastirma", "Araştırmacı görüşleri"], ["roportaj", "Röportaj & açıklama"], ["x", "X paylaşımları"], ["uyari", "Uyaranlar"], ["firsat", "Fırsat görenler"], ["tr", "Türkiye"]];
 function studyTable() {
   return `<div class="scroll" tabindex="0" role="region" aria-label="Araştırma özeti tablosu"><table class="stbl"><thead><tr><th scope="col">Dönem</th><th scope="col">Araştırma</th><th scope="col">Kapsam</th><th scope="col">Temel bulgu</th></tr></thead><tbody>
     ${STUDIES.map(s => `<tr><td><span class="stag">${s.era}</span><small>${s.y}</small></td><th scope="row">${out(s.org, s.u)}</th><td>${s.scope}</td><td>${s.find}</td></tr>`).join("")}
   </tbody></table></div>`;
 }
 function renderPosts(f) {
-  const list = POSTS.filter(p => f === "all" || p.kind === f || p.stance === f || (f === "tr" && p.tr));
+  const list = combinedVoices().filter(p => f === "all" || p.kind === f || p.stance === f || (f === "tr" && p.tr));
   return list.length ? list.map(postCard).join("") : `<p class="src">Bu süzgeçte kayıt yok.</p>`;
 }
 const initials = n => n.replace(/^(Prof\.|Dr\.)\s*/, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("");
