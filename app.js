@@ -115,7 +115,7 @@ const views = {
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
 
-      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Dört araç, istediğinden başla")}
+      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Beş araç, istediğinden başla")}
         <div class="tgrid">${TOOLS.map((x, i) => `<a class="tcard${i ? "" : " first"}" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div>
         <p class="note center">${nW + nT} gerçek ilandan hesaplanır, ${date} tarihli. Seçimlerin yalnızca bu cihazda kalır.</p></section>
 
@@ -171,7 +171,7 @@ const views = {
          <ul class="jobs">${ps.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}, istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun</span></li>`).join("")}</ul>`
       : `<p>${ps.length} ilanın istediği becerilerin ortalama <b>%${Math.round(closeness(ps, have))}</b> kadarını biliyorsun. ${ps.filter(p => p.junior).length} tanesinin başlığında staj veya yeni mezun yazıyor.</p>
          <h3>En çok istenenler</h3><p class="note">Ayrıntısını görmek için bir beceriye dokun.</p><ul class="bars">${tops.map(([s, n]) => `<li class="${have.has(s) ? "have" : ""}"><button type="button" data-info="${esc(s)}"><span>${esc(s)}${have.has(s) ? " ✓" : ""}</span><i><u style="width:${pct(n, ps.length)}%"></u></i><b>%${pct(n, ps.length)}</b></button></li>`).join("")}</ul>`}
-    </section><button class="go" data-go="adim">Adımımı göster</button>`;
+    </section><p><button class="go" data-go="adim">Adımımı göster</button> <a class="ghost" href="#endeks">Piyasanın genel resmi →</a></p>`;
   },
   adim() {
     const have = new Set(state.skills);
@@ -188,6 +188,7 @@ const views = {
     <p class="note">Kaygın uykunu, derslerini veya günlük hayatını etkiliyorsa bunu tek başına taşımak zorunda değilsin. Üniversitenin psikolojik danışma birimine başvurabilirsin.</p>
     <p><button class="plain" data-go="sonuc">Başka bir yola bak</button> <button class="plain" data-reset>Baştan başla</button></p>`;
   },
+  endeks: () => endeksView(),
   turkiye() {
     const all = pool("tr"), have = new Set(state.skills), f = trView.field, jr = trView.junior;
     const ps = all.filter(p => (!f || p.field === f) && (!jr || p.junior));

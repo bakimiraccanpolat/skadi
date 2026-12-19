@@ -97,6 +97,7 @@ const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fiel
 
 const TOOLS = [
   { go: "beceri", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
+  { go: "endeks", t: "Beceri Endeksi", d: "Piyasa hangi becerileri istiyor? Alanlara, bölgeye ve yeni mezun ilanlarına göre grafikler ve sıralanabilir tablo.", cta: "Endekse bak" },
   { go: "turkiye", t: "Türkiye'deki açık ilanlar", d: "Türkiye'de şu an açık olan teknik ilanlar, istedikleri becerilerle birlikte. Yeni mezuna açık olanlar işaretli.", cta: "İlanlara bak" },
   { go: "kaygi", t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleyi seç, kısa bir cevap oku ve bir saatlik bir deneme yap. Başta ve sonda ne kadar net hissettiğini karşılaştır.", cta: "Başla" },
   { go: "nasil", t: "Veri nereden geliyor?", d: "İlanların kaynağı, hesabın nasıl yapıldığı, doğruluk kontrolü ve bilmediklerimiz.", cta: "Yöntemi oku" },
@@ -108,6 +109,7 @@ const MENU = [
   { t: "Sorular", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
   { t: "Kendine bak", items: TOOLS.map(x => [x.t, x.go]) },
   ...(SHOW_SPEAKERS ? [{ t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) }] : []),
+  { t: "Beceri Endeksi", go: "endeks" },
   { t: "Destek", go: "destek" },
   { t: "Ekip", go: "ekip" },
 ];

@@ -25,6 +25,7 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 
 Bunların yanında:
 
+- **Beceri Endeksi:** Piyasanın genel resmi. En çok istenen 25 beceri, alanlara göre ilan sayıları, beceri grupları, Dünya–Türkiye karşılaştırması ve sıralanabilir, aranabilir bir tablo. Bölge, alan ve "yalnızca yeni mezun" süzgeçleri bütün grafikleri birlikte değiştirir. Seçtiğin beceriler grafiklerde ✓ ile işaretlenir. 30 ilanın altındaki seçimlerde yüzde yerine ilan sayısı gösterilir.
 - **Türkiye'deki açık ilanlar:** Alana ve yeni mezuna açık olup olmamasına göre süzülebilir. Bildiğin beceriler ilanlarda işaretlenir.
 - **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, kodla çizilmiş hareketli sahnelerle ve kaynaklı rakamlarla.
 - **Kaygını adım adım ele al:** Kaygı cümleni seçersin, kısa bir cevap okursun, bir saatlik deneme yaparsın. Başta ve sonda ne kadar net hissettiğini karşılaştırırsın.
@@ -73,6 +74,7 @@ sw.js                 son kopyayı saklar, internet yokken de açılır
 | `content.js` | Sorular, metinler, kaynaklar, karşılaştırma tablosu |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
 | `scenes.js` | Hareketli çizimler (SVG) |
+| `endeks.js` | Beceri Endeksi: grafikler, süzgeçler, tablo |
 | `map.js` | Arka plandaki eş yükselti çizgileri |
 | `theme.js` | Renk ve biçim ayarları |
 | `design.js` | Yalnızca yerelde görünen tasarım paneli |
@@ -108,6 +110,8 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 - Türkiye setinde tarih sınırı yok, çünkü oyun stüdyoları aynı ilanı yıllarca açık tutuyor. Şu an açık olan ilan alınır.
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
+
+![Beceri Endeksi](docs/endeks.jpg)
 
 ![Türkiye'deki açık ilanlar](docs/turkiye.jpg)
 
