@@ -53,6 +53,46 @@ const FIELDS = {
   devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
 };
 
+// "Nelere ilgin var?" testi. Bilgi değil merak sorulur; her seçenek bir ya da iki ilan alanına puan verir.
+// Bu bir kişilik testi değildir, yalnızca cevapları ilan alanlarıyla eşleştirir. Alan listesi boşsa seçenek puan vermez.
+const INTERESTS = [
+  { q: "Bir gün nasıl geçse daha çok keyif alırsın?", o: [
+    ["Bir şeyi tasarlayıp ekranda canlandığını görerek", ["web", "mobil"]],
+    ["Bir tablodaki örüntüyü yakalayarak", ["veri"]],
+    ["Bir sistemi korumanın ya da kırmanın yolunu arayarak", ["guvenlik"]],
+    ["Bir modelin nasıl karar verdiğini kurcalayarak", ["ai"]],
+    ["Her şeyin aksamadan çalıştığından emin olarak", ["devops"]],
+    ["Henüz bilmiyorum", []]] },
+  { q: "Hangi haberi ilk açarsın?", o: [
+    ["Yeni bir yapay zekâ modeli tanıtıldı", ["ai"]],
+    ["Büyük bir şirket veri sızıntısı yaşadı", ["guvenlik"]],
+    ["Milyonlarca kişinin oynadığı yeni bir mobil oyun çıktı", ["mobil"]],
+    ["Bir uygulama bir gecede yüz bin kullanıcıya ulaştı", ["web"]],
+    ["Seçim sonuçlarını haritalarla anlatan bir analiz yayınlandı", ["veri"]],
+    ["Dev bir site saatlerce çöktü, nedeni açıklandı", ["devops"]]] },
+  { q: "Bir ekip projesinde hangi işi kapmak istersin?", o: [
+    ["Kullanıcının dokunduğu ekranları yapmak", ["web", "mobil"]],
+    ["Sunucuyu ve veritabanını kurmak", ["web", "devops"]],
+    ["Toplanan veriden bir sonuç çıkarmak", ["veri"]],
+    ["Uygulamaya akıllı bir özellik eklemek", ["ai"]],
+    ["Projeyi saldırılara karşı denemek", ["guvenlik"]],
+    ["Projeyi buluta taşıyıp otomatikleştirmek", ["devops"]]] },
+  { q: "Hangisini bitirmek seni daha çok tatmin eder?", o: [
+    ["Telefonumda çalışan bir uygulama ya da oyun", ["mobil"]],
+    ["İnsanların tarayıcıdan kullandığı bir site", ["web"]],
+    ["Bir soruya veriyle verilmiş net bir cevap", ["veri"]],
+    ["Eğittiğim bir modelin isabetli tahmini", ["ai"]],
+    ["Kimsenin fark etmediği bir açığı bulmak", ["guvenlik"]],
+    ["Hiç kesintisiz dönen bir sistem", ["devops"]]] },
+  { q: "Hangi ders ya da konu ilgini daha çok çekiyor?", o: [
+    ["Olasılık ve istatistik", ["veri", "ai"]],
+    ["Doğrusal cebir ve optimizasyon", ["ai"]],
+    ["Bilgisayar ağları ve işletim sistemleri", ["devops", "guvenlik"]],
+    ["Veritabanları", ["veri", "web"]],
+    ["Nesneye yönelik programlama, yazılım tasarımı", ["web", "mobil"]],
+    ["Bilgisayar grafiği ve oyun programlama", ["mobil"]]] },
+];
+
 // Ana sayfanın en üstündeki soru kartlarının başlığı.
 const HERO = {
   eyebrow: "Bilgisayar mühendisliği ve yakın alanlar",
@@ -129,10 +169,11 @@ const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fiel
   by: "Her eşleşme, ilan metninde geçtiği cümleyle birlikte okunarak değerlendirildi." };
 
 const TOOLS = [
+  { go: "ilgi", t: "Nelere ilgin var?", d: "Henüz pek bir şey bilmiyorsan buradan başla. Beş kısa soruyla merak ettiğin şeyleri ilan alanlarıyla eşleştir. Puan ya da yüzde yok.", cta: "Teste başla" },
   { go: "beceri", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
   { go: "endeks", t: "Beceri Endeksi", d: "Piyasa hangi becerileri istiyor? Alanlara, bölgeye ve yeni mezun ilanlarına göre grafikler ve sıralanabilir tablo.", cta: "Endekse bak" },
   { go: "turkiye", t: "Türkiye'deki açık ilanlar", d: "Türkiye'de şu an açık olan teknik ilanlar, istedikleri becerilerle birlikte. Yeni mezuna açık olanlar işaretli.", cta: "İlanlara bak" },
-  { go: "kaygi", t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleyi seç, kısa bir cevap oku ve bir saatlik bir deneme yap. Başta ve sonda ne kadar net hissettiğini karşılaştır.", cta: "Başla" },
+  { go: "kaygi", t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleye dokun, kısa ve kaynaklı bir cevap oku, istersen bir saatlik bir deneme seç.", cta: "Başla" },
   { go: "nasil", t: "Veri nereden geliyor?", d: "İlanların kaynağı, hesabın nasıl yapıldığı, doğruluk kontrolü ve bilmediklerimiz.", cta: "Yöntemi oku" },
 ];
 

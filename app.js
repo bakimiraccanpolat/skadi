@@ -32,7 +32,7 @@ const rank = have => Object.keys(FIELDS).map(f => { const ps = pool("dunya", f);
   .sort((a, b) => (b.n >= SMALL) - (a.n >= SMALL) || b.r - a.r);
 
 /* ---------- durum: yalnızca bu cihazda ---------- */
-const blank = { dept: "bm", worry: null, before: null, after: null, trial: null, skills: [], field: null, region: "dunya" };
+const blank = { dept: "bm", worry: null, trial: null, likes: [], skills: [], field: null, region: "dunya" };
 let state = { ...blank };
 try { state = { ...blank, ...JSON.parse(localStorage.getItem("pusula") || "{}") }; } catch { /* bozuk kayıt */ }
 const save = () => { try { localStorage.setItem("pusula", JSON.stringify(state)); } catch { /* gizli mod */ } };
@@ -40,8 +40,6 @@ const save = () => { try { localStorage.setItem("pusula", JSON.stringify(state))
 /* ---------- parçalar ---------- */
 const steps = n => `<ol class="steps" aria-label="İlerleme">${["Kaygın", "Bir bakış", "Küçük bir adım"].map((t, i) =>
   `<li class="${i < n ? "done" : i === n ? "now" : ""}"${i === n ? ' aria-current="step"' : ""}>${t}</li>`).join("")}</ol>`;
-const scale = (key, label) => `<fieldset class="scale"><legend>${label}</legend><div>${Array.from({ length: 10 }, (_, i) =>
-  `<button type="button" data-scale="${key}" data-v="${i + 1}" aria-pressed="${state[key] === i + 1}">${i + 1}</button>`).join("")}</div><p><span>Hiç bilmiyorum</span><span>Çok net</span></p></fieldset>`;
 const fact = k => { const f = FACTS[k]; return `<p class="fact"><b>${f.n}</b> ${f.t}. <a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></p>`; };
 
 /* ---------- açılır pencere ---------- */
@@ -105,7 +103,7 @@ function meslekView() {
   const bars = `<ol class="ix-bars">${top.map(([s, c]) => `<li class="${have.has(s) ? "have" : ""}"><span class="ix-l"><button type="button" class="ix-skill" data-info="${esc(s)}">${esc(s)}${have.has(s) ? " ✓" : ""}</button></span><span class="ix-b" tabindex="0" data-tip="${esc(`${s}: ${ps.length} ilanın ${c} tanesinde (%${pct(c, ps.length)})${have.has(s) ? ". Biliyorsun." : ""}`)}"><u style="width:${100 * c / max}%"></u></span><b>%${pct(c, ps.length)}</b></li>`).join("")}</ol>`;
   const g = gains(ps, have), now = closeness(ps, have);
   const you = have.size ? `<p class="ms-big"><b>%${Math.round(now)}</b> bu meslekteki ilanların istediği becerilerin ortalama bu kadarını biliyorsun.</p>
-      ${g.length ? `<div class="pv-next"><p class="eyebrow">Bu hafta öğren</p><p class="pv-skill">${esc(g[0][0])}</p><p>Öğrenirsen yakınlığın <b>%${Math.round(now + g[0][1])}</b> olur.${g.length > 2 ? ` Sonra ${esc(g[1][0])} ve ${esc(g[2][0])}.` : ""}</p></div>` : ""}
+      ${g.length ? `<div class="pv-next"><p class="eyebrow">En çok etkisi olan</p><p class="pv-skill">${esc(g[0][0])}</p><p>Öğrenirsen yakınlığın <b>%${Math.round(now + g[0][1])}</b> olur.</p></div>` : ""}
       <p class="ms-acts"><a class="go" href="#adim">Adımımı göster</a> <a class="ghost" href="#beceri">Becerilerimi değiştir</a></p>`
     : `<div class="ix-empty"><p>Bildiğin becerileri seçersen bu mesleğe ne kadar yakın olduğunu ve önce neyi öğrenmen gerektiğini görürsün.</p><a class="go" href="#beceri">Bildiklerimi seç →</a></div>`;
   const tr = pool("tr", k);
@@ -178,28 +176,53 @@ const views = {
         <p class="note center">Skadi bir tedavi veya teşhis aracı değildir. Kaygın günlük hayatını etkiliyorsa <a href="#destek">destek sayfasına</a> bak.</p></section>`;
   },  kaygi() {
     return `${steps(0)}<h1>Seni en çok ne kaygılandırıyor?</h1>
-    <p class="lead">Sana en yakın cümleyi seç. Birlikte biraz daha yakından bakalım.</p>
-    <div class="worries">${WORRIES.map(w => `<button type="button" data-worry="${w.id}" aria-pressed="${state.worry === w.id}"><span class="say">${w.say}</span><span class="ask">${w.ask}</span></button>`).join("")}</div>
-    ${scale("before", "Bir sonraki adımını ne kadar net görüyorsun?")}
-    <button class="go" data-go="bakis" ${state.worry && state.before ? "" : "disabled"}>Devam et</button>`;
+    <p class="lead">Sana en yakın cümleye dokun. Birlikte biraz daha yakından bakalım.</p>
+    <div class="worries">${WORRIES.map(w => `<button type="button" data-worry="${w.id}" aria-pressed="${state.worry === w.id}"><span class="say">${w.say}</span><span class="ask">${w.ask}</span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>`;
   },
   bakis() {
     return `${steps(1)}${worryBody(WORRIES.find(x => x.id === state.worry))}
-    <button class="go" data-go="dene">Küçük bir adım at</button>`;
+    <p class="row-acts"><button class="go" data-go="dene">Küçük bir adım at</button> <button type="button" class="plain" data-go="kaygi">Başka bir cümle seç</button></p>`;
   },  dene() {
     const F = FIELDS[state.trial];
     return `${state.worry ? steps(2) : '<p class="said">Kendine bak</p>'}<h1>Bir saatliğine neyi merak edersin?</h1><p class="lead">Seçtiğin şey bir kariyer kararı değil. Yalnızca bir saat.</p>
     <div class="trials">${Object.entries(FIELDS).map(([k, x]) => `<button type="button" data-trial="${k}" aria-pressed="${state.trial === k}">${x.wonder}</button>`).join("")}</div>
-    ${F ? `<section class="card"><p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p></section>
-    ${scale("after", "Şimdi bir sonraki adımını ne kadar net görüyorsun?")}<p class="delta" aria-live="polite">${delta()}</p>` : ""}
-    <section class="extra"><h2>Meraklısına</h2><p>Bildiklerinin hangi alanlara yakın olduğunu gerçek iş ilanlarıyla karşılaştırabilirsin. Zorunlu değil.</p><button class="plain" data-go="beceri">Karşılaştırmayı aç</button></section>
+    ${F ? `<section class="card" aria-live="polite"><p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p><p><a href="#m-${state.trial}">${ROLES[state.trial].t} mesleğine bak →</a></p></section>` : ""}
+    <section class="extra"><h2>Meraklısına</h2><p>Nelere ilgi duyduğunu küçük bir testle görebilir ya da bildiklerini gerçek iş ilanlarıyla karşılaştırabilirsin. İkisi de zorunlu değil.</p><p><button class="plain" data-go="ilgi">Nelere ilgin var?</button> <button class="plain" data-go="beceri">Bildiklerimi karşılaştır</button></p></section>
     <p class="note">Kaygın uykunu, derslerini veya günlük hayatını etkiliyorsa bunu tek başına taşımak zorunda değilsin. Üniversitenin psikolojik danışma birimine başvurabilirsin.</p>`;
+  },
+  ilgi() {
+    const n = INTERESTS.length, done = state.likes.length >= n, i = Math.min(state.likes.length, n - 1);
+    if (!done) {
+      const Q = INTERESTS[i];
+      return `<p class="said">Kendine bak</p><h1>Nelere ilgin var?</h1>
+      <p class="lead">Ne bildiğini değil, neyi merak ettiğini soruyoruz. Doğru ya da yanlış cevap yok; sana en yakın olana dokun.</p>
+      <section class="quiz" aria-labelledby="quiz-q"><p class="quiz-n">Soru ${i + 1} / ${n}</p><div class="quiz-bar" aria-hidden="true"><u style="width:${100 * i / n}%"></u></div>
+      <h2 id="quiz-q">${Q.q}</h2><div class="worries quiz-o">${Q.o.map(([t], j) => `<button type="button" data-like="${j}"><span class="say">${t}</span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>
+      ${i ? `<p><button type="button" class="plain" data-like-back>← Önceki soru</button></p>` : ""}</section>
+      <p class="note">Bu bir kişilik testi değil. Cevaplarını yalnızca ilanlardaki alanlarla eşleştiriyoruz. Becerilerini biliyorsan <a href="#beceri">bildiklerini karşılaştırabilirsin</a>.</p>`;
+    }
+    const score = {};
+    state.likes.forEach((j, k) => (INTERESTS[k].o[j]?.[1] || []).forEach(f => score[f] = (score[f] || 0) + 1));
+    const order = Object.keys(FIELDS).filter(f => score[f]).sort((a, b) => score[b] - score[a]);
+    const shown = order.length ? order.slice(0, 3) : Object.keys(FIELDS);
+    const card = f => { const R = ROLES[f], F = FIELDS[f], ps = pool("dunya", f), top = topSkills(ps).slice(0, 4).map(x => x[0]);
+      return `<article class="like-card"><h2>${F.name}</h2><p class="like-role">${R.t}</p><p>${R.d}</p>
+        ${top.length ? `<p class="like-skills"><span>İlanlarda en sık geçenler</span>${top.map(s => `<button type="button" class="chip-i" data-info="${esc(s)}">${esc(s)}</button>`).join("")}</p>` : ""}
+        <p><b>Bir saat dene:</b> ${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>
+        <p class="like-acts"><a class="go" href="#m-${f}">Mesleğe bak</a> <a class="ghost" href="#turkiye" data-trgo="${f}">Türkiye ilanları</a></p></article>`; };
+    return `<p class="said">Kendine bak</p><h1>${!order.length ? "Her yöne bir göz atabilirsin" : order.length === 1 ? "Merakın bu yöne işaret ediyor" : "Merakın bu yönlere işaret ediyor"}</h1>
+    <p class="lead">${order.length ? "Cevaplarında en çok öne çıkan alanlar aşağıda, en çok işaret edilenden başlayarak. Bunlar bir karar değil, bakmaya değer yönler." : "Henüz bir yön seçmemen çok normal. Aşağıdaki alanlardan hangisi ilgini çekerse ona bir saat ayırabilirsin."}</p>
+    <div class="like-grid">${shown.map(card).join("")}</div>
+    ${order.length > 3 ? `<p class="note">Cevaplarında ${order.slice(3).map(f => FIELDS[f].name).join(", ")} de geçti.</p>` : ""}
+    <p class="note">Programını ve hızını sen belirlersin; biz yalnızca yön gösteriyoruz.</p>
+    <p class="row-acts"><button type="button" class="plain" data-like-reset>Testi yeniden çöz</button> <a class="ghost" href="#beceri">Bildiklerimi karşılaştır</a></p>`;
   },
   beceri() {
     const groups = {};
     Object.entries(DATA.skills).forEach(([s, g]) => (groups[g] ||= []).push(s));
     return `<p class="said">${state.worry ? "Meraklısına" : "Kendine bak"}</p><h1>Neleri biliyorsun?</h1>
     <p class="lead">Derste görüp küçük bir şey yapabildiğin her şeyi say. Hiçbirini bilmiyorsan boş geçebilirsin.</p>
+    <p class="alt-test">Henüz pek bir şey bilmiyorsan sorun değil. <a href="#ilgi">Nelere ilgin var?</a> testi bilgi değil merak sorar ve yüzde göstermez.</p>
     ${Object.entries(groups).map(([g, ss]) => `<section class="group"><h2>${g}</h2><div class="chips">${ss.map(s =>
       `<button type="button" data-skill="${esc(s)}" aria-pressed="${state.skills.includes(s)}">${esc(s)}</button>`).join("")}</div></section>`).join("")}
     <div class="dock"><span id="count">${state.skills.length} beceri seçili</span><button class="go" data-go="sonuc">Sonucu gör</button></div>`;
@@ -226,14 +249,13 @@ const views = {
     const have = new Set(state.skills);
     const field = state.field || rank(have)[0].f;
     const ps = pool("dunya", field), now = closeness(ps, have), g = gains(ps, have), F = FIELDS[field], r = Math.round;
-    const first = g.length ? g[0][0] : null, after = k => r(now + g.slice(0, k).reduce((t, x) => t + x[1], 0));
+    const first = g.length ? g[0][0] : null;
     const trial = !state.skills.length;
-    const learn = first ? `<p>${esc(first)}, ${F.name.toLocaleLowerCase("tr")} ilanlarının %${pct(ps.filter(p => p.skills.includes(first)).length, ps.length)} kadarında isteniyor. Öğrenirsen bu alana yakınlığın %${r(now)} yerine <b>%${after(1)}</b> olur.</p>` : "<p>Bu alanda listemizdeki becerilerin hepsini biliyorsun. Sırada bunları gösteren bir proje var.</p>";
-    return `<p class="said">Meraklısına</p><h1>${trial ? `Bir saat ${F.name.toLocaleLowerCase("tr")} dene` : first ? `Bu hafta ${esc(first)} ile başla` : "Bildiklerini bir projede göster"}</h1>
-    <section class="card">${trial ? `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>` : `${learn}<p>İlk saat için: ${F.trial}</p>`}</section>
-    ${!trial && g.length > 2 ? `<p class="note">Bunu bitirince sırada ${esc(g[1][0])} ve ${esc(g[2][0])} var. Üçü birlikte yakınlığını %${after(3)} yapar. Şimdilik yalnızca ilkini düşün.</p>` : ""}
-    ${scale("after", "Şimdi bir sonraki adımını ne kadar net görüyorsun?")}
-    <p id="delta" class="delta" aria-live="polite">${delta()}</p>
+    // Zaman planı yok: yalnızca yön gösteririz. Programını kişi kendisi kurar.
+    const learn = first ? `<p>${esc(first)}, ${F.name.toLocaleLowerCase("tr")} ilanlarının %${pct(ps.filter(p => p.skills.includes(first)).length, ps.length)} kadarında isteniyor. Öğrenirsen bu alana yakınlığın %${r(now)} yerine <b>%${r(now + g[0][1])}</b> olur.</p>` : "<p>Bu alanda listemizdeki becerilerin hepsini biliyorsun. Bildiklerini gösteren bir proje iyi bir sonraki adım olabilir.</p>";
+    return `<p class="said">Meraklısına</p><h1>${trial ? `${F.name}: bir saatlik deneme` : first ? `Yakınlığını en çok artıran beceri: ${esc(first)}` : "Bildiklerini bir projede göster"}</h1>
+    <section class="card">${trial ? `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>` : `${learn}<p>Denemek istersen: ${F.trial}</p>`}</section>
+    ${!trial && g.length > 2 ? `<p class="note">Etkisi büyük diğer beceriler: ${g.slice(1, 4).map(x => `<button type="button" class="link" data-info="${esc(x[0])}">${esc(x[0])}</button>`).join(", ")}. Hangisini ne zaman öğreneceğine sen karar verirsin.</p>` : ""}
     <p class="note">Kaygın uykunu, derslerini veya günlük hayatını etkiliyorsa bunu tek başına taşımak zorunda değilsin. Üniversitenin psikolojik danışma birimine başvurabilirsin.</p>
     <p><button class="plain" data-go="sonuc">Başka bir yola bak</button> <button class="plain" data-reset>Baştan başla</button></p>`;
   },
@@ -304,13 +326,6 @@ const menu = (() => {
   return { mark: v => nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + (v === "meslek" ? "m-" + ROLE : v); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); a.closest(".m").classList.toggle("here", !!a.closest(".m").querySelector("[aria-current]")); }) };
 })();
 
-function delta() {
-  if (state.after && !state.before) return `Şimdi ${state.after} diyorsun. Başlangıç puanın yok; kıyaslamak için “Kaygını adım adım ele al” bölümünden başlayabilirsin.`;
-  if (!state.after) return "";
-  const d = state.after - state.before;
-  return d > 0 ? `Başta ${state.before} demiştin, şimdi ${state.after}. Bir soru kapandı.` : `Başta ${state.before} demiştin, şimdi ${state.after}. Henüz netleşmemesi normal. Başka bir yola bakabilirsin.`;
-}
-
 /* ---------- kayan sahneler: yeni sahne hep sağdan gelir ---------- */
 const slider = (() => {
   let timer, stopped = matchMedia("(prefers-reduced-motion:reduce)").matches, editing = false, hover = false, busy = false;
@@ -379,7 +394,7 @@ function render(focus) {
     state = { ...state, skills: b, field: Object.hasOwn(FIELDS, a || "") ? a : null }; save(); history.replaceState(null, "", "#sonuc"); v = "sonuc"; }
   if (v.startsWith("m-") && ROLES[v.slice(2)]) { ROLE = v.slice(2); if (state.field !== ROLE) { state.field = ROLE; save(); } v = "meslek"; }
   if (!Object.hasOwn(views, v)) v = "ana";
-  if (v === "bakis" && !(state.worry && state.before)) v = "kaygi";
+  if (v === "bakis" && !WORRIES.some(w => w.id === state.worry)) v = "kaygi";
   if (pop.open) pop.close();
   document.body.dataset.view = v;
   panelObserver?.disconnect();
@@ -426,8 +441,10 @@ $("#app").addEventListener("click", e => {
     b.setAttribute("aria-pressed", on); $("#count").textContent = `${state.skills.length} beceri seçili`; return;
   }
   let sel;
-  if (d.worry) { state.worry = d.worry; sel = `[data-worry="${d.worry}"]`; }
-  if (d.scale) { state[d.scale] = +d.v; sel = `[data-scale="${d.scale}"][data-v="${d.v}"]`; }
+  if (d.worry) { state.worry = d.worry; save(); location.hash = "bakis"; return; }
+  if (d.like !== undefined) { state.likes = [...state.likes.slice(0, INTERESTS.length), +d.like].slice(0, INTERESTS.length); save(); render(); scrollTo({ top: 0, behavior: "instant" }); ($(".quiz-o button") || $("#app h1"))?.focus({ preventScroll: true }); return; }
+  if ("likeBack" in d) { state.likes = state.likes.slice(0, -1); save(); render(); $(".quiz-o button")?.focus({ preventScroll: true }); return; }
+  if ("likeReset" in d) { state.likes = []; save(); render(); scrollTo({ top: 0, behavior: "instant" }); $(".quiz-o button")?.focus({ preventScroll: true }); return; }
   if (d.trial) { state.trial = d.trial; sel = `[data-trial="${d.trial}"]`; }
   if (d.field) { state.field = d.field; sel = `[data-field="${d.field}"]`; }
   if (d.trf !== undefined) { trView.field = d.trf; sel = `[data-trf="${d.trf}"]`; render(); $(sel)?.focus({ preventScroll: true }); return; }

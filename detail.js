@@ -81,8 +81,8 @@ const DETAILS = {
       fig("İlanlarda en çok geçen 12 beceri", hbars(top.slice(0, 12).map(([s], i) => [esc(s), share(ps, s), !i])), own())
       + fig(`${esc(one)} isteyen ilanlar yanında ne istiyor?`, hbars(topSkills(w).filter(x => x[0] !== one).slice(0, 6).map(([s]) => [esc(s), share(w, s)])), own())
       + fig("GitHub'da bir yılda eklenen aylık katkıcı (eylül 2025 – eylül 2026)", hbars([["TypeScript", 3.62, 1], ["Python", 3.23], ["JavaScript", 1.82]], v => tr(v, 2) + " milyon", 3.62), from("octo")))
-    + part("sinif", "İkinci sınıftaysam ne yapmalıyım?", `<p>Geç kalmadın. Denemek için en rahat zaman bu, çünkü yanlış seçmenin bedeli çok küçük.</p><p>Yanda dört basamak var. Bu bizim önerimiz, kesin bir kural değil.</p>`,
-      fig("Dört basamak", `<ol class="path"><li><b>Bu hafta</b>Merak ettiğin bir konuyu bir saat dene.</li><li><b>Bu dönem</b>Küçük bir proje bitir, GitHub'a koy.</li><li><b>Yazın</b>Staj ara ya da bir topluluğun projesine katıl.</li><li><b>Üçüncü sınıfta</b>Sevdiğin şeyde biraz derinleş.</li></ol>`)
+    + part("sinif", "İkinci sınıftaysam ne yapmalıyım?", `<p>Geç kalmadın. Denemek için en rahat zaman bu, çünkü yanlış seçmenin bedeli çok küçük.</p><p>Yanda öğrencilerin sık başvurduğu birkaç yol var. Sırası ve zamanı sana kalmış; programını kendin kurarsın.</p>`,
+      fig("Yol gösteren fikirler", `<ul class="path"><li><b>Dene</b>Merak ettiğin bir konuyu bir saatliğine kurcala.</li><li><b>Bitir</b>Küçük bir projeyi sonuna kadar götür, GitHub'a koy.</li><li><b>Katıl</b>Staj ara ya da bir topluluğun projesine katkı ver.</li><li><b>Derinleş</b>Hoşuna giden şeyde biraz daha ileri git.</li></ul>`)
       + fig(`Staj ve yeni mezun ilanlarının istedikleri (${j.length} ilan)`, hbars(topSkills(j).slice(0, 8).map(([s], i) => [esc(s), share(j, s), !i])), own())); },
 
   gundem: () => {

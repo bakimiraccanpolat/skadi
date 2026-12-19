@@ -208,3 +208,32 @@ header .brand{margin-right:2vw}
   .sky i{top:12%;left:10%}
   .sky i:last-child{left:98%;top:51%}
 }
+
+/* Kaygı seçimi: dokununca ilerler */
+.worries button{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;cursor:pointer}
+.worries button>span:not(.arrow){grid-column:1}
+.worries .arrow{grid-column:2;grid-row:1/span 2;align-self:center;font-size:22px;color:var(--btn);transition:translate .2s}
+.worries button:hover .arrow,.worries button:focus-visible .arrow{translate:5px 0}
+.worries [aria-pressed=true] .arrow{color:inherit}
+.row-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Nelere ilgin var? */
+.alt-test{padding:14px 18px;border:1px dashed color-mix(in srgb,var(--btn) 55%,transparent);border-radius:16px;background:color-mix(in srgb,var(--btn) 7%,transparent);font-size:16px}
+.alt-test a{color:var(--btn);font-weight:600}
+.quiz{margin:28px 0 20px}
+.quiz-n{margin:0 0 8px;font-size:14px;color:var(--soft);font-weight:600;letter-spacing:.04em}
+.quiz-bar{height:6px;border-radius:6px;background:var(--track);overflow:hidden;margin-bottom:22px}
+.quiz-bar u{display:block;height:100%;background:linear-gradient(90deg,var(--btn),var(--accent));transition:width .35s}
+.quiz h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 16px;line-height:1.2}
+.quiz-o .say{font-size:18px}
+.like-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:24px 0}
+.like-card{padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--btn) 10%,transparent),transparent 60%),var(--sheet);display:flex;flex-direction:column;gap:2px}
+.like-card h2{margin:0;font-size:24px}
+.like-card p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.like-card .like-role{color:var(--btn);font-weight:600;margin-bottom:8px}
+.like-skills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.like-skills span{width:100%;font-size:13px;color:var(--soft)}
+.chip-i{min-height:34px;padding:4px 12px;border-radius:30px;border:1px solid var(--line);background:var(--tint);font-size:14px;color:var(--ink)}
+.chip-i:hover{border-color:var(--btn)}
+.like-acts{margin-top:auto!important;display:flex;flex-wrap:wrap;gap:8px}
+.like-acts a{font-size:15px;padding:8px 16px}
