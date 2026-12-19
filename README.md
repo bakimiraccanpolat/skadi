@@ -12,6 +12,8 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 
 | Bulgu | Kaynak |
 |---|---|
+| Bilişim lisans mezunlarının kayıtlı istihdam oranı %76,7 (bütün lisans: %73,9); ilk işe giriş 11,4 ay (bütün lisans: 14,2); alanıyla uyumlu işte çalışan %56,1 | [TÜİK 2025, Ekonomist](https://www.ekonomist.com.tr/egitim/tuik-verileri-aciklandi-en-hizli-is-bulan-ve-en-cok-kazandiran-bolumler-belli-oldu-77098) |
+| ABD'de 2025–35 büyümesi: veri bilimciler %35, bilgi güvenliği analistleri %21, yazılım geliştiriciler %10; bütün meslekler %3 | [BLS Meslek Görünümü El Kitabı](https://www.bls.gov/ooh/) |
 | Öğrencilerin %46,6'sı mezun olduktan sonra 6 ayda iş bulacağından emin değil | [Youthall anketi, BirGün](https://www.birgun.net/haber/kriz-pahalilik-guvencesizlik-ulke-kaygi-cenneti-655296) |
 | Lisans mezunlarının ilk işini bulması ortalama 14,2 ay sürüyor | [TÜİK 2025, Dünya](https://www.dunya.com/egitim/universite-mezununda-yeni-tablo-istihdam-dustu-ise-giris-suresi-uzadi-haberi-833425) |
 | Ücretli çalışan lisans mezunlarının %56,7'si alanına uygun bir işte | [TÜİK 2025, Alomaliye](https://www.alomaliye.com/2026/07/23/yuksekogretim-istihdam-gostergeleri-2025/) |
@@ -19,11 +21,15 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 
 ## Çözüm
 
+0. **Mesleğini seç.** Açılışta önce bölümünü (bu prototipte bilgisayar mühendisliği ve yakın bölümler), sonra bilgisayar mühendisliğinden açılan altı meslekten birini seçersin: yazılım geliştirici, veri bilimci, yapay zekâ mühendisi, siber güvenlik uzmanı, DevOps/bulut mühendisi, mobil ve oyun geliştirici. Kararsızsan hepsini bir tabloda yan yana görürsün: ABD'de 2025–35 büyümesi ve medyan ücret (BLS), dünya ve Türkiye ilan sayısı, yeni mezun ilanlarının payı, en çok istenen beceriler.
 1. **Bildiklerini seç.** Derste görüp küçük bir şey yapabildiğin becerileri işaretlersin. Hesap açman gerekmez.
 2. **Gerçek ilanlarla karşılaştır.** Her alanın (web, veri, yapay zekâ, siber güvenlik, DevOps, mobil) ilanlarının istediği becerilerin ne kadarını bildiğini görürsün.
 3. **Tek bir adım al.** Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz.
 
 Bunların yanında:
+
+- **Meslek sayfası:** Her meslek için istatistik kutuları, en çok istenen 15 beceri, bildiklerinle yakınlığın, bir saatlik deneme, Türkiye'deki açık ilanlar ve kaynaklar.
+- **Sekiz soru ve portal:** Öğrencilerin en çok sorduğu sorular ana sayfada kartlar hâlinde durur. Birine dokununca sayfa girdap gibi içeri çekilir ve o sorunun kaynaklı verileri açılır (Miraç'ın portal geçişi).
 
 - **Beceri Endeksi:** Piyasanın genel resmi. En çok istenen 25 beceri, alanlara göre ilan sayıları, beceri grupları, Dünya–Türkiye karşılaştırması ve sıralanabilir, aranabilir bir tablo. Bölge, alan ve "yalnızca yeni mezun" süzgeçleri bütün grafikleri birlikte değiştirir. Seçtiğin beceriler grafiklerde ✓ ile işaretlenir. 30 ilanın altındaki seçimlerde yüzde yerine ilan sayısı gösterilir.
 - **Türkiye'deki açık ilanlar:** Alana ve yeni mezuna açık olup olmamasına göre süzülebilir. Bildiğin beceriler ilanlarda işaretlenir.
@@ -76,6 +82,7 @@ sw.js                 son kopyayı saklar, internet yokken de açılır
 | `portal.js` | Sorunun içine giriş geçişi (WebGL) |
 | `scenes.js` | Hareketli çizimler (SVG) |
 | `endeks.js` | Beceri Endeksi: grafikler, süzgeçler, tablo |
+| `portal.js` | Sorunun içine giriş geçişi (WebGL girdap) |
 | `map.js` | Arka plandaki eş yükselti çizgileri |
 | `theme.js` | Renk ve biçim ayarları |
 | `design.js` | Yalnızca yerelde görünen tasarım paneli |

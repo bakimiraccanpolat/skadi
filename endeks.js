@@ -115,7 +115,7 @@ function endeksView() {
     document.querySelectorAll(".ix-table tbody tr").forEach(tr => { tr.hidden = !!q && !tr.dataset.name.includes(q); });
   });
   // Tek ipucu kutusu; fareyle ve klavyeyle aynı bilgi. Metin textContent ile yazılır.
-  const show = (el, x, y) => { const t = document.querySelector(".ix-tip"); if (!t) return; t.textContent = el.dataset.tip; t.hidden = false;
+  const show = (el, x, y) => { let t = document.querySelector(".ix-tip"); if (!t) { t = Object.assign(document.createElement("div"), { className: "ix-tip", hidden: true }); t.setAttribute("role", "tooltip"); document.body.append(t); } t.textContent = el.dataset.tip; t.hidden = false;
     const r = t.getBoundingClientRect(); t.style.left = Math.min(innerWidth - r.width - 8, Math.max(8, x - r.width / 2)) + "px"; t.style.top = Math.max(8, y - r.height - 12) + "px"; };
   const hide = () => { const t = document.querySelector(".ix-tip"); if (t) t.hidden = true; };
   app.addEventListener("pointermove", e => { const el = e.target.closest("[data-tip]"); el ? show(el, e.clientX, e.clientY) : hide(); });

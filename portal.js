@@ -58,7 +58,7 @@ const portal = (() => {
       draw(p, at, go, time) {
         const k = Math.min(1, 1280 / innerWidth), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-        const src = theme.back === "video" ? $("#back .film > *") : null, sw = src && (src.videoWidth || src.width);
+        const src = null, sw = 0; // harita saydam bir katman; girdap tema renkleriyle çizilir
         // Sayfa dosyadan açılırsa tarayıcı videoyu okutmaz; o zaman tema renkleri kullanılır.
         if (sw) try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); vid = 1; tasp = sw / (src.videoHeight || src.height); } catch { vid = 0; } else vid = 0;
         gl.viewport(0, 0, w, h); gl.uniform2f(U.res, w, h); gl.uniform2f(U.c, at[0], at[1]);
@@ -82,7 +82,7 @@ const portal = (() => {
     gfx.cv.style.opacity = Math.min(1, p / .05);
   };
   const held = (el, frames, easing = "linear") => { const a = el.animate(frames, { duration: 1000, fill: "both", easing }); a.pause(); anims.push(a); };
-  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.strip,.panel,footer .names,.d-open")];
+  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qcard,footer,.d-open")];
 
   function arrange(q) {
     anims.forEach(a => a.cancel()); anims = [];

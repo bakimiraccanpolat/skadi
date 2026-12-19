@@ -32,7 +32,7 @@ const rank = have => Object.keys(FIELDS).map(f => { const ps = pool("dunya", f);
   .sort((a, b) => (b.n >= SMALL) - (a.n >= SMALL) || b.r - a.r);
 
 /* ---------- durum: yalnızca bu cihazda ---------- */
-const blank = { worry: null, before: null, after: null, trial: null, skills: [], field: null, region: "dunya" };
+const blank = { dept: "bm", worry: null, before: null, after: null, trial: null, skills: [], field: null, region: "dunya" };
 let state = { ...blank };
 try { state = { ...blank, ...JSON.parse(localStorage.getItem("pusula") || "{}") }; } catch { /* bozuk kayıt */ }
 const save = () => { try { localStorage.setItem("pusula", JSON.stringify(state)); } catch { /* gizli mod */ } };
@@ -109,51 +109,106 @@ const DETAILS = {
 };
 const others = (title, items, now) => `<section class="extra"><h2>${title}</h2><ul class="more">${items.filter(x => x[1] !== now).map(([l, v]) => `<li><a href="#${v}">${l}</a></li>`).join("")}</ul></section>`;
 
+
+/* ---------- meslekler ---------- */
+const usd = n => "$" + Math.round(n / 1000) + " bin";
+function roleStats(k) {
+  const ps = pool("dunya", k), tr = pool("tr", k), have = new Set(state.skills);
+  return { n: ps.length, tr: tr.length, jr: pct(ps.filter(p => p.junior).length, ps.length), top: topSkills(ps).slice(0, 3).map(x => x[0]), yk: Math.round(closeness(ps, have)) };
+}
+const LB = { sort: "g", dir: -1 };
+function leaderboard() {
+  const you = state.skills.length > 0;
+  const rows = Object.entries(ROLES).map(([k, r]) => ({ k, r, ...roleStats(k), g: r.bls.g, pay: r.bls.pay }));
+  const key = { t: x => x.r.t, g: x => x.g, pay: x => x.pay, n: x => x.n, tr: x => x.tr, jr: x => x.jr, you: x => x.r_ }[LB.sort] || (x => x.g);
+  rows.forEach(x => x.r_ = x.n < SMALL ? -1 : x.yk);
+  rows.sort((a, b) => { const x = key(a), y = key(b); return (typeof x === "string" ? x.localeCompare(y, "tr") : x - y) * LB.dir; });
+  const gmax = Math.max(...rows.map(x => x.g)), nmax = Math.max(...rows.map(x => x.n));
+  const th = (k, t, cls = "") => `<th scope="col" class="${cls}" aria-sort="${LB.sort === k ? (LB.dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-lbs="${k}">${t}${LB.sort === k ? (LB.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
+  const cell = (w, label, tip, cls = "") => `<span class="lb-bar ${cls}" tabindex="0" data-tip="${esc(tip)}"><u style="width:${Math.max(w, 1)}%"></u><b>${label}</b></span>`;
+  return `<div class="lb-wrap"><table class="lb"><thead><tr>${th("t", "Meslek")}${th("g", "ABD büyüme 2025–35")}${th("pay", "ABD medyan ücret", "num")}${th("n", "Dünya ilanı")}${th("tr", "Türkiye ilanı", "num")}${th("jr", "Yeni mezun payı", "num")}<th scope="col">En çok istenen</th>${you ? th("you", "Yakınlığın", "num") : ""}</tr></thead>
+    <tbody>${rows.map(x => `<tr data-role="${x.k}"><th scope="row"><a href="#m-${x.k}">${x.r.t}</a>${x.r.bls.near ? `<sup title="${esc(x.r.bls.near)}">*</sup>` : ""}<small>${x.r.e}</small></th>
+      <td>${cell(100 * x.g / gmax, "+%" + x.g, `${x.r.bls.n}: 2025-35 arasında %${x.g} büyüme bekleniyor. Bütün mesleklerin ortalaması %${BLS_ALL}.`)}</td>
+      <td class="num">${usd(x.pay)}</td>
+      <td>${cell(100 * x.n / nmax, x.n, `${x.r.t}: topladığımız dünya ilanlarından ${x.n} tanesi`, "n")}</td>
+      <td class="num">${x.tr}</td><td class="num">${x.n < SMALL ? "–" : "%" + x.jr}</td>
+      <td class="skills">${x.top.map(esc).join(", ")}</td>${you ? `<td class="num">${x.n < SMALL ? "az veri" : "%" + x.yk}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+    <p class="note">* BLS'de birebir karşılığı yok, en yakın meslek kullanıldı; üstüne gelince açıklaması görünür. BLS verisi ABD içindir, Türkiye'yi göstermez; büyümeyi meslekler arasında kıyaslamak için kullanıyoruz. Bütün mesleklerin ortalama büyümesi %${BLS_ALL}. ${WEF.t} <a href="${WEF.u}" target="_blank" rel="noopener">WEF 2025</a></p>`;
+}
+let ROLE = "web";
+function meslekView() {
+  const k = ROLE, R = ROLES[k], F = FIELDS[k], S = roleStats(k), ps = pool("dunya", k), have = new Set(state.skills), m = DATA.meta, date = m.updated.split("-").reverse().join(".");
+  const dept = DEPTS.find(d => d.id === state.dept) || DEPTS[0];
+  const top = topSkills(ps).slice(0, 15), max = top.length ? top[0][1] : 1;
+  const tag = `<span class="ix-n">${ps.length} ilan · ${date}</span>`;
+  const card = (id, t, sub, body, cls = "") => `<section class="ix-card${cls}" aria-labelledby="ms-${id}"><div class="ix-head"><div><h2 id="ms-${id}">${t}</h2><p>${sub}</p></div>${id === "top" ? tag : ""}</div>${body}</section>`;
+  const bars = `<ol class="ix-bars">${top.map(([s, c]) => `<li class="${have.has(s) ? "have" : ""}"><span class="ix-l"><button type="button" class="ix-skill" data-info="${esc(s)}">${esc(s)}${have.has(s) ? " ✓" : ""}</button></span><span class="ix-b" tabindex="0" data-tip="${esc(`${s}: ${ps.length} ilanın ${c} tanesinde (%${pct(c, ps.length)})${have.has(s) ? ". Biliyorsun." : ""}`)}"><u style="width:${100 * c / max}%"></u></span><b>%${pct(c, ps.length)}</b></li>`).join("")}</ol>`;
+  const g = gains(ps, have), now = closeness(ps, have);
+  const you = have.size ? `<p class="ms-big"><b>%${Math.round(now)}</b> bu meslekteki ilanların istediği becerilerin ortalama bu kadarını biliyorsun.</p>
+      ${g.length ? `<div class="pv-next"><p class="eyebrow">Bu hafta öğren</p><p class="pv-skill">${esc(g[0][0])}</p><p>Öğrenirsen yakınlığın <b>%${Math.round(now + g[0][1])}</b> olur.${g.length > 2 ? ` Sonra ${esc(g[1][0])} ve ${esc(g[2][0])}.` : ""}</p></div>` : ""}
+      <p class="ms-acts"><a class="go" href="#adim">Adımımı göster</a> <a class="ghost" href="#beceri">Becerilerimi değiştir</a></p>`
+    : `<div class="ix-empty"><p>Bildiğin becerileri seçersen bu mesleğe ne kadar yakın olduğunu ve önce neyi öğrenmen gerektiğini görürsün.</p><a class="go" href="#beceri">Bildiklerimi seç →</a></div>`;
+  const tr = pool("tr", k);
+  const trList = tr.length ? `<ul class="jobs">${tr.slice().sort((a, b) => b.junior - a.junior).slice(0, 5).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}${p.junior ? " · yeni mezuna açık" : ""}</span></li>`).join("")}</ul><p><a href="#turkiye" data-trgo="${k}">Türkiye ilanlarının hepsi →</a></p>` : `<p class="note">Şu an Türkiye'de bu mesleğe ait açık ilan bulamadık.</p>`;
+  return `<div class="ms"><p class="crumb"><a href="#ana">Ana sayfa</a> › ${dept.t} › Meslek</p>
+    <div class="ix-top"><div><p class="eyebrow">${R.e}</p><h1>${R.t}</h1><p class="lead">${R.d}</p></div>
+      <nav class="ms-other" aria-label="Diğer meslekler">${Object.entries(ROLES).map(([x, r]) => `<a href="#m-${x}"${x === k ? ' aria-current="page"' : ""}>${r.t}</a>`).join("")}</nav></div>
+    <div class="ix-stats ms-stats">
+      <div><span>Dünya ilanı</span><b>${S.n}</b><small>açık, bizim topladığımız</small></div>
+      <div><span>Yeni mezun payı</span><b>${S.n < SMALL ? "–" : "%" + S.jr}</b><small>başlığında staj veya yeni mezun</small></div>
+      <div><span>Türkiye ilanı</span><b>${S.tr}</b><small>açık</small></div>
+      <div><span>ABD büyüme 2025–35</span><b>+%${R.bls.g}</b><small>bütün meslekler %${BLS_ALL}</small></div>
+      <div><span>ABD medyan yıllık ücret</span><b>${usd(R.bls.pay)}</b><small>Mayıs 2025</small></div>
+    </div>
+    <div class="ix-grid">
+      ${card("top", "En çok istenen 15 beceri", "Bu meslekteki ilanların yüzde kaçında geçtiği", bars, " tall")}
+      ${card("you", "Bildiklerinle yakınlığın", have.size ? `Seçtiğin ${have.size} beceriyle` : "Kişisel", you)}
+      ${card("try", "Bir saatte dene", "Karar vermeden önce", `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>`)}
+      ${card("tr", "Türkiye'de açık ilanlar", `${tr.length} ilan`, trList)}
+      ${card("src", "Kaynaklar", "Rakamların nereden geldiği", `<ul class="srcs"><li>İlanlar: ${m.companies} şirketin kendi ilan sayfaları, ${date}. <a href="#nasil">Yöntem</a></li>
+        <li>Büyüme ve ücret: <a href="${R.bls.u}" target="_blank" rel="noopener">BLS, ${R.bls.n}</a>. ABD verisidir.${R.bls.near ? " " + R.bls.near : ""}</li>
+        ${k === "ai" || k === "veri" ? `<li>${WEF.t} <a href="${WEF.u}" target="_blank" rel="noopener">WEF 2025</a></li>` : ""}</ul>`, " wide")}
+    </div></div>`;
+}
+
 const views = {
   ana() {
-    const scene = (k, n) => { const v = VOICES[k], p = PHOTOS[k];
-      return `<article class="slide${n ? "" : " on"}" data-slide="${k}" style="--bg:var(--s${n + 1})"${n ? " inert" : ""}>
-        <figure><blockquote><h2 data-t="${k}-soz">“${v.quote}”</h2></blockquote>
-        <figcaption><b data-t="${k}-ad">${v.who}</b><p data-t="${k}-unvan">${v.role}</p><p data-t="${k}-yer">${v.where}. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p></figcaption></figure>
-        <div class="pic"><img src="${commons(p.file, 1280)}" alt="${p.alt}" style="object-position:${p.at}" loading="lazy"><small><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">${p.by}, 2024 Nobel konferansı</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></div></article>`; };
-    const slides = `<section class="slides" aria-roledescription="kayan sahneler" aria-label="Geleceği konuşanlar">${["acemoglu", "hinton"].map(scene).join("")}
-      <div class="ctrl" data-noedit><button type="button" data-pause aria-label="Geçişi durdur">❚❚</button><button type="button" data-next aria-label="Sonraki sahne">→</button></div></section>`;
-    const panel = (q, i) => `<section class="panel${i % 2 ? " flip" : ""}" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}"><div class="ptab"><b>${i + 1}</b><h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2></div>
-      <div class="pbody"><div class="art">${SCENES[q.id]}</div><div class="txt"><p class="punch" data-t="s-${q.id}-vurgu">${q.punch}</p><p data-t="s-${q.id}-metin">${q.text}</p>
-      <a class="enter" href="#v-${q.id}" data-enter="${q.id}">İçeri gir</a></div></div></section>`;
     const m = DATA.meta, nW = pool("dunya").length, nT = pool("tr").length, date = m.updated.split("-").reverse().join(".");
     const head = (id, eye, h, lead = "") => `<div class="sechead"><p class="eyebrow">${eye}</p><h2 id="h-${id}">${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
-    // Açılıştaki örnek: HERO.sample becerileriyle gerçek veriden hesaplanır, uydurma rakam yok.
-    const have = new Set(HERO.sample), best = rank(have).filter(x => x.n >= SMALL), top = best[0], ps = pool("dunya", top.f), g = gains(ps, have)[0];
-    const now = Math.round(closeness(ps, have)), after = Math.round(closeness(ps, have) + g[1]), ask = pct(ps.filter(p => p.skills.includes(g[0])).length, ps.length);
-    const preview = `<aside class="preview" aria-label="Örnek sonuç">
-      <p class="pv-who">Örnek: ${HERO.sample.join(", ").replace(/, ([^,]*)$/, " ve $1")} bilen biri</p>
-      <ul class="pv-paths">${best.slice(0, 4).map(x => `<li><span>${FIELDS[x.f].name}</span><i><u style="width:${x.r}%"></u></i><b>%${x.r}</b></li>`).join("")}</ul>
-      <div class="pv-next"><p class="eyebrow">Bu hafta öğren</p><p class="pv-skill">${esc(g[0])}</p>
-      <p>${FIELDS[top.f].name} ilanlarının %${ask} kadarında isteniyor. Öğrenirsen yakınlığın <b>%${now}</b> yerine <b>%${after}</b> olur.</p></div>
-      <a class="pv-link" href="#beceri">Kendi sonucunu gör →</a></aside>`;
+    const dept = DEPTS.find(d => d.id === state.dept) || DEPTS[0];
+    const roleTile = ([k, r]) => { const s = roleStats(k); return `<a class="role" href="#m-${k}"><span class="rt">${r.t}</span><span class="re">${r.e}</span>
+      <span class="rm"><span><b>${s.n}</b> ilan</span><span>${s.n < SMALL ? "az veri" : `<b>%${s.jr}</b> yeni mezun`}</span><span>ABD <b>+%${r.bls.g}</b></span></span></a>`; };
     const facts = PROBLEM.facts.map(k => { const f = FACTS[k]; return `<li><b>${f.n}</b><span>${f.t}</span><a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`; }).join("");
     const tick = v => v ? `<span class="yes" aria-label="var">✓</span>` : `<span class="no" aria-label="yok">–</span>`;
+    const qcard = q => `<article class="qcard" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}"><div class="art">${SCENES[q.id]}</div>
+      <h3 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h3><p data-t="s-${q.id}-vurgu">${q.punch}</p><a class="enter" href="#v-${q.id}" data-enter="${q.id}">Verilere gir →</a></article>`;
     return `<section class="hero"><div class="hwrap"><div class="htext">
         <p class="eyebrow">${HERO.eyebrow}</p><h1 data-t="acilis">${HERO.title}</h1><p class="hsub" data-t="acilis-alt">${HERO.sub}</p>
         <p class="pitch">${HERO.pitch}</p>
-        <div class="ctas"><a class="go" href="#beceri">${HERO.cta} →</a><a class="ghost" href="#s-sorular">${HERO.cta2}</a></div>
         <ul class="live" aria-label="Veri"><li><b>${nW + nT}</b> açık ilan</li><li><b>${m.companies}</b> şirket</li><li><b>${nT}</b> Türkiye ilanı</li><li>Güncelleme <b>${date}</b></li></ul>
-      </div>${preview}</div></section>
+      </div>
+      <div class="pick" role="group" aria-labelledby="pick-1">
+        <p class="step" id="pick-1"><b>1</b> Bölümün</p>
+        <div class="depts">${DEPTS.map(d => d.live ? `<button type="button" data-dept="${d.id}" aria-pressed="${d.id === dept.id}">${d.t}</button>` : `<button type="button" disabled title="Yakında">${d.t} <small>yakında</small></button>`).join("")}</div>
+        <p class="step"><b>2</b> Hangi meslek seni çekiyor?</p>
+        <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
+        <p class="pick-foot"><a href="#s-meslekler">Kararsızım, meslekleri yan yana göster ↓</a></p>
+      </div></div></section>
 
-      <section class="sec band" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "Sorun", PROBLEM.h, PROBLEM.text)}<ul class="stats">${facts}</ul></section>
+      <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Meslekleri karşılaştır", `${dept.t} mezunu ne iş yapar?`, "İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan. Başlığa dokunarak sırala, satıra dokunarak mesleğe gir.")}
+        <div id="lb">${leaderboard()}</div></section>
 
-      <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Kaygıdan bir adıma, iki dakikada")}
+      <section class="sec band" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "Türkiye'de durum", PROBLEM.h, PROBLEM.text)}<ul class="stats">${facts}</ul></section>
+
+      <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
 
-      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Beş araç, istediğinden başla")}
-        <div class="tgrid">${TOOLS.map((x, i) => `<a class="tcard${i ? "" : " first"}" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div>
-        <p class="note center">${nW + nT} gerçek ilandan hesaplanır, ${date} tarihli. Seçimlerin yalnızca bu cihazda kalır.</p></section>
+      <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Sorular", "Öğrencilerin en çok sorduğu sekiz soru", "Birine dokun, o sorunun kaynaklı verilerine gir.")}
+        <div class="qgrid">${QUESTIONS.map(qcard).join("")}</div></section>
 
-      <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Sorular", "Öğrencilerin en çok sorduğu sekiz soru", "Her birine önce bir çizim, sonra iki cümle. İstersen kaynaklara ve gerçek ilan sayılarına inebilirsin.")}</section>
-      <div class="qwrap"><nav class="strip" aria-label="Sorular">${QUESTIONS.map(q => `<a href="#s-${q.id}">${q.tab}</a>`).join("")}</nav>
-      ${QUESTIONS.map((q, i) => panel(q, i) + (q.id === "yz" && SHOW_SPEAKERS ? slides : "")).join("")}</div>
+      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Diğer araçlar")}
+        <div class="tgrid">${TOOLS.map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
 
       <section class="sec" id="s-fark" aria-labelledby="h-fark">${head("fark", "Neden Skadi", "Bugün öğrencinin elinde ne var?")}
         <div class="cmp" role="table" aria-label="Alternatiflerle karşılaştırma"><div class="cmp-row cmp-head" role="row"><span role="columnheader"></span>${COMPARE.cols.map(c => `<span role="columnheader">${c}</span>`).join("")}</div>
@@ -221,6 +276,7 @@ const views = {
     <p><button class="plain" data-go="sonuc">Başka bir yola bak</button> <button class="plain" data-reset>Baştan başla</button></p>`;
   },
   endeks: () => endeksView(),
+  meslek: () => meslekView(),
   turkiye() {
     const all = pool("tr"), have = new Set(state.skills), f = trView.field, jr = trView.junior;
     const ps = all.filter(p => (!f || p.field === f) && (!jr || p.junior));
@@ -243,6 +299,8 @@ const views = {
     return `<h1>Nasıl çalışır?</h1>
     <p class="lead">Skadi bildiklerini şirketlerin açık iş ilanlarıyla karşılaştırır. Burada verinin nereden geldiğini, hesabın nasıl yapıldığını, ne kadar doğru olduğunu ve neyi bilmediğimizi yazıyoruz.</p>
     <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse, Ashby ve Recruitee'nin şirketlerin kendi ilanlarını yayınladığı herkese açık kaynaklarından geliyor. İlan sitelerini kazımıyoruz.</p>
+    <h2>Resmî istatistikler</h2><p>Meslek büyümesi ve ücret ABD Çalışma İstatistikleri Bürosu'nun (BLS) <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Meslek Görünümü El Kitabı</a>'ndan: 2025-35 projeksiyonu ve Mayıs 2025 medyan yıllık ücret. ABD verisidir; Türkiye'yi göstermez, meslekleri birbiriyle kıyaslamak için kullanıyoruz. DevOps ve yapay zekâ mühendisliğinin BLS'de birebir karşılığı olmadığı için en yakın meslek kullanıldı ve bu her yerde belirtildi.</p>
+    <p>Türkiye rakamları TÜİK'in Yükseköğretim İstihdam Göstergeleri 2025 çalışmasından. TÜİK'in veri portalını otomatik okuyamadığımız için rakamları bu bülteni aktaran <a href="${FACTS.bitIs.u}" target="_blank" rel="noopener">habere</a> dayanarak yazdık.</p>
     <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p><p>Her ilanda bir becerinin katkısı, o ilanın istediği beceri sayısına bölünmüş eşit bir paydır. Katkılar birbirinden bağımsız toplandığı için en büyük katkıyı seçmek kesin en iyi seçimdir. İlk üç öneri de, üç becerilik bütün seçenekler arasında en iyisidir.</p>
     <h2>Neyi bilmiyoruz?</h2><ul><li>Bu ilanlar bütün iş piyasasını temsil etmez. Teknoloji şirketleri ağırlıktadır.</li><li>Dünya ilanları Türkiye'deki talebi birebir yansıtmaz.</li><li>Kıdemli ve yönetici ilanlarını dünya setinden çıkardık, çünkü burası öğrenciler için. Türkiye setinde ilan az olduğu için kıdemliler de duruyor.</li><li>Dünya setinde bir yıldan eski ilanları almadık. Türkiye setinde, şu an açık olduğu sürece eski tarihli ilanlar da duruyor; oyun stüdyoları aynı ilanı yıllarca açık tutuyor.</li><li>Türkiye verisi Lever, Ashby ve Recruitee kullanan, çoğu İstanbul\'daki teknoloji ve oyun şirketlerinden geliyor. Kariyer.net gibi sitelerdeki ilanlar burada yok.</li><li>${m.minSkills} beceriden az yazan ilanları çıkardık, dünya setinde şirket başına en çok ${m.cap} ilan aldık.</li><li>Beceriler otomatik bulunur, hata olabilir.</li></ul>
     <h2>Doğruluk kontrolü</h2><p>${CHECK.date} tarihinde ${CHECK.n} rastgele ilanda (${CHECK.tr} Türkiye, ${CHECK.n - CHECK.tr} dünya) bulunan her becerinin ilan metninde nerede geçtiğine tek tek bakıldı. ${CHECK.skills} becerinin <b>${CHECK.right}</b> tanesi gerçekten ilanın istediği bir beceriydi (%${pct(CHECK.right, CHECK.skills)}). Yanlışların çoğu şirket tanıtım paragrafından geliyordu. Alan sınıflandırması ${CHECK.n} ilanın ${CHECK.fields} tanesinde doğruydu; yanlış çıkan ${CHECK.n - CHECK.fields} başlık kuralı düzeltildi.</p><p class="note">${CHECK.by} İlanın istediği ama bizim bulamadığımız beceriler (kaçanlar) henüz ölçülmedi.</p>
@@ -351,6 +409,7 @@ function render(focus) {
   if (!DATA) { app.innerHTML = `<h1>İlan verisi henüz toplanmadı</h1><p class="lead">Proje klasöründe <code>python collector/run.py</code> komutunu çalıştırıp sayfayı yenile.</p>`; return; }
   let v = location.hash.slice(1);
   const deep = v.startsWith("v-") && QUESTIONS.some(q => "v-" + q.id === v) ? v.slice(2) : "", jump = deep ? "s-" + deep : v.startsWith("s-") ? v : "";
+  if (v.startsWith("m-") && ROLES[v.slice(2)]) { ROLE = v.slice(2); if (state.field !== ROLE) { state.field = ROLE; save(); } v = "meslek"; }
   if (!Object.hasOwn(views, v)) v = "ana";
   if (v === "bakis" && !(state.worry && state.before)) v = "kaygi";
   if (pop.open) pop.close();
@@ -370,6 +429,10 @@ addEventListener("hashchange", () => {
   if (location.hash.startsWith("#s-")) bars.jump(); if (location.hash.startsWith("#s-") && document.getElementById(location.hash.slice(1))) return; render(true); });
 $("#app").addEventListener("change", e => { if ("trj" in e.target.dataset) { trView.junior = e.target.checked; render(); $("[data-trj]")?.focus({ preventScroll: true }); } });
 $("#app").addEventListener("click", e => {
+  const a = e.target.closest("[data-trgo]"); if (a) trView.field = a.dataset.trgo;
+  const row = e.target.closest(".lb tbody tr"); if (row && !e.target.closest("a,button,[data-tip]")) { location.hash = "m-" + row.dataset.role; }
+});
+$("#app").addEventListener("click", e => {
   const into = e.target.closest("[data-enter]"), other = e.target.closest("a,button");
   if (into && (!other || other === into) && !e.ctrlKey && !e.metaKey && !e.shiftKey && !String(getSelection())) { e.preventDefault(); portal.enter(into.dataset.enter); return; }
   const b = e.target.closest("button"); if (!b) return;
@@ -383,7 +446,7 @@ $("#app").addEventListener("click", e => {
   if (d.skill) {
     const on = !state.skills.includes(d.skill);
     state.skills = on ? [...state.skills, d.skill] : state.skills.filter(s => s !== d.skill);
-    state.field = null; save();
+    save();
     b.setAttribute("aria-pressed", on); $("#count").textContent = `${state.skills.length} beceri seçili`; return;
   }
   let sel;
@@ -392,6 +455,8 @@ $("#app").addEventListener("click", e => {
   if (d.trial) { state.trial = d.trial; sel = `[data-trial="${d.trial}"]`; }
   if (d.field) { state.field = d.field; sel = `[data-field="${d.field}"]`; }
   if (d.trf !== undefined) { trView.field = d.trf; sel = `[data-trf="${d.trf}"]`; render(); $(sel)?.focus({ preventScroll: true }); return; }
+  if (d.dept) { state.dept = d.dept; sel = `[data-dept="${d.dept}"]`; }
+  if (d.lbs) { LB.dir = LB.sort === d.lbs ? -LB.dir : (d.lbs === "t" ? 1 : -1); LB.sort = d.lbs; $("#lb").innerHTML = leaderboard(); $(`[data-lbs="${d.lbs}"]`)?.focus({ preventScroll: true }); return; }
   if (d.region) { state.region = d.region; sel = `[data-region="${d.region}"]`; }
   if (sel) { save(); render(); $(sel)?.focus({ preventScroll: true }); }
 });

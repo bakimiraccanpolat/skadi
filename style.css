@@ -372,6 +372,58 @@ a.golink{display:inline-block;text-decoration:none;padding:10px 18px;min-height:
 .trmeta{margin:4px 0 8px;color:var(--soft);font-size:15px}
 .chips.mini{gap:6px}.chips.mini span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--tint);border:1px solid var(--line)}
 .chips.mini .have{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+/* meslek seçimi (açılış) */
+.hero .hwrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pick{background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius)*1.2);padding:24px;box-shadow:0 30px 70px #1c27401a}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:700}
+.step b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--on-btn);font-size:14px}
+.depts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.depts button{min-height:38px;padding:6px 12px;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:99px}
+.depts [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.depts button:disabled{opacity:.55;cursor:not-allowed}.depts small{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .15s,transform .15s,box-shadow .15s}
+.role:hover,.role:focus-visible{border-color:var(--btn);transform:translateY(-2px);box-shadow:0 12px 28px #1c274014}
+.rt{font-weight:700;font-size:16px;line-height:1.25}.re{font-size:13px;color:var(--soft)}
+.rm{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--soft)}.rm b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pick-foot{margin:16px 0 0;font-size:15px}.pick-foot a{font-weight:600;color:var(--btn)}
+/* meslek tablosu */
+.lb-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.lb{width:100%;border-collapse:collapse;font-size:15px}
+.lb{min-width:900px}.lb tbody th,.lb thead th:first-child{position:sticky;left:0;z-index:1;min-width:200px;background:var(--paper);box-shadow:1px 0 0 var(--tint)}.lb thead th:first-child{background:var(--tint)}.lb tbody tr:hover th{background:var(--tint)}
+.lb th,.lb td{padding:12px 14px;border-top:1px solid var(--tint);text-align:left;vertical-align:middle}
+.lb thead th{border-top:0;background:var(--tint);white-space:nowrap}
+.lb thead button{background:none;border:0;padding:4px 0;font-weight:700;font-size:13px;color:var(--soft)}
+.lb [aria-sort=ascending] button,.lb [aria-sort=descending] button{color:var(--ink)}
+.lb tbody tr{cursor:pointer;transition:background .12s}.lb tbody tr:hover{background:var(--tint)}
+.lb tbody th a{font-weight:700;text-decoration:none}.lb tbody th a:hover{text-decoration:underline}.lb tbody th small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.lb sup{color:var(--soft);cursor:help}
+.lb .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb .skills{font-size:13px;color:var(--soft);min-width:160px}
+.lb-bar{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:8px;min-width:150px}
+.lb-bar u{display:block;height:14px;background:var(--btn);border-radius:0 4px 4px 0}.lb-bar.n u{background:color-mix(in srgb,var(--btn) 45%,var(--paper))}
+.lb-bar b{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#lb .note{max-width:none;margin-top:12px}
+/* soru ızgarası */
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.qcard{display:flex;flex-direction:column;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;scroll-margin-top:110px}
+.qcard:hover{transform:translateY(-3px);border-color:var(--btn);box-shadow:0 16px 36px #1c274014}
+.qcard .art{aspect-ratio:16/10;overflow:hidden;border-radius:var(--small);background:var(--tint);margin-bottom:12px}
+.qcard .art svg{opacity:1;transform:none;width:100%;height:100%}
+.qcard h3{margin:0 0 6px;font-size:17px;line-height:1.3}.qcard p{margin:0;font-size:14px;color:var(--soft);flex:1}
+.qcard .enter{align-self:flex-start;min-height:40px;padding:8px 16px;margin-top:12px;font-size:14px}
+.inside .qcard svg *{animation-play-state:paused!important}
+/* meslek sayfası */
+[data-view=meslek] main{width:min(1240px,100% - 32px);background:none;backdrop-filter:none;box-shadow:none;padding:0}
+.crumb{font-size:14px;color:var(--soft);margin:0 0 14px}.crumb a{color:inherit}
+.ms-other{display:flex;flex-wrap:wrap;gap:6px;max-width:520px;justify-content:flex-end}
+.ms-other a{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);text-decoration:none}
+.ms-other a:hover{border-color:var(--btn)}.ms-other [aria-current]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.ix-stats.ms-stats{grid-template-columns:repeat(5,1fr)}
+.ms-big{margin:0 0 14px;color:var(--soft)}.ms-big b{display:block;font:800 48px/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.ms-acts{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.srcs{margin:0;padding-left:18px;font-size:14px;color:var(--soft);display:grid;gap:6px}
+.ix-card .jobs li{font-size:15px}
 /* beceri endeksi */
 [data-view=endeks] main{width:min(1240px,100% - 32px);background:none;backdrop-filter:none;box-shadow:none;padding:0}
 .ix-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:22px}
@@ -418,7 +470,7 @@ a.golink{display:inline-block;text-decoration:none;padding:10px 18px;min-height:
 .ix-table .num{text-align:right;font-variant-numeric:tabular-nums}
 .ix-table tbody th{font-weight:400}
 .ix-tip{position:fixed;z-index:6;max-width:280px;padding:8px 12px;border-radius:10px;background:var(--hero);color:var(--paper);font-size:13px;line-height:1.4;pointer-events:none;box-shadow:0 10px 30px #0003}
-@media(max-width:1000px){.ix-grid{grid-template-columns:1fr}.ix-card.tall{grid-row:auto}.ix-stats{grid-template-columns:1fr 1fr}.hwrap{grid-template-columns:1fr}.preview{transform:none;max-width:560px}.stats{grid-template-columns:1fr 1fr}.cmp-head{display:none}.cmp-row{grid-template-columns:repeat(4,1fr)}.cmp-row>[role=rowheader]{grid-column:1/-1;padding-bottom:4px}.cmp-row [role=cell]{padding-top:4px;font-size:16px;display:flex;flex-direction:column;gap:2px}.cmp-row [role=cell]::after{content:attr(data-col);font-size:11px;font-weight:500;color:var(--soft)}}
+@media(max-width:1000px){.hero .hwrap{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr 1fr}.ix-stats.ms-stats{grid-template-columns:1fr 1fr}.ms-other{justify-content:flex-start}.ix-grid{grid-template-columns:1fr}.ix-card.tall{grid-row:auto}.ix-stats{grid-template-columns:1fr 1fr}.hwrap{grid-template-columns:1fr}.preview{transform:none;max-width:560px}.stats{grid-template-columns:1fr 1fr}.cmp-head{display:none}.cmp-row{grid-template-columns:repeat(4,1fr)}.cmp-row>[role=rowheader]{grid-column:1/-1;padding-bottom:4px}.cmp-row [role=cell]{padding-top:4px;font-size:16px;display:flex;flex-direction:column;gap:2px}.cmp-row [role=cell]::after{content:attr(data-col);font-size:11px;font-weight:500;color:var(--soft)}}
 /* portal: sorunun içi */
 .vortex{display:block!important;visibility:hidden}.warp .vortex{visibility:visible}
 .lock{overflow:hidden}
@@ -458,5 +510,5 @@ a.golink{display:inline-block;text-decoration:none;padding:10px 18px;min-height:
 #portal .jobs span{text-transform:capitalize}#portal .road{margin:0;gap:14px}
 @media(max-width:900px){.pbody{grid-template-columns:1fr}.panel.flip .pbody{grid-template-columns:1fr}.flip .art{order:0}.strip{top:82px}.panel{scroll-margin-top:28px}.burger{display:block;margin-left:auto}header{padding:8px 8px 8px 16px}#menu{display:none;position:absolute;inset:calc(100% + 8px) 0 auto;flex-direction:column;gap:8px;padding:12px;background:var(--paper);border-radius:var(--radius);box-shadow:0 20px 50px #0003;max-height:calc(100vh - 100px);overflow:auto}#menu.show{display:flex}.m>button,.m>a{width:100%;justify-content:space-between;font-size:15px}.sub{position:static;display:none;padding-top:4px}.m.open .sub{display:block}.sub a{box-shadow:none}}
 @media(max-width:760px){.fwrap{grid-template-columns:1fr}.how{grid-template-columns:1fr}.hero{padding-top:104px}.person{grid-template-columns:1fr}.slide{grid-template-columns:1fr;grid-template-rows:minmax(220px,1fr) auto;gap:22px;padding:88px 20px 84px}.slide .pic{order:-1;min-height:220px}.slide h2{font-size:24px;margin-bottom:16px}.ctrl{left:20px;bottom:20px}}
-@media(max-width:520px){.ix-bars li{grid-template-columns:104px 1fr 40px;gap:8px}.ix-l,.ix-skill{white-space:normal;line-height:1.2}.ix-skill{font-size:13px}.ix-pairs li{grid-template-columns:96px 1fr}.ix-stats b{font-size:26px}.ix-filters{position:static}.ix-card{padding:16px}.stats{grid-template-columns:1fr}.pv-paths li{grid-template-columns:96px 1fr 40px}.preview{padding:20px}.trials{grid-template-columns:1fr}.trials button{min-height:72px}.voice{grid-template-columns:84px 1fr;gap:14px}.voice img{width:84px;height:108px}.scale div{grid-template-columns:repeat(5,1fr)}.paths button,.bars button{grid-template-columns:1fr 64px;gap:4px 10px}.paths i,.bars i{grid-column:1/-1;grid-row:2}.detail{padding:18px 10px}}
+@media(max-width:520px){.roles{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr}.pick{padding:16px}.ix-bars li{grid-template-columns:104px 1fr 40px;gap:8px}.ix-l,.ix-skill{white-space:normal;line-height:1.2}.ix-skill{font-size:13px}.ix-pairs li{grid-template-columns:96px 1fr}.ix-stats b{font-size:26px}.ix-filters{position:static}.ix-card{padding:16px}.stats{grid-template-columns:1fr}.pv-paths li{grid-template-columns:96px 1fr 40px}.preview{padding:20px}.trials{grid-template-columns:1fr}.trials button{min-height:72px}.voice{grid-template-columns:84px 1fr;gap:14px}.voice img{width:84px;height:108px}.scale div{grid-template-columns:repeat(5,1fr)}.paths button,.bars button{grid-template-columns:1fr 64px;gap:4px 10px}.paths i,.bars i{grid-column:1/-1;grid-row:2}.detail{padding:18px 10px}}
 @media(prefers-reduced-motion:reduce){*,::before,::backdrop{animation:none!important;transition:none!important}}

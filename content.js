@@ -1,11 +1,16 @@
 // Elle yazılan içerik. Rakamların kaynağı yanında durur; kaynaksız rakam eklemeyin.
 const DUNYA = "https://www.dunya.com/egitim/universite-mezununda-yeni-tablo-istihdam-dustu-ise-giris-suresi-uzadi-haberi-833425";
+const EKO = "https://www.ekonomist.com.tr/egitim/tuik-verileri-aciklandi-en-hizli-is-bulan-ve-en-cok-kazandiran-bolumler-belli-oldu-77098";
 const ALO = "https://www.alomaliye.com/2026/07/23/yuksekogretim-istihdam-gostergeleri-2025/";
 const FACTS = {
   istihdam: { n: "%73,9", t: "lisans mezunlarının kayıtlı istihdam oranı", s: "TÜİK 2025", u: ALO },
   sure: { n: "14,2 ay", t: "lisans mezunlarının ilk işini bulma süresi, ortalama", s: "TÜİK 2025", u: DUNYA },
   uyum: { n: "%56,7", t: "ücretli çalışan lisans mezunlarından alanına uygun işte olanlar", s: "TÜİK 2025", u: ALO },
   emin: { n: "%46,6", t: "6 ayda iş bulacağından emin olmadığını söyleyen öğrenciler", s: "Youthall anketi", u: "https://www.birgun.net/haber/kriz-pahalilik-guvencesizlik-ulke-kaygi-cenneti-655296" },
+  // Bilişim ve iletişim teknolojileri (BİT) alanı, lisans. TÜİK'in resmî bülteni okunamadı; rakamlar bülteni aktaran haberden.
+  bitIs: { n: "%76,7", t: "bilişim lisans mezunlarının kayıtlı istihdam oranı. Bütün lisans mezunlarında %73,9", s: "TÜİK 2025, Ekonomist", u: EKO },
+  bitSure: { n: "11,4 ay", t: "bilişim lisans mezunlarının ilk işini bulma süresi, ortalama. Bütün lisans mezunlarında 14,2 ay", s: "TÜİK 2025, Ekonomist", u: EKO },
+  bitUyum: { n: "%56,1", t: "ücretli çalışan bilişim mezunlarından alanıyla uyumlu bir işte olanlar. Bütün lisans mezunlarında %56,7", s: "TÜİK 2025, Ekonomist", u: EKO },
   ilo: { n: "3 gençten 2'si", t: "dünyada işini kaybetmekten endişeli", s: "ILO 2024", u: "https://www.ilo.org/resource/article/global-employment-trends-youth-2024-figures" },
 };
 
@@ -50,21 +55,51 @@ const FIELDS = {
 
 // Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
 const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı.",
-  eyebrow: "Gelecek kaygısı yaşayan bilişim öğrencileri için",
-  pitch: "Skadi, bildiğin becerileri şirketlerin bugün açık olan gerçek iş ilanlarıyla karşılaştırır. Hangi alana ne kadar yakın olduğunu ve bu hafta öğrenmen gereken tek beceriyi söyler.",
-  cta: "Bildiklerimi seç", cta2: "Önce soruları oku",
-  // Açılıştaki örnek sonuç bu becerilerle, gerçek veriden hesaplanır.
-  sample: ["Python", "SQL", "Git"] };
+  eyebrow: "Bilgisayar mühendisliği ve yakın bölümler için",
+  pitch: "Önce bir meslek seç. O mesleğin bugün ne istediğini şirketlerin açık ilanlarından ve resmî istatistiklerden gör, sonra bildiklerinle karşılaştır ve bu hafta atacağın tek adımı öğren." };
+
+// Meslek seçimi. Bu prototip bilgisayar mühendisliği ve yakın bölümler içindir; diğer bölümler sonra eklenecek.
+// "live: true" olan bölümler aynı teknik ilanları kullanır.
+const DEPTS = [
+  { id: "bm", t: "Bilgisayar mühendisliği", live: true },
+  { id: "ym", t: "Yazılım mühendisliği", live: true },
+  { id: "bb", t: "Bilgisayar bilimleri, matematik-bilgisayar", live: true },
+  { id: "ybs", t: "Yönetim bilişim sistemleri" },
+  { id: "eem", t: "Elektrik-elektronik mühendisliği" },
+  { id: "end", t: "Endüstri mühendisliği" },
+];
+// Her meslek bir ilan alanına bağlıdır. "bls": ABD Çalışma İstatistikleri Bürosu, 2025-35 projeksiyonu ve Mayıs 2025 medyan yıllık ücret.
+// ABD verisidir; Türkiye'yi göstermez. Birebir karşılığı olmayan meslekte en yakın BLS mesleği yazılır ve "near" notu düşülür.
+const BLS_ALL = 3; // bütün mesleklerin ortalama büyümesi, 2025-35
+const BLS = "https://www.bls.gov/ooh/";
+const ROLES = {
+  web: { t: "Yazılım geliştirici", e: "Web, backend, full-stack", d: "İnsanların her gün kullandığı uygulamaların arkasındaki kodu yazar. Bilgisayar mühendisliği mezunlarının en sık girdiği yol.",
+    bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm" } },
+  veri: { t: "Veri bilimci, veri mühendisi", e: "Analiz, veri hatları, istatistik", d: "Verinin içindeki cevabı bulur ya da o veriyi taşıyan sistemleri kurar.",
+    bls: { n: "Veri bilimciler", g: 35, pay: 120230, u: BLS + "math/data-scientists.htm" } },
+  ai: { t: "Yapay zekâ, makine öğrenmesi mühendisi", e: "Model eğitimi, LLM uygulamaları", d: "Modelleri eğitir, değerlendirir ve ürünlere yerleştirir.",
+    bls: { n: "Bilgisayar ve bilişim araştırmacıları", g: 22, pay: 140300, u: BLS + "computer-and-information-technology/computer-and-information-research-scientists.htm",
+      near: "BLS'de ayrı bir meslek değil; en yakını bu. Giriş için genellikle yüksek lisans isteniyor." } },
+  guvenlik: { t: "Siber güvenlik uzmanı", e: "Savunma, sızma testi, olay müdahalesi", d: "Sistemleri saldırılara karşı korur, açıkları saldırganlardan önce bulur.",
+    bls: { n: "Bilgi güvenliği analistleri", g: 21, pay: 129180, u: BLS + "computer-and-information-technology/information-security-analysts.htm" } },
+  devops: { t: "DevOps, bulut mühendisi", e: "Altyapı, otomasyon, güvenilirlik", d: "Yazılımın kesintisiz çalışmasını, kurulmasını ve ölçeklenmesini sağlar.",
+    bls: { n: "Bilgisayar ağı mimarları", g: 8, pay: 134050, u: BLS + "computer-and-information-technology/computer-network-architects.htm",
+      near: "BLS'de ayrı bir meslek değil; en yakını bu. Klasik ağ ve sistem yöneticiliği ise aynı dönemde %4 küçülüyor." } },
+  mobil: { t: "Mobil ve oyun geliştirici", e: "iOS, Android, Unity", d: "Telefonda çalışan uygulamaları ve oyunları yapar. Türkiye'de oyun stüdyoları güçlü.",
+    bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm", near: "BLS'de ayrı değil; yazılım geliştiricilerle birlikte sayılıyor." } },
+};
+const WEF = { u: "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/",
+  t: "Dünya Ekonomik Forumu'nun 2025 raporunda yüzde olarak en hızlı büyüyen meslekler büyük veri uzmanları, fintek mühendisleri ve yapay zekâ ve makine öğrenmesi uzmanları." };
 
 // Açılıştan sonraki "sorun" bölümü. Rakamlar FACTS'ten gelir, kaynaksız rakam eklemeyin.
-const PROBLEM = { h: "Kaygı yaygın, pusula yok", facts: ["emin", "sure", "uyum", "ilo"],
-  text: "Öğrenciler ne öğrenmeleri gerektiğini sosyal medyadaki başarı hikâyelerinden ve birbirinden çelişen tavsiyelerden çıkarmaya çalışıyor. Piyasanın gerçekte ne istediğini gösteren, kişiye özel ve ücretsiz bir kaynak yok." };
+const PROBLEM = { h: "İş var, yol belirsiz", facts: ["emin", "bitIs", "bitSure", "bitUyum"],
+  text: "Bilişim mezunları diğer alanlardan daha çabuk iş buluyor. Yine de her on mezundan dördü alanıyla uyumlu bir işte değil ve öğrencilerin yarısına yakını geleceğinden emin değil. Eksik olan iş değil, yön." };
 
 // Nasıl çalışır: üç adım.
 const HOW = [
-  { t: "Bildiklerini seç", d: "Derste görüp küçük bir şey yapabildiğin becerileri işaretle. Hesap yok, seçimlerin cihazından çıkmaz." },
-  { t: "Gerçek ilanlarla karşılaştır", d: "Şirketlerin kendi sitelerindeki açık ilanlardan, her alanın istediği becerilerin ne kadarını bildiğini görürsün." },
-  { t: "Tek bir adım al", d: "Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz. Yalnızca bir tane." },
+  { t: "Mesleğini seç", d: "Bilgisayar mühendisliğinden açılan altı meslekten birini seç. Kararsızsan hepsini yan yana karşılaştır." },
+  { t: "Bildiklerini işaretle", d: "Derste görüp küçük bir şey yapabildiğin becerileri seç. Hesap yok, seçimlerin cihazından çıkmaz." },
+  { t: "Tek bir adım al", d: "O mesleğe yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz." },
 ];
 
 // Alternatiflerle karşılaştırma. Rakiplerle ilgili yalnızca genel, doğrulanabilir şeyler yazın.
@@ -105,6 +140,7 @@ const TOOLS = [
 
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
+  { t: "Meslekler", items: [["Bütün meslekleri karşılaştır", "s-meslekler"], ...Object.entries(ROLES).map(([k, r]) => [r.t, "m-" + k])] },
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"]] },
   { t: "Sorular", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
   { t: "Kendine bak", items: TOOLS.map(x => [x.t, x.go]) },
