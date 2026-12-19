@@ -309,3 +309,22 @@ header .brand{margin-right:2vw}
 .soon{margin-top:14px;padding:16px 18px;border:1px dashed #ffffff4d;border-radius:14px;background:#ffffff05}
 .soon b{display:inline-block;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--btn) 25%,transparent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .soon p{margin:8px 0 0;color:var(--soft)}
+
+/* Bugün ilanlarda ne var: beceri grupları ve açılan açıklama */
+.sk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sk-tabs button{min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font-size:14px;font-weight:600}
+.sk-tabs button:hover{border-color:var(--btn)}
+.sk-tabs [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.sk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;align-items:start}
+.sk-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(40px,1fr) 46px 18px;gap:12px;align-items:center;width:100%;min-height:42px;padding:6px 10px;text-align:left;background:none;border:1px solid transparent;border-radius:12px;color:var(--ink);font-size:15px}
+.sk-row:hover,.sk-list .on .sk-row{border-color:var(--line);background:#ffffff06}
+.sk-n{font-weight:600;overflow-wrap:anywhere}
+.sk-row i{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.sk-row u{display:block;height:100%;background:var(--btn);border-radius:0 9px 9px 0}
+.sk-row b{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.sk-chev{color:var(--soft);font-size:18px;line-height:1;transition:rotate .2s;text-align:center}
+.on .sk-chev{rotate:45deg;color:var(--btn)}
+.sk-info{margin:4px 10px 10px;padding:12px 14px;border-radius:12px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:15px;line-height:1.55}
+.sk-info p{margin:0 0 6px}
+.sk-info .note{margin:0;font-size:13.5px}
+@media(max-width:760px){.sk-list{grid-template-columns:minmax(0,1fr)}.sk-row{grid-template-columns:minmax(84px,120px) minmax(30px,1fr) 42px 16px;gap:8px}}

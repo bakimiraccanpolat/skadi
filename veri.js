@@ -18,21 +18,65 @@ function vbars(rows, total, unit = "ilan") {
 const vcard = (h, sub, body, cls = "") => `<article class="ix-card ${cls}"><div class="ix-head"><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${body}</article>`;
 const vstat = (label, val, small = "") => `<div><span>${label}</span><b>${val}</b>${small ? `<small>${small}</small>` : ""}</div>`;
 
+/* ---------- en çok istenen beceriler: gruplar ve açılan açıklama ---------- */
+// Özet dosyası en sık 20 beceriyi taşır. Bütün becerilerin sayısı aynı günün arşivinden (data/arsiv/<gün>.csv.gz) okunur;
+// arşiv okunamazsa ilk 20 ile devam edilir.
+const SK = { group: "Hepsi", open: "", counts: null, full: false, tried: false };
+const SK_GROUPS = ["Hepsi", "Diller", "Veri", "Yapay zekâ", "Web ve mobil", "Altyapı", "Güvenlik"];
+const skGroup = s => (window.PUSULA_DATA && PUSULA_DATA.skills[s]) || "";
+function skRows() {
+  if (!OZ) return "";
+  const counts = SK.counts || OZ.skills, max = OZ.n;
+  const list = counts.filter(([s]) => SK.group === "Hepsi" || skGroup(s) === SK.group).slice(0, SK.group === "Hepsi" ? 12 : 16);
+  const missing = SK.group !== "Hepsi" && !SK.full;
+  const rows = list.map(([s, n], i) => { const id = "sk-i-" + i, on = SK.open === s;
+    return `<li class="${on ? "on" : ""}"><button type="button" class="sk-row" data-skr="${esc(s)}" aria-expanded="${on}" aria-controls="${id}"><span class="sk-n">${esc(s)}</span><i><u style="width:${Math.max(100 * n / max, .6)}%"></u></i><b>%${pct(n, max)}</b><span class="sk-chev" aria-hidden="true">+</span></button>
+      <div class="sk-info" id="${id}"${on ? "" : " hidden"}><p>${SKILL_INFO[s] || "Bu beceri için açıklama henüz eklenmedi."}</p><p class="note">Bugünkü ${nf(max)} ilanın ${nf(n)} tanesinde geçiyor.${skGroup(s) ? ` Grup: ${skGroup(s)}.` : ""} <a href="#endeks">Alanlara göre dağılımı Beceri Endeksi'nde →</a></p></div></li>`; }).join("");
+  return `<ol class="sk-list">${rows}</ol>${SK.group === "Diller" ? `<p class="note">C dili şu an ayrı bir beceri olarak sayılmıyor; C++ ve C# ayrı sayılıyor.</p>` : ""}${missing ? `<p class="note">${SK.tried ? "Bu gruptaki bütün beceriler yüklenemedi, şimdilik en sık 20 beceri içinden gösteriliyor." : "Bu gruptaki bütün beceriler yükleniyor…"}</p>` : ""}`;
+}
+const skPaint = () => { const el = document.getElementById("sk-body"); if (el) el.innerHTML = skRows(); };
+// Arşivi bir kez okur: tırnaklı alanları da doğru ayıran küçük bir CSV okuyucusu.
+async function skLoad() {
+  if (SK.tried || !OZ || !("DecompressionStream" in window)) { SK.tried = true; return; }
+  SK.tried = true;
+  try {
+    const r = await fetch(`data/arsiv/${OZ.updated}.csv.gz`); if (!r.ok) throw 0;
+    const text = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text();
+    const c = {}; let row = [], f = "", q = false, col = -1, header = true;
+    const end = () => { row.push(f); f = ""; };
+    const done = () => { end(); if (header) { col = row.indexOf("beceriler"); header = false; } else if (col >= 0 && row[col]) row[col].split("; ").forEach(k => { if (k) c[k] = (c[k] || 0) + 1; }); row = []; };
+    for (let i = 0; i < text.length; i++) { const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true; else if (ch === ",") end(); else if (ch === "\n") done(); else if (ch !== "\r") f += ch; }
+    if (f || row.length) done();
+    if (col < 0) throw 0;
+    SK.counts = Object.entries(c).sort((a, b) => b[1] - a[1]); SK.full = true;
+  } catch { /* arşiv yoksa ilk 20 ile devam */ }
+  skPaint();
+}
+document.addEventListener("skadi:render", () => {
+  const sec = document.getElementById("s-nabiz"); if (!sec || SK.tried) return;
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); skLoad(); } }, { rootMargin: "300px" }); io.observe(sec);
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-skg]");
+  if (t) { SK.group = t.dataset.skg; SK.open = ""; t.parentNode.querySelectorAll("[data-skg]").forEach(b => b.setAttribute("aria-pressed", b === t)); skPaint(); if (SK.group !== "Hepsi") skLoad(); return; }
+  const r = e.target.closest("[data-skr]");
+  if (r) { SK.open = SK.open === r.dataset.skr ? "" : r.dataset.skr; skPaint(); document.querySelector(`[data-skr="${CSS.escape(r.dataset.skr)}"]`)?.focus({ preventScroll: true }); }
+});
+
 function nabiz() {
   if (!OZ) return "";
   const A = OZ.all, entry = (A.seviye["staj"] || 0) + (A.seviye["giriş"] || 0), remote = A.calisma["uzaktan"] || 0;
-  const skills = vbars(OZ.skills.slice(0, 8).map(([s, n]) => [esc(s), n]), OZ.n);
-  const days = OZ.daily.length;
-  const trend = days > 1
-    ? vbars(OZ.daily.slice(-10).map(x => [day(x.d), x.n]), 0)
-    : `<p class="note">Arşiv ${day(OZ.days[0])} günü başladı. Her sabah o günün bütün ilanları ekleniyor; günlük değişim ikinci günden itibaren burada görünür.</p>`;
-  const movers = OZ.movers.length ? `<h3 class="nb-h">Payı en çok değişen beceriler</h3><ul class="movers">${OZ.movers.slice(0, 5).map(([s, d]) => `<li><span>${esc(s)}</span><b>${d > 0 ? "▲ +" : "▼ "}${String(d).replace(".", ",")} puan</b></li>`).join("")}</ul>` : "";
+  // Ülke sayısı gösterilmiyor: özet yalnızca en sık görülen konumları taşıyor, toplam ülke sayısı yok.
   return `<section class="sec" id="s-nabiz" aria-labelledby="h-nabiz"><div class="sechead"><p class="eyebrow">Piyasa nabzı · ${day(OZ.updated)}</p><h2 id="h-nabiz">Bugün ilanlarda ne var?</h2>
-      <p class="lead">${nf(OZ.n)} teknik ilan, ${OZ.companies} şirket, ${OZ.countries.filter(c => c[0] !== "?").length} ülke. Her sabah şirketlerin kendi ilan sayfalarından yeniden toplanıyor.</p></div>
+      <p class="lead">${nf(OZ.n)} teknik ilan, ${OZ.companies} şirket. Her sabah şirketlerin kendi ilan sayfalarından yeniden toplanıyor.</p></div>
     <div class="ix-stats nb-stats">${vstat("Açık teknik ilan", nf(OZ.n), `${OZ.regions.tr || 0} tanesi Türkiye'de`)}${vstat("Staj ve giriş seviyesi", "%" + pct(entry, OZ.n), "başlığında yazanlar")}
       ${vstat("Uzaktan çalışma", "%" + pct(remote, OZ.n), "konumunda ya da metninde yazanlar")}${vstat("İstenen deneyim, medyan", A.deneyim.medyan == null ? "–" : `${String(A.deneyim.medyan).replace(".", ",")} yıl`, `yıl yazan ${nf(A.deneyim.n)} ilanda`)}</div>
-    <div class="ix-grid">${vcard("En çok istenen 8 beceri", `Bugünkü ${nf(OZ.n)} ilanın yüzde kaçında geçiyor`, skills)}
-      ${vcard("Arşiv", `${days} gün · şimdiye kadar ${nf(OZ.ever)} farklı ilan izlendi`, trend + movers + `<p class="nb-more"><a href="#veri">Araştırmacılar için açık veri →</a> <a href="#endeks">Beceri Endeksi →</a></p>`)}</div></section>`;
+    <div class="ix-grid">${vcard("En çok istenen beceriler", `Bugünkü ${nf(OZ.n)} ilanın yüzde kaçında geçiyor. Bir beceriye dokun, nerede ve ne için kullanıldığını gör.`,
+      `<div class="sk-tabs" role="group" aria-label="Beceri grubu">${SK_GROUPS.map(g => `<button type="button" data-skg="${g}" aria-pressed="${g === SK.group}">${g}</button>`).join("")}</div>
+       <div id="sk-body" aria-live="polite">${skRows()}</div>
+       <p class="nb-more"><a href="#endeks">Beceri Endeksi →</a> <a href="#veri">Araştırmacılar için açık veri →</a></p>`, "wide")}</div></section>`;
 }
 
 function veriView() {
