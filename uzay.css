@@ -487,7 +487,7 @@ h1.reveal{background:linear-gradient(100deg,#fff 30%,#cbbcff 65%,#9fd0ff);-webki
 [data-view="meslek"] .ms-head>div{flex:0 0 auto;max-width:760px}
 
 /* Beceri Endeksi süzgeçleri: yapışkan ama tek satır, opak; içeriği örtmesin. Üst menü gizlenince yukarı yapışır. */
-.ix-filters{top:80px;flex-wrap:nowrap;gap:12px;padding:8px 10px;background:color-mix(in srgb,var(--paper) 97%,transparent);box-shadow:0 12px 28px -16px rgba(0,0,0,.85);transition:top .25s ease}
+.ix-filters{top:80px;flex-wrap:wrap;gap:12px;padding:8px 10px;background:color-mix(in srgb,var(--paper) 97%,transparent);box-shadow:0 12px 28px -16px rgba(0,0,0,.85);transition:top .25s ease}
 body.bars-off .ix-filters{top:10px}
 .ix-filters>.seg{flex:0 0 auto;flex-wrap:nowrap}
 .ix-filters>.seg.wrap0{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
@@ -565,3 +565,26 @@ html{scroll-padding-top:96px}
 .sk-fields u{display:block;height:100%;background:var(--accent)}
 .sk-fields b{text-align:right;font-variant-numeric:tabular-nums}
 .sk-fields li.now span{font-weight:700}
+/* Beceri Sihirbazı süzgeçleri: yapışkan değil, bütün alan kutuları görünür; staj kutusu hiçbir düğmenin üstüne binmez. */
+.ix-filters{position:static;flex-wrap:wrap}
+.ix-filters>.seg.wrap0{order:3;flex:1 1 100%;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0;flex-wrap:wrap}
+.ix-filters>.check{margin-left:auto}
+@media (max-width:760px){.ix-filters>.check{margin-left:0}}
+
+/* Beceri Sihirbazı: tik kutuları, arama, canlı özet */
+.ix-tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px}
+.ix-sq{flex:1 1 180px;min-width:0;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:inherit;font:inherit;font-size:15px}
+.ix-sq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ix-tools .plain{min-height:40px;padding:6px 14px;font-size:14px}
+.ix-live{display:flex;align-items:center;gap:10px;min-height:66px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:15px;line-height:1.4}
+.ix-ticks .ix-l{display:flex;align-items:center;gap:10px;min-width:0}
+.ix-tick{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.ix-ticks li.have .ix-skill{font-weight:700;color:var(--accent)}
+.ix-ticks li.have .ix-b u{background:var(--accent)}
+.ix-ticks li[hidden]{display:none}
+.ix-live p{flex:1;margin:0}
+.ix-live .plain{flex:0 0 auto;min-height:36px;padding:4px 12px;font-size:14px}
+.ix-live .plain:disabled{opacity:.4;cursor:default}
+#ix-youbody .ix-l a{color:inherit;text-decoration:none}
+#ix-youbody .ix-l a:hover{text-decoration:underline}
+@media (max-width:900px){.ix-live{position:sticky;top:66px;z-index:3;background:color-mix(in srgb,var(--paper) 94%,var(--accent));box-shadow:0 10px 24px -12px #000c}}

@@ -1,7 +1,24 @@
-// Beceri Endeksi: ilan verisinin genel resmi. Süzgeçler sayfadaki her şeyi birlikte değiştirir.
+// Beceri Sihirbazı: ilan verisinin genel resmi ve bildiklerinle alanlara yakınlık. Süzgeçler sayfadaki her şeyi birlikte değiştirir;
+// soldaki kutular işaretlendikçe yakınlık grafiği sayfa yenilenmeden güncellenir.
 // Grafik kuralları: tek seri lacivert; "biliyorsun" turuncu + ✓ (renk tek başına taşımaz);
 // Dünya/Türkiye karşılaştırması doğrulanmış mavi/yeşil çifti. Her değer tabloda da var.
-const IX = { region: "dunya", field: "", junior: false, sort: "n", dir: -1, all: false };
+const IX = { region: "dunya", field: "", junior: false, sort: "n", dir: -1, all: false, allL: false };
+
+// Alanlara göre ilan sayısı ve yakınlık (bölge ve yeni mezun süzgecine bağlı, alan süzgecinden bağımsız).
+const ixFieldRows = have => Object.keys(FIELDS).map(f => { const all = pool(IX.region, f), q = IX.junior ? all.filter(p => p.junior) : all; return { f, n: q.length, j: all.filter(p => p.junior).length, r: Math.round(closeness(q, have)) }; }).sort((a, b) => b.n - a.n);
+const ixBar = (label, w, val, tip, cls = "", attrs = "") => `<li class="${cls}"><span class="ix-l">${label}</span><span class="ix-b" tabindex="0" data-tip="${esc(tip)}" ${attrs}><u style="width:${Math.max(w, .5)}%"></u></span><b>${val}</b></li>`;
+const ixYouRows = have => ixFieldRows(have).sort((a, b) => (b.n >= SMALL) - (a.n >= SMALL) || b.r - a.r);
+function ixYou(have) {
+  return have.size ? `<ol class="ix-bars">${ixYouRows(have).map(x => ixBar(`<a href="#m-${x.f}">${FIELDS[x.f].name}</a>`, x.n < SMALL ? 0 : x.r, x.n < SMALL ? "az veri" : "%" + x.r,
+    x.n < SMALL ? `${FIELDS[x.f].name}: ${x.n} ilan, yüzde vermek için az` : `${FIELDS[x.f].name}: ilanların istediği becerilerin ortalama %${x.r} kadarını biliyorsun`, "you")).join("")}</ol>
+    <p class="note">Yüzde, o alandaki ilanların istediği becerilerin ortalama ne kadarını bildiğin; işe alınma ihtimali değil. <a href="#adim">Sıradaki adımımı göster →</a></p>`
+    : `<div class="ix-empty"><p>Soldaki listede bildiğin becerilerin kutusunu işaretle. Her alana ne kadar yakın olduğun burada anında görünür.</p></div>`;
+}
+function ixLive(have) {
+  if (!have.size) return "Henüz beceri seçmedin. Bildiklerinin kutusunu işaretle.";
+  const b = ixYouRows(have)[0];
+  return `<b>${have.size} beceri seçili</b> · En yakın alan: <b>${FIELDS[b.f].name}</b> %${b.r}`;
+}
 const IX_WORLD = "#257de0", IX_TR = "#00b894";
 
 function endeksView() {
@@ -13,31 +30,34 @@ function endeksView() {
     const c = count(s), j = ps.filter(p => p.junior), jc = j.filter(p => p.skills.includes(s)).length;
     return { s, g: DATA.skills[s], c, r: pct(c, n), jr: j.length ? pct(jc, j.length) : null, have: have.has(s) };
   }).filter(r => r.c > 0);
-  const top = rows.slice().sort((a, b) => b.c - a.c || a.s.localeCompare(b.s, "tr")).slice(0, 25);
+  const byCount = rows.slice().sort((a, b) => b.c - a.c || a.s.localeCompare(b.s, "tr")), top = IX.allL ? byCount : byCount.slice(0, 25);
   const max = top.length ? top[0].c : 1;
   const firms = new Set(ps.map(p => p.company)).size, jShare = pct(ps.filter(p => p.junior).length, n);
   const avg = n ? (ps.reduce((t, p) => t + p.skills.length, 0) / n).toLocaleString("tr", { maximumFractionDigits: 1 }) : "0";
   const tag = `<span class="ix-n">${n} ilan · ${date}</span>`;
-  const bar = (label, w, val, tip, cls = "", attrs = "") => `<li class="${cls}"><span class="ix-l">${label}</span><span class="ix-b" tabindex="0" data-tip="${esc(tip)}" ${attrs}><u style="width:${Math.max(w, .5)}%"></u></span><b>${val}</b></li>`;
+  const bar = ixBar;
 
-  // 1. En çok istenen beceriler
-  const chartTop = !n ? `<p class="note">Bu seçimde ilan yok.</p>` : `<ol class="ix-bars">${top.map(r => bar(
-    `<button type="button" class="ix-skill" data-info="${esc(r.s)}">${esc(r.s)}${r.have ? " ✓" : ""}</button>`,
+  // 1. Beceriler: kutuyu işaretle, sağdaki yakınlık anında değişsin. Adına dokununca açıklaması açılır.
+  const tools = `<div class="ix-tools"><input type="search" class="ix-sq" placeholder="Beceri ara (ör. Kotlin)" aria-label="Beceri listesinde ara">
+      ${byCount.length > 25 ? `<button type="button" class="plain" data-ixalll>${IX.allL ? "İlk 25'i göster" : `Tümünü göster (${byCount.length})`}</button>` : ""}
+</div>
+    <div class="ix-live"><p id="ix-livetxt" aria-live="polite">${ixLive(have)}</p><button type="button" class="plain" data-ixclear${have.size ? "" : " disabled"}>Temizle</button></div>`;
+  const chartTop = !n ? `<p class="note">Bu seçimde ilan yok.</p>` : `${tools}<ol class="ix-bars ix-ticks">${top.map(r => bar(
+    `<input type="checkbox" class="ix-tick" data-tick="${esc(r.s)}" aria-label="${esc(r.s)}: biliyorum"${r.have ? " checked" : ""}><button type="button" class="ix-skill" data-info="${esc(r.s)}">${esc(r.s)}</button>`,
     100 * r.c / max, small ? r.c : "%" + r.r,
-    `${r.s}: ${n} ilanın ${r.c} tanesinde (%${r.r})${r.jr !== null && !IX.junior ? `, yeni mezun ilanlarında %${r.jr}` : ""}${r.have ? ". Biliyorsun." : ""}`,
-    r.have ? "have" : "")).join("")}</ol>`;
+    `${r.s}: ${n} ilanın ${r.c} tanesinde (%${r.r})${r.jr !== null && !IX.junior ? `, yeni mezun ilanlarında %${r.jr}` : ""}`,
+    r.have ? "have" : "", `data-skill-row="${esc(r.s.toLocaleLowerCase("tr"))}"`)).join("")}</ol>
+    <p class="ix-none note" hidden>Bu aramayla eşleşen beceri yok.</p>`;
 
   // 2. Alanlara göre ilan sayısı (bölge süzgecine bağlı, alan süzgecinden bağımsız: alanları yan yana gösterir)
-  const fieldRows = Object.keys(FIELDS).map(f => { const all = pool(IX.region, f), q = IX.junior ? all.filter(p => p.junior) : all; return { f, n: q.length, j: all.filter(p => p.junior).length, r: Math.round(closeness(q, have)) }; }).sort((a, b) => b.n - a.n);
+  const fieldRows = ixFieldRows(have);
   const fmax = Math.max(1, ...fieldRows.map(x => x.n));
   const chartFields = `<ol class="ix-bars">${fieldRows.map(x => bar(
     `<button type="button" class="ix-skill" data-ixf="${x.f}">${FIELDS[x.f].name}</button>`, 100 * x.n / fmax, x.n,
     `${FIELDS[x.f].name}: ${x.n} ilan, ${x.j} tanesi staj veya yeni mezun`, x.f === IX.field ? "on" : "", `data-ixf="${x.f}" style="cursor:pointer"`)).join("")}</ol>`;
 
-  // 3. Senin yakınlığın (yalnızca beceri seçtiysen)
-  const chartYou = have.size ? `<ol class="ix-bars">${fieldRows.slice().sort((a, b) => (b.n >= SMALL) - (a.n >= SMALL) || b.r - a.r).map(x => bar(FIELDS[x.f].name, x.n < SMALL ? 0 : x.r, x.n < SMALL ? "az veri" : "%" + x.r,
-    x.n < SMALL ? `${FIELDS[x.f].name}: ${x.n} ilan, yüzde vermek için az` : `${FIELDS[x.f].name}: ilanların istediği becerilerin ortalama %${x.r} kadarını biliyorsun`, "you")).join("")}</ol>`
-    : `<div class="ix-empty"><p>Bildiğin becerileri seçersen burada her alana ne kadar yakın olduğun görünür.</p><a class="go" href="#beceri">Bildiklerimi seç →</a></div>`;
+  // 3. Senin yakınlığın: kutular işaretlendikçe yalnızca bu kart yeniden çizilir.
+  const chartYou = `<div id="ix-youbody">${ixYou(have)}</div>`;
 
   // 4. Beceri grupları: en az bir becerisi istenen ilanların payı
   const groups = [...new Set(Object.values(DATA.skills))].map(g => { const c = ps.filter(p => p.skills.some(s => DATA.skills[s] === g)).length; return { g, c, r: pct(c, n) }; }).sort((a, b) => b.c - a.c);
@@ -59,16 +79,15 @@ function endeksView() {
   const sorted = rows.slice().sort((a, b) => { const x = key(a), y = key(b); return (typeof x === "string" ? x.localeCompare(y, "tr") : x - y) * IX.dir || b.c - a.c; });
   const th = (k, t, cls = "") => `<th scope="col" class="${cls}" aria-sort="${IX.sort === k ? (IX.dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-ixs="${k}">${t}${IX.sort === k ? (IX.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
   const shown = IX.all ? sorted : sorted.slice(0, 20);
-  const table = `<div class="ix-tablebar"><input type="search" class="ix-q" placeholder="Beceri ara" aria-label="Tabloda beceri ara"><span class="note">${rows.length} beceri</span></div>
+  const table = `<div class="ix-tablebar"><input type="search" class="ix-q" placeholder="Beceri ara" aria-label="Tabloda beceri ara"><span class="note">${rows.length} beceri</span>${sorted.length > 20 ? `<button type="button" class="plain" data-ixall>${IX.all ? "İlk 20'yi göster" : `Tümünü göster (${sorted.length})`}</button>` : ""}</div>
     <div class="ix-scroll"><table class="ix-table"><thead><tr>${th("s", "Beceri")}${th("g", "Grup")}${th("n", "İlan", "num")}<th scope="col" class="num">Oran</th>${th("j", "Yeni mezun ilanlarında", "num")}${th("h", "Biliyorsun", "num")}</tr></thead>
-    <tbody>${shown.map(r => `<tr data-name="${esc(r.s.toLocaleLowerCase("tr"))}"><th scope="row"><button type="button" class="ix-skill" data-info="${esc(r.s)}">${esc(r.s)}</button></th><td>${esc(r.g)}</td><td class="num">${r.c}</td><td class="num">${small ? "–" : "%" + r.r}</td><td class="num">${r.jr === null || IX.junior ? "–" : "%" + r.jr}</td><td class="num">${r.have ? "✓" : ""}</td></tr>`).join("")}</tbody></table></div>
-    ${sorted.length > 20 ? `<p><button type="button" class="plain" data-ixall>${IX.all ? "İlk 20'yi göster" : `Tümünü göster (${sorted.length})`}</button></p>` : ""}`;
+    <tbody>${shown.map(r => `<tr data-name="${esc(r.s.toLocaleLowerCase("tr"))}"><th scope="row"><button type="button" class="ix-skill" data-info="${esc(r.s)}">${esc(r.s)}</button></th><td>${esc(r.g)}</td><td class="num">${r.c}</td><td class="num">${small ? "–" : "%" + r.r}</td><td class="num">${r.jr === null || IX.junior ? "–" : "%" + r.jr}</td><td class="num" data-have="${esc(r.s)}">${r.have ? "✓" : ""}</td></tr>`).join("")}</tbody></table></div>`;
 
   const card = (id, t, sub, body, wide = "") => `<section class="ix-card${wide}" aria-labelledby="ix-${id}"><div class="ix-head"><div><h2 id="ix-${id}">${t}</h2><p>${sub}</p></div>${tag}</div>${body}</section>`;
   const seg = (attr, cur, items) => items.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${cur === v}">${t}</button>`).join("");
   return `<div class="ix">
-    <div class="ix-top"><div><p class="eyebrow">Beceri Endeksi</p><h1 class="reveal">Piyasa hangi becerileri istiyor?</h1>
-      <p class="lead">${m.companies} şirketin bugün açık olan ${(pool("dunya").length + pool("tr").length).toLocaleString("tr")} ilanlık eşleştirme örnekleminden hesaplandı (arşivdeki ${(window.SKADI_OZET?.n || m.found).toLocaleString("tr")} teknik ilandan en az ${m.minSkills} beceri yazanlar, dünya setinde şirket başına en çok ${m.cap}). Her gün otomatik yenilenir. Bir beceriye dokununca örnek ilanları görürsün.</p></div>
+    <div class="ix-top"><div><p class="eyebrow">Beceri Sihirbazı</p><h1 class="reveal">Bildiklerini işaretle, sana uyan alanı gör</h1>
+      <p class="lead">Soldaki listede bildiğin becerilerin kutusunu işaretle; her alana ne kadar yakın olduğun sağda anında değişir.</p><p class="note">Rakamlar ${m.companies} şirketin bugün açık olan ${(pool("dunya").length + pool("tr").length).toLocaleString("tr")} ilanlık eşleştirme örnekleminden hesaplandı (arşivdeki ${(window.SKADI_OZET?.n || m.found).toLocaleString("tr")} teknik ilandan en az ${m.minSkills} beceri yazanlar, dünya setinde şirket başına en çok ${m.cap}). Her gün otomatik yenilenir. Bir becerinin adına dokununca ne işe yaradığını ve örnek ilanları görürsün.</p></div>
       <ul class="ix-meta"><li>Güncelleme <b>${date}</b></li><li>Kaynak <b>şirketlerin ilan sayfaları</b></li><li><a href="#nasil">Yöntem ve sınırlar</a></li></ul></div>
     <div class="ix-filters" role="group" aria-label="Süzgeçler">
       <div class="seg" role="group" aria-label="Bölge">${seg("ixr", IX.region, [["dunya", `Dünya ${pool("dunya").length}`], ["tr", `Türkiye ${pool("tr").length}`]])}</div>
@@ -83,8 +102,8 @@ function endeksView() {
       <div><span>İlan başına beceri</span><b>${avg}</b><small>ortalama</small></div>
     </div>
     <div class="ix-grid">
-      ${card("top", "En çok istenen 25 beceri", small ? "Kaç ilanda geçtiği" : "İlanların yüzde kaçında geçtiği", chartTop, " tall")}
-      ${card("you", "Bildiklerinle yakınlığın", have.size ? `Seçtiğin ${have.size} beceriyle, alanlara göre` : "Kişisel", chartYou)}
+      ${card("top", IX.allL ? `Bütün beceriler (${byCount.length})` : "En çok istenen 25 beceri", `Bildiklerini işaretle · ${small ? "kaç ilanda geçtiği" : "ilanların yüzde kaçında geçtiği"}`, chartTop, " tall")}
+      ${card("you", "Bildiklerinle yakınlığın", "Alanlara göre, işaretledikçe değişir", chartYou)}
       ${card("fields", "Alanlara göre ilan sayısı", `${regionName}, alana dokununca süzülür`, chartFields)}
       ${card("groups", "Beceri grupları", "Gruptan en az bir beceri isteyen ilanlar", chartGroups)}
       ${card("cmp", "Dünya ve Türkiye", `${IX.field ? FIELDS[IX.field].name + ", " : ""}en çok istenen 8 beceri`, chartCmp, " wide")}
@@ -106,9 +125,30 @@ function endeksView() {
     else if (d.ixf !== undefined) { IX.field = IX.field === d.ixf && b.closest(".ix-card") ? "" : d.ixf; again(`.ix-filters [data-ixf="${IX.field}"]`); }
     else if (d.ixs) { IX.dir = IX.sort === d.ixs ? -IX.dir : (d.ixs === "s" || d.ixs === "g" ? 1 : -1); IX.sort = d.ixs; again(`[data-ixs="${d.ixs}"]`); }
     else if ("ixall" in d) { IX.all = !IX.all; again("[data-ixall]"); }
+    else if ("ixalll" in d) { IX.allL = !IX.allL; again("[data-ixalll]"); }
+    else if ("ixclear" in d) { state.skills = []; save(); again(".ix-sq"); }
   });
-  app.addEventListener("change", e => { if ("ixj" in e.target.dataset) { IX.junior = e.target.checked; again("[data-ixj]"); } });
+  app.addEventListener("change", e => {
+    if ("ixj" in e.target.dataset) { IX.junior = e.target.checked; again("[data-ixj]"); return; }
+    const s = e.target.dataset.tick; if (s === undefined || document.body.dataset.view !== "endeks") return;
+    // Yalnızca değişen yerleri güncelle: sayfa yeniden çizilmez, kaydırma ve odak yerinde kalır.
+    state.skills = e.target.checked ? [...new Set([...state.skills, s])] : state.skills.filter(x => x !== s); save();
+    const have = new Set(state.skills);
+    e.target.closest("li")?.classList.toggle("have", e.target.checked);
+    const you = document.getElementById("ix-youbody"); if (you) you.innerHTML = ixYou(have);
+    const live = document.getElementById("ix-livetxt"); if (live) live.innerHTML = ixLive(have);
+    const clr = document.querySelector("[data-ixclear]"); if (clr) clr.disabled = !have.size;
+    document.querySelectorAll("[data-have]").forEach(td => td.textContent = have.has(td.dataset.have) ? "✓" : "");
+    if (typeof nameTips === "function") nameTips(document.getElementById("app"));
+  });
   app.addEventListener("input", e => {
+    if (e.target.classList.contains("ix-sq")) {
+      const q = e.target.value.trim().toLocaleLowerCase("tr");
+      if (q && !IX.allL) { IX.allL = true; render(); const i = document.querySelector(".ix-sq"); i.value = e.target.value; i.focus(); }
+      let any = false; document.querySelectorAll(".ix-ticks li").forEach(li => { const show = !q || li.querySelector("[data-skill-row]").dataset.skillRow.includes(q); li.hidden = !show; any ||= show; });
+      const none = document.querySelector(".ix-none"); if (none) none.hidden = any;
+      return;
+    }
     if (!e.target.classList.contains("ix-q")) return;
     const q = e.target.value.trim().toLocaleLowerCase("tr");
     if (q && !IX.all) { IX.all = true; render(); const i = document.querySelector(".ix-q"); i.value = e.target.value; i.focus(); }

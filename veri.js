@@ -1,5 +1,5 @@
 // Piyasa nabzı (ana sayfa) ve "Açık veri" sayfası. Kaynak: data/ozet.js (collector/arsiv.py yazar).
-// Grafik kuralları Beceri Endeksi ile aynı: tek seri lacivert, değer metin renginde, her çubukta ipucu.
+// Grafik kuralları Beceri Sihirbazı ile aynı: tek seri lacivert, değer metin renginde, her çubukta ipucu.
 const OZ = window.SKADI_OZET || null;
 const COUNTRY_TR = {
   TR: "Türkiye", US: "ABD", GB: "Birleşik Krallık", DE: "Almanya", NL: "Hollanda", IE: "İrlanda", FR: "Fransa", CA: "Kanada",
@@ -38,7 +38,7 @@ function skRows() {
   const missing = SK.group !== "Hepsi" && !SK.full;
   const rows = list.map(([s, n], i) => { const id = "sk-i-" + i, on = SK.open === s;
     return `<li class="${on ? "on" : ""}"><button type="button" class="sk-row" data-skr="${esc(s)}" aria-expanded="${on}" aria-controls="${id}"><span class="sk-n">${esc(s)}</span><i><u style="width:${Math.max(100 * n / max, .6)}%"></u></i><b>%${pct(n, max)}</b><span class="sk-chev" aria-hidden="true">+</span></button>
-      <div class="sk-info" id="${id}"${on ? "" : " hidden"}><p>${SKILL_INFO[s] || "Bu beceri için açıklama henüz eklenmedi."}</p><p class="note">Bugünkü ${nf(max)} ilanın ${nf(n)} tanesinde geçiyor.${skGroup(s) ? ` Grup: ${skGroup(s)}.` : ""} <a href="#endeks">Alanlara göre dağılımı Beceri Endeksi'nde →</a></p></div></li>`; }).join("");
+      <div class="sk-info" id="${id}"${on ? "" : " hidden"}><p>${SKILL_INFO[s] || "Bu beceri için açıklama henüz eklenmedi."}</p><p class="note">Bugünkü ${nf(max)} ilanın ${nf(n)} tanesinde geçiyor.${skGroup(s) ? ` Grup: ${skGroup(s)}.` : ""} <a href="#endeks">Alanlara göre dağılımı Beceri Sihirbazı'nda →</a></p></div></li>`; }).join("");
   return `<ol class="sk-list">${rows}</ol>${SK.group === "Diller" ? `<p class="note">C dili şu an ayrı bir beceri olarak sayılmıyor; C++ ve C# ayrı sayılıyor.</p>` : ""}${missing ? `<p class="note">${SK.tried ? "Bu gruptaki bütün beceriler yüklenemedi, şimdilik en sık 20 beceri içinden gösteriliyor." : "Bu gruptaki bütün beceriler yükleniyor…"}</p>` : ""}`;
 }
 const skPaint = () => { const el = document.getElementById("sk-body"); if (el) el.innerHTML = skRows(); };
@@ -85,7 +85,7 @@ function nabiz() {
     <div class="ix-grid">${vcard("En çok istenen beceriler", `Bugünkü ${nf(OZ.n)} ilanın yüzde kaçında geçiyor. Bir beceriye dokun, nerede ve ne için kullanıldığını gör.`,
       `<div class="sk-tabs" role="group" aria-label="Beceri grubu">${SK_GROUPS.map(g => `<button type="button" data-skg="${g}" aria-pressed="${g === SK.group}">${g}</button>`).join("")}</div>
        <div id="sk-body" aria-live="polite">${skRows()}</div>
-       <p class="nb-more"><a href="#endeks">Beceri Endeksi →</a> <a href="#veri">Araştırmacılar için açık veri →</a></p>`, "wide")}</div></section>`;
+       <p class="nb-more"><a href="#endeks">Beceri Sihirbazı →</a> <a href="#veri">Araştırmacılar için açık veri →</a></p>`, "wide")}</div></section>`;
 }
 
 function veriView() {

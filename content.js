@@ -217,8 +217,8 @@ const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fiel
 
 const TOOLS = [
   { go: "ilgi", psy: true, t: "Nelere ilgin var?", d: "Henüz pek bir şey bilmiyorsan buradan başla. Beş kısa soruyla merak ettiğin şeyleri ilan alanlarıyla eşleştir. Puan ya da yüzde yok.", cta: "Teste başla" },
-  { go: "beceri", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
-  { go: "endeks", t: "Beceri Endeksi", d: "Piyasa hangi becerileri istiyor? Alanlara, bölgeye ve yeni mezun ilanlarına göre grafikler ve sıralanabilir tablo.", cta: "Endekse bak" },
+  { go: "endeks", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
+  { go: "endeks", t: "Beceri Sihirbazı", d: "Bildiklerini işaretle, hangi alana ne kadar yakın olduğun anında değişsin. Piyasanın istediği beceriler, alanlar ve yeni mezun ilanları tek sayfada.", cta: "Sihirbazı aç" },
   { go: "turkiye", t: "Türkiye'deki açık ilanlar", d: "Türkiye'de şu an açık olan teknik ilanlar, istedikleri becerilerle birlikte. Yeni mezuna açık olanlar işaretli.", cta: "İlanlara bak" },
   { go: "kaygi", psy: true, t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleye dokun, kısa ve kaynaklı bir cevap oku, istersen bir saatlik bir deneme seç.", cta: "Başla" },
   { go: "nasil", t: "Veri nereden geliyor?", d: "İlanların kaynağı, hesabın nasıl yapıldığı, doğruluk kontrolü ve bilmediklerimiz.", cta: "Yöntemi oku" },
@@ -268,7 +268,7 @@ const MENU = [
   { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id]), ["Piyasa nabzı", "s-nabiz"]] },
   { t: "Skadi AI", go: "sohbet" },
   { t: "Meslekler", go: "s-meslekler" },
-  { t: "Beceri Endeksi", go: "endeks" },
+  { t: "Beceri Sihirbazı", go: "endeks" },
   { t: "Açık veri", go: "veri" },
   { t: "Raporlar", go: "v-gundem" },
   { t: "Kendine bak", items: TOOLS.filter(x => x.psy).map(x => [x.t, x.go]) }, // şimdilik yalnızca psikolojik araçlar; diğerleri TOOLS içinde duruyor

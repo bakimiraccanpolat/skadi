@@ -149,8 +149,8 @@ function meslekView() {
   const g = gains(ps, have), now = closeness(ps, have);
   const you = have.size ? `<p class="ms-big"><b>%${Math.round(now)}</b> bu meslekteki ilanların istediği becerilerin ortalama bu kadarını biliyorsun.</p>
       ${g.length ? `<div class="pv-next"><p class="eyebrow">En çok etkisi olan</p><p class="pv-skill">${esc(g[0][0])}</p><p>Öğrenirsen yakınlığın <b>%${Math.round(now + g[0][1])}</b> olur.</p></div>` : ""}
-      <p class="ms-acts"><a class="go" href="#adim">Adımımı göster</a> <a class="ghost" href="#beceri">Becerilerimi değiştir</a></p>`
-    : `<div class="ix-empty"><p>Bildiğin becerileri seçersen bu mesleğe ne kadar yakın olduğunu ve önce neyi öğrenmen gerektiğini görürsün.</p><a class="go" href="#beceri">Bildiklerimi seç →</a></div>`;
+      <p class="ms-acts"><a class="go" href="#adim">Adımımı göster</a> <a class="ghost" href="#endeks">Becerilerimi değiştir</a></p>`
+    : `<div class="ix-empty"><p>Bildiğin becerileri seçersen bu mesleğe ne kadar yakın olduğunu ve önce neyi öğrenmen gerektiğini görürsün.</p><a class="go" href="#endeks">Beceri Sihirbazı'nda seç →</a></div>`;
   const tr = pool("tr", k);
   const trList = tr.length ? `<ul class="jobs">${tr.slice().sort((a, b) => b.junior - a.junior).slice(0, 5).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}${p.junior ? " · yeni mezuna açık" : ""}</span></li>`).join("")}</ul><p><a href="#turkiye" data-trgo="${k}">Türkiye ilanlarının hepsi →</a></p>` : `<p class="note">Şu an Türkiye'de bu mesleğe ait açık ilan bulamadık.</p>`;
   const detailCard = R.detail ? card("detail", "Bu alanda gerçekte ne yapılır?", "Günlük iş ve temel mühendislik odağı", `<p class="ms-prose">${R.detail}</p>`) : "";
@@ -214,8 +214,7 @@ const views = {
       <a class="enter" href="#v-${q.id}" data-enter="${q.id}">Tümünü keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
     </section>`;
     const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="qs-top"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p><a class="skadi-ai-link" href="#sohbet" aria-label="Skadi AI ile konuşarak yönünü bul"><img src="SkadiAI/skadi-ai-mini.svg" width="46" height="46" alt=""><span>Skadi <strong>AI</strong> ile konuş</span></a></div></div>
-      <div class="doors">${QUESTIONS.map(door).join("")}</div>
-      ${newsBand(icon)}</section>`;
+      <div class="doors">${QUESTIONS.map(door).join("")}</div></section>`;
     const railItems = [
       ["s-sorular", "Sorular", "M12 17h.01M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"],
       ["s-meslekler", "Meslekler", "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"],
@@ -236,6 +235,8 @@ const views = {
           <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
         </div>
         <div id="lb">${leaderboard()}</div></section>
+
+      ${newsBand(icon)}
 
       <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
@@ -381,7 +382,7 @@ const views = {
     <p class="lead">${OZ && OZ.updated === DATA.meta.updated ? `<a href="#veri">Arşivdeki ${OZ.regions.tr || 0} Türkiye ilanı</a> arasından en az` : "En az"} ${DATA.meta.minSkills} beceri belirleyebildiğimiz ${all.length} ilanı burada görebilirsin. Bu ilanlar ${new Set(all.map(p => p.company)).size} şirketten geliyor.</p>
     <div class="seg wrap" role="group" aria-label="Alan"><button type="button" data-trf="" aria-pressed="${!f}">Hepsi ${all.length}</button>${fs.map(k => `<button type="button" data-trf="${k}" aria-pressed="${f === k}">${FIELDS[k].name} ${all.filter(p => p.field === k).length}</button>`).join("")}</div>
     <p><label class="check"><input type="checkbox" data-trj ${jr ? "checked" : ""}> Yalnızca staj ve yeni mezun ilanları (${all.filter(p => p.junior).length})</label></p>
-    ${have.size ? `<p class="note">Seçtiğin ${have.size} beceri ✓ ile işaretli.</p>` : `<p class="note">Bildiklerini <a href="#beceri">seçersen</a> ilanlarda işaretlenir.</p>`}
+    ${have.size ? `<p class="note">Seçtiğin ${have.size} beceri ✓ ile işaretli.</p>` : `<p class="note">Bildiklerini <a href="#endeks">Beceri Sihirbazı'nda seçersen</a> ilanlarda işaretlenir.</p>`}
     ${ps.length ? `<ul class="trlist">${ps.slice().sort((a, b) => b.junior - a.junior || known(b, have) / b.skills.length - known(a, have) / a.skills.length).map(p => `<li>
       <div class="trhead"><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>${p.junior ? '<em class="badge">Yeni mezuna açık</em>' : ""}</div>
       <p class="trmeta">${name(p.company)} · ${FIELDS[p.field].name}${have.size ? ` · istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun` : ""}</p>
@@ -399,7 +400,7 @@ const views = {
     <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p><p>Her ilanda bir becerinin katkısı, o ilanın istediği beceri sayısına bölünmüş eşit bir paydır. Katkılar birbirinden bağımsız toplandığı için en büyük katkıyı seçmek kesin en iyi seçimdir. İlk üç öneri de, üç becerilik bütün seçenekler arasında en iyisidir.</p>
     <h2>Neyi bilmiyoruz?</h2><ul><li>Bu ilanlar bütün iş piyasasını temsil etmez. Teknoloji şirketleri ağırlıktadır.</li><li>Dünya ilanları Türkiye'deki talebi birebir yansıtmaz.</li><li>Kıdemli ve yönetici ilanlarını dünya setinden çıkardık, çünkü burası öğrenciler için. Türkiye setinde ilan az olduğu için kıdemliler de duruyor.</li><li>Dünya setinde bir yıldan eski ilanları almadık. Türkiye setinde iki yıldan eski ilanlar dışlanıyor (oyun stüdyoları aynı ilanı uzun süre açık tutuyor).</li><li>Türkiye verisi Lever, Ashby, Greenhouse, SmartRecruiters ve Recruitee kullanan, çoğu İstanbul\'daki teknoloji ve oyun şirketlerinden geliyor. Kariyer.net gibi sitelerdeki ilanlar burada yok.</li><li>${m.minSkills} beceriden az yazan ilanları çıkardık, dünya setinde şirket başına en çok ${m.cap} ilan aldık.</li><li>Beceriler otomatik bulunur, hata olabilir.</li></ul>
     <h2>Doğruluk kontrolü</h2><p>${CHECK.date} tarihinde ${CHECK.n} rastgele ilanda (${CHECK.tr} Türkiye, ${CHECK.n - CHECK.tr} dünya) bulunan her becerinin ilan metninde nerede geçtiğine tek tek bakıldı. ${CHECK.skills} becerinin <b>${CHECK.right}</b> tanesi gerçekten ilanın istediği bir beceriydi (%${pct(CHECK.right, CHECK.skills)}). Yanlışların çoğu şirket tanıtım paragrafından geliyordu. Alan sınıflandırması ${CHECK.n} ilanın ${CHECK.fields} tanesinde doğruydu; yanlış çıkan ${CHECK.n - CHECK.fields} başlık kuralı düzeltildi. Bu ölçüm 6 alanlı ilk sürümde yapıldı.</p><p>Bugünkü 11 alanlı sınıflandırma, her alandan seçilen ${CHECK40.n} ilanın tam metni okunarak yeniden ölçüldü: alan ${CHECK40.n} ilanın ${CHECK40.field} tanesinde doğru (κ ${CHECK40.kappa}); bulunan becerilerin %${String(CHECK40.p).replace(".", ",")} kadarı gerçekten isteniyor, ilanın istediği sözlükteki becerilerin %${String(CHECK40.r).replace(".", ",")} kadarı bulunuyor. Bu ölçümde etiketleri bir yapay zekâ koydu; ekipten birinin bağımsız etiketlemesi bekleniyor.</p><p class="note">${CHECK.by} Sözlükte olmayan beceriler (ör. C dili) ölçüme girmedi.</p>
-    <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez. Skadi AI anahtarsız modda da hiçbir şey göndermez. Kendi OpenRouter anahtarını girersen yalnızca sohbet mesajların ve seçtiğin beceriler yanıt üretmek için OpenRouter'a gider.</p></div><button class="go" data-go="beceri">Bildiklerimi karşılaştır</button>`;
+    <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez. Skadi AI anahtarsız modda da hiçbir şey göndermez. Kendi OpenRouter anahtarını girersen yalnızca sohbet mesajların ve seçtiğin beceriler yanıt üretmek için OpenRouter'a gider.</p></div><button class="go" data-go="endeks">Bildiklerimi karşılaştır</button>`;
   },
 };
 for (const [k, p] of Object.entries(PAGES)) views[k] = () => `<p class="said">${p.group}</p><h1>${p.h}</h1><div class="prose">${p.body}</div>${p.facts ? `<div class="facts">${p.facts.map(fact).join("")}</div>` : ""}`;

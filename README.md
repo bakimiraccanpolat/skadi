@@ -10,7 +10,7 @@ CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 
 ## Jüri için 60 saniyelik tur
 
-1. Örnek öğrenciyle açın: adresin sonuna `#sonuc?b=Python|Git|SQL` ekleyin (yerelde `http://127.0.0.1:8787/#sonuc?b=Python|Git|SQL`). Python, Git ve SQL bilen bir öğrencinin **11 alana** yakınlığı ve çevrimdışı alan tahmini görünür. Kendi becerilerinizi sağ üstteki **Becerilerim**'den seçebilirsiniz.
+1. Örnek öğrenciyle açın: adresin sonuna `#sonuc?b=Python|Git|SQL` ekleyin (yerelde `http://127.0.0.1:8787/#sonuc?b=Python|Git|SQL`). Python, Git ve SQL bilen bir öğrencinin **11 alana** yakınlığı ve çevrimdışı alan tahmini görünür. Kendi becerilerinizi **Beceri Sihirbazı**'nda kutularını işaretleyerek seçebilirsiniz.
 2. **Bu sonucu paylaş** ile aynı sonucu açan bağlantıyı alın. Seçimler yalnızca bağlantının `#` kısmında kalır, sunucuya gitmez.
 3. **Adımımı göster** ile yakınlığı en çok artıran beceriyi, bir saatlik denemeyi ve başta/sonda "ne kadar netsin?" ölçeğini görün.
 4. Skadi simgesiyle ana sayfaya dönün. Soldaki akış rayından **Meslekler**'e inip bir meslek seçin: ABD büyüme/ücret (BLS), en çok istenen 15 beceri, Türkiye ilanları.
@@ -45,7 +45,7 @@ Bunların yanında:
 - **Meslek sayfası:** Her meslek için istatistik kutuları, en çok istenen 15 beceri, bildiklerinle yakınlığın, bir saatlik deneme, Türkiye'deki açık ilanlar ve kaynaklar.
 - Üst menüdeki duraklatma düğmesi gökyüzü hareketini durdurur ve portal geçişini atlar. Cihazın hareket azaltma ayarı açıksa site bunu otomatik uygular.
 
-- **Beceri Endeksi:** Piyasanın genel resmi. En çok istenen 25 beceri, alanlara göre ilan sayıları, beceri grupları, Dünya–Türkiye karşılaştırması ve sıralanabilir, aranabilir bir tablo. Bölge, alan ve "yalnızca yeni mezun" süzgeçleri bütün grafikleri birlikte değiştirir. Seçtiğin beceriler grafiklerde ✓ ile işaretlenir. 30 ilanın altındaki seçimlerde yüzde yerine ilan sayısı gösterilir.
+- **Beceri Sihirbazı:** Bildiğin becerilerin kutusunu işaretle; her alana yakınlığın sayfa yenilenmeden anında değişir. 70 becerinin hepsi aranabilir. Piyasanın genel resmi de burada: En çok istenen 25 beceri, alanlara göre ilan sayıları, beceri grupları, Dünya–Türkiye karşılaştırması ve sıralanabilir, aranabilir bir tablo. Bölge, alan ve "yalnızca yeni mezun" süzgeçleri bütün grafikleri birlikte değiştirir. Seçtiğin beceriler grafiklerde ✓ ile işaretlenir. 30 ilanın altındaki seçimlerde yüzde yerine ilan sayısı gösterilir.
 - **Türkiye'deki açık ilanlar:** Alana ve yeni mezuna açık olup olmamasına göre süzülebilir. Bildiğin beceriler ilanlarda işaretlenir.
 - **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, kodla çizilmiş hareketli sahnelerle ve kaynaklı rakamlarla.
 - **Kaygını adım adım ele al:** Başta "ne kadar netsin?" (1–5) sorusunu işaretlersin, kaygı cümleni seçersin, kısa bir cevap okursun, bir saatlik deneme ve tek adımı görürsün. Sonda aynı soruyu tekrar işaretleyip farkı görürsün. Bu ölçek ürünün başarı ölçütüdür; yalnızca cihazında tutulur.
@@ -132,7 +132,7 @@ sw.js                 son kopyayı saklar, internet yokken de açılır
 | `detail.js` | Kapıların içindeki ayrıntılı grafikler ve kaynak listesi |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
 | `scenes.js` | Hareketli çizimler (SVG) |
-| `endeks.js` | Beceri Endeksi: grafikler, süzgeçler, tablo |
+| `endeks.js` | Beceri Sihirbazı: tik kutuları, canlı yakınlık, grafikler, süzgeçler, tablo |
 | `portal.js` | Sorunun içine giriş geçişi (WebGL girdap) |
 | `uzay.js`, `uzay.css` | Yıldızlar, takımyıldız etkileşimi, hareket ayarı ve ekran düzeni |
 | `map.js` | İsteğe bağlı harita arka planı |
@@ -181,7 +181,7 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
 
-![Beceri Endeksi](docs/endeks.jpg)
+![Beceri Sihirbazı](docs/endeks.jpg)
 
 ![Türkiye'deki açık ilanlar](docs/turkiye.jpg)
 
