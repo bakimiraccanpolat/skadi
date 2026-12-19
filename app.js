@@ -166,7 +166,8 @@ const views = {
 
       <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Mesleğini seç", `${dept.t} mezunu ne iş yapar?`, "Bir meslek seç ya da tabloda yan yana karşılaştır. İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan.")}
         <div class="pick wide" role="group" aria-label="Bölüm ve meslek">
-          <div class="depts">${DEPTS.map(d => d.live ? `<button type="button" data-dept="${d.id}" aria-pressed="${d.id === dept.id}">${d.t}</button>` : `<button type="button" disabled title="Yakında">${d.t} <small>yakında</small></button>`).join("")}</div>
+          <p class="depts-h">Bölümüne dokun: mezunların ne yaptığını ve nasıl ilerlediğini gör.</p>
+          <div class="depts">${DEPTS.map(d => `<button type="button" id="s-bolum-${d.id}" class="dept${d.live ? "" : " later"}" data-enter="bolum-${d.id}" data-dept="${d.id}"${d.id === dept.id ? ' aria-current="true"' : ""}><span class="portal-dot" aria-hidden="true"></span>${d.t}${d.live ? "" : " <small>veri yakında</small>"}</button>`).join("")}</div>
           <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
         </div>
         <div id="lb">${leaderboard()}</div></section>
@@ -399,7 +400,7 @@ function render(focus) {
   const app = $("#app");
   if (!DATA) { app.innerHTML = `<h1>İlan verisi henüz toplanmadı</h1><p class="lead">Proje klasöründe <code>python collector/run.py</code> komutunu çalıştırıp sayfayı yenile.</p>`; return; }
   let v = location.hash.slice(1);
-  const deep = v.startsWith("v-") && QUESTIONS.some(q => "v-" + q.id === v) ? v.slice(2) : "", jump = deep ? "s-" + deep : v.startsWith("s-") ? v : "";
+  const deep = v.startsWith("v-") && portalInfo(v.slice(2)) ? v.slice(2) : "", jump = deep ? "s-" + deep : v.startsWith("s-") ? v : "";
   if (v.startsWith("sonuc?")) { const q = new URLSearchParams(v.slice(6)), b = (q.get("b") || "").split("|").filter(x => Object.hasOwn(DATA.skills, x)), a = q.get("a");
     state = { ...state, skills: b, field: Object.hasOwn(FIELDS, a || "") ? a : null }; save(); history.replaceState(null, "", "#sonuc"); v = "sonuc"; }
   if (v.startsWith("m-") && ROLES[v.slice(2)]) { ROLE = v.slice(2); if (state.field !== ROLE) { state.field = ROLE; save(); } v = "meslek"; }
@@ -432,7 +433,15 @@ $("#app").addEventListener("click", e => {
 });
 $("#app").addEventListener("click", e => {
   const into = e.target.closest("[data-enter]"), other = e.target.closest("a,button");
-  if (into && (!other || other === into) && !e.ctrlKey && !e.metaKey && !e.shiftKey && !String(getSelection())) { e.preventDefault(); portal.enter(into.dataset.enter, into.dataset.at); return; }
+  if (into && (!other || other === into) && !e.ctrlKey && !e.metaKey && !e.shiftKey && !String(getSelection())) {
+    e.preventDefault();
+    const dp = DEPTS.find(x => x.id === into.dataset.dept);
+    if (dp && dp.live && state.dept !== dp.id) { // meslek bölümünün başlığı seçilen bölüme göre değişir
+      state.dept = dp.id; save(); const h = $("#h-meslekler"); if (h) h.textContent = `${dp.t} mezunu ne iş yapar?`;
+      document.querySelectorAll(".depts [aria-current]").forEach(x => x.removeAttribute("aria-current")); into.setAttribute("aria-current", "true");
+    }
+    portal.enter(into.dataset.enter, into.dataset.at); return;
+  }
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.pop) { popup(...POPS[d.pop]); return; }
@@ -458,7 +467,6 @@ $("#app").addEventListener("click", e => {
   if (d.trial) { state.trial = d.trial; sel = `[data-trial="${d.trial}"]`; }
   if (d.field) { state.field = d.field; sel = `[data-field="${d.field}"]`; }
   if (d.trf !== undefined) { trView.field = d.trf; sel = `[data-trf="${d.trf}"]`; render(); $(sel)?.focus({ preventScroll: true }); return; }
-  if (d.dept) { state.dept = d.dept; sel = `[data-dept="${d.dept}"]`; }
   if (d.lbs) { LB.dir = LB.sort === d.lbs ? -LB.dir : (d.lbs === "t" ? 1 : -1); LB.sort = d.lbs; $("#lb").innerHTML = leaderboard(); $(`[data-lbs="${d.lbs}"]`)?.focus({ preventScroll: true }); return; }
   if (d.region) { state.region = d.region; sel = `[data-region="${d.region}"]`; }
   if (sel) { save(); render(); $(sel)?.focus({ preventScroll: true }); }

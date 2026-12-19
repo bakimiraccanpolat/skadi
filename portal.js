@@ -118,7 +118,7 @@ const portal = (() => {
     } else {
       anims.forEach(a => a.cancel()); anims = []; body.classList.remove("warp"); root.classList.remove("lock"); box.hidden = true; box.innerHTML = "";
       for (const el of [$("header"), $("main"), $("footer")]) el.inert = false;
-      stay(); const back = $(`#s-${id} .enter`); id = null; document.title = "Skadi"; back?.focus({ preventScroll: true });
+      stay(); const back = $(`#s-${id} .enter`) || document.getElementById(`s-${id}`); id = null; document.title = "Skadi"; back?.focus({ preventScroll: true });
     }
   }
   function tick(now) {
@@ -141,8 +141,8 @@ const portal = (() => {
     if (id === q && dir >= 0) return;
     if (id !== q) {
       if (id) { dir = -1; settle(); body.classList.remove("inside"); }
-      id = q; const Q = QUESTIONS.find(x => x.id === q);
-      box.innerHTML = `<div class="portal-bar"><button type="button" class="out">← Geri</button><span>${Q.tab}</span></div><div class="in"><h1 id="portal-t" tabindex="-1">${Q.q}</h1><p class="sum">${Q.punch}</p><nav class="toc" aria-label="Bu sayfada">${Q.parts.map(([at, t]) => `<button type="button" data-to="${at}">${t}</button>`).join("")}</nav>${DETAILS[q]()}</div>`;
+      id = q; const Q = portalInfo(q);
+      box.innerHTML = `<div class="portal-bar"><button type="button" class="out">← Geri</button><span>${Q.tab}</span></div><div class="in"><h1 id="portal-t" tabindex="-1">${Q.q}</h1><p class="sum">${Q.punch}</p><nav class="toc" aria-label="Bu sayfada">${Q.parts.map(([at, t]) => `<button type="button" data-to="${at}">${t}</button>`).join("")}</nav>${Q.body()}</div>`;
       box.classList.remove("here"); box.classList.toggle("flat", !gfx); box.hidden = false; box.scrollTop = 0;
       if (gfx && !gfx.cv.isConnected) $("#back").append(gfx.cv);
       start = performance.now(); go = 0; y0 = scrollY; arrange(q);

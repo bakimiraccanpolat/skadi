@@ -176,3 +176,34 @@ function detailClick(e) {
   if (b.dataset.ff) { const g = b.closest(".pick"); g.querySelectorAll("[data-ff]").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("feed-list").innerHTML = renderFeed(b.dataset.ff); }
   if (b.dataset.to) document.getElementById("d-" + b.dataset.to).scrollIntoView({ behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth" });
 }
+
+/* ---------- bölüm portalı ---------- */
+// Portal kimliği "bolum-<id>". Rakamların hepsi ilan verisinden, BLS'den ya da DEPT_INFO'daki kaynaklardan gelir.
+const LEVEL_NAMES = [["staj", "Staj"], ["giriş", "Giriş seviyesi"], ["belirtilmemiş", "Seviye yazmıyor"], ["kıdemli", "Kıdemli ve yönetici"]];
+function deptPortal(d) {
+  const info = DEPT_INFO[d.id] || {}, OZ = window.SKADI_OZET;
+  const roles = d.live ? Object.entries(ROLES).map(([k, r]) => { const ps = pool("dunya", k), jr = ps.filter(p => p.junior).length;
+    return `<li class="dr"><a href="#m-${k}"><b>${r.t}</b><span>${r.e}</span></a><p>${r.d}</p><p class="dr-m"><span><b>${ps.length}</b> ilan</span><span>${ps.length < SMALL ? "az veri" : `<b>%${pct(jr, ps.length)}</b> yeni mezun`}</span><span>ABD büyüme <b>+%${r.bls.g}</b></span></p></li>`; }).join("") : "";
+  const who = info.who ? `<ul class="dr-list">${info.who.map(([t, x, s, u]) => `<li><b>${t}</b><p>${x}</p>${s ? `<p class="src">Kaynak: ${out(s, u)}</p>` : ""}</li>`).join("")}</ul>` : "";
+  const soon = what => `<div class="soon"><b>Yakında</b><p>${what} Kaynağıyla doğrulanmış veriler eklendiğinde burada görünecek.</p></div>`;
+  const A = OZ && OZ.all;
+  const levels = A ? hbars(LEVEL_NAMES.map(([k, t]) => [t, pct(A.seviye[k] || 0, OZ.n), k === "giriş" || k === "staj"])) : "";
+  const years = A && A.deneyim.n ? hbars(Object.entries(A.deneyim.dagilim).map(([y, n]) => [y === "10" ? "10 yıl ve üstü" : `en az ${y} yıl`, pct(n, A.deneyim.n)])) : "";
+  const arch = A ? `<p class="src">Kaynak: ${OZ.companies} şirketin bugün açık ${nf(OZ.n)} teknik ilanı, ${day(OZ.updated)}. Seviye başlıktan, deneyim ilanda yazan yıldan okunur.</p>` : "";
+  const path = info.path ? `<ol class="dr-path">${info.path.map(([t, x, s, u]) => `<li><b>${t}</b><p>${x}</p>${s ? `<p class="src">Kaynak: ${out(s, u)}</p>` : ""}</li>`).join("")}</ol>` : "";
+  const body = () => `${d.id === "bm" ? tiles([["%80,8", "kayıtlı istihdam oranı, bölüm geneli*"], ["11,2 ay", "ilk işi bulma süresi, ortalama*"]]) + `<p class="src">* TÜİK 2025 bölüm genelini Tercih Rehberim aktarıyor (ikincil kaynak).</p>` + from("bolum") : ""}
+    ${part("kim", "Kimler ne yapıyor?", d.live
+      ? `<p>${d.t} mezunlarının girdiği başlıca teknik meslekler yanda. Sayılar şirketlerin açık ilanlarından, büyüme ABD Çalışma İstatistikleri Bürosu'ndan.</p><p>Bir mesleğe dokunursan ayrıntılı sayfası açılır.</p>`
+      : `<p>${d.d}</p><p>Bu bölümün mezunlarına ait meslek verisini henüz eklemedik.</p>`,
+      (roles ? fig("Bu bölümden açılan teknik meslekler", `<ul class="dr-roles">${roles}</ul>`, own() + from("bls")) : "") + (who || (d.live ? "" : soon("Bu bölümün mezunlarının hangi işlerde çalıştığı.")))) }
+    ${part("yol", "Nasıl ilerliyor?", d.live
+      ? `<p>İlanlar kariyerin basamaklarını da gösteriyor: Kimi staj ya da giriş seviyesi arıyor, kimi yıllarca deneyim istiyor.</p><p>Bu tablo bir takvim değil. Herkes kendi hızında ilerler.</p>`
+      : `<p>Bu bölümden mezun olanların kariyerinde nasıl ilerlediğine dair veri hazırlanıyor.</p>`,
+      (d.live && A ? fig("Bugünkü ilanlar hangi seviyeyi arıyor?", levels, arch) + (years ? fig("Deneyim yılı yazan ilanlarda istenen en az deneyim", years, arch) : "") : "") + (path || soon("Mezunların kariyer basamakları ve ilerleyişi."))) }`;
+  return { tab: "Bölümler", q: `${d.t} mezunları ne yapıyor?`, punch: d.d, parts: [["kim", "Kimler ne yapıyor?"], ["yol", "Nasıl ilerliyor?"]], body };
+}
+// Portalın açabildiği her şey: üç soru ve bölümler.
+function portalInfo(id) {
+  const Q = QUESTIONS.find(x => x.id === id); if (Q) return { ...Q, body: () => DETAILS[id]() };
+  const d = DEPTS.find(x => "bolum-" + x.id === id); return d ? deptPortal(d) : null;
+}

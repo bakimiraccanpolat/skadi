@@ -287,3 +287,25 @@ header .brand{margin-right:2vw}
 .posts .post{min-width:0}
 .door#s-gundem .pbody{border-color:color-mix(in srgb,#ffab79 45%,var(--line))}
 .nb-posts .pgist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+
+/* Bölüm kapıları ve bölüm portalı */
+.depts-h{margin:0 0 10px;font-size:15px;color:var(--soft)}
+.depts .dept{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;font-size:15px;font-weight:600;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:99px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.depts .dept:hover,.depts .dept:focus-visible{border-color:var(--btn);transform:translateY(-2px);box-shadow:0 6px 24px #8d6bff33}
+.depts .dept[aria-current]{border-color:var(--btn);background:color-mix(in srgb,var(--btn) 20%,var(--tint))}
+.depts .dept.later{color:var(--soft)}
+.depts .dept small{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.portal-dot{width:14px;height:14px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 50%,#0b0a1c 28%,var(--btn) 32%,#5bb7ff 62%,transparent 66%);box-shadow:0 0 10px #8d6bff88}
+.dr-roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.dr{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#ffffff06}
+.dr a{display:block;text-decoration:none;color:var(--ink)}
+.dr a b{display:block;font-size:17px}
+.dr a span{font-size:13px;color:var(--soft)}
+.dr a:hover b{color:var(--accent)}
+.dr p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
+.dr-m{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:13.5px!important}
+.dr-m b{color:var(--ink)}
+.dr-list,.dr-path{margin:0;padding-left:20px;display:grid;gap:12px}
+.soon{margin-top:14px;padding:16px 18px;border:1px dashed #ffffff4d;border-radius:14px;background:#ffffff05}
+.soon b{display:inline-block;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--btn) 25%,transparent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.soon p{margin:8px 0 0;color:var(--soft)}

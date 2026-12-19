@@ -102,13 +102,16 @@ const HERO = {
 // Meslek seçimi. Bu prototip bilgisayar mühendisliği ve yakın bölümler içindir; diğer bölümler sonra eklenecek.
 // "live: true" olan bölümler aynı teknik ilanları kullanır.
 const DEPTS = [
-  { id: "bm", t: "Bilgisayar mühendisliği", live: true },
-  { id: "ym", t: "Yazılım mühendisliği", live: true },
-  { id: "bb", t: "Bilgisayar bilimleri, matematik-bilgisayar", live: true },
-  { id: "ybs", t: "Yönetim bilişim sistemleri" },
-  { id: "eem", t: "Elektrik-elektronik mühendisliği" },
-  { id: "end", t: "Endüstri mühendisliği" },
+  { id: "bm", t: "Bilgisayar mühendisliği", live: true, d: "Yazılımdan donanıma, bilgisayar sistemlerinin tasarımını ve yapımını kapsar." },
+  { id: "ym", t: "Yazılım mühendisliği", live: true, d: "Büyük yazılımların tasarımına, geliştirilmesine, testine ve bakımına odaklanır." },
+  { id: "bb", t: "Bilgisayar bilimleri, matematik-bilgisayar", live: true, d: "Hesaplamanın kuramsal temellerine, algoritmalara ve matematiksel modellemeye odaklanır." },
+  { id: "ybs", t: "Yönetim bilişim sistemleri", d: "İşletme ile bilişimi birleştirir. İş analizi, kurumsal yazılım, veri analizi ve proje yönetimi bu bölümden açılan yollar arasında." },
+  { id: "eem", t: "Elektrik-elektronik mühendisliği", d: "Elektrik, elektronik ve haberleşme sistemlerini kapsar. Gömülü sistemler, haberleşme, enerji ve otomasyon bu bölümden açılan yollar arasında." },
+  { id: "end", t: "Endüstri mühendisliği", d: "Sistemlerin ve süreçlerin verimli çalışmasını inceler. Üretim planlama, tedarik zinciri, veri analizi ve yöneylem araştırması bu bölümden açılan yollar arasında." },
 ];
+// Bölüm portalının "Mezunlar ne yapıyor, nasıl ilerliyor?" verisi. Kaynaklı veri gelince bölüm kimliğiyle buraya eklenir:
+// { who: [[iş, açıklama, kaynak adı, bağlantı]], path: [[basamak, açıklama, kaynak adı, bağlantı]] }. Kaynaksız rakam yazmayın.
+const DEPT_INFO = {};
 // Her meslek bir ilan alanına bağlıdır. "bls": ABD Çalışma İstatistikleri Bürosu, 2025-35 projeksiyonu ve Mayıs 2025 medyan yıllık ücret.
 // ABD verisidir; Türkiye'yi göstermez. Birebir karşılığı olmayan meslekte en yakın BLS mesleği yazılır ve "near" notu düşülür.
 const BLS_ALL = 3; // bütün mesleklerin ortalama büyümesi, 2025-35
