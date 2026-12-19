@@ -96,6 +96,15 @@ const DETAILS = {
       [upd, "son güncelleme"],
     ])
     + `<p class="src">Geçmiş veriler ve araştırmalar kaynağından doğrulandı; günlük akış her sabah otomatik yenilenir. Türkçe özetler bize ait, aslı bağlantılarda.</p>`
+    + part("haber", "Son gelişmeler ve günlük akış",
+      `<p>Üstte son ayların kalıcı kırılımları, altında ise her sabah otomatik taranan haberler, lider açıklamaları ve geliştirici tartışmaları yer alıyor.</p>`,
+      `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`
+      + liveFeedBox(G))
+    + part("paylasim", "İleri gelenlerin röportaj ve X paylaşımları",
+      `<p>Aynı tabloya bakan liderler ve akademisyenler bile farklı sonuçlar çıkarıyor: kimisi giriş seviyesi işler için sert uyarı veriyor, kimisi yeni mezunları almayı bırakmanın hata olduğunu söylüyor, kimisi de nasıl öğrenmek gerektiğini anlatıyor.</p>
+       <p>Özetler bize ait, her kartın altında asıl röportaj veya X paylaşımının bağlantısı var.</p>`,
+      `<div class="pick" role="group" aria-label="Sesleri süz">${POST_FILTERS.map(([k, t], i) => `<button type="button" data-pf="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`)
     + part("arastirma", "Geçmişten geleceğe: araştırmalar ne diyor?",
       `<p>Tek bir habere ya da tek bir yıla bakmak resmi çarpıtır. Geçmiş veriler giriş kapısının daraldığını, bugünkü anketler işverenin yine de nitelikli yetenek bulamadığını, 2030–2035 projeksiyonları ise alanın büyümeye devam ettiğini gösteriyor.</p>
        <p>Aşağıda <b>${STUDIES.length} farklı araştırmayı</b> geçmişten geleceğe yan yana getirdik. Her satırın yanında kapsamı ve doğrudan kaynağı duruyor.</p>`,
@@ -117,15 +126,6 @@ const DETAILS = {
           ["Yazılım geliştirici büyümesi (ABD, 2025–35)", 10, 1],
         ], P, 80), from("manpower", "deloitte", "wef", "bls"))
       + fig("Bütün araştırmalar bir arada", studyTable(), `<p class="src">Her bağlantı ilgili kurumun raporu ya da o raporu aktaran doğruladığımız haberdir.</p>`))
-    + part("paylasim", "İleri gelenlerin röportaj ve X paylaşımları",
-      `<p>Aynı tabloya bakan liderler ve akademisyenler bile farklı sonuçlar çıkarıyor: kimisi giriş seviyesi işler için sert uyarı veriyor, kimisi yeni mezunları almayı bırakmanın hata olduğunu söylüyor, kimisi de nasıl öğrenmek gerektiğini anlatıyor.</p>
-       <p>Özetler bize ait, her kartın altında asıl röportaj veya X paylaşımının bağlantısı var.</p>`,
-      `<div class="pick" role="group" aria-label="Sesleri süz">${POST_FILTERS.map(([k, t], i) => `<button type="button" data-pf="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`)
-    + part("haber", "Son gelişmeler ve günlük akış",
-      `<p>Üstte son ayların kalıcı kırılımları, altında ise her sabah otomatik taranan haberler, lider açıklamaları ve geliştirici tartışmaları yer alıyor.</p>`,
-      `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`
-      + liveFeedBox(G))
     + part("rakam", "Yazılımcılar yapay zekâyı nasıl kullanıyor?", `<p>GitHub'a göre geliştiriciler eylülde çekme isteklerinin <b>%40'tan fazlasını</b> bir ajanla başlattı. Mart ayında bu oran %17'ydi.</p><p>Kullanım yüksek, güven ise koşullu: Stack Overflow anketine katılanların <b>%48'i</b> yapay zekâya, cevabı kolayca doğrulayabildiğinde güveniyor.</p><p class="src">Stack Overflow anketi gönüllü katılıma dayanır, bütün yazılımcıları temsil etmeyebilir.</p>`,
       fig("Bir ajanla başlatılan çekme istekleri, 2026", hbars([["Mart", 17], ["Eylül", 40, 1]], v => v === 40 ? "%40+" : P(v), 50), from("octo"))
       + fig("Yapay zekâyla günde geçirilen süre", hbars([["4 saatten fazla", 30.9, 1], ["2-4 saat", 24.1], ["1-2 saat", 25.3], ["Her gün, 1 saatten az", 12.2], ["Her gün değil", 7], ["Hiç", .5]], P, 35), from("so"))
@@ -144,11 +144,12 @@ function renderPosts(f) {
   const list = POSTS.filter(p => f === "all" || p.kind === f || p.stance === f || (f === "tr" && p.tr));
   return list.length ? list.map(postCard).join("") : `<p class="src">Bu süzgeçte kayıt yok.</p>`;
 }
+const initials = n => n.replace(/^(Prof\.|Dr\.)\s*/, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("");
 function postCard(p) {
-  const tag = p.kind === "x" ? "X" : (STANCE[p.stance] || "Röportaj");
-  return `<article class="post"><div class="pmeta"><span class="ptag ${p.stance}">${tag}</span><time datetime="${p.d}">${when(p.d)}</time></div>
-    <p><b>${p.who}</b> <span>${p.role}</span></p><p>${p.gist}</p>
-    <p class="src">${p.where} · ${out(p.src || "Kaynağı aç", p.u)}</p></article>`;
+  const x = p.kind === "x", tag = x ? "X paylaşımı" : (STANCE[p.stance] || "Röportaj");
+  return `<article class="post${x ? " is-x" : ""}"><header class="phead"><span class="pav" aria-hidden="true">${initials(p.who)}</span><div><b>${p.who}</b><span>${p.role}</span></div>${x ? `<a class="pnet" href="${link(p.u)}" target="_blank" rel="noopener" aria-label="Paylaşımı X'te aç">${X_ICON}</a>` : ""}</header>
+    <p class="pgist">${p.gist}</p>
+    <footer class="pfoot"><span class="ptag ${x ? "x" : p.stance}">${tag}</span><time datetime="${p.d}">${when(p.d)}</time><span>${p.where} · ${out(p.src || "Kaynağı aç", p.u)}</span><small>Türkçe özet bizim, aslı bağlantıda.</small></footer></article>`;
 }
 const FEED_FILTERS = [["all", "Hepsi"], ["lider", "Lider açıklamaları"], ["tr", "Türkiye"], ["dunya", "Dünya haberleri"], ["hn", "Geliştirici tartışmaları"]];
 const FEED_TAG = { lider: "Lider sesi", tr: "Türkiye", dunya: "Haber", hn: "Hacker News" };

@@ -129,6 +129,19 @@ function meslekView() {
     </div></div>`;
 }
 
+// Ana sayfadaki gelişmeler bandı: son gelişmeler, ileri gelenlerin paylaşımları ve otomatik günlük akış.
+function newsBand(icon) {
+  const G = window.SKADI_GUNDEM, feed = G && G.items ? G.items.slice(0, 4) : [];
+  const go = at => `href="#v-gundem" data-enter="gundem" data-at="${at}"`;
+  return `<section class="news-band" aria-labelledby="h-gelisme"><div class="nb-top"><div><p class="eyebrow-l"><span class="dot" aria-hidden="true"></span>Gelişmeler${G && G.updated ? ` · ${when(G.updated)} güncellendi` : ""}</p>
+      <h2 id="h-gelisme">Yazılım dünyasında neler oluyor?</h2></div><a class="nb-all" ${go("haber")}>Bütün gelişmeler ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
+    <div class="nb-grid"><ol class="nb-news">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3><a ${go("haber")}>${n.t}</a></h3><p>${n.x}</p><p class="src">Kaynak: <a href="${link(n.u)}" target="_blank" rel="noopener">${n.s}</a></p></li>`).join("")}</ol>
+      <div class="nb-side"><h3 class="nb-h3">İleri gelenler ne diyor?</h3><div class="nb-posts">${POSTS.slice(0, 2).map(postCard).join("")}</div>
+        <a class="nb-more-l" ${go("paylasim")}>Bütün röportaj ve X paylaşımları →</a></div></div>
+    ${feed.length ? `<div class="nb-feed"><h3 class="nb-h3">Günlük akış</h3><ul>${feed.map(x => `<li><span class="ptag ${x.cat}">${FEED_TAG[x.cat] || x.cat}</span><a href="${link(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.s)}</small></li>`).join("")}</ul></div>` : ""}
+  </section>`;
+}
+
 const views = {
   ana() {
     const head = (id, eye, h, lead = "") => `<div class="sechead"><p class="eyebrow">${eye}</p><h2 id="h-${id}">${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
@@ -146,10 +159,7 @@ const views = {
     </section>`;
     const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p></div>
       <div class="doors">${QUESTIONS.map(door).join("")}</div>
-      <aside class="bulletin" aria-label="Son gelişmeler">
-        <a href="#v-gundem" data-enter="gundem" data-at="haber">Gelişmeler ${icon("M4 12h16m-7-7 7 7-7 7")}</a>
-        <ol>${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol>
-      </aside></section>`;
+      ${newsBand(icon)}</section>`;
     return `${qs}
 
       ${nabiz()}

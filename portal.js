@@ -82,7 +82,7 @@ const portal = (() => {
     gfx.cv.style.opacity = Math.min(1, p / .05);
   };
   const held = (el, frames, easing = "linear") => { const a = el.animate(frames, { duration: 1000, fill: "both", easing }); a.pause(); anims.push(a); };
-  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qs .panel,footer,.d-open")];
+  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qs .panel,.news-band,footer,.d-open")];
 
   function arrange(q) {
     anims.forEach(a => a.cancel()); anims = [];

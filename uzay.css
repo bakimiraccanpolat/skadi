@@ -237,3 +237,53 @@ header .brand{margin-right:2vw}
 .chip-i:hover{border-color:var(--btn)}
 .like-acts{margin-top:auto!important;display:flex;flex-wrap:wrap;gap:8px}
 .like-acts a{font-size:15px;padding:8px 16px}
+
+/* Gelişmeler bandı (ana sayfa) */
+.news-band{margin-top:34px;padding:clamp(22px,3vw,36px);border:1px solid color-mix(in srgb,#ffab79 38%,var(--line));border-radius:26px;background:radial-gradient(ellipse 70% 60% at 100% 0%,#ffab7922,transparent 70%),radial-gradient(ellipse 60% 70% at 0% 100%,#8d6bff1c,transparent 70%),var(--sheet)}
+.nb-top{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
+.nb-top h2{margin:6px 0 0;font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.eyebrow-l{display:flex;align-items:center;gap:9px;margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffc29e}
+.eyebrow-l .dot{width:8px;height:8px;border-radius:50%;background:#ffab79;box-shadow:0 0 0 0 #ffab7988;animation:ping 2.2s ease-out infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 9px #ffab7900}}
+.nb-all{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:40px;background:#ffab79;color:#1a1020;font-weight:700;text-decoration:none;font-size:15px;transition:transform .2s}
+.nb-all:hover{transform:translateX(3px)}
+.nb-all svg{width:19px;height:19px}
+.nb-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.nb-news{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.nb-news li{padding:16px 0;border-top:1px solid var(--line)}
+.nb-news li:first-child{border-top:0;padding-top:0}
+.nb-news time{font-size:13px;color:var(--soft)}
+.nb-news h3{margin:4px 0 6px;font-size:21px;line-height:1.25;letter-spacing:-.015em}
+.nb-news h3 a{text-decoration:none;color:var(--ink)}
+.nb-news h3 a:hover{color:#ffc29e}
+.nb-news p{margin:0 0 4px;font-size:16px;line-height:1.55;color:var(--soft);max-width:62ch}
+.nb-news .src{font-size:13px}
+.nb-h3{margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.nb-posts{display:grid;gap:12px}
+.nb-more-l{display:inline-block;margin-top:12px;font-weight:600;color:var(--btn)}
+.nb-feed{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.nb-feed ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.nb-feed li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;font-size:15px;line-height:1.4}
+.nb-feed li a{color:var(--ink);text-decoration:none}
+.nb-feed li a:hover{text-decoration:underline}
+.nb-feed small{grid-column:2;color:var(--soft);font-size:13px}
+@media(max-width:900px){.nb-grid{grid-template-columns:minmax(0,1fr)}.nb-feed ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.news-band{padding:18px;border-radius:20px}.nb-news h3{font-size:19px}}
+
+/* Paylaşım kartları: okunaklı, X paylaşımı simgeyle işaretli */
+.post{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#ffffff08}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.pav{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#8d6bff,#5bb7ff);color:#0c0b1d;font-weight:800;font-size:15px}
+.phead b{display:block;font-size:17px;line-height:1.25;color:var(--ink)}
+.phead div span{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.pnet{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#000;color:#fff;border:1px solid #ffffff3d}
+.pnet:hover{border-color:#fff}
+.pgist{margin:0!important;font-size:17px;line-height:1.6;color:var(--ink);padding-left:14px;border-left:3px solid color-mix(in srgb,var(--btn) 70%,transparent)}
+.is-x .pgist{border-left-color:#ffffffa6}
+.pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--soft)}
+.pfoot small{width:100%;font-size:12px;opacity:.8}
+.ptag.x{background:#000;color:#fff;border:1px solid #ffffff40}
+[data-tone=dark] #portal .post{background:#14152bed}
+.posts .post{min-width:0}
+.door#s-gundem .pbody{border-color:color-mix(in srgb,#ffab79 45%,var(--line))}
+.nb-posts .pgist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}

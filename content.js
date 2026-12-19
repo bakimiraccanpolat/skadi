@@ -160,7 +160,7 @@ const QUESTIONS = [
   { id: "yol", scene: "alan", tab: "Nereden başlamalı?", q: "Nereden başlamalıyım?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ve teknolojilerin karşılaştırması. Topladığımız iş ilanlarından hesaplandı.",
     parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["sinif", "İkinci sınıftaysam ne yapmalıyım?"]] },
   { id: "gundem", scene: "yz", tab: "Gelişmeler", q: "Yazılım dünyasında neler oluyor?", punch: "Geçmiş veriler, araştırmalar, lider röportajları ve her gün güncellenen akış. Her biri kaynağıyla.", text: "",
-    parts: [["arastirma", "Geçmişten geleceğe araştırmalar"], ["paylasim", "İleri gelenlerin röportaj ve X paylaşımları"], ["haber", "Son gelişmeler ve günlük akış"], ["rakam", "Rakamlarla yapay zekâ"]] },
+    parts: [["haber", "Son gelişmeler ve günlük akış"], ["paylasim", "İleri gelenlerin röportaj ve X paylaşımları"], ["arastirma", "Geçmişten geleceğe araştırmalar"], ["rakam", "Rakamlarla yapay zekâ"]] },
 ];
 
 // Soruların altındaki "Kendine bak" bölümü ve menüsü. Sıra önemli: en çok işe yarayan önce.
@@ -198,6 +198,8 @@ const STUDIES = [
   { era: "Gelecek", y: "2025 → 2030", org: "WEF Future of Jobs", scope: "Küresel işveren anketi", find: "İşverenlerin %63'ü en büyük engelin beceri açığı olduğunu söylüyor. 170 milyon yeni rol, net +78 milyon istihdam bekleniyor.", u: "https://digital-skills-jobs.europa.eu/en/latest/news/great-skills-reset-wefs-future-jobs-report-2025-catch-22-future-work" },
   { era: "Gelecek", y: "2025 → 2035", org: "ABD BLS Meslek Görünümü", scope: "ABD resmî projeksiyonu", find: "Veri bilimi +%35, bilgi güvenliği +%21, yazılım +%10 büyüyor (bütün meslekler ortalaması +%3).", u: "https://www.bls.gov/ooh/" },
 ];
+// X'in kendi logosu, yalnızca bir paylaşımın X'ten geldiğini belirtmek için (dış dosya yüklenmez).
+const X_ICON = `<svg class="xmark" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" role="img" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
 // Gerçek röportajlar, açıklamalar ve X paylaşımları. Dış gömme betiği yüklenmez: özet ve kaynak bağlantısı çevrimdışı da görünür.
 // "gist" bizim özetimizdir; doğrudan alıntı gibi yazmayın.
 const POSTS = [
