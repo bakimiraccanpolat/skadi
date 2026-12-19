@@ -251,7 +251,8 @@ class TestDataIntegrity(unittest.TestCase):
             self.assertIn(p["field"], valid_fields)
             self.assertGreaterEqual(len(p["skills"]), 3)
             if p["region"] == "dunya":
-                self.assertFalse(p["senior"])
+                # Dünya örnekleminde kıdemli ilan yok; "Senior/Junior" gibi giriş seviyesi de olanlar kalır.
+                self.assertTrue(not p["senior"] or p["junior"], p["title"])
                 world_counts[p["company"]] += 1
         for comp, cnt in world_counts.items():
             self.assertLessEqual(cnt, pd["meta"]["cap"], f"{comp} exceeded cap")

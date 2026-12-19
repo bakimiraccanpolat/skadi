@@ -86,7 +86,7 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 
 | Darboğaz | Bugün | Çözüm |
 |---|---|---|
-| İlk yükleme | `postings.js` 741 KB (gzip ile 96 KB) | Alan başına parçalara bölmek, sıkıştırılmış sunmak |
+| İlk yükleme | `postings.js` 782 KB (gzip ile 101 KB) | Alan başına parçalara bölmek, sıkıştırılmış sunmak |
 | Dil modeli maliyeti | Kullanıcının kendi anahtarı; anahtarsız çevrimdışı | Kotalı, önbellekli küçük bir proxy |
 | ATS istek sınırları | 449 pano, sıralı ve aralıklı istek | Pano sayısı arttıkça günlere yaymak |
 
@@ -110,12 +110,12 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 ## Mimari
 
 ```
-Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR (449 açık ATS panosu; 19 Aralık'ta 444'ünde ilan vardı)
+Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR (449 açık ATS panosu; 19 Aralık'ta 443'ünde ilan vardı)
         |
 collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, 11 alana ve 70 beceriye ayırır
 collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold Bernoulli NB modeli
         |
-data/postings.*       eşleştirme örneklemi (2.566 ilan)
+data/postings.*       eşleştirme örneklemi (2.673 ilan)
 data/ozet.js          günlük özet + Wilson %95 GA + kaynak/eksik veri dağılımı
 data/ai_analiz.*      çevrimdışı ML modeli ve beceri grafı (window.SKADI_AI)
 data/istatistik.csv   bölge × alan × beceri Wilson %95 güven aralıkları
@@ -171,12 +171,12 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 ## Veri ve Akademik Standartlar
 
-19 Aralık 2026 [arşiv özetinde](data/ozet.js) **444 aktif şirketten 10.651 teknik ilan** ve **52 ülke** bulunuyor (558 ilanın ülkesi konumdan okunamadı) (5 açık ATS kaynağı: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR). [Eşleştirme örnekleminde](data/postings.csv) **2.566 ilan** (2.496 dünya, 70 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
+19 Aralık 2026 [arşiv özetinde](data/ozet.js) **443 aktif şirketten 10.507 teknik ilan** ve **53 ülke** bulunuyor (543 ilanın ülkesi konumdan okunamadı) (5 açık ATS kaynağı: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR). [Eşleştirme örnekleminde](data/postings.csv) **2.673 ilan** (2.617 dünya, 56 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
 
-- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 444 teknoloji şirketinin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
+- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 443 teknoloji şirketinin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
 - **FAIR & Tekrarlanabilirlik:** Makinece okunabilir şema [data/datapackage.json](data/datapackage.json), dosya bütünlüğü [data/manifest.json](data/manifest.json) (SHA-256), akademik atıf [CITATION.cff](CITATION.cff), otomatik bütünlük testleri [tests/test_pipeline.py](tests/test_pipeline.py) (`python -m unittest discover -s tests -v`) ve insan doğrulama hesaplayıcısı [collector/degerlendir.py](collector/degerlendir.py).
 - **Kaynak etiği:** Kariyer.net, LinkedIn gibi üçüncü parti ilan siteleri kazınmaz; kişisel veri ve ham ilan gövdesi saklanmaz.
-- **Eşleştirme kuralları:** Dünya setinde kıdemli/yönetici ilanları çıkarılır, şirket başına en çok 60 ilan alınır ve 365 günden eski ilanlar dışlanır. Türkiye setinde kota uygulanmaz; 20 Aralık'tan itibaren 2 yıldan eski ilanlar da dışlanır (19 Aralık verisinde 14 Türkiye ilanı 2 yıldan eskiydi).
+- **Eşleştirme kuralları:** Dünya setinde kıdemli/yönetici ilanları çıkarılır (başlığı aynı zamanda giriş seviyesi diyenler, örneğin "Senior/Junior", kalır), şirket başına en çok 60 ilan alınır ve 365 günden eski ilanlar dışlanır. Türkiye setinde kota uygulanmaz; 2 yıldan eski ilanlar dışlanır (19 Aralık toplamasında bu kural 14 eski Türkiye ilanını çıkardı).
 - **Çevrimdışı alan tahmini:** Bernoulli Naive Bayes, şirket bazlı 5-katlı GroupKFold ile değerlendirilir. Alanı %57 doğru tahmin eder; hep en kalabalık alanı (web) söylemek %41 tutturur, ilk iki tahmin %81 isabetlidir. Brier (çok sınıflı, sınıflar üzerinden toplam) 0,59; yalnız alan paylarıyla 0,77. Etiketler başlıktan kuralla çıkarıldığı için bu ölçü kural etiketleriyle uyumdur. Sitede "kaba ipucu" olarak sunulur.
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
