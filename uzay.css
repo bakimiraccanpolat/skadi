@@ -333,3 +333,12 @@ header .brand{margin-right:2vw}
   .nb-news li:nth-child(3),.nb-posts .post:nth-child(2),.nb-feed li:nth-child(n+3){display:none}
   .nb-all{width:100%;justify-content:center}
 }
+
+/* Gezegen ufku: soru kartlarının arkasında */
+.qs{position:relative;isolation:isolate}
+.qs .horizon{position:absolute;z-index:-1;left:50%;translate:-50% 0;top:clamp(250px,34vh,330px);width:100vw;height:clamp(420px,62vh,640px);background:url("ufuk.webp") center top/100% 100% no-repeat;mask-image:linear-gradient(black 55%,transparent);pointer-events:none}
+[data-tone=light] .qs .horizon{display:none}
+[data-view=ana] .sky{opacity:.8}
+[data-view=ana]:not(.scrolled) .sky{opacity:1}
+@media(max-width:760px){.qs .horizon{top:300px;height:420px;background-size:180% 100%}}
+[data-view=ana] main{overflow-x:clip}

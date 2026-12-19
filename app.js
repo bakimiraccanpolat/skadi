@@ -157,7 +157,7 @@ const views = {
       <ul class="parts">${q.parts.slice(0, 3).map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>
       <a class="enter" href="#v-${q.id}" data-enter="${q.id}">Tümünü keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
     </section>`;
-    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p></div>
+    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p></div>
       <div class="doors">${QUESTIONS.map(door).join("")}</div>
       ${newsBand(icon)}</section>`;
     return `${qs}
