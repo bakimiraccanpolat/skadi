@@ -38,9 +38,18 @@ const trend = (pts, lo, hi, label) => {
   return `<svg class="trend" viewBox="0 0 640 244" role="img" aria-label="${label}">${[lo, (lo + hi) / 2, hi].map(v => `<path class="grid" d="M46 ${Y(v)}H610"/><text x="0" y="${Y(v) + 6}">${P(v)}</text>`).join("")}
     <path class="run" pathLength="1" d="M${pts.map((p, i) => `${X(i)} ${Y(p[1])}`).join("L")}"/>${pts.map(([n, v], i) => `<g><title>${n}: ${P(v)}</title><circle cx="${X(i)}" cy="${Y(v)}" r="7"/><text class="val" x="${X(i)}" y="${Y(v) - 18}">${P(v)}</text><text class="mid" x="${X(i)}" y="236">${n}</text></g>`).join("")}</svg>`;
 };
-const tiles = list => `<dl class="tiles">${list.map(([n, t]) => `<div><dd>${n}</dd><dt>${t}</dt></div>`).join("")}</dl>`;
+// Pasta (halka) grafik: en çok 6 dilim, sabit renk sırası, dilimler arasında ince boşluk, yanında ad ve yüzde.
+const PIE = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#9887ef"];
+const donut = (rows, unit) => { const tot = rows.reduce((t, x) => t + x[1], 0) || 1, R = 70, C = 2 * Math.PI * R; let at = 0;
+  const arcs = rows.map(([n, v], i) => { const len = C * v / tot, gap = rows.length > 1 ? Math.min(3, len / 3) : 0;
+    const el = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${PIE[i % PIE.length]}" stroke-width="30" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-at}"><title>${n}: ${tr(v, 0)} ${unit} (%${tr(100 * v / tot, 0)})</title></circle>`; at += len; return el; }).join("");
+  return `<div class="pie"><svg viewBox="0 0 180 180" role="img" aria-label="${rows.map(([n, v]) => `${n} yüzde ${Math.round(100 * v / tot)}`).join(", ")}"><g transform="rotate(-90 90 90)">${arcs}</g><text x="90" y="86" class="pie-t">${tr(tot, 0)}</text><text x="90" y="106" class="pie-u">${unit}</text></svg>
+    <ul class="pie-l">${rows.map(([n, v], i) => `<li><i style="background:${PIE[i % PIE.length]}"></i><span>${n}</span><b>%${tr(100 * v / tot, 0)}</b></li>`).join("")}</ul></div>`; };
+// Açıklama üstte, çizginin üzerinde; sayı altında.
+const tiles = list => `<dl class="tiles">${list.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
 const matrix = (skills, fields) => `<div class="scroll" tabindex="0" role="region" aria-label="Alan ve beceri tablosu"><table class="heat"><thead><tr><th scope="col">Beceri</th>${fields.map(f => `<th scope="col">${FIELDS[f].name}</th>`).join("")}</tr></thead><tbody>${skills.map(s => `<tr><th scope="row">${esc(s)}</th>${fields.map(f => { const v = share(pool("dunya", f), s); return `<td style="--v:${v}%"${v > 55 ? ' class="dark"' : ""}>%${v}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
-const part = (id, title, words, figs) => `<section class="part" id="d-${id}"><div class="words"><h2>${title}</h2>${words}</div><div class="figs">${figs}</div></section>`;
+// "wide": açıklama üstte geniş, grafikler altta alt alta.
+const part = (id, title, words, figs, wide) => `<section class="part${wide ? " wide" : ""}" id="d-${id}"><div class="words"><h2>${title}</h2>${words}</div><div class="figs">${figs}</div></section>`;
 
 /* ---------- alan seçici ---------- */
 const fieldView = f => { const ps = pool("dunya", f), j = ps.filter(p => p.junior), J = FIELDS[f];
@@ -71,19 +80,33 @@ const DETAILS = {
       + fig("Gerçek ilanlardan örnekler", `<ul class="jobs">${firms.map(p => `<li>${out(esc(p.title), p.url)} <span>${esc(p.company)}</span></li>`).join("")}</ul>`)); },
 
   yol: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior), top = topSkills(ps), one = top[0][0], w = ps.filter(p => p.skills.includes(one)), least = Math.min(...CORE.map(f => share(pool("dunya", f), "Python")));
+    const fieldsPie = list => donut(Object.keys(FIELDS).map(f => [FIELDS[f].name, list.filter(p => p.field === f).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), "ilan");
+    const langs = Object.keys(DATA.skills).filter(s => DATA.skills[s] === "Diller").map(s => [s, ps.filter(p => p.skills.includes(s)).length]).sort((a, b) => b[1] - a[1]);
+    const langPie = donut([...langs.slice(0, 5), ["Diğer diller", langs.slice(5).reduce((t, x) => t + x[1], 0)]].filter(x => x[1]), "anılma");
+    // Her alanda en az bu kadar istenen beceriler: alan seçmeden öğrenilebilecek ortak temel.
+    const common = Object.keys(DATA.skills).map(s => [s, Math.min(...CORE.map(f => share(pool("dunya", f), s)))]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const voices = ["Prof. Geoffrey Hinton", "Andrew Ng", "Jensen Huang"].map(n => POSTS.find(p => p.who === n)).filter(Boolean);
+    const jtop = topSkills(j).slice(0, 6).map(x => x[0]);
     return tiles([[ps.length, "incelediğimiz dünya ilanı"], ["%" + share(ps, one), `${esc(one)} isteyen ilanlar`], [j.length, "staj veya yeni mezun ilanı"], ["%" + share(j, one), `staj ve yeni mezun ilanlarında ${esc(one)}`]]) + own()
-    + part("alan", "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", `<p>Önce ortak noktaya bak: Python, beş alanın hepsinde ilanların en az <b>%${least}</b> kadarında geçiyor. Onunla başlarsan hiçbir kapıyı kapatmış olmazsın.</p><p>Sonra alanına göre ayrışıyor: Güvenlikte bulut ve olay müdahalesi, veride SQL ve istatistik, altyapıda Kubernetes öne çıkıyor.</p>`,
-      fig("Hangi beceri hangi alanda ne kadar isteniyor?", matrix(["Python", "SQL", "Go", "Java", "TypeScript", "AWS", "Kubernetes", "Makine öğrenmesi", "LLM", "Linux"].filter(s => s in DATA.skills), CORE), `<p class="src">Renk açıldıkça daha çok isteniyor.</p>` + own())
+    + part("alan", "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", `<p>Önce ortak noktaya bak: Python, beş alanın hepsinde ilanların en az <b>%${least}</b> kadarında geçiyor. Onunla başlarsan hiçbir kapıyı kapatmış olmazsın.</p><p>Sonra alanına göre ayrışıyor: Güvenlikte bulut ve olay müdahalesi, veride SQL ve istatistik, altyapıda Kubernetes öne çıkıyor.</p><p>Pasta grafik, ilanların hangi alanlarda yoğunlaştığını gösteriyor. Büyük dilim daha çok ilan demek, daha kolay iş demek değil; o alanda rekabet de daha fazla olabilir.</p>`,
+      fig("Topladığımız ilanlar hangi alanlarda?", fieldsPie(ps), own())
+      + fig("Hangi beceri hangi alanda ne kadar isteniyor?", matrix(["Python", "SQL", "Go", "Java", "TypeScript", "AWS", "Kubernetes", "Makine öğrenmesi", "LLM", "Linux"].filter(s => s in DATA.skills), CORE), `<p class="src">Renk açıldıkça daha çok isteniyor.</p>` + own())
       + fig("Bir alan seç, içine bak", fieldPick("web"), `<p class="src">Siber güvenlik, veri ve altyapıda ilan sayısı az, oranlar kaba bir fikir verir.</p>`))
-    + part("ders", "Üniversitede öğrendiklerim yeterli mi?", `<p>Derslerde gördüğün programlama ve veritabanı, ilanlarda gerçekten karşına çıkıyor. Temel boşa gitmiyor.</p><p>Eksik kalan kısım çoğunlukla derste az görülenler: bulut, konteyner, sürekli teslim. Hepsini bilmen beklenmiyor, bir projende birini denemen yeter.</p>`,
-      fig("Bütün ilanlar ile staj ve yeni mezun ilanları", pairs(["Python", "Java", "SQL", "C++", "Git", "Linux", "AWS", "Kubernetes", "Docker", "CI/CD"].filter(s => s in DATA.skills).map(s => [s, share(ps, s), share(j, s)]), ["Bütün ilanlar", "Staj ve yeni mezun"]), own()))
-    + part("teknoloji", "Hangi teknolojiyi öğrenmeye başlamalıyım?", `<p>İlanlarda en çok geçen <b>${esc(one)}</b>. GitHub'da ise en çok kullanılan dil <b>TypeScript</b>, ikinci Python, üçüncü JavaScript.</p><p>Bu yüzden iki makul başlangıç var: Veri ve yapay zekâya yakınsan Python, ekranda bir şey görmek istiyorsan JavaScript ve ardından TypeScript. Bir tanesini seç, küçük bir proje bitirecek kadar kal.</p>`,
-      fig("İlanlarda en çok geçen 12 beceri", hbars(top.slice(0, 12).map(([s], i) => [esc(s), share(ps, s), !i])), own())
+    + part("ders", "Üniversitede öğrendiklerim yeterli mi?", `<p>Derslerde gördüğün programlama ve veritabanı, ilanlarda gerçekten karşına çıkıyor. Temel boşa gitmiyor.</p><p>Eksik kalan kısım çoğunlukla derste az görülenler: bulut, konteyner, sürekli teslim. Hepsini bilmen beklenmiyor, bir projende birini denemen yeter.</p><p>Alanında ileri gelen isimler de benzer şeyi söylüyor: Diploma kod yazmaktan fazlasını öğretiyor, ama derste kalmayıp araçlarla da çalışmak gerekiyor. Özetleri yanda, asılları bağlantılarda.</p>`,
+      fig("Bütün ilanlar ile staj ve yeni mezun ilanları", pairs(["Python", "Java", "SQL", "C++", "Git", "Linux", "AWS", "Kubernetes", "Docker", "CI/CD"].filter(s => s in DATA.skills).map(s => [s, share(ps, s), share(j, s)]), ["Bütün ilanlar", "Staj ve yeni mezun"]), own())
+      + (voices.length ? fig("Alanında ileri gelenler ne diyor?", `<div class="posts one">${voices.map(postCard).join("")}</div>`) : ""))
+    + part("teknoloji", "Hangi teknolojiyi öğrenmeye başlamalıyım?", `<p>İlanlarda en çok geçen <b>${esc(one)}</b>. GitHub'da ise en çok kullanılan dil <b>TypeScript</b>, ikinci Python, üçüncü JavaScript.</p><p>Bu yüzden iki makul başlangıç var: Veri ve yapay zekâya yakınsan Python, ekranda bir şey görmek istiyorsan JavaScript ve ardından TypeScript. Oyun ve sistem tarafı ilgini çekiyorsa C++ ya da C#. Bir tanesini seç, küçük bir proje bitirecek kadar kal.</p>`,
+      fig("İlanlarda programlama dillerinin payı", langPie, `<p class="src">Bir ilan birden çok dil isteyebilir; pay, bütün dil anılmalarının toplamına göre.</p>` + own())
+      + fig("İlanlarda en çok geçen 12 beceri", hbars(top.slice(0, 12).map(([s], i) => [esc(s), share(ps, s), !i])), own())
       + fig(`${esc(one)} isteyen ilanlar yanında ne istiyor?`, hbars(topSkills(w).filter(x => x[0] !== one).slice(0, 6).map(([s]) => [esc(s), share(w, s)])), own())
       + fig("GitHub'da bir yılda eklenen aylık katkıcı (eylül 2025 – eylül 2026)", hbars([["TypeScript", 3.62, 1], ["Python", 3.23], ["JavaScript", 1.82]], v => tr(v, 2) + " milyon", 3.62), from("octo")))
-    + part("sinif", "İkinci sınıftaysam ne yapmalıyım?", `<p>Geç kalmadın. Denemek için en rahat zaman bu, çünkü yanlış seçmenin bedeli çok küçük.</p><p>Yanda öğrencilerin sık başvurduğu birkaç yol var. Sırası ve zamanı sana kalmış; programını kendin kurarsın.</p>`,
-      fig("Yol gösteren fikirler", `<ul class="path"><li><b>Dene</b>Merak ettiğin bir konuyu bir saatliğine kurcala.</li><li><b>Bitir</b>Küçük bir projeyi sonuna kadar götür, GitHub'a koy.</li><li><b>Katıl</b>Staj ara ya da bir topluluğun projesine katkı ver.</li><li><b>Derinleş</b>Hoşuna giden şeyde biraz daha ileri git.</li></ul>`)
-      + fig(`Staj ve yeni mezun ilanlarının istedikleri (${j.length} ilan)`, hbars(topSkills(j).slice(0, 8).map(([s], i) => [esc(s), share(j, s), !i])), own())); },
+    + part("kararsiz", "Hangi alanı seçeceğim konusunda kararsızım, ne yapmalıyım?", `<p>Kararsız olmak çok yaygın ve bir eksiklik değil. Alan seçmek bir kerelik bir karar da değil; çoğu kişi denedikçe netleşir.</p><p>İyi haber: Bazı beceriler bütün alanlarda isteniyor. Bunlarla ilerlersen hangi alanı seçersen seç boşa gitmez. Yandaki grafik, beş alanın her birinde en az ne kadar istendiklerini gösteriyor.</p><p>Merakını tanımak için <a href="#ilgi">Nelere ilgin var?</a> testini çözebilirsin. Sırası ve zamanı sana kalmış; aşağıdakiler yalnızca yol gösteren fikirler.</p>`,
+      fig("Her alanda istenen ortak temel", hbars(common.map(([s, v], i) => [esc(s), v, !i])), `<p class="src">Her beceri için beş alandan en düşük pay. Yani bu beceri her alanda en az bu kadar ilanda geçiyor.</p>` + own())
+      + fig("Yol gösteren fikirler", `<ul class="path"><li><b>Dene</b>Merak ettiğin iki alana birer saat ayır, hangisinde zamanın daha hızlı geçtiğine bak.</li><li><b>Bitir</b>Küçük bir projeyi sonuna kadar götür, GitHub'a koy.</li><li><b>Sor</b>O alanda çalışan birine ne yaptığını sor; ilanlardan çok şey anlatır.</li><li><b>Derinleş</b>Hoşuna giden şeyde biraz daha ileri git, gerisi zamanla netleşir.</li></ul>`))
+    + part("staj", "Staj ve yeni mezun ilanları ne istiyor?", `<p>Topladığımız ${ps.length} ilanın <b>${j.length}</b> tanesinin başlığında staj ya da yeni mezun yazıyor. Bu ilanlar her şeyi bilmeni beklemiyor; en sık istedikleri becerilerin ne işe yaradığını bilmek, neye öncelik vereceğini seçmeni kolaylaştırır.</p>
+      <dl class="why">${jtop.map(s => `<div><dt>${esc(s)} <span>%${share(j, s)}</span></dt><dd>${SKILL_INFO[s] || ""}</dd></div>`).join("")}</dl>`,
+      fig(`Staj ve yeni mezun ilanları hangi alanlarda? (${j.length} ilan)`, fieldsPie(j), own())
+      + fig("Staj ve yeni mezun ilanlarının istedikleri, bütün ilanlarla karşılaştırmalı", pairs(topSkills(j).slice(0, 10).map(([s]) => [esc(s), share(j, s), share(ps, s)]), ["Staj ve yeni mezun", "Bütün ilanlar"]), own())); },
 
   gundem: () => {
     const G = window.SKADI_GUNDEM || null;
@@ -104,7 +127,7 @@ const DETAILS = {
       `<p>Aynı tabloya bakan liderler ve akademisyenler bile farklı sonuçlar çıkarıyor: kimisi giriş seviyesi işler için sert uyarı veriyor, kimisi yeni mezunları almayı bırakmanın hata olduğunu söylüyor, kimisi de nasıl öğrenmek gerektiğini anlatıyor.</p>
        <p>Özetler bize ait, her kartın altında asıl röportaj veya X paylaşımının bağlantısı var.</p>`,
       `<div class="pick" role="group" aria-label="Sesleri süz">${POST_FILTERS.map(([k, t], i) => `<button type="button" data-pf="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`)
+       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`, true)
     + part("arastirma", "Geçmişten geleceğe: araştırmalar ne diyor?",
       `<p>Tek bir habere ya da tek bir yıla bakmak resmi çarpıtır. Geçmiş veriler giriş kapısının daraldığını, bugünkü anketler işverenin yine de nitelikli yetenek bulamadığını, 2030–2035 projeksiyonları ise alanın büyümeye devam ettiğini gösteriyor.</p>
        <p>Aşağıda <b>${STUDIES.length} farklı araştırmayı</b> geçmişten geleceğe yan yana getirdik. Her satırın yanında kapsamı ve doğrudan kaynağı duruyor.</p>`,
@@ -183,7 +206,7 @@ const LEVEL_NAMES = [["staj", "Staj"], ["giriş", "Giriş seviyesi"], ["belirtil
 function deptPortal(d) {
   const info = DEPT_INFO[d.id] || {}, OZ = window.SKADI_OZET;
   const roles = d.live ? Object.entries(ROLES).map(([k, r]) => { const ps = pool("dunya", k), jr = ps.filter(p => p.junior).length;
-    return `<li class="dr"><a href="#m-${k}"><b>${r.t}</b><span>${r.e}</span></a><p>${r.d}</p><p class="dr-m"><span><b>${ps.length}</b> ilan</span><span>${ps.length < SMALL ? "az veri" : `<b>%${pct(jr, ps.length)}</b> yeni mezun`}</span><span>ABD büyüme <b>+%${r.bls.g}</b></span></p></li>`; }).join("") : "";
+    return `<li class="dr"><a href="#m-${k}"><b>${r.t}</b><span>${r.e}</span></a><p class="dr-d">${r.d}</p><p class="dr-m"><span><b>${ps.length}</b> ilan</span><span>${ps.length < SMALL ? "az veri" : `<b>%${pct(jr, ps.length)}</b> yeni mezun`}</span><span>ABD büyüme <b>+%${r.bls.g}</b></span></p></li>`; }).join("") : "";
   const who = info.who ? `<ul class="dr-list">${info.who.map(([t, x, s, u]) => `<li><b>${t}</b><p>${x}</p>${s ? `<p class="src">Kaynak: ${out(s, u)}</p>` : ""}</li>`).join("")}</ul>` : "";
   const soon = what => `<div class="soon"><b>Yakında</b><p>${what} Kaynağıyla doğrulanmış veriler eklendiğinde burada görünecek.</p></div>`;
   const A = OZ && OZ.all;
@@ -193,13 +216,13 @@ function deptPortal(d) {
   const path = info.path ? `<ol class="dr-path">${info.path.map(([t, x, s, u]) => `<li><b>${t}</b><p>${x}</p>${s ? `<p class="src">Kaynak: ${out(s, u)}</p>` : ""}</li>`).join("")}</ol>` : "";
   const body = () => `${d.id === "bm" ? tiles([["%80,8", "kayıtlı istihdam oranı, bölüm geneli*"], ["11,2 ay", "ilk işi bulma süresi, ortalama*"]]) + `<p class="src">* TÜİK 2025 bölüm genelini Tercih Rehberim aktarıyor (ikincil kaynak).</p>` + from("bolum") : ""}
     ${part("kim", "Kimler ne yapıyor?", d.live
-      ? `<p>${d.t} mezunlarının girdiği başlıca teknik meslekler yanda. Sayılar şirketlerin açık ilanlarından, büyüme ABD Çalışma İstatistikleri Bürosu'ndan.</p><p>Bir mesleğe dokunursan ayrıntılı sayfası açılır.</p>`
+      ? `<p>${d.t} mezunlarının girdiği başlıca teknik meslekler yanda. Sayılar şirketlerin açık ilanlarından, büyüme ABD Çalışma İstatistikleri Bürosu'ndan.</p><p>Her satır bir meslek: ne iş yaptığı, kaç açık ilan olduğu ve ABD'deki büyüme beklentisi. Bir mesleğin adına dokunursan ayrıntılı sayfası açılır.</p>`
       : `<p>${d.d}</p><p>Bu bölümün mezunlarına ait meslek verisini henüz eklemedik.</p>`,
-      (roles ? fig("Bu bölümden açılan teknik meslekler", `<ul class="dr-roles">${roles}</ul>`, own() + from("bls")) : "") + (who || (d.live ? "" : soon("Bu bölümün mezunlarının hangi işlerde çalıştığı.")))) }
+      (roles ? fig("Bu bölümden açılan teknik meslekler", `<ul class="dr-roles">${roles}</ul>`, own() + from("bls")) : "") + (who || (d.live ? "" : soon("Bu bölümün mezunlarının hangi işlerde çalıştığı."))), true) }
     ${part("yol", "Nasıl ilerliyor?", d.live
       ? `<p>İlanlar kariyerin basamaklarını da gösteriyor: Kimi staj ya da giriş seviyesi arıyor, kimi yıllarca deneyim istiyor.</p><p>Bu tablo bir takvim değil. Herkes kendi hızında ilerler.</p>`
       : `<p>Bu bölümden mezun olanların kariyerinde nasıl ilerlediğine dair veri hazırlanıyor.</p>`,
-      (d.live && A ? fig("Bugünkü ilanlar hangi seviyeyi arıyor?", levels, arch) + (years ? fig("Deneyim yılı yazan ilanlarda istenen en az deneyim", years, arch) : "") : "") + (path || soon("Mezunların kariyer basamakları ve ilerleyişi."))) }`;
+      (d.live && A ? `<div class="fig-row">${fig("Bugünkü ilanlar hangi seviyeyi arıyor?", levels, arch)}${years ? fig("Deneyim yılı yazan ilanlarda istenen en az deneyim", years, arch) : ""}</div>` : "") + (path || soon("Mezunların kariyer basamakları ve ilerleyişi.")), true) }`;
   return { tab: "Bölümler", q: `${d.t} mezunları ne yapıyor?`, punch: d.d, parts: [["kim", "Kimler ne yapıyor?"], ["yol", "Nasıl ilerliyor?"]], body };
 }
 // Portalın açabildiği her şey: üç soru ve bölümler.

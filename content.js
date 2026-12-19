@@ -49,24 +49,23 @@ const FIELDS = {
   veri: { name: "Veri", wonder: "Bir sorunun cevabını verinin içinde aramayı", trial: "İlgini çeken bir açık veri setini indir. Ona tek bir soru sor ve cevabı bir grafikle göster.", like: "Cevabı bulunca yeni bir soru sormak istedin mi?" },
   ai: { name: "Yapay zekâ", wonder: "Bir makinenin neden yanıldığını anlamayı", trial: "Hazır bir modele aynı soruyu beş farklı biçimde sor. Nerede yanıldığını not al ve nedenini tahmin et.", like: "Modelin neden yanıldığını merak ettin mi?" },
   guvenlik: { name: "Siber güvenlik", wonder: "Bir sistemin nasıl korunduğunu çözmeyi", trial: "OWASP Juice Shop gibi eğitim için yapılmış bir uygulamada tek bir açığı bulmaya çalış. Yalnızca izinli ortamda dene.", like: "Bir sistemin nasıl kırılabileceğini düşünmek hoşuna gitti mi?" },
-  mobil: { name: "Mobil ve oyun", wonder: "Cebimde taşıyacağım bir şey yapmayı", trial: "Tek ekranlı bir sayaç uygulaması yap ve kendi telefonunda çalıştır.", like: "Yaptığın şeyi elinde tutmak seni heyecanlandırdı mı?" },
+  mobil: { name: "Oyun ve mobil", wonder: "Bilgisayarda oynanan bir oyun yapmayı", trial: "Godot ya da Unity ile tek ekranlı basit bir 2D oyun kur ve bilgisayarında çalıştır: hareket eden bir karakter ve bir engel yeter.", like: "Oyunun küçük bir parçasını çalışır hale getirmek seni heyecanlandırdı mı?" },
   devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
 };
 
 // "Nelere ilgin var?" testi. Bilgi değil merak sorulur; her seçenek bir ya da iki ilan alanına puan verir.
-// Bu bir kişilik testi değildir, yalnızca cevapları ilan alanlarıyla eşleştirir. Alan listesi boşsa seçenek puan vermez.
+// Bu bir kişilik testi değildir, yalnızca cevapları ilan alanlarıyla eşleştirir. Her soruda birden fazla seçenek seçilebilir.
 const INTERESTS = [
   { q: "Bir gün nasıl geçse daha çok keyif alırsın?", o: [
     ["Bir şeyi tasarlayıp ekranda canlandığını görerek", ["web", "mobil"]],
     ["Bir tablodaki örüntüyü yakalayarak", ["veri"]],
     ["Bir sistemi korumanın ya da kırmanın yolunu arayarak", ["guvenlik"]],
     ["Bir modelin nasıl karar verdiğini kurcalayarak", ["ai"]],
-    ["Her şeyin aksamadan çalıştığından emin olarak", ["devops"]],
-    ["Henüz bilmiyorum", []]] },
+    ["Her şeyin aksamadan çalıştığından emin olarak", ["devops"]]] },
   { q: "Hangi haberi ilk açarsın?", o: [
     ["Yeni bir yapay zekâ modeli tanıtıldı", ["ai"]],
     ["Büyük bir şirket veri sızıntısı yaşadı", ["guvenlik"]],
-    ["Milyonlarca kişinin oynadığı yeni bir mobil oyun çıktı", ["mobil"]],
+    ["Merakla beklenen bir bilgisayar oyunu çıktı, motoru anlatılıyor", ["mobil"]],
     ["Bir uygulama bir gecede yüz bin kullanıcıya ulaştı", ["web"]],
     ["Seçim sonuçlarını haritalarla anlatan bir analiz yayınlandı", ["veri"]],
     ["Dev bir site saatlerce çöktü, nedeni açıklandı", ["devops"]]] },
@@ -78,7 +77,7 @@ const INTERESTS = [
     ["Projeyi saldırılara karşı denemek", ["guvenlik"]],
     ["Projeyi buluta taşıyıp otomatikleştirmek", ["devops"]]] },
   { q: "Hangisini bitirmek seni daha çok tatmin eder?", o: [
-    ["Telefonumda çalışan bir uygulama ya da oyun", ["mobil"]],
+    ["Bilgisayarda oynanan bir oyun ya da telefonda çalışan bir uygulama", ["mobil"]],
     ["İnsanların tarayıcıdan kullandığı bir site", ["web"]],
     ["Bir soruya veriyle verilmiş net bir cevap", ["veri"]],
     ["Eğittiğim bir modelin isabetli tahmini", ["ai"]],
@@ -129,7 +128,7 @@ const ROLES = {
   devops: { t: "DevOps, bulut mühendisi", e: "Altyapı, otomasyon, güvenilirlik", d: "Yazılımın kesintisiz çalışmasını, kurulmasını ve ölçeklenmesini sağlar.",
     bls: { n: "Bilgisayar ağı mimarları", g: 8, pay: 134050, u: BLS + "computer-and-information-technology/computer-network-architects.htm",
       near: "BLS'de ayrı bir meslek değil; en yakını bu. Klasik ağ ve sistem yöneticiliği ise aynı dönemde %4 küçülüyor." } },
-  mobil: { t: "Mobil ve oyun geliştirici", e: "iOS, Android, Unity", d: "Telefonda çalışan uygulamaları ve oyunları yapar. Türkiye'de oyun stüdyoları güçlü.",
+  mobil: { t: "Oyun ve mobil geliştirici", e: "Oyun motorları, bilgisayar ve konsol oyunları, mobil", d: "Oyunların motorunu, grafiğini ve oynanışını kodlar. Bilgisayar ve konsol oyunlarında genellikle C++ (Unreal Engine) ya da C# (Unity) kullanılır; telefon uygulamaları da bu alana girer. Türkiye'de oyun stüdyoları güçlü.",
     bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm", near: "BLS'de ayrı değil; yazılım geliştiricilerle birlikte sayılıyor." } },
 };
 const WEF = { u: "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/",
@@ -161,22 +160,22 @@ const QUESTIONS = [
   { id: "is", scene: "is", tab: "Mezun olunca", q: "Mezun olunca beni ne bekliyor?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İstihdam, bekleme süresi, yapay zekânın etkisi ve yurt dışı. Gerçek rakamlarla.",
     parts: [["sans", "İş bulabilecek miyim?"], ["sure", "Ne kadar beklerim?"], ["uyum", "Kendi alanımda mı çalışırım?"], ["geri", "Herkes benden ileride mi?"], ["yz", "Yapay zekâ işimi alacak mı?"], ["yurtdisi", "Yurt dışında şansım var mı?"]] },
   { id: "yol", scene: "alan", tab: "Nereden başlamalı?", q: "Nereden başlamalıyım?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ve teknolojilerin karşılaştırması. Topladığımız iş ilanlarından hesaplandı.",
-    parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["sinif", "İkinci sınıftaysam ne yapmalıyım?"]] },
+    parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["kararsiz", "Kararsızım, ne yapmalıyım?"], ["staj", "Staj ve yeni mezun ilanları ne istiyor?"]] },
   { id: "gundem", scene: "yz", tab: "Gelişmeler", q: "Yazılım dünyasında neler oluyor?", punch: "Geçmiş veriler, araştırmalar, lider röportajları ve her gün güncellenen akış. Her biri kaynağıyla.", text: "",
     parts: [["haber", "Son gelişmeler ve günlük akış"], ["paylasim", "İleri gelenlerin röportaj ve X paylaşımları"], ["arastirma", "Geçmişten geleceğe araştırmalar"], ["rakam", "Rakamlarla yapay zekâ"]] },
 ];
 
-// Soruların altındaki "Kendine bak" bölümü ve menüsü. Sıra önemli: en çok işe yarayan önce.
+// Soruların altındaki "Kendine bak" bölümü ve menüsü. Şimdilik yalnızca "psy: true" olanlar görünür; diğerleri sayfa olarak açık kalır.
 // Beceri tanıma doğruluk kontrolü (ayrıntı: data/kontrol.md). Kurallar düzeltilmeden önceki ölçüm.
 const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fields: 26,
   by: "Her eşleşme, ilan metninde geçtiği cümleyle birlikte okunarak değerlendirildi." };
 
 const TOOLS = [
-  { go: "ilgi", t: "Nelere ilgin var?", d: "Henüz pek bir şey bilmiyorsan buradan başla. Beş kısa soruyla merak ettiğin şeyleri ilan alanlarıyla eşleştir. Puan ya da yüzde yok.", cta: "Teste başla" },
+  { go: "ilgi", psy: true, t: "Nelere ilgin var?", d: "Henüz pek bir şey bilmiyorsan buradan başla. Beş kısa soruyla merak ettiğin şeyleri ilan alanlarıyla eşleştir. Puan ya da yüzde yok.", cta: "Teste başla" },
   { go: "beceri", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
   { go: "endeks", t: "Beceri Endeksi", d: "Piyasa hangi becerileri istiyor? Alanlara, bölgeye ve yeni mezun ilanlarına göre grafikler ve sıralanabilir tablo.", cta: "Endekse bak" },
   { go: "turkiye", t: "Türkiye'deki açık ilanlar", d: "Türkiye'de şu an açık olan teknik ilanlar, istedikleri becerilerle birlikte. Yeni mezuna açık olanlar işaretli.", cta: "İlanlara bak" },
-  { go: "kaygi", t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleye dokun, kısa ve kaynaklı bir cevap oku, istersen bir saatlik bir deneme seç.", cta: "Başla" },
+  { go: "kaygi", psy: true, t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleye dokun, kısa ve kaynaklı bir cevap oku, istersen bir saatlik bir deneme seç.", cta: "Başla" },
   { go: "nasil", t: "Veri nereden geliyor?", d: "İlanların kaynağı, hesabın nasıl yapıldığı, doğruluk kontrolü ve bilmediklerimiz.", cta: "Yöntemi oku" },
 ];
 
@@ -225,7 +224,7 @@ const MENU = [
   { t: "Meslekler", items: [["Bütün meslekleri karşılaştır", "s-meslekler"], ...Object.entries(ROLES).map(([k, r]) => [r.t, "m-" + k])] },
   { t: "Beceri Endeksi", go: "endeks" },
   { t: "Açık veri", go: "veri" },
-  { t: "Kendine bak", items: TOOLS.filter(x => !["endeks", "nasil"].includes(x.go)).map(x => [x.t, x.go]) },
+  { t: "Kendine bak", items: TOOLS.filter(x => x.psy).map(x => [x.t, x.go]) }, // şimdilik yalnızca psikolojik araçlar; diğerleri TOOLS içinde duruyor
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Destek", "destek"], ["Ekip", "ekip"]] },
 ];
 const PAGES = {

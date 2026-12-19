@@ -67,7 +67,7 @@ function endeksView() {
   const card = (id, t, sub, body, wide = "") => `<section class="ix-card${wide}" aria-labelledby="ix-${id}"><div class="ix-head"><div><h2 id="ix-${id}">${t}</h2><p>${sub}</p></div>${tag}</div>${body}</section>`;
   const seg = (attr, cur, items) => items.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${cur === v}">${t}</button>`).join("");
   return `<div class="ix">
-    <div class="ix-top"><div><p class="eyebrow">Beceri Endeksi</p><h1>Piyasa hangi becerileri istiyor?</h1>
+    <div class="ix-top"><div><p class="eyebrow">Beceri Endeksi</p><h1 class="reveal">Piyasa hangi becerileri istiyor?</h1>
       <p class="lead">${m.companies} şirketin bugün açık olan ${pool("dunya").length + pool("tr").length} teknik ilanından hesaplandı. Her gün otomatik yenilenir. Bir beceriye dokununca örnek ilanları görürsün.</p></div>
       <ul class="ix-meta"><li>Güncelleme <b>${date}</b></li><li>Kaynak <b>şirketlerin ilan sayfaları</b></li><li><a href="#nasil">Yöntem ve sınırlar</a></li></ul></div>
     <div class="ix-filters" role="group" aria-label="Süzgeçler">

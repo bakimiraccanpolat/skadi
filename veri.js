@@ -102,7 +102,7 @@ function veriView() {
     [`data/arsiv/${OZ.updated}.csv.gz`, "O gün açık olan bütün teknik ilanlar ve çıkarılan olgular. Her gün için ayrı dosya.", "id, tarih, kaynak, sirket, baslik, konum, ulke, bolge, alan, seviye, calisma, deneyim_yil, derece, dengi_kabul, ucret_min, ucret_max, para, ilan_tarihi, beceriler, url"],
     ["data/postings.csv", "Sitenin eşleştirmede kullandığı örneklem (en az 3 beceri, şirket başına en çok 60).", "source, company, title, location, date, url, region, field, junior, senior, skills"],
   ];
-  return `<p class="said">Araştırmacılar için</p><h1>Açık veri</h1>
+  return `<p class="said">Araştırmacılar için</p><h1 class="reveal">Açık veri</h1>
     <p class="lead">Skadi her sabah ${OZ.companies} şirketin herkese açık ilan sayfasındaki bütün teknik ilanları toplar, becerilere ve olgulara ayırır, günü arşive ekler. İlan metni saklanmaz; yalnızca ilanda açıkça yazanlardan çıkarılan olgular ve ilanın bağlantısı saklanır.</p>
     <div class="ix-stats">${vstat("Arşivdeki gün", OZ.days.length, `${day(OZ.days[0])}'den beri`)}${vstat("Bugün açık ilan", nf(OZ.n), `${OZ.companies} şirket`)}${vstat("Kayıttaki farklı ilan", nf(OZ.ever), "her gün büyür")}${vstat("Dün kapanan / bugün yeni", OZ.days.length > 1 ? `${nf(OZ.closed)} / ${nf(OZ.new)}` : "–", OZ.days.length > 1 ? "kayıttan" : "ikinci günden itibaren")}</div>
     <div class="ix-grid">${vcard("İlanların seviyesi", "Başlıkta yazana göre", lv)}${vcard("Çalışma biçimi", "Konumda ya da metinde açıkça yazana göre", md)}

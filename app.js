@@ -123,6 +123,7 @@ function meslekView() {
       ${card("you", "Bildiklerinle yakınlığın", have.size ? `Seçtiğin ${have.size} beceriyle` : "Kişisel", you)}
       ${card("try", "Bir saatte dene", "Karar vermeden önce", `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>`)}
       ${card("tr", "Türkiye'de açık ilanlar", `${tr.length} ilan`, trList)}
+      ${card("co", "Bu alanda ilan veren şirketler", "Topladığımız ilanlara göre, en çok ilan verenden başlayarak", companies(k))}
       ${card("src", "Kaynaklar", "Rakamların nereden geldiği", `<ul class="srcs"><li>İlanlar: ${m.companies} şirketin kendi ilan sayfaları, ${date}. <a href="#nasil">Yöntem</a></li>
         <li>Büyüme ve ücret: <a href="${R.bls.u}" target="_blank" rel="noopener">BLS, ${R.bls.n}</a>. ABD verisidir.${R.bls.near ? " " + R.bls.near : ""}</li>
         ${k === "ai" || k === "veri" ? `<li>${WEF.t} <a href="${WEF.u}" target="_blank" rel="noopener">WEF 2025</a></li>` : ""}</ul>`, " wide")}
@@ -140,6 +141,13 @@ function newsBand(icon) {
         <a class="nb-more-l" ${go("paylasim")}>Bütün röportaj ve X paylaşımları →</a></div></div>
     ${feed.length ? `<div class="nb-feed"><h3 class="nb-h3">Günlük akış</h3><ul>${feed.map(x => `<li><span class="ptag ${x.cat}">${FEED_TAG[x.cat] || x.cat}</span><a href="${link(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.s)}</small></li>`).join("")}</ul></div>` : ""}
   </section>`;
+}
+
+// Bir alanda en çok ilan veren şirketler (dünya ve Türkiye birlikte). Yalnızca topladığımız ilanlardan sayılır.
+function companies(k) {
+  const c = {}; [...pool("dunya", k), ...pool("tr", k)].forEach(p => c[p.company] = (c[p.company] || 0) + 1);
+  const list = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  return list.length ? `<ol class="co-list">${list.map(([n, x]) => `<li><span>${firm(n)}</span><b>${x} ilan</b></li>`).join("")}</ol><p class="note">Bu şirketlerin çalışanlarının deneyimleri ileride ayrı bir bölümde yer alacak.</p>` : `<p class="note">Bu alanda ilan yok.</p>`;
 }
 
 const views = {
@@ -178,8 +186,8 @@ const views = {
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
 
-      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Diğer araçlar")}
-        <div class="tgrid">${TOOLS.map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
+      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
+        <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
 
       <section class="sec" id="s-fark" aria-labelledby="h-fark">${head("fark", "Neden Skadi", "Bugün öğrencinin elinde ne var?")}
         <div class="cmp" role="table" aria-label="Alternatiflerle karşılaştırma"><div class="cmp-row cmp-head" role="row"><span role="columnheader"></span>${COMPARE.cols.map(c => `<span role="columnheader">${c}</span>`).join("")}</div>
@@ -198,40 +206,46 @@ const views = {
     return `${state.worry ? steps(2) : '<p class="said">Kendine bak</p>'}<h1>Bir saatliğine neyi merak edersin?</h1><p class="lead">Seçtiğin şey bir kariyer kararı değil. Yalnızca bir saat.</p>
     <div class="trials">${Object.entries(FIELDS).map(([k, x]) => `<button type="button" data-trial="${k}" aria-pressed="${state.trial === k}">${x.wonder}</button>`).join("")}</div>
     ${F ? `<section class="card" aria-live="polite"><p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p><p><a href="#m-${state.trial}">${ROLES[state.trial].t} mesleğine bak →</a></p></section>` : ""}
-    <section class="extra"><h2>Meraklısına</h2><p>Nelere ilgi duyduğunu küçük bir testle görebilir ya da bildiklerini gerçek iş ilanlarıyla karşılaştırabilirsin. İkisi de zorunlu değil.</p><p><button class="plain" data-go="ilgi">Nelere ilgin var?</button> <button class="plain" data-go="beceri">Bildiklerimi karşılaştır</button></p></section>
+    <section class="extra"><h2>Meraklısına</h2><p>Nelere ilgi duyduğunu küçük bir testle görebilirsin. Zorunlu değil.</p><p><button class="plain" data-go="ilgi">Nelere ilgin var?</button></p></section>
     <p class="note">Kaygın uykunu, derslerini veya günlük hayatını etkiliyorsa bunu tek başına taşımak zorunda değilsin. Üniversitenin psikolojik danışma birimine başvurabilirsin.</p>`;
   },
   ilgi() {
-    const n = INTERESTS.length, done = state.likes.length >= n, i = Math.min(state.likes.length, n - 1);
+    // Her cevap bir seçenek listesidir (birden fazla seçilebilir). Eski kayıtlardaki tek sayılar listeye çevrilir.
+    const likes = state.likes.map(x => Array.isArray(x) ? x : [x]);
+    const n = INTERESTS.length, done = likes.length >= n, i = Math.min(likes.length, n - 1);
     if (!done) {
-      const Q = INTERESTS[i];
+      const Q = INTERESTS[i], sel = QUIZ.i === i ? QUIZ.sel : (QUIZ.i = i, QUIZ.sel = []);
       return `<p class="said">Kendine bak</p><h1>Nelere ilgin var?</h1>
-      <p class="lead">Ne bildiğini değil, neyi merak ettiğini soruyoruz. Doğru ya da yanlış cevap yok; sana en yakın olana dokun.</p>
+      <p class="lead">Ne bildiğini değil, neyi merak ettiğini soruyoruz. Doğru ya da yanlış cevap yok. Sana uyan seçeneklerin hepsini işaretleyebilirsin.</p>
       <section class="quiz" aria-labelledby="quiz-q"><p class="quiz-n">Soru ${i + 1} / ${n}</p><div class="quiz-bar" aria-hidden="true"><u style="width:${100 * i / n}%"></u></div>
-      <h2 id="quiz-q">${Q.q}</h2><div class="worries quiz-o">${Q.o.map(([t], j) => `<button type="button" data-like="${j}"><span class="say">${t}</span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>
-      ${i ? `<p><button type="button" class="plain" data-like-back>← Önceki soru</button></p>` : ""}</section>
-      <p class="note">Bu bir kişilik testi değil. Cevaplarını yalnızca ilanlardaki alanlarla eşleştiriyoruz. Becerilerini biliyorsan <a href="#beceri">bildiklerini karşılaştırabilirsin</a>.</p>`;
+      <h2 id="quiz-q">${Q.q}</h2><p class="quiz-hint">Birden fazla seçebilirsin.</p>
+      <div class="quiz-o" role="group" aria-labelledby="quiz-q">${Q.o.map(([t], j) => `<button type="button" data-like="${j}" aria-pressed="${sel.includes(j)}"><span class="box" aria-hidden="true"></span><span class="say">${t}</span></button>`).join("")}</div>
+      <p class="quiz-acts">${i ? `<button type="button" class="plain" data-like-back>← Önceki soru</button>` : ""}<button type="button" class="plain" data-like-skip>Bu soruyu geç</button><button type="button" class="go" data-like-next ${sel.length ? "" : "disabled"}>${i === n - 1 ? "Sonucu gör" : "Devam"} →</button></p></section>
+      <p class="note">Bu bir kişilik testi değil. Cevaplarını yalnızca ilanlardaki alanlarla eşleştiriyoruz.</p>`;
     }
     const score = {};
-    state.likes.forEach((j, k) => (INTERESTS[k].o[j]?.[1] || []).forEach(f => score[f] = (score[f] || 0) + 1));
+    likes.forEach((js, k) => js.forEach(j => (INTERESTS[k].o[j]?.[1] || []).forEach(f => score[f] = (score[f] || 0) + 1)));
     const order = Object.keys(FIELDS).filter(f => score[f]).sort((a, b) => score[b] - score[a]);
     const shown = order.length ? order.slice(0, 3) : Object.keys(FIELDS);
-    const card = f => { const R = ROLES[f], F = FIELDS[f], ps = pool("dunya", f), top = topSkills(ps).slice(0, 4).map(x => x[0]);
-      return `<article class="like-card"><h2>${F.name}</h2><p class="like-role">${R.t}</p><p>${R.d}</p>
-        ${top.length ? `<p class="like-skills"><span>İlanlarda en sık geçenler</span>${top.map(s => `<button type="button" class="chip-i" data-info="${esc(s)}">${esc(s)}</button>`).join("")}</p>` : ""}
-        <p><b>Bir saat dene:</b> ${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>
-        <p class="like-acts"><a class="go" href="#m-${f}">Mesleğe bak</a> <a class="ghost" href="#turkiye" data-trgo="${f}">Türkiye ilanları</a></p></article>`; };
+    const max = Math.max(1, ...Object.values(score));
+    const meter = f => `<li><span>${FIELDS[f].name}</span><i aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<b class="${k < Math.round(5 * (score[f] || 0) / max) ? "on" : ""}"></b>`).join("")}</i><small>${score[f] ? `${score[f]} işaret` : "işaret yok"}</small></li>`;
+    const card = (f, k) => { const R = ROLES[f], F = FIELDS[f], ps = pool("dunya", f), top = topSkills(ps).slice(0, 4).map(x => x[0]);
+      return `<article class="like-card"><div class="like-n" aria-hidden="true">${k + 1}</div><div class="like-body">
+        <h2>${F.name}</h2><p class="like-role">${R.t}</p><p>${R.d}</p>
+        ${top.length ? `<div class="like-skills"><span>İlanlarda en sık geçenler</span><div>${top.map(s => `<button type="button" class="chip-i" data-info="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
+        <div class="like-try"><b>Bir saat dene</b><p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p></div>
+        <p class="like-acts"><a class="go" href="#m-${f}">Mesleğe bak →</a></p></div></article>`; };
     return `<p class="said">Kendine bak</p><h1>${!order.length ? "Her yöne bir göz atabilirsin" : order.length === 1 ? "Merakın bu yöne işaret ediyor" : "Merakın bu yönlere işaret ediyor"}</h1>
-    <p class="lead">${order.length ? "Cevaplarında en çok öne çıkan alanlar aşağıda, en çok işaret edilenden başlayarak. Bunlar bir karar değil, bakmaya değer yönler." : "Henüz bir yön seçmemen çok normal. Aşağıdaki alanlardan hangisi ilgini çekerse ona bir saat ayırabilirsin."}</p>
-    <div class="like-grid">${shown.map(card).join("")}</div>
-    ${order.length > 3 ? `<p class="note">Cevaplarında ${order.slice(3).map(f => FIELDS[f].name).join(", ")} de geçti.</p>` : ""}
+    <p class="lead">${order.length ? "Cevaplarında en çok öne çıkan alanlar aşağıda. Bunlar bir karar değil, bakmaya değer yönler." : "Henüz bir yön seçmemen çok normal. Aşağıdaki alanlardan hangisi ilgini çekerse ona bir saat ayırabilirsin."}</p>
+    ${order.length ? `<section class="like-map" aria-label="Cevaplarının alanlara dağılımı"><h2>Cevapların hangi alanları işaret etti?</h2><ul>${Object.keys(FIELDS).sort((a, b) => (score[b] || 0) - (score[a] || 0)).map(meter).join("")}</ul></section>` : ""}
+    <div class="like-list">${shown.map(card).join("")}</div>
     <p class="note">Programını ve hızını sen belirlersin; biz yalnızca yön gösteriyoruz.</p>
-    <p class="row-acts"><button type="button" class="plain" data-like-reset>Testi yeniden çöz</button> <a class="ghost" href="#beceri">Bildiklerimi karşılaştır</a></p>`;
+    <p class="row-acts"><button type="button" class="plain" data-like-reset>Testi yeniden çöz</button></p>`;
   },
   beceri() {
     const groups = {};
     Object.entries(DATA.skills).forEach(([s, g]) => (groups[g] ||= []).push(s));
-    return `<p class="said">${state.worry ? "Meraklısına" : "Kendine bak"}</p><h1>Neleri biliyorsun?</h1>
+    return `<p class="said">Meraklısına</p><h1>Neleri biliyorsun?</h1>
     <p class="lead">Derste görüp küçük bir şey yapabildiğin her şeyi say. Hiçbirini bilmiyorsan boş geçebilirsin.</p>
     <p class="alt-test">Henüz pek bir şey bilmiyorsan sorun değil. <a href="#ilgi">Nelere ilgin var?</a> testi bilgi değil merak sorar ve yüzde göstermez.</p>
     ${Object.entries(groups).map(([g, ss]) => `<section class="group"><h2>${g}</h2><div class="chips">${ss.map(s =>
@@ -278,7 +292,7 @@ const views = {
     const ps = all.filter(p => (!f || p.field === f) && (!jr || p.junior));
     const fs = Object.keys(FIELDS).filter(k => all.some(p => p.field === k));
     const name = firm;
-    return `<p class="said">Kendine bak</p><h1>Türkiye'deki açık ilanlar</h1>
+    return `<p class="said">İlanlar</p><h1>Türkiye'deki açık ilanlar</h1>
     <p class="lead">${OZ && OZ.updated === DATA.meta.updated ? `<a href="#veri">Arşivdeki ${OZ.regions.tr || 0} Türkiye ilanı</a> arasından en az` : "En az"} ${DATA.meta.minSkills} beceri belirleyebildiğimiz ${all.length} ilanı burada görebilirsin. Bu ilanlar ${new Set(all.map(p => p.company)).size} şirketten geliyor.</p>
     <div class="seg wrap" role="group" aria-label="Alan"><button type="button" data-trf="" aria-pressed="${!f}">Hepsi ${all.length}</button>${fs.map(k => `<button type="button" data-trf="${k}" aria-pressed="${f === k}">${FIELDS[k].name} ${all.filter(p => p.field === k).length}</button>`).join("")}</div>
     <p><label class="check"><input type="checkbox" data-trj ${jr ? "checked" : ""}> Yalnızca staj ve yeni mezun ilanları (${all.filter(p => p.junior).length})</label></p>
@@ -394,6 +408,7 @@ function startPanels() {
 }
 
 const trView = { field: "", junior: false };
+const QUIZ = { i: -1, sel: [] }; // ilgi testinde o an seçili olan seçenekler
 
 /* ---------- yönlendirme ---------- */
 function render(focus) {
@@ -461,9 +476,11 @@ $("#app").addEventListener("click", e => {
   }
   let sel;
   if (d.worry) { state.worry = d.worry; save(); location.hash = "bakis"; return; }
-  if (d.like !== undefined) { state.likes = [...state.likes.slice(0, INTERESTS.length), +d.like].slice(0, INTERESTS.length); save(); render(); scrollTo({ top: 0, behavior: "instant" }); ($(".quiz-o button") || $("#app h1"))?.focus({ preventScroll: true }); return; }
-  if ("likeBack" in d) { state.likes = state.likes.slice(0, -1); save(); render(); $(".quiz-o button")?.focus({ preventScroll: true }); return; }
-  if ("likeReset" in d) { state.likes = []; save(); render(); scrollTo({ top: 0, behavior: "instant" }); $(".quiz-o button")?.focus({ preventScroll: true }); return; }
+  if (d.like !== undefined) { const j = +d.like; QUIZ.sel = QUIZ.sel.includes(j) ? QUIZ.sel.filter(x => x !== j) : [...QUIZ.sel, j];
+    b.setAttribute("aria-pressed", QUIZ.sel.includes(j)); $("[data-like-next]").disabled = !QUIZ.sel.length; return; }
+  if ("likeNext" in d || "likeSkip" in d) { state.likes = [...state.likes, "likeSkip" in d ? [] : QUIZ.sel].slice(0, INTERESTS.length); QUIZ.i = -1; save(); render(); scrollTo({ top: 0, behavior: "instant" }); ($(".quiz-o button") || $("#app h1"))?.focus({ preventScroll: true }); return; }
+  if ("likeBack" in d) { const prev = state.likes[state.likes.length - 1]; state.likes = state.likes.slice(0, -1); QUIZ.i = state.likes.length; QUIZ.sel = Array.isArray(prev) ? prev : prev == null ? [] : [prev]; save(); render(); $(".quiz-o button")?.focus({ preventScroll: true }); return; }
+  if ("likeReset" in d) { state.likes = []; QUIZ.i = -1; save(); render(); scrollTo({ top: 0, behavior: "instant" }); $(".quiz-o button")?.focus({ preventScroll: true }); return; }
   if (d.trial) { state.trial = d.trial; sel = `[data-trial="${d.trial}"]`; }
   if (d.field) { state.field = d.field; sel = `[data-field="${d.field}"]`; }
   if (d.trf !== undefined) { trView.field = d.trf; sel = `[data-trf="${d.trf}"]`; render(); $(sel)?.focus({ preventScroll: true }); return; }
