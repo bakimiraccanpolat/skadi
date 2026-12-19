@@ -588,3 +588,36 @@ html{scroll-padding-top:96px}
 #ix-youbody .ix-l a{color:inherit;text-decoration:none}
 #ix-youbody .ix-l a:hover{text-decoration:underline}
 @media (max-width:900px){.ix-live{position:sticky;top:66px;z-index:3;background:color-mix(in srgb,var(--paper) 94%,var(--accent));box-shadow:0 10px 24px -12px #000c}}
+/* Meslek tablosu: okunaklı, sütunlar hizalı */
+.lb{font-size:16px}
+.lb:not(.files) tbody th,.lb:not(.files) thead th:first-child{min-width:210px;max-width:250px}
+.lb tbody th a{font-size:16px}
+.lb thead th{white-space:normal;vertical-align:bottom;line-height:1.25}
+.lb thead button{font-size:14px;text-align:left;line-height:1.25}
+.lb thead th.num{text-align:right}
+.lb thead th.num button{text-align:right}
+.lb th,.lb td{padding:14px 16px}
+.lb .num{font-size:17px;font-weight:700}
+.lb-bar{grid-template-columns:minmax(80px,1fr) 64px;min-width:170px}
+.lb-bar u{height:16px}
+.lb-bar b{font-size:16px;font-weight:700}
+.lb .skills{font-size:14px;line-height:1.45;min-width:180px}
+
+/* Bölüm seçimi: büyük, okunaklı kartlar */
+.depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:26px}
+.depts .dept{justify-content:flex-start;min-height:72px;padding:16px 20px;font-size:18px;font-weight:700;line-height:1.25;text-align:left;border-radius:18px}
+.depts .dept small{margin-left:auto;font-size:11px}
+.depts .dept[aria-current]{box-shadow:0 0 0 1px var(--btn),0 10px 30px -12px #8d6bff88}
+.depts-h{font-size:16px}
+
+/* Portal: başlık bir kez, soldan sağa gelsin (içerik belirirken görünmesin) */
+#portal-t:not(.reveal){opacity:0}
+@media (prefers-reduced-motion:reduce){#portal-t:not(.reveal){opacity:1}}
+
+/* Portal içi yazılar daha büyük */
+#portal .words p,#portal .bul li,#portal .brief li{font-size:18px;line-height:1.6}
+#portal .news p{font-size:17px;line-height:1.6}
+#portal .news h3{font-size:23px}
+#portal .stbl{font-size:16px}
+#portal .fig figcaption{font-size:18px}
+#portal .hb{font-size:16px}

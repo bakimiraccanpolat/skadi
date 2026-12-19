@@ -14,6 +14,7 @@ const SRC = {
   signalfire: ["SignalFire State of Talent 2026", "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026"],
   youthall: ["Youthall Gençlik Raporu 2025", "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda"],
   manpower: ["ManpowerGroup Global Talent Shortage 2026", "https://investor.manpowergroup.com/node/68796"],
+  wef27: ["World Economic Forum, Future of Jobs Report 2027 (3 Aralık 2026)", "https://www.weforum.org/publications/the-future-of-jobs-report-2027"],
   wef: ["WEF Future of Jobs 2025", "https://digital-skills-jobs.europa.eu/en/latest/news/great-skills-reset-wefs-future-jobs-report-2025-catch-22-future-work"],
   deloitte: ["Deloitte Gen Z ve Millennial Anketi 2026", "https://www.deloitte.com/global/en/about/press-room/deloitte-2026-gen-z-and-millennial-survey.html"],
   bls: ["ABD BLS Meslek Görünümü 2025–35", "https://www.bls.gov/ooh/"],
@@ -74,7 +75,7 @@ const DETAILS = {
       <li><b>İş bulma ihtimalin ortalamanın üstünde.</b> 100 bilgisayar mühendisliği mezunundan yaklaşık 81'i kayıtlı bir işte; bütün lisans mezunlarında bu sayı 74.</li>
       <li><b>Bekleme daha kısa.</b> İlk iş ortalama 11,2 ayda geliyor; bütün lisans mezunlarında 14,2 ay.</li>
       <li><b>Alan uyumu yarı yarıya.</b> Ücretli çalışan bilişim mezunlarının %56,1'i alanıyla uyumlu bir işte.</li>
-      <li><b>Giriş kapısı daralıyor, kapanmıyor.</b> ABD'de en çok 2 yıl deneyim isteyen yazılımcı ilanlarının payı dört yılda %19,3'ten %14,1'e indi.</li>
+      <li><b>Dünya genelinde iş artıyor, beceriler değişiyor.</b> WEF'e göre 2032'ye kadar net 89 milyon yeni iş doğacak; temel becerilerin %40'ı değişecek.</li>
       <li><b>Yeni başlayana açık ilan var.</b> Topladığımız ${N(ps.length)} dünya ilanının ${N(j.length)} tanesi staj veya yeni mezun ilanı.</li></ul></section>`
     + part("sans", "İş bulabilecek miyim?", `<p>Bilgisayar mühendisliği mezunlarının kayıtlı istihdam oranı <b>%80,8</b>. Bu, bütün lisans mezunlarının ortalamasından (%73,9) yaklaşık <b>7 puan</b> yüksek.</p>
       <p>Genel tabloda küçük bir gerileme var: Lisans mezunlarının oranı 2023'te %75,6 iken 2025'te %73,9'a düştü. Yani iş bulmanın zorlaştığı hissi yalnızca senin kafanda değil.</p>
@@ -92,12 +93,16 @@ const DETAILS = {
     + part("geri", "Herkes benden ileride mi?", `<p>Öğrencilerin <b>%46,6</b>'sı mezun olduktan sonraki altı ay içinde iş bulacağından emin değil. İş bulabileceğine inananlar <b>%41,8</b>'de kaldı ve bir önceki yıla göre düştü.</p>
       <ul class="bul"><li>Yanında oturan da aynı şeyi düşünüyor olabilir, yalnızca söylemiyordur.</li><li>İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz.</li></ul>`,
       fig("6 ay içinde iş bulacağına inanıyor musun?", share100([["Emin değil", 46.6], ["İnanıyor", 41.8], ["Diğer cevaplar", 11.6]], ["%46,6", "emin değil"]), `<p class="src">Ankete 197 üniversiteden 3.600 genç katıldı. "Diğer cevaplar" iki oranın dışında kalan pay.</p>` + from("youthall", "emin")))
-    + part("yz", "Yapay zekâ işimi alacak mı?", `<p>Dürüst cevap: Giriş kapısı daralıyor, ama meslek bitmiyor.</p>
-      <ul class="bul"><li>ABD'de yazılımcı ilanlarında en çok iki yıl deneyim isteyenlerin payı dört yılda <b>%19,3'ten %14,1'e</b> düştü; on yıl ve üstü isteyenlerin payı <b>%10,7'den %15,9'a</b> çıktı.</li><li>Aynı rapora göre toplam yazılımcı istihdamı 2023'ten beri büyümeye devam ediyor.</li><li>Son üç yılda giriş seviyesi ilanlarda problem çözme ve iletişim gibi becerilerin geçişi <b>%18 arttı</b>, belirli araç adlarının geçişi <b>%11 azaldı</b>.</li><li>Stanford'un araştırmasında yapay zekâdan en çok etkilenen mesleklerde 22-25 yaş istihdamı, daha az etkilenen mesleklerdeki yaşıtlarının <b>%19</b> gerisinde. Önceki sürümde bu fark %13'tü.</li></ul>
-      <p>Topladığımız ilanların <b>%${n}</b> kadarında en az bir yapay zekâ becerisi geçiyor. İlanlar yazılımcıyı bırakmıyor, yanına yapay zekâ araçlarını kullanabilmeyi ekliyor.</p><p class="src">ABD verileri dışında Türkiye için aynı ölçümü bulamadık.</p>${from("burning", "stanford")}`,
-      fig("ABD'deki yazılımcı ilanlarında istenen deneyim", pairs([["En çok 2 yıl deneyim", 19.3, 14.1], ["10 yıl ve üstü deneyim", 10.7, 15.9]], ["2022 başı", "2026 başı"], P, 20), from("burning"))
-      + fig("Topladığımız ilanlarda yapay zekâ becerisi", share100([["En az bir yapay zekâ becerisi istiyor", n], ["Yapay zekâ becerisi istemiyor", 100 - n]], ["%" + n, "yapay zekâ istiyor"]), own())
-      + fig("Alanlara göre en az bir yapay zekâ becerisi isteyen ilanlar", hbars([["Bütün ilanlar", n, 1], ...Object.keys(FIELDS).map(f => [FIELDS[f].name, pool("dunya", f)]).filter(x => x[1].length >= SMALL).map(([a, b]) => [a, hasAI(b)]).sort((a, b) => b[1] - a[1])]), own()))
+    + part("yz", "Yapay zekâ işimi alacak mı?", `<p>Dürüst cevap: Yapay zekâ işleri hem yaratıyor hem ortadan kaldırıyor; toplamda iş azalmıyor, ama işler değişiyor.</p>
+      <ul class="bul"><li>Dünya Ekonomik Forumu'nun <b>Future of Jobs 2027</b> raporuna göre 2032'ye kadar <b>217 milyon</b> iş doğacak, <b>128 milyonu</b> yer değiştirecek. Net kazanç <b>89 milyon</b> iş, bugünkü istihdamın yaklaşık %6'sı.</li>
+      <li>Yapay zekâ tek başına en çok işi yaratan ve ortadan kaldıran eğilim: yaklaşık <b>19 milyon</b> iş yaratıp <b>18 milyonunu</b> ortadan kaldıracak. Net etkisi hafif artı yönde.</li>
+      <li>Temel becerilerin ortalama <b>%40'ı</b> 2032'ye kadar değişecek. Her 100 çalışandan <b>64'ü</b> eğitime ihtiyaç duyacak; 2025 raporunda bu sayı 59'du.</li>
+      <li>İşverenlerin %59'u işleri yeniden tasarlamayı, %50'si çalışanlarını küçülen rollerden büyüyen rollere kaydırmayı planlıyor.</li></ul>
+      <p>Topladığımız ilanların <b>%${n}</b> kadarında en az bir yapay zekâ becerisi geçiyor. İlanlar yazılımcıyı bırakmıyor, yanına yapay zekâ araçlarını kullanabilmeyi ekliyor.</p><p class="src">WEF rakamları 55 ekonomide 1.500'den fazla işverenin beklentisidir; gerçekleşmiş işe alım değildir.</p>${from("wef27")}`,
+      fig("2032'ye kadar dünyada işler (milyon)", hbars([["Doğacak iş", 217, 1], ["Yer değiştirecek iş", 128], ["Net yeni iş", 89, 1]], v => tr(v, 0) + " milyon", 217), from("wef27"))
+      + fig("Yapay zekânın etkisi, 2032'ye kadar (milyon iş)", hbars([["Yapay zekânın yaratacağı iş", 19, 1], ["Yapay zekânın ortadan kaldıracağı iş", 18]], v => tr(v, 0) + " milyon", 20), from("wef27"))
+      + fig("100 çalışandan kaçı eğitime ihtiyaç duyacak?", pairs([["Eğitime ihtiyaç duyacak çalışan", 59, 64], ["Değişecek temel beceri payı", 39, 40]], ["WEF 2025 raporu (2030)", "WEF 2027 raporu (2032)"], P, 80), `<p class="src">2025 raporu 2030'u, 2027 raporu 2032'yi hedefler.</p>` + from("wef27", "wef"))
+      + fig("Topladığımız ilanlarda yapay zekâ becerisi", share100([["En az bir yapay zekâ becerisi istiyor", n], ["Yapay zekâ becerisi istemiyor", 100 - n]], ["%" + n, "yapay zekâ istiyor"]), own()))
     + part("yurtdisi", "Yurt dışında şansım var mı?", `<p>Topladığımız ${N(ps.length)} dünya ilanının <b>${N(j.length)}</b> tanesinin (%${tr(jp)}) başlığında staj veya yeni mezun yazıyor. Yani yeni başlayana açık kapı var, ama ilanların çoğu deneyim istiyor.</p>
       <ul class="bul"><li>Staj ve yeni mezun ilanlarının çoğu Full-Stack ve yapay zekâ alanında.</li><li>Vize ve dil koşullarını ölçmedik. Bazı ilanlar yalnızca o ülkede çalışma izni olanları alıyor; başvurmadan önce mutlaka bak.</li></ul>`,
       fig("Dünya ilanlarının kaçı yeni başlayana açık?", share100([["Staj veya yeni mezun", jp], ["Deneyim isteyen ya da belirtmeyen", Math.round(10 * (100 - jp)) / 10]], ["%" + tr(jp), "yeni başlayana"]), own())
@@ -136,48 +141,38 @@ const DETAILS = {
     const G = window.SKADI_GUNDEM || null;
     const liveN = G ? G.items.length : 0;
     const upd = G && G.updated ? when(G.updated) : when(NEWS_DATE);
+    // Sıra: önce büyük resim (araştırmalar), sonra rakamlar, uzman görüşleri; haberler en altta.
     return tiles([
-      [RESEARCH.reports.length, "ayrıntılı dış araştırma kaydı"],
-      [combinedVoices().length, "kaynaklı uzman görüşü ve paylaşım"],
-      [liveN || NEWS.length, liveN ? "otomatik toplanan gündem kaydı" : "öne çıkan gelişme"],
+      ["89 milyon", "WEF'e göre 2032'ye kadar dünyada net yeni iş"],
+      ["%40", "2032'ye kadar değişecek temel beceri payı (WEF)"],
+      [liveN || NEWS.length, liveN ? "her sabah toplanan haber" : "öne çıkan gelişme"],
       [upd, "son güncelleme"],
     ])
-    + `<p class="src">Geçmiş veriler ve araştırmalar kaynağından doğrulandı; günlük akış her sabah otomatik yenilenir. Türkçe özetler bize ait, aslı bağlantılarda.</p>`
-    + `<p class="rs-callout"><a href="#arastirma">Yeni araştırma kütüphanesine geç →</a> IMF 700 milyon+ ilan, WEF 2027, Burning Glass, TÜİK ve diğer kaynaklar; kapsam, dönem ve sınırlarıyla. <a href="#akademik">Akademik beceriler</a></p>`
-    + part("haber", "Son gelişmeler ve günlük akış",
-      `<p>Üstte son ayların kalıcı kırılımları, altında ise her sabah otomatik taranan haberler, lider açıklamaları ve geliştirici tartışmaları yer alıyor.</p>`,
-      `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`
-      + liveFeedBox(G))
-    + part("paylasim", "İleri gelenlerin röportaj ve X paylaşımları",
-      `<p>Aynı tabloya bakan liderler ve akademisyenler bile farklı sonuçlar çıkarıyor: kimisi giriş seviyesi işler için sert uyarı veriyor, kimisi yeni mezunları almayı bırakmanın hata olduğunu söylüyor, kimisi de nasıl öğrenmek gerektiğini anlatıyor.</p>
-       <p>Özetler bize ait, her kartın altında asıl röportaj veya X paylaşımının bağlantısı var.</p>`,
-      `<div class="pick" role="group" aria-label="Sesleri süz">${POST_FILTERS.map(([k, t], i) => `<button type="button" data-pf="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`, true)
-    + part("arastirma", "Geçmişten geleceğe: araştırmalar ne diyor?",
-      `<p>Tek bir habere ya da tek bir yıla bakmak resmi çarpıtır. Geçmiş veriler giriş kapısının daraldığını, bugünkü anketler işverenin yine de nitelikli yetenek bulamadığını, 2030–2035 projeksiyonları ise alanın büyümeye devam ettiğini gösteriyor.</p>
-       <p>Aşağıda <b>${STUDIES.length} farklı araştırmayı</b> geçmişten geleceğe yan yana getirdik. Her satırın yanında kapsamı ve doğrudan kaynağı duruyor.</p>`,
-      fig("Geçmişten bugüne: daralan giriş ve artan belirsizlik",
-        pairs([
-          ["En çok 2 yıl deneyim isteyen yazılım ilanı (ABD, 2022 → 2026)", 19.3, 14.1],
-          ["Lisans kayıtlı istihdamı (TR, 2023 → 2025)", 75.6, 73.9],
-        ], ["Önceki dönem", "Son dönem"], P, 80)
-        + `<p class="src">SignalFire 2026'ya göre büyük teknoloji şirketlerinde yeni mezun alımı 2019'a kıyasla <b>%65</b> azaldı.</p>`
-        + from("youthall", "burning", "tuik", "signalfire"))
-      + fig("Bugün ve geleceğe bakış (2025–2035)",
-        hbars([
-          ["İşveren yetenek açığı (41 ülke, 2026)", 72],
-          ["YZ'den kariyer tavsiyesi alan Z kuşağı (2026)", 72],
-          ["Beceri açığını en büyük engel gören işveren (WEF)", 63],
-          ["Veri bilimi istihdam büyümesi (ABD, 2025–35)", 35, 1],
-          ["Bilgi güvenliği büyümesi (ABD, 2025–35)", 21, 1],
-          ["Yazılım geliştirici büyümesi (ABD, 2025–35)", 10, 1],
-        ], P, 80), from("manpower", "deloitte", "wef", "bls"))
-      + fig("Bütün araştırmalar bir arada", studyTable(), `<p class="src">Her bağlantı ilgili kurumun raporu ya da o raporu aktaran doğruladığımız haberdir.</p>`))
+    + `<p class="src">Türkçe özetler bize ait, aslı her kartın altındaki bağlantıda. Ayrıntılı rapor listesi için <a href="#arastirma">Araştırma raporları</a> sayfasına bak.</p>`
+    + part("arastirma", "Araştırmalar ne diyor?",
+      `<p>Dünya Ekonomik Forumu'nun <b>Future of Jobs 2027</b> raporu, 55 ekonomide 1.500'den fazla işverene soruyor. Sonuç: İşler azalmıyor, değişiyor.</p>
+       <ul class="bul"><li>2032'ye kadar <b>217 milyon</b> iş doğacak, <b>128 milyonu</b> yer değiştirecek; net <b>89 milyon</b> yeni iş.</li><li>Yapay zekâ yaklaşık <b>19 milyon</b> iş yaratıp <b>18 milyonunu</b> ortadan kaldıracak.</li><li>Temel becerilerin <b>%40'ı</b> değişecek; her 100 çalışandan <b>64'ü</b> eğitime ihtiyaç duyacak.</li></ul>
+       <p>Türkiye'de ise bilişim mezunları ilk işi lisans ortalamasından daha çabuk buluyor; yine de öğrencilerin yarısına yakını geleceğinden emin değil.</p>`,
+      fig("2032'ye kadar dünyada işler (milyon)", hbars([["Doğacak iş", 217, 1], ["Yer değiştirecek iş", 128], ["Net yeni iş", 89, 1]], v => tr(v, 0) + " milyon", 217), from("wef27"))
+      + fig("Gelecek on yıla bakış", hbars([
+          ["Değişecek temel beceri payı, 2032 (WEF)", 40, 1],
+          ["Eğitime ihtiyaç duyacak çalışan, 100 kişide (WEF)", 64, 1],
+          ["Aradığı yeteneği bulamayan işveren, 41 ülke (2026)", 72],
+          ["Kariyer tavsiyesini yapay zekâdan alan Z kuşağı (2026)", 72],
+        ], P, 80), from("wef27", "manpower", "deloitte"))
+      + fig("Bütün araştırmalar bir arada", studyTable(), `<p class="src">Her bağlantı ilgili kurumun raporu ya da o raporu aktaran doğruladığımız haberdir.</p>`), true)
     + part("rakam", "Yazılımcılar yapay zekâyı nasıl kullanıyor?", `<p>GitHub'a göre geliştiriciler eylülde çekme isteklerinin <b>%40'tan fazlasını</b> bir ajanla başlattı. Mart ayında bu oran %17'ydi.</p><p>Kullanım yüksek, güven ise koşullu: Stack Overflow anketine katılanların <b>%48'i</b> yapay zekâya, cevabı kolayca doğrulayabildiğinde güveniyor.</p><p class="src">Stack Overflow anketi gönüllü katılıma dayanır, bütün yazılımcıları temsil etmeyebilir.</p>`,
       fig("Bir ajanla başlatılan çekme istekleri, 2026", hbars([["Mart", 17], ["Eylül", 40, 1]], v => v === 40 ? "%40+" : P(v), 50), from("octo"))
       + fig("Yapay zekâyla günde geçirilen süre", hbars([["4 saatten fazla", 30.9, 1], ["2-4 saat", 24.1], ["1-2 saat", 25.3], ["Her gün, 1 saatten az", 12.2], ["Her gün değil", 7], ["Hiç", .5]], P, 35), from("so"))
-      + fig("En çok hangi işte kullanıyorlar?", hbars([["Bildiği alanda kod üretme", 69.3, 1], ["Hata ayıklama, düzenleme", 63.8], ["Teknik soruya cevap", 59.4], ["Test yazma", 58.1], ["Bilmediği alanda kod üretme", 56]]), from("so"))
-      + fig("GitHub'daki geliştirici sayısı, eylül 2026", hbars([["ABD", 38.3], ["Hindistan", 32], ["Çin", 12.4], ["Brezilya", 10.2], ["Japonya", 7.15], ["Birleşik Krallık", 6.47], ["Endonezya", 6.34], ["Almanya", 6.3], ["Rusya", 5.07], ["Fransa", 4.75]], v => tr(v, 2) + " milyon", 38.3), `<p class="src">Raporun ilk on listesi. Türkiye bu listede yok.</p>` + from("octo")));
+      + fig("En çok hangi işte kullanıyorlar?", hbars([["Bildiği alanda kod üretme", 69.3, 1], ["Hata ayıklama, düzenleme", 63.8], ["Teknik soruya cevap", 59.4], ["Test yazma", 58.1], ["Bilmediği alanda kod üretme", 56]]), from("so")))
+    + part("paylasim", "Uzmanlar ne diyor?",
+      `<p>Aynı tabloya bakan liderler ve akademisyenler farklı sonuçlar çıkarıyor: kimisi uyarıyor, kimisi fırsat görüyor, kimisi nasıl öğrenmek gerektiğini anlatıyor. Özetler bize ait, her kartın altında aslının bağlantısı var.</p>`,
+      `<div class="pick" role="group" aria-label="Sesleri süz">${POST_FILTERS.map(([k, t], i) => `<button type="button" data-pf="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`, true)
+    + part("haber", "Son haberler",
+      `<p>Son ayların öne çıkan gelişmeleri ve her sabah otomatik toplanan haberler.</p>`,
+      `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`
+      + liveFeedBox(G), true);
   }
 };
 const STANCE = { uyari: "Uyarı", firsat: "Fırsat", yontem: "Nasıl öğrenmeli?" };

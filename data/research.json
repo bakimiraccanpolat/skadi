@@ -11,10 +11,16 @@
       "period": "Mayıs–Eylül 2026 anketi; 2027–2032 ufku",
       "scope": "1.500+ işveren, 24 milyon+ temsil edilen çalışan; 28 sektör, 55 ekonomi",
       "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
-      "finding": "Küresel işverenler becerilerin önemli bir bölümünde değişim bekliyor. Yapay zekâ okuryazarlığının yanında analitik düşünme ve öğrenme çevikliği öne çıkıyor. Güvenlik, otomasyon ve ML rolleri büyüme beklentisi taşıyor; bazı web ve test rolleri için beklenti düşüş yönünde.",
+      "finding": "İşverenler 2032'ye kadar 217 milyon iş doğmasını, 128 milyonunun yer değiştirmesini bekliyor: net 89 milyon yeni iş. Yapay zekâ yaklaşık 19 milyon iş yaratıp 18 milyonunu ortadan kaldıracak. Temel becerilerin ortalama %40'ı değişecek.",
       "limit": "İşverenlerin beklentilerinden türetilen projeksiyon; gerçekleşmiş işe alım veya tek tek teknoloji payı değildir.",
       "action": "Yapay zekâ çıktısını denetleme, analitik muhakeme ve sağlam mühendislik temellerini birlikte çalış.",
       "metrics": [
+        {
+          "label": "Net yeni iş (217 milyon doğacak, 128 milyon yer değiştirecek)",
+          "value": 89,
+          "unit": "milyon",
+          "base": "2032'ye kadar, işveren beklentisi"
+        },
         {
           "label": "Değişmesi beklenen temel beceriler",
           "value": 40,
@@ -22,22 +28,16 @@
           "base": "Anket ortalaması, 2032"
         },
         {
-          "label": "YZ okuryazarlığının kullanımında artış bekleyen işverenler",
-          "value": 82,
-          "unit": "%",
-          "base": "Anket katılımcıları, 2032"
-        },
-        {
-          "label": "Eğitime ihtiyaç duyması beklenen çalışanlar",
+          "label": "Eğitime ihtiyaç duyacak çalışan (100 kişide; 2025 raporunda 59)",
           "value": 64,
-          "unit": "%",
+          "unit": "kişi",
           "base": "100 çalışanlık temsili dağılım, 2032"
         },
         {
-          "label": "Yeni işler (net)",
-          "value": 89,
+          "label": "Yapay zekânın yaratacağı iş (ortadan kaldıracağı: 18 milyon)",
+          "value": 19,
           "unit": "milyon",
-          "base": "217 milyon yaratım eksi 128 milyon yer değiştirme"
+          "base": "2032'ye kadar"
         }
       ],
       "tags": [

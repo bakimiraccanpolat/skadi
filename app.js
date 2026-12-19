@@ -231,17 +231,15 @@ const views = {
 
       <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Mesleğini seç", `${dept.t} mezunu ne iş yapar?`, "Bir meslek seç ya da tabloda yan yana karşılaştır. İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan.")}
         <div class="pick wide" role="group" aria-label="Bölüm ve meslek">
-          <p class="depts-h">Bölümüne dokun: mezunların ne yaptığını ve nasıl ilerlediğini gör.</p>
+          <p class="depts-h">Bölümüne dokun: mezunların ne yaptığını ve nasıl ilerlediğini gör. Aşağıdaki tabloda bir mesleğe dokununca sayfası açılır.</p>
           <div class="depts">${DEPTS.map(d => `<button type="button" id="s-bolum-${d.id}" class="dept${d.live ? "" : " later"}" data-enter="bolum-${d.id}" data-dept="${d.id}"${d.id === dept.id ? ' aria-current="true"' : ""}><span class="portal-dot" aria-hidden="true"></span>${d.t}${d.live ? "" : " <small>veri yakında</small>"}</button>`).join("")}</div>
-          <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
         </div>
         <div id="lb">${leaderboard()}</div></section>
 
-      ${newsBand(icon)}
 
       <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
-        <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri bu ölçüye göre kesin en iyi seçimdir. Becerilerin öğrenme süresi farklıdır, bunu hesaba katmaz. <a href="#nasil">Yöntemi oku</a></p></section>
+</section>
 
       <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
         <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>

@@ -3,12 +3,12 @@
   "verified": "2026-12-19",
   "files": {
     "research.json": {
-      "bytes": 37547,
-      "sha256": "8f15146d59951cc61efd980aa7db93bf569b05ededff8744212627d5e109b3d8"
+      "bytes": 37534,
+      "sha256": "26554734d27cc04bffeaf29161c6819b163ba95f07c6a757947b1eac60ab5c94"
     },
     "research.js": {
-      "bytes": 29369,
-      "sha256": "0b4849991afd828a8a9464154b569b1cbec9ca97fc4ff4f87d357cf768e769e4"
+      "bytes": 29356,
+      "sha256": "d208e03a1424780076bd7ad303bf3c2f1d16306f8d24615bf306b39f0cdc6cd4"
     },
     "academic.json": {
       "bytes": 30738,

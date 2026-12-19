@@ -22,11 +22,12 @@ function metricMarkup(metric) {
 
 function reportCard(report) {
   return `<article class="rs-report">
-    <div class="rs-meta"><span>${researchText(report.org)} · ${researchText(report.date)}</span><span>${researchText(report.region)} · ${researchText(report.method)}</span></div>
-    <h3>${researchText(report.title)}</h3><p>${researchText(report.finding)}</p>
-    ${report.metrics.length ? `<div class="rs-metrics">${report.metrics.map(metricMarkup).join("")}</div>` : ""}
-    <dl class="rs-details"><div><dt>Kapsam</dt><dd>${researchText(report.scope)}</dd></div><div><dt>Dönem</dt><dd>${researchText(report.period)}</dd></div><div><dt>Sınır</dt><dd>${researchText(report.limit)}</dd></div><div><dt>Öğrenci için uygulama önerisi</dt><dd>${researchText(report.action)}</dd></div></dl>
-    <p class="src">${researchLink("Çalışmanın aslı", report.url)} · Türkçe açıklama Skadi</p>
+    <div class="rs-meta"><span>${researchText(report.org)}</span><span>${when(report.date)} · ${researchText(report.region)}</span></div>
+    <h3>${researchText(report.title)}</h3><p class="rs-find">${researchText(report.finding)}</p>
+    ${report.metrics.length ? `<div class="rs-metrics">${report.metrics.slice(0, 3).map(metricMarkup).join("")}</div>` : ""}
+    <p class="rs-you"><b>Senin için:</b> ${researchText(report.action)}</p>
+    <details class="rs-more"><summary>Yöntem ve sınırlar</summary><dl class="rs-details"><div><dt>Yöntem</dt><dd>${researchText(report.method)}</dd></div><div><dt>Kapsam</dt><dd>${researchText(report.scope)}</dd></div><div><dt>Dönem</dt><dd>${researchText(report.period)}</dd></div><div><dt>Sınır</dt><dd>${researchText(report.limit)}</dd></div></dl></details>
+    <p class="src">${researchLink("Raporun aslı", report.url)} · Türkçe özet Skadi'nin</p>
   </article>`;
 }
 
@@ -35,7 +36,7 @@ function filteredReports() {
 }
 function reportResults() {
   const found = filteredReports();
-  return `<p class="rs-result" role="status">${found.length} çalışma</p>${found.length ? found.map(reportCard).join("") : '<p>Aramana uyan çalışma bulunamadı.</p>'}`;
+  return `<p class="rs-result" role="status">${found.length} rapor</p>${found.length ? found.map(reportCard).join("") : '<p>Aramana uyan rapor bulunamadı.</p>'}`;
 }
 function voiceResults() {
   const rows = combinedVoices().filter(v => rstate.voice === "all" || v.kind === rstate.voice || v.stance === rstate.voice || (rstate.voice === "tr" && v.tr));
@@ -45,25 +46,21 @@ function selectOptions(items, selected) {
   return items.map(([value,label]) => `<option value="${researchText(value)}"${selected===value ? " selected" : ""}>${researchText(label)}</option>`).join("");
 }
 function researchView() {
-  if (!RESEARCH) return "<h1>Araştırma kütüphanesi</h1><p>Kaynak dosyası yüklenemedi.</p>";
-  const wef = reportById("wef27"), imf = reportById("imf220"), bgi = reportById("bgi26");
+  if (!RESEARCH) return "<h1>Araştırma raporları</h1><p>Kaynak dosyası yüklenemedi.</p>";
+  const wef = reportById("wef27");
+  const chips = RESEARCH_TAGS.map(([v, t]) => `<button type="button" data-rs-tag="${v}" aria-pressed="${rstate.tag === v}">${t}</button>`).join("");
   return `<div class="rs">
-    <p class="eyebrow">İŞGÜCÜ PİYASASI VE AKADEMİK KANIT</p><h1>Raporlar ve araştırmalar</h1>
-    <p class="lead">Skadi’nin günlük ilan örneklemini küresel araştırmalar, resmî istatistikler ve uzman değerlendirmeleriyle birlikte incele.</p>
-    <div class="rs-hero">
-      <div class="rs-feature"><span>IMF · Ekim 2026</span><strong>700 milyon+</strong><p>İlan, 110 ekonomi</p>${researchLink("Araştırmayı aç",imf.url)}</div>
-      <div class="rs-feature"><span>WEF · Aralık 2026</span><strong>24 milyon+</strong><p>İşverenlerin temsil ettiği çalışanlar</p>${researchLink("2027 raporu",wef.url)}</div>
-      <div class="rs-feature"><span>Burning Glass · Aralık 2026</span><strong>On milyonlarca</strong><p>İlan ve kariyer kaydı incelendi</p>${researchLink("Raporu aç",bgi.url)}</div>
-    </div>
-    <p class="rs-callout"><b>Ölçüm ayrımı.</b> Bu çalışmalar kendi yöntemleri ve paydalarıyla gösterilir. Skadi'nin ${OZ ? NUMBER_TR.format(OZ.n) : "izlediği"} teknik ilanının frekansları, dış araştırmaların sonuçlarıyla toplanmaz. Ham dış ilanlara erişim sağlanmadıkça bunlar Skadi'nin eşleştirme kümesine girmez.</p>
-    <nav class="rs-nav" aria-label="Araştırma konuları"><a href="#akademik">Akademik beceri kütüphanesi</a><a href="#kanit">111 becerilik genişletilmiş ilan pilotu</a><a href="#veri">Skadi açık verisi</a><a href="#v-gundem">Günlük gelişmeler</a><a href="data/research.json" download>Dış kanıt JSON</a></nav>
-    <h2>Birincil kaynak kütüphanesi</h2>
-    <div class="rs-filter"><label>Konu<select id="rs-tag">${selectOptions(RESEARCH_TAGS,rstate.tag)}</select></label><label>Araştırma, kurum veya konu<input id="rs-search" type="search" value="${researchText(rstate.search)}" placeholder="IMF, staj, Türkiye, AI…"></label></div>
+    <p class="eyebrow">Raporlar</p><h1>Araştırma raporları</h1>
+    <p class="lead">İş piyasası ve beceriler üzerine güvenilir raporları tek yerde topladık. Her kartta raporun ana bulgusu, senin için ne anlama geldiği ve aslının bağlantısı var.</p>
+    ${wef ? `<section class="rs-top" aria-labelledby="rs-top-h"><p class="rs-badge">Öne çıkan · ${when(wef.date)}</p><h2 id="rs-top-h">${researchText(wef.org)}: ${researchText(wef.title)}</h2><p>${researchText(wef.finding)}</p><div class="rs-metrics">${wef.metrics.map(metricMarkup).join("")}</div><p class="src">${researchText(wef.scope)} · ${researchLink("Raporun aslı", wef.url)}</p></section>` : ""}
+    <h2>Bütün raporlar</h2>
+    <div class="rs-bar"><div class="pick" role="group" aria-label="Konu">${chips}</div><input id="rs-search" type="search" value="${researchText(rstate.search)}" placeholder="Rapor ara: IMF, Türkiye, staj…" aria-label="Raporlarda ara"></div>
     <div id="rs-results">${reportResults()}</div>
-    <h2>Uzmanlar ne söylüyor?</h2><p>Bu bölümde araştırmacıların ve sektör temsilcilerinin görüşlerini Türkçe özetledik. Görüşler, araştırma ölçümlerinden ayrı değerlendirilir.</p>
-    <div class="rs-filter"><label>Görüş türü<select id="rs-voice">${selectOptions([["all","Tümü"],["arastirma","Birincil araştırmacı ve kurum yazıları"],["roportaj","Röportaj"],["x","X paylaşımları"],["yontem","Nasıl öğrenmeli?"],["uyari","Uyarılar"],["firsat","Fırsatlar"],["tr","Türkiye"]],rstate.voice)}</select></label></div>
+    <h2>Uzmanlar ne söylüyor?</h2><p>Araştırmacıların ve sektör temsilcilerinin görüşlerini Türkçe özetledik. Bunlar görüştür, ölçüm değildir.</p>
+    <div class="rs-filter"><label>Görüş türü<select id="rs-voice">${selectOptions([["all","Tümü"],["arastirma","Araştırmacı ve kurum yazıları"],["roportaj","Röportaj"],["x","X paylaşımları"],["yontem","Nasıl öğrenmeli?"],["uyari","Uyarılar"],["firsat","Fırsatlar"],["tr","Türkiye"]],rstate.voice)}</select></label></div>
     <div id="rs-voices">${voiceResults()}</div>
-    <p class="src">Dış kaynak denetimi ${researchText(RESEARCH.updated)}. ${researchLink("Veri yöntemleri ve kapsam", "https://github.com/bakimiraccanpolat/skadi")} · <a href="data/RESEARCH.md" download>Akademik yöntem</a> · <a href="data/research-manifest.json" download>Bütünlük özeti</a></p>
+    <nav class="rs-nav" aria-label="İlgili sayfalar"><a href="#akademik">Akademik beceriler</a><a href="#kanit">Genişletilmiş ilan pilotu</a><a href="#v-gundem">Günlük gelişmeler</a><a href="#veri">Skadi açık verisi</a></nav>
+    <p class="src">Bu raporların rakamları kendi yöntem ve örneklemlerine aittir; Skadi'nin ${OZ ? NUMBER_TR.format(OZ.n) : ""} ilanlık örneklemiyle toplanmaz. Kaynak denetimi ${when(RESEARCH.updated)}. <a href="data/research.json" download>Rapor verisi (JSON)</a> · <a href="data/RESEARCH.md" download>Yöntem</a></p>
   </div>`;
 }
 
@@ -167,6 +164,8 @@ document.addEventListener("change", event => {
   if (el.id === "rs-coverage") {rstate.coverage=el.value; $("#rs-skills").innerHTML=academicResults();}
 });
 document.addEventListener("click", event => {
+  const tag = event.target.closest("[data-rs-tag]");
+  if (tag) { rstate.tag = tag.dataset.rsTag; document.querySelectorAll("[data-rs-tag]").forEach(b => b.setAttribute("aria-pressed", b === tag)); $("#rs-results").innerHTML = reportResults(); return; }
   const el = event.target.closest("[data-academic-field],[data-academic-skill],[data-rs-area]");
   if (!el) return;
   if (el.dataset.academicField) {rstate.field=el.dataset.academicField;rstate.area="all";rstate.skill="";rstate.coverage="all";if(location.hash==="#akademik"){event.preventDefault();render(true);}}

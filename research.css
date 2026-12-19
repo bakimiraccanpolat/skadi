@@ -41,3 +41,20 @@
 .rs-inline ul{padding-left:20px}
 .rs .src a,.rs-onet a,.rs-inline a{overflow-wrap:anywhere}
 .rs-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:720px){.rs-scroll-hint{display:block}.rs-hero{grid-template-columns:1fr}.rs-feature{padding:16px}.rs-feature strong{font-size:30px}.rs-details{grid-template-columns:1fr}.rs-software{columns:1}.rs-report{padding:16px}.rs-filter label{flex:1 1 100%}.rs-hero{gap:8px}}
+
+
+/* Araştırma raporları: sade düzen (Miraç) */
+.rs-top{margin:26px 0 10px;padding:26px 28px;border-radius:var(--radius);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),var(--sheet)}
+.rs-top h2{margin:6px 0 10px;font-size:clamp(24px,3vw,32px)}
+.rs-top>p{font-size:18px;max-width:80ch}
+.rs-badge{display:inline-block;margin:0;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.rs-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0 6px}
+.rs-bar .pick{flex:1 1 520px;margin:0}
+.rs-bar input{flex:1 1 240px;min-height:44px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px}
+.rs-report h3{font-size:22px}
+.rs-find{font-size:17px;margin:0 0 4px}
+.rs-you{margin:8px 0 6px;padding:10px 14px;border-radius:10px;background:var(--tint);font-size:16px}
+.rs-you b{color:var(--accent)}
+.rs-report .rs-more{border-top:0;padding:6px 0}
+.rs-report .rs-more summary{display:inline-block;width:auto;padding:6px 12px;font-size:14px;font-weight:600}
+.rs-metric span{font-size:14px}

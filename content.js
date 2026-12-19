@@ -205,7 +205,7 @@ const QUESTIONS = [
   { id: "yol", scene: "alan", tab: "Nereden başlamalı?", q: "Nereden başlamalıyım?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ve teknolojilerin karşılaştırması. Topladığımız iş ilanlarından hesaplandı.",
     parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["kararsiz", "Kararsızım, ne yapmalıyım?"], ["staj", "Staj ve yeni mezun ilanları ne istiyor?"]] },
   { id: "gundem", scene: "yz", tab: "Gelişmeler", q: "Yazılım dünyasında neler oluyor?", punch: "Geçmiş veriler, araştırmalar, lider röportajları ve her gün güncellenen akış. Her biri kaynağıyla.", text: "",
-    parts: [["haber", "Son gelişmeler ve günlük akış"], ["paylasim", "İleri gelenlerin röportaj ve X paylaşımları"], ["arastirma", "Geçmişten geleceğe araştırmalar"], ["rakam", "Rakamlarla yapay zekâ"]] },
+    parts: [["arastirma", "Araştırmalar ne diyor?"], ["rakam", "Rakamlarla yapay zekâ"], ["paylasim", "Uzmanlar ne diyor?"], ["haber", "Son haberler"]] },
 ];
 
 // Soruların altındaki "Kendine bak" bölümü ve menüsü. Şimdilik yalnızca "psy: true" olanlar görünür; diğerleri sayfa olarak açık kalır.
@@ -227,14 +227,14 @@ const TOOLS = [
 // Gelişmeler bölümü. Haberi kaynağından okuyup kendi cümlenizle yazın, NEWS_DATE'i de güncelleyin.
 const NEWS_DATE = "2026-12-19";
 const NEWS = [
-  { d: "2026-12-08", t: "Yazılımda giriş basamağı daralıyor", x: "ABD'de en çok iki yıl deneyim isteyen yazılımcı ilanlarının payı dört yılda %19,3'ten %14,1'e indi.", w: "Toplam yazılımcı istihdamı büyüyor, ama işi işte öğretmeye istekli şirket azalıyor. Projelerin daha çok önem kazanıyor.", s: "Fortune", u: "https://www.burningglassinstitute.org/research/computer-science-still-matters" },
+  { d: "2026-12-03", t: "WEF: 2032'ye kadar net 89 milyon yeni iş", x: "Dünya Ekonomik Forumu'nun Future of Jobs 2027 raporuna göre 2032'ye kadar 217 milyon iş doğacak, 128 milyonu yer değiştirecek. Yapay zekâ tek başına 19 milyon iş yaratıp 18 milyonunu ortadan kaldıracak.", w: "Temel becerilerin %40'ı değişecek ve her 100 çalışandan 64'ü eğitime ihtiyaç duyacak. Öğrenmeyi sürdürmek en sağlam yol.", s: "World Economic Forum", u: "https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032" },
   { d: "2026-10-28", t: "GitHub'da rekor yıl", x: "Geliştiriciler son 12 ayda GitHub'a 17,9 milyar kez kod gönderdi. Bu, 2024 ve 2025'in toplamından fazla.", w: "TypeScript birinciliğini korudu, en hızlı büyüyen büyük dil Rust oldu.", s: "GitHub Octoverse", u: "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" },
   { d: "2026-10-14", t: "Linux, yapay zekâ kullanımını bildirme zorunluluğunu kaldırıyor", x: "Çekirdek geliştiricileri, koda yardımcı olan aracı belirten etiketi bırakma kararı aldı. Linus Torvalds araca değil, gönderenin kodunu anlayıp anlamadığına bakıyor.", w: "Yapay zekâyla yazmak sorun değil, yazdığını açıklayamamak sorun.", s: "The Register", u: "https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop-obligatory-confession-of-ai-tool-usage/5303140" },
 ];
 // Birden çok araştırmayı geçmişten geleceğe bir araya getiren özet tablo. Her satır kaynağından doğrulandı.
 const STUDIES = [
   { era: "Geçmiş → Bugün", y: "2019 → 2026", org: "SignalFire State of Talent", scope: "Büyük teknoloji ve girişimler", find: "Büyük teknoloji şirketlerinde yeni mezun alımı 2019'a göre %65, erken aşama girişimlerde %76 azaldı.", u: "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026" },
-  { era: "Geçmiş → Bugün", y: "2022 → 2026", org: "Burning Glass Institute", scope: "ABD yazılım ilanları", find: "En çok 2 yıl deneyim isteyen ilanların payı %19,3'ten %14,1'e indi; 10+ yıl isteyenler %10,7'den %15,9'a çıktı.", u: "https://www.burningglassinstitute.org/research/computer-science-still-matters" },
+  { era: "Gelecek", y: "2027 → 2032", org: "WEF Future of Jobs 2027", scope: "1.500+ işveren, 55 ekonomi", find: "2032'ye kadar 217 milyon iş doğacak, 128 milyonu yer değiştirecek: net 89 milyon. Temel becerilerin %40'ı değişecek; 100 çalışandan 64'ü eğitime ihtiyaç duyacak.", u: "https://www.weforum.org/publications/the-future-of-jobs-report-2027" },
   { era: "Geçmiş → Bugün", y: "2022 → 2025", org: "TÜİK Yükseköğretim İstihdam", scope: "Türkiye lisans mezunları", find: "Lisans kayıtlı istihdamı %75,1'den %73,9'a geriledi; bilişimde %76,7 ve ilk iş süresi 11,4 ay.", u: ALO },
   { era: "Geçmiş → Bugün", y: "2025", org: "Youthall Gençlik Raporu", scope: "3.600 genç, 197 üniversite", find: "Mezuniyetten sonra 6 ay içinde iş bulabileceğine inanan öğrenciler %41,8'de kaldı ve geçen yıla göre düştü; %46,6'sı emin değil.", u: "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda" },
   { era: "Bugün", y: "2025", org: "OECD Education at a Glance", scope: "OECD ülkeleri, 18–24 yaş", find: "Türkiye'de ne eğitimde ne istihdamda olan gençler %31,3 (OECD ortalaması %14,1). Üniversite mezunu istihdamı %75,4.", u: "https://bianet.org/haber/turkeys-neet-rate-more-than-twice-oecd-average-report-reveals-311542" },
@@ -266,12 +266,12 @@ const POSTS = [
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
   { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id]), ["Piyasa nabzı", "s-nabiz"]] },
+  { t: "Kendine bak", go: "s-araclar" },
   { t: "Skadi AI", go: "sohbet" },
   { t: "Meslekler", go: "s-meslekler" },
   { t: "Beceri Sihirbazı", go: "endeks" },
   { t: "Açık veri", go: "veri" },
-  { t: "Raporlar", items: [["Araştırma kütüphanesi", "arastirma"], ["Genişletilmiş ilan kanıtı", "kanit"], ["Akademik beceriler", "akademik"], ["Günlük gelişmeler", "v-gundem"]] },
-  { t: "Kendine bak", items: TOOLS.filter(x => x.psy).map(x => [x.t, x.go]) }, // şimdilik yalnızca psikolojik araçlar; diğerleri TOOLS içinde duruyor
+  { t: "Raporlar", items: [["Araştırma raporları", "arastirma"], ["Akademik beceriler", "akademik"], ["Genişletilmiş ilan pilotu", "kanit"], ["Günlük gelişmeler", "v-gundem"]] },
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Kaygın ağırlaştıysa", "yardim"], ["Projeye destek", "destek"], ["Ekip", "ekip"]] },
 ];
 const PAGES = {
