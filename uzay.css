@@ -602,6 +602,9 @@ html{scroll-padding-top:96px}
 .lb-bar u{height:16px}
 .lb-bar b{font-size:16px;font-weight:700}
 .lb .skills{font-size:14px;line-height:1.45;min-width:180px}
+.lb-bar.wef u{background:#5fd3a0}
+.lb-bar.down u{background:#f0846a}
+.lb-none{font-size:14px;color:var(--soft);cursor:help}
 
 /* Bölüm seçimi: büyük, okunaklı kartlar */
 .depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:26px}

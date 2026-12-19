@@ -119,23 +119,28 @@ function roleStats(k) {
   const ps = pool("dunya", k), tr = pool("tr", k), have = new Set(state.skills);
   return { n: ps.length, tr: tr.length, jr: pct(ps.filter(p => p.junior).length, ps.length), top: topSkills(ps).slice(0, 3).map(x => x[0]), yk: Math.round(closeness(ps, have)) };
 }
+// WEF Future of Jobs 2027: 2027–2032 arasında beklenen net değişim (en hızlı büyüyen ve küçülen 15 meslek listeleri).
+// Listede karşılığı olmayan alanlar boş kalır; uydurma eşleştirme yapılmaz.
+const WEF27 = { guvenlik: [44, "Güvenlik yönetimi uzmanları"], ai: [38, "Yapay zekâ ve makine öğrenmesi uzmanları"], gomulu: [35, "Nesnelerin interneti (IoT) uzmanları"], web: [32, "Full-stack mühendisleri"], veri: [31, "Büyük veri uzmanları"], qa: [-16, "Yazılım test uzmanları"], frontend: [-22, "Web geliştiricileri"] };
+const WEF27_URL = "https://www.weforum.org/publications/the-future-of-jobs-report-2027";
 const LB = { sort: "g", dir: -1 };
 function leaderboard() {
   const you = state.skills.length > 0;
-  const rows = Object.entries(ROLES).map(([k, r]) => ({ k, r, ...roleStats(k), g: r.bls.g, pay: r.bls.pay }));
-  const key = { t: x => x.r.t, g: x => x.g, pay: x => x.pay, n: x => x.n, tr: x => x.tr, jr: x => x.n < SMALL ? -1 : x.jr, you: x => x.r_ }[LB.sort] || (x => x.g);
+  const rows = Object.entries(ROLES).map(([k, r]) => ({ k, r, ...roleStats(k), g: r.bls.g, w: WEF27[k] ? WEF27[k][0] : null }));
+  const key = { t: x => x.r.t, g: x => x.g, w: x => x.w ?? -999, n: x => x.n, tr: x => x.tr, jr: x => x.n < SMALL ? -1 : x.jr, you: x => x.r_ }[LB.sort] || (x => x.g);
   rows.forEach(x => x.r_ = x.n < SMALL ? -1 : x.yk);
   rows.sort((a, b) => { const x = key(a), y = key(b); return (typeof x === "string" ? x.localeCompare(y, "tr") : x - y) * LB.dir; });
   const gmax = Math.max(...rows.map(x => x.g)), nmax = Math.max(...rows.map(x => x.n));
   const th = (k, t, cls = "") => `<th scope="col" class="${cls}" aria-sort="${LB.sort === k ? (LB.dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-lbs="${k}">${t}${LB.sort === k ? (LB.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
   const cell = (w, label, tip, cls = "") => `<span class="lb-bar ${cls}" tabindex="0" data-tip="${esc(tip)}"><u style="width:${Math.max(w, 1)}%"></u><b>${label}</b></span>`;
-  return `<div class="lb-wrap"><table class="lb"><thead><tr>${th("t", "Meslek")}${th("g", "ABD büyüme 2025–35")}${th("pay", "ABD medyan ücret", "num")}${th("n", "Dünya ilanı")}${th("tr", "Türkiye ilanı", "num")}${th("jr", "Yeni mezun payı", "num")}<th scope="col">En çok istenen</th>${you ? th("you", "Yakınlığın", "num") : ""}</tr></thead>
+  return `<div class="lb-wrap"><table class="lb"><thead><tr>${th("t", "Meslek")}${th("g", "ABD büyüme 2025–35")}${th("w", "Dünya beklentisi 2027–32 (WEF)")}${th("n", "Dünya ilanı")}${th("tr", "Türkiye ilanı", "num")}${th("jr", "Yeni mezun payı", "num")}<th scope="col">En çok istenen</th>${you ? th("you", "Yakınlığın", "num") : ""}</tr></thead>
     <tbody>${rows.map(x => `<tr data-role="${x.k}"><th scope="row"><a href="#m-${x.k}">${x.r.t}</a>${x.r.bls.near ? `<sup title="${esc(x.r.bls.near)}">*</sup>` : ""}<small>${x.r.e}</small></th>
       <td>${cell(100 * x.g / gmax, "+%" + x.g, `${x.r.bls.n}: 2025-35 arasında %${x.g} büyüme bekleniyor. Bütün mesleklerin ortalaması %${BLS_ALL}.`)}</td>
-      <td class="num">${usd(x.pay)}</td>
+      <td>${x.w === null ? `<span class="lb-none" tabindex="0" data-tip="${esc(`WEF 2027 raporunun en hızlı büyüyen ve küçülen 15 meslek listesinde ${x.r.t} için ayrı bir satır yok.`)}">listede yok</span>` : cell(100 * Math.abs(x.w) / 44, (x.w > 0 ? "+%" : "−%") + Math.abs(x.w), `${WEF27[x.k][1]}: WEF'e göre 2027–2032 arasında ${x.w > 0 ? "%" + x.w + " büyüme" : "%" + Math.abs(x.w) + " küçülme"} bekleniyor (işveren anketi).`, x.w < 0 ? "down" : "wef")}</td>
       <td>${cell(100 * x.n / nmax, x.n, `${x.r.t}: topladığımız dünya ilanlarından ${x.n} tanesi`, "n")}</td>
       <td class="num">${x.tr}</td><td class="num">${x.n < SMALL ? "–" : "%" + x.jr}</td>
-      <td class="skills">${x.top.map(esc).join(", ")}</td>${you ? `<td class="num">${x.n < SMALL ? "az veri" : "%" + x.yk}</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
+      <td class="skills">${x.top.map(esc).join(", ")}</td>${you ? `<td class="num">${x.n < SMALL ? "az veri" : "%" + x.yk}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+    <p class="note">Dünya beklentisi: <a href="${WEF27_URL}" target="_blank" rel="noopener">WEF Future of Jobs 2027</a>, 55 ekonomide 1.500'den fazla işverenin beklentisi.</p>`;
 }
 let ROLE = "web";
 function meslekView() {
@@ -162,7 +167,7 @@ function meslekView() {
       <div><span>Yeni mezun payı</span><b>${S.n < SMALL ? "–" : "%" + S.jr}</b><small>başlığında staj veya yeni mezun</small></div>
       <div><span>Türkiye ilanı</span><b>${S.tr}</b><small>açık</small></div>
       <div><span>ABD büyüme 2025–35</span><b>+%${R.bls.g}</b><small>bütün meslekler %${BLS_ALL}</small></div>
-      <div><span>ABD medyan yıllık ücret</span><b>${usd(R.bls.pay)}</b><small>Mayıs 2025</small></div>
+      <div><span>Dünya beklentisi 2027–32</span><b>${WEF27[k] ? (WEF27[k][0] > 0 ? "+%" : "−%") + Math.abs(WEF27[k][0]) : "–"}</b><small>${WEF27[k] ? `WEF: ${WEF27[k][1]}` : "WEF listesinde yok"}</small></div>
     </div>
     <div class="ix-grid">
       ${card("top", "En çok istenen 15 beceri", ps.length < SMALL ? `Yalnızca ${ps.length} dünya ilanı var; yüzde yanıltıcı olacağı için ilan sayısı gösteriliyor` : "Bu meslekteki ilanların yüzde kaçında geçtiği", bars, " tall")}
