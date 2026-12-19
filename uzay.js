@@ -57,7 +57,7 @@
       const g = random() < .26 ? near : far;
       const color = colors[Math.floor(random()*colors.length)];
       const size = random()**5;
-      const quiet = false; // başlık artık yıldızların üstünde rahat okunuyor, orta bölge kısılmıyor
+      const quiet = Math.abs(x/w-.5) < (w < 700 ? .42 : .31) && y/h < .61;
       if (g === far && size > .21) points.push([x, y]);
       g.globalAlpha = (.32+random()*.68)*(quiet ? .5 : 1);
       if (size > .925 && !quiet) star(g, x, y, .65+random()*1.25, color);
