@@ -20,9 +20,10 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 ## Çözüm
 
 1. **Açılış:** Sayfa boyunca arkada akan bir video ve tek bir cümle: "Haritasız başladın. Herkes öyle başladı."
-2. **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, aşağı indikçe açılan sekmelerde.
-3. **Hareketli çizimler:** Her sorunun kodla çizilmiş kendi sahnesi var. Önce çizim, sonra iki cümle.
-4. **Portal:** Bir soruya tıklayınca sayfa girdap gibi içeri çekilir ve yalnızca o sorunun kaynaklı verileri kalır.
+2. **İki kapı:** "Mezun olunca beni ne bekliyor?" ve "Nereden başlamalıyım?" Öğrencilerin en çok sorduğu on soru bu iki başlığın içinde.
+3. **Hareketli çizimler:** Her sorunun kodla çizilmiş kendi sahnesi var. Önce çizim, sonra veri.
+4. **Portal:** Bir soruya tıklayınca sayfa girdap gibi içeri çekilir ve yalnızca o konunun grafikleri kalır. Her grafiğin altında kaynağı yazar.
+5. **Gelişmeler:** Alanın içindekiler için haberler, yazılımcıların gerçek X paylaşımları ve yapay zekâyla yapılan anime sahneleri.
 
 Kariyer siteleri çoğunlukla ilandan başlar ve uzun yazılarla anlatır. Skadi kaygıdan başlar, çizimle anlatır ve kimseyi başkasıyla karşılaştırmaz.
 
@@ -32,7 +33,7 @@ Skadi bir tedavi veya teşhis aracı değildir.
 
 - **Site:** HTML, CSS ve JavaScript. Çatı veya paket kullanılmıyor.
 - **Veri toplayıcı:** Python 3.12, yalnızca standart kütüphane.
-- **Saklama:** Tarayıcının kendi belleği. Hesap ve sunucu yok, seçimler cihazdan çıkmaz.
+- **Saklama:** Tarayıcının kendi belleği. Hesap ve sunucu yok, seçimler cihazdan çıkmaz. Gelişmeler bölümündeki paylaşımlar ve videolar X ile YouTube'dan yüklenir.
 
 ## Mimari
 
@@ -49,8 +50,9 @@ index.html + app.js   ekranlar ve hesap
 
 | Dosya | Görevi |
 |---|---|
-| `content.js` | Sorular, metinler, kaynaklar |
+| `content.js` | Sorular, metinler, haberler, paylaşım ve video listesi |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
+| `detail.js` | Portalın içindeki grafikler, kaynaklar, gömülü paylaşım ve videolar |
 | `portal.js` | Sorunun içine giriş geçişi (WebGL) |
 | `scenes.js` | Hareketli çizimler (SVG) |
 | `world.js` | Arka plan videosu, yüklenmezse kodla çizilen bloklu dünya |
@@ -89,6 +91,8 @@ python collector/run.py
 - Türkiye verisi yüzde vermek için çok az. Bu yüzden ilanlar liste olarak gösterilir.
 - Beceriler kurallarla otomatik bulunur. **Doğruluk oranı henüz ölçülmedi.** Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
 - Veri şu an elle yenileniyor, otomatik güncelleme henüz yok.
+- Yapay zekânın işe etkisini gösteren rakamlar ABD verisidir. Türkiye için aynı ölçümü bulamadık.
+- Haberler ve paylaşımlar elle seçilir, kendiliğinden güncellenmez.
 - İlan metinleri ve kişisel veri saklanmaz. Yalnızca başlık, şirket, konum, tarih, beceriler ve bağlantı tutulur.
 
 ## Ekip
@@ -103,5 +107,7 @@ Geliştirmede yapay zekâ kodlama aracı olarak Claude Code kullanıldı.
 ## Kaynaklar ve lisans
 
 Arka plan videosu: GameplaysForFree (YouTube), "Minecraft Parkour 7 Minutes Free To Use Gameplay". Skadi resmî bir Minecraft ürünü değildir, Mojang veya Microsoft ile bağlantısı yoktur.
+
+X paylaşımları ve YouTube videoları bu sitelerin kendi gömme araçlarıyla gösterilir, kopyaları projede tutulmaz. Hakları sahiplerine aittir.
 
 Çizimler ve bloklu dünya sahnesi proje için kodla hazırlandı.

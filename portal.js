@@ -70,7 +70,7 @@ const portal = (() => {
   })();
 
   /* ---------- zaman çizgisi: p = 0 ana sayfa, p = 1 içerisi ---------- */
-  let p = 0, dir = 0, raf = 0, last = 0, start = 0, go = 0, id = null, inner = false, y0 = 0, from = [.5, .5], anims = [];
+  let p = 0, dir = 0, raf = 0, last = 0, start = 0, go = 0, id = null, inner = false, y0 = 0, from = [.5, .5], anims = [], want = "";
   // Adres değişince tarayıcı sayfayı kaydırabilir; çıkan kişi girdiği yere döner.
   const stay = () => { if (Math.abs(scrollY - y0) > 1) scrollTo({ top: y0, behavior: "instant" }); };
   const ease = t => t * t * (3 - 2 * t);
@@ -106,7 +106,8 @@ const portal = (() => {
     const film = $("#back video");
     if (inside) {
       body.classList.add("inside"); box.classList.add("here"); film?.pause();
-      $("#portal-t").focus({ preventScroll: true });
+      $("#portal-t").focus({ preventScroll: true }); wakeEmbeds(box);
+      if (want) { $("#d-" + want)?.scrollIntoView({ behavior: "instant" }); want = ""; }
     } else {
       anims.forEach(a => a.cancel()); anims = []; body.classList.remove("warp"); root.classList.remove("lock"); box.hidden = true; box.innerHTML = "";
       for (const el of [$("header"), $("main"), $("footer")]) el.inert = false;
@@ -132,7 +133,7 @@ const portal = (() => {
     if (id !== q) {
       if (id) { dir = -1; settle(); body.classList.remove("inside"); }
       id = q; const Q = QUESTIONS.find(x => x.id === q);
-      box.innerHTML = `<button type="button" class="out">← Geri çık</button><div class="in"><h1 id="portal-t" tabindex="-1">${Q.q}</h1><p class="sum">${Q.punch}</p>${DETAILS[q]()}</div>`;
+      box.innerHTML = `<button type="button" class="out">← Geri çık</button><div class="in"><h1 id="portal-t" tabindex="-1">${Q.q}</h1><p class="sum">${Q.punch}</p><nav class="toc" aria-label="Bu sayfada">${Q.parts.map(([at, t]) => `<button type="button" data-to="${at}">${t}</button>`).join("")}</nav>${DETAILS[q]()}</div>`;
       box.classList.remove("here"); box.classList.toggle("flat", !gfx); box.hidden = false; box.scrollTop = 0;
       if (gfx && !gfx.cv.isConnected) $("#back").append(gfx.cv);
       start = performance.now(); go = 0; y0 = scrollY; arrange(q);
@@ -149,7 +150,7 @@ const portal = (() => {
   }
   // İçeriden gelindiyse geçmişte bir adım geri gider; doğrudan adresle gelindiyse sorunun yerine döner.
   const leave = () => { if (!id || dir < 0) return; if (inner) { inner = false; history.back(); } else location.hash = "s-" + id; };
-  box.addEventListener("click", e => { if (e.target.closest(".out")) leave(); });
+  box.addEventListener("click", e => { if (e.target.closest(".out")) leave(); else detailClick(e); });
   document.addEventListener("keydown", e => {
     if (!id) return;
     if (e.key === "Escape") { e.preventDefault(); leave(); }
@@ -162,5 +163,5 @@ const portal = (() => {
   new MutationObserver(() => { if (id && !dir) { seek(); if (p === 1) $("#back video")?.pause(); } }).observe($("#back"), { childList: true, subtree: true });
   // İlk girişte takılmasın diye girdabı sayfa boşken bir kez hazırlar.
   if (gfx) addEventListener("load", () => setTimeout(() => { if (!id) gfx.draw(.3, [.5, .5], 0, 0); }, 600));
-  return { open, close, enter: q => { inner = true; location.hash = "v-" + q; }, get id() { return id; } };
+  return { open, close, enter: (q, at) => { inner = true; want = at || ""; location.hash = "v-" + q; }, get id() { return id; } };
 })();

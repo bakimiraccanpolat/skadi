@@ -51,21 +51,41 @@ const FIELDS = {
 // Açılış cümlesi ve aşağı indikçe açılan sorular. İçeri girince görünen veriler app.js içindeki DETAILS'te.
 const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı." };
 const QUESTIONS = [
-  { id: "is", tab: "İş bulur muyum?", q: "Mezun olunca iş bulabilecek miyim?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İlk işi bulmak çoğu kişi için aylar sürüyor. Uzun sürmesi, yetersiz olduğun anlamına gelmez." },
-  { id: "alan", tab: "Hangi alan?", q: "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ortak bir zemini var. Birinde öğrendiğin şeyin çoğu diğerinde de işine yarar." },
-  { id: "ders", tab: "Derslerim yeter mi?", q: "Üniversitede öğrendiklerim yeterli mi?", punch: "Çantanda sandığından fazlası var.", text: "Dersler temeli verir, tek başına yetmez. Eksik kalan çoğu zaman yeni bir bilgi değil, bildiğinle yapılmış küçük bir projedir." },
-  { id: "geri", tab: "Geride miyim?", q: "Herkes benden daha mı ileride?", punch: "Aynı yarışta değilsiniz ki.", text: "İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz. Gördüğün sıralama gerçek sıralama değil." },
-  { id: "yz", tab: "Yapay zekâ?", q: "Yapay zekâ mesleğimi elimden alacak mı?", punch: "O pencereleri açıyor. Hangisinin doğru olduğuna kim bakacak?", text: "Bunu kimse kesin bilmiyor. Ama kontrol etmek, seçmek ve sorumluluk almak hâlâ insanın işi.", voices: ["hinton", "acemoglu"] },
-  { id: "teknoloji", tab: "Neyle başlasam?", q: "Hangi teknolojiyi öğrenmeye başlamalıyım?", punch: "Bütün kutuları taşımana gerek yok. Bir tane al.", text: "Bir dili küçük bir proje bitirecek kadar öğrenmek, beş dile göz atmaktan daha çok işe yarar." },
-  { id: "sinif", tab: "2. sınıftayım", q: "Şu an ikinci sınıftaysam ne yapmam gerekiyor?", punch: "Bir basamak yeter. Merdivenin tamamı değil.", text: "İkinci sınıf geç değil, denemek için en rahat zaman. Şimdi yanlış seçmenin bedeli çok küçük.",
-    more: `<ol class="road"><li><b>Bu hafta:</b> Merak ettiğin bir konuyu bir saat dene.</li><li><b>Bu dönem:</b> Küçük bir proje bitir ve GitHub'a koy.</li><li><b>Yazın:</b> Staj ara ya da bir topluluğun projesine katıl.</li><li><b>Üçüncü sınıfta:</b> Sevdiğin şeyde biraz derinleş.</li></ol><p class="note">Bu bizim önerimiz, kesin bir kural değil.</p>` },
-  { id: "yurtdisi", tab: "Yurt dışı?", q: "Yurt dışında çalışma şansım var mı?", punch: "Kapı var. Anahtarı herkes için farklı.", text: "Yeni başlayanlara açık ilanlar var. Vize ve dil koşulları ülkeye göre değişiyor, bunları ölçmedik." },
+  { id: "is", scene: "is", tab: "Mezun olunca", q: "Mezun olunca beni ne bekliyor?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İstihdam, bekleme süresi, yapay zekânın etkisi ve yurt dışı. Gerçek rakamlarla.",
+    parts: [["sans", "İş bulabilecek miyim?"], ["sure", "Ne kadar beklerim?"], ["uyum", "Kendi alanımda mı çalışırım?"], ["geri", "Herkes benden ileride mi?"], ["yz", "Yapay zekâ işimi alacak mı?"], ["yurtdisi", "Yurt dışında şansım var mı?"]] },
+  { id: "yol", scene: "alan", tab: "Nereden başlamalı?", q: "Nereden başlamalıyım?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ve teknolojilerin karşılaştırması. Topladığımız iş ilanlarından hesaplandı.",
+    parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["sinif", "İkinci sınıftaysam ne yapmalıyım?"]] },
+  { id: "gundem", scene: "yz", tab: "Gelişmeler", q: "Yazılım dünyasında neler oluyor?", punch: "Alanın içindekiler için: haberler, paylaşımlar, yapay zekâ animeleri.", text: "",
+    parts: [["haber", "Son gelişmeler"], ["rakam", "Rakamlarla yapay zekâ"], ["paylasim", "Alanın içinden sesler"], ["anime", "Anime dövüşleri"]] },
 ];
 
+// Gelişmeler bölümü. Haberi kaynağından okuyup kendi cümlenizle yazın, NEWS_DATE'i de güncelleyin.
+const NEWS_DATE = "2026-12-19";
+const NEWS = [
+  { d: "2026-12-14", t: "Kling 4.5 çıktı, anime sahneleri akımı başladı", x: "Yeni video modeli tek seferde 45 saniyeye kadar, birden çok planlı ve sesli sahne üretebiliyor.", w: "Küçük ekipler de kısa animasyon deneyebiliyor. Öte yandan telif tartışması büyüyor.", s: "Higgsfield", u: "https://higgsfield.ai/blog/kling-4-5-on-higgsfield" },
+  { d: "2026-12-11", t: "OpenAI, GPT-6.3 Astra'yı duyurdu", x: "Şirkete göre model kodlama, profesyonel işler ve görsel tasarımda güçlü. Sesi ve hareketi ilk kez doğrudan algılıyor.", w: "Önceki sürümün üzerinden yaklaşık bir ay geçmişti. Araçlar, ders kitaplarından hızlı değişiyor.", s: "CNBC", u: "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html" },
+  { d: "2026-12-08", t: "Yazılımda giriş basamağı daralıyor", x: "ABD'de en çok iki yıl deneyim isteyen yazılımcı ilanlarının payı dört yılda %19,3'ten %14,1'e indi.", w: "Toplam yazılımcı istihdamı büyüyor, ama işi işte öğretmeye istekli şirket azalıyor. Projelerin daha çok önem kazanıyor.", s: "Fortune", u: "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/" },
+  { d: "2026-10-28", t: "GitHub'da rekor yıl", x: "Geliştiriciler son 12 ayda GitHub'a 17,9 milyar kez kod gönderdi. Bu, 2024 ve 2025'in toplamından fazla.", w: "TypeScript birinciliğini korudu, en hızlı büyüyen büyük dil Rust oldu.", s: "GitHub Octoverse", u: "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" },
+  { d: "2026-10-14", t: "Linux, yapay zekâ kullanımını bildirme zorunluluğunu kaldırıyor", x: "Çekirdek geliştiricileri, koda yardımcı olan aracı belirten etiketi bırakma kararı aldı. Linus Torvalds araca değil, gönderenin kodunu anlayıp anlamadığına bakıyor.", w: "Yapay zekâyla yazmak sorun değil, yazdığını açıklayamamak sorun.", s: "The Register", u: "https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop-obligatory-confession-of-ai-tool-usage/5303140" },
+];
+// Gerçek X paylaşımları, resmî gömme aracıyla gösterilir. "gist" bizim özetimizdir; alıntı gibi yazmayın.
+const POSTS = [
+  { id: "2105569301944238403", at: "antirez", who: "Salvatore Sanfilippo", role: "Redis'in yaratıcısı, 1 Ekim 2026", gist: "Yeni başlayanlara önerisi: Yapay zekâyla zaman kazan, ama gelişmek için yorumlayıcı ya da oyun gibi programları elle yaz." },
+  { id: "2026731645169185220", at: "karpathy", who: "Andrej Karpathy", role: "OpenAI kurucu ekibinden, 25 Şubat 2026", gist: "Programlamanın birkaç ayda yavaş yavaş değil, bir anda değiştiğini ve kodlama ajanlarının yeni yeni gerçekten çalıştığını anlatıyor." },
+  { id: "1886192184808149383", at: "karpathy", who: "Andrej Karpathy", role: "2 Şubat 2025", gist: "“Vibe coding” kavramının doğduğu paylaşım." },
+];
+const CLIPS = [
+  { yt: "8yPAB21x54M", t: "Baştan sona bir anime dövüş sahnesi", by: "Grow with Dani" },
+  { yt: "ZT7aZqkB6ho", t: "Tek komutla üretilen dövüş", by: "Pro AI Income" },
+];
+const ANIME_POSTS = [
+  { id: "2132538020817711615", at: "axultan", who: "Axultan", role: "14 Aralık 2026", gist: "Su büyücüsü ile ışık büyücüsünün dövüşü: önce manga olarak çizdiriyor, sonra canlandırıyor." },
+  { id: "2132490420454326661", at: "higgsfield", who: "Higgsfield", role: "Resmî hesap, 14 Aralık 2026", gist: "Modelin tanıtım videosu." },
+];
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"]] },
-  { t: "Sorular", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
+  { t: "Bölümler", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
   ...(SHOW_SPEAKERS ? [{ t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) }] : []),
   { t: "Destek", go: "destek" },
   { t: "Ekip", go: "ekip" },
