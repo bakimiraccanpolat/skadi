@@ -32,7 +32,7 @@ function endeksView() {
   const fmax = Math.max(1, ...fieldRows.map(x => x.n));
   const chartFields = `<ol class="ix-bars">${fieldRows.map(x => bar(
     `<button type="button" class="ix-skill" data-ixf="${x.f}">${FIELDS[x.f].name}</button>`, 100 * x.n / fmax, x.n,
-    `${FIELDS[x.f].name}: ${x.n} ilan, ${x.j} tanesi staj veya yeni mezun`, x.f === IX.field ? "on" : "")).join("")}</ol>`;
+    `${FIELDS[x.f].name}: ${x.n} ilan, ${x.j} tanesi staj veya yeni mezun`, x.f === IX.field ? "on" : "", `data-ixf="${x.f}" style="cursor:pointer"`)).join("")}</ol>`;
 
   // 3. Senin yakınlığın (yalnızca beceri seçtiysen)
   const chartYou = have.size ? `<ol class="ix-bars">${fieldRows.slice().sort((a, b) => (b.n >= SMALL) - (a.n >= SMALL) || b.r - a.r).map(x => bar(FIELDS[x.f].name, x.n < SMALL ? 0 : x.r, x.n < SMALL ? "az veri" : "%" + x.r,
@@ -100,7 +100,7 @@ function endeksView() {
   const again = sel => { render(); if (sel) document.querySelector(sel)?.focus({ preventScroll: true }); };
   app.addEventListener("click", e => {
     if (document.body.dataset.view !== "endeks") return;
-    const b = e.target.closest("button"); if (!b) return;
+    const b = e.target.closest("button,[data-ixf]"); if (!b) return;
     const d = b.dataset;
     if (d.ixr !== undefined) { IX.region = d.ixr; again(`[data-ixr="${d.ixr}"]`); }
     else if (d.ixf !== undefined) { IX.field = IX.field === d.ixf && b.closest(".ix-card") ? "" : d.ixf; again(`.ix-filters [data-ixf="${IX.field}"]`); }

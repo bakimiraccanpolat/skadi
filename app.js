@@ -132,9 +132,11 @@ function meslekView() {
     : `<div class="ix-empty"><p>Bildiğin becerileri seçersen bu mesleğe ne kadar yakın olduğunu ve önce neyi öğrenmen gerektiğini görürsün.</p><a class="go" href="#beceri">Bildiklerimi seç →</a></div>`;
   const tr = pool("tr", k);
   const trList = tr.length ? `<ul class="jobs">${tr.slice().sort((a, b) => b.junior - a.junior).slice(0, 5).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}${p.junior ? " · yeni mezuna açık" : ""}</span></li>`).join("")}</ul><p><a href="#turkiye" data-trgo="${k}">Türkiye ilanlarının hepsi →</a></p>` : `<p class="note">Şu an Türkiye'de bu mesleğe ait açık ilan bulamadık.</p>`;
-  return `<div class="ms"><p class="crumb"><a href="#ana">Ana sayfa</a> › ${dept.t} › Meslek</p>
-    <div class="ix-top"><div><p class="eyebrow">${R.e}</p><h1>${R.t}</h1><p class="lead">${R.d}</p></div>
-      <nav class="ms-other" aria-label="Diğer meslekler">${Object.entries(ROLES).map(([x, r]) => `<a href="#m-${x}"${x === k ? ' aria-current="page"' : ""}>${r.t}</a>`).join("")}</nav></div>
+  const detailCard = R.detail ? card("detail", "Bu alanda gerçekte ne yapılır?", "Günlük iş ve temel mühendislik odağı", `<p class="ms-prose">${R.detail}</p>`) : "";
+  const storyCard = R.story ? card("story", "Bu alandan bir kariyer kesiti", "Örnek çalışan profili (temsili)", `<div class="ms-story"><p class="ms-who"><b>${R.story.who}</b></p><p><b>Nasıl başladı?</b> ${R.story.path}</p><p><b>Bir günü nasıl geçer?</b> ${R.story.day}</p></div>`) : "";
+  return `<div class="ms">
+    <div class="ix-top ms-head"><div><p class="eyebrow">${R.e}</p><h1>${R.t}</h1><p class="lead">${R.d}</p></div>
+      <nav class="ms-other" aria-label="Diğer meslekler">${Object.entries(ROLES).map(([x]) => `<a href="#m-${x}"${x === k ? ' aria-current="page"' : ""}>${FIELDS[x].name}</a>`).join("")}</nav></div>
     <div class="ix-stats ms-stats">
       <div><span>Dünya ilanı</span><b>${S.n}</b><small>açık, bizim topladığımız</small></div>
       <div><span>Yeni mezun payı</span><b>${S.n < SMALL ? "–" : "%" + S.jr}</b><small>başlığında staj veya yeni mezun</small></div>
@@ -144,10 +146,11 @@ function meslekView() {
     </div>
     <div class="ix-grid">
       ${card("top", "En çok istenen 15 beceri", "Bu meslekteki ilanların yüzde kaçında geçtiği", bars, " tall")}
+      ${detailCard}
+      ${storyCard}
       ${card("you", "Bildiklerinle yakınlığın", have.size ? `Seçtiğin ${have.size} beceriyle` : "Kişisel", you)}
       ${card("try", "Bir saatte dene", "Karar vermeden önce", `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>`)}
       ${card("tr", "Türkiye'de açık ilanlar", `${tr.length} ilan`, trList)}
-      ${card("co", "Bu alanda ilan veren şirketler", "Topladığımız ilanlara göre, en çok ilan verenden başlayarak", companies(k))}
       ${card("src", "Kaynaklar", "Rakamların nereden geldiği", `<ul class="srcs"><li>İlanlar: ${m.companies} şirketin kendi ilan sayfaları, ${date}. <a href="#nasil">Yöntem</a></li>
         <li>Büyüme ve ücret: <a href="${R.bls.u}" target="_blank" rel="noopener">BLS, ${R.bls.n}</a>. ABD verisidir.${R.bls.near ? " " + R.bls.near : ""}</li>
         ${k === "ai" || k === "veri" ? `<li>${WEF.t} <a href="${WEF.u}" target="_blank" rel="noopener">WEF 2025</a></li>` : ""}</ul>`, " wide")}
@@ -513,7 +516,7 @@ addEventListener("hashchange", () => {
 $("#app").addEventListener("change", e => { if ("trj" in e.target.dataset) { trView.junior = e.target.checked; render(); $("[data-trj]")?.focus({ preventScroll: true }); } });
 $("#app").addEventListener("click", e => {
   const a = e.target.closest("[data-trgo]"); if (a) trView.field = a.dataset.trgo;
-  const row = e.target.closest(".lb tbody tr"); if (row && !e.target.closest("a,button,[data-tip]")) { location.hash = "m-" + row.dataset.role; }
+  const row = e.target.closest(".lb tbody tr"); if (row && row.dataset.role && !e.target.closest("a,button")) { location.hash = "m-" + row.dataset.role; }
 });
 $("#app").addEventListener("click", e => {
   const into = e.target.closest("[data-enter]"), other = e.target.closest("a,button");

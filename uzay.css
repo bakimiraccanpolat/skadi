@@ -469,4 +469,14 @@ h1.reveal{background:linear-gradient(100deg,#fff 30%,#cbbcff 65%,#9fd0ff);-webki
 /* Meslek sayfası: başlık ve diğer meslekler ortada */
 [data-view=meslek] .ix-top{max-width:1120px;margin-inline:auto;justify-content:center;align-items:center;gap:20px 64px;padding-inline:clamp(0px,2vw,24px)}
 [data-view=meslek] .ix-top>div{flex:1 1 420px;max-width:600px}
-[data-view=meslek] .ms-other{flex:1 1 320px;max-width:480px;justify-content:flex-start}
+[data-view=meslek] .ms-head{flex-direction:column;align-items:stretch;gap:14px}
+[data-view=meslek] .ms-other{display:flex;flex-wrap:wrap;gap:7px;max-width:none;width:100%;justify-content:flex-start}
+[data-view=meslek] .ms-other a{display:inline-flex;align-items:center;min-height:34px;padding:6px 13px;font-size:13px;white-space:nowrap}
+.pick.wide .roles{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:stretch}
+.role{justify-content:space-between;min-height:126px}
+.role .rm{margin-top:auto;padding-top:10px}
+.lb tbody tr[data-role]{cursor:pointer}
+.ms-prose{margin:0;line-height:1.68;color:var(--ink)}
+.ms-story{display:flex;flex-direction:column;gap:8px;line-height:1.6}
+.ms-story p{margin:0}
+.ms-story .ms-who{color:#d8c6ff;font-size:15px}
