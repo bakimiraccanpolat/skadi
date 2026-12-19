@@ -135,8 +135,7 @@ function leaderboard() {
       <td class="num">${usd(x.pay)}</td>
       <td>${cell(100 * x.n / nmax, x.n, `${x.r.t}: topladığımız dünya ilanlarından ${x.n} tanesi`, "n")}</td>
       <td class="num">${x.tr}</td><td class="num">${x.n < SMALL ? "–" : "%" + x.jr}</td>
-      <td class="skills">${x.top.map(esc).join(", ")}</td>${you ? `<td class="num">${x.n < SMALL ? "az veri" : "%" + x.yk}</td>` : ""}</tr>`).join("")}</tbody></table></div>
-    <p class="note">* BLS'de birebir karşılığı yok, en yakın meslek kullanıldı; üstüne gelince açıklaması görünür. BLS verisi ABD içindir, Türkiye'yi göstermez; büyümeyi meslekler arasında kıyaslamak için kullanıyoruz. Bütün mesleklerin ortalama büyümesi %${BLS_ALL}. ${WEF.t} <a href="${WEF.u}" target="_blank" rel="noopener">WEF 2025</a></p>`;
+      <td class="skills">${x.top.map(esc).join(", ")}</td>${you ? `<td class="num">${x.n < SMALL ? "az veri" : "%" + x.yk}</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
 }
 let ROLE = "web";
 function meslekView() {
