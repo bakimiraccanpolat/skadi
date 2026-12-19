@@ -53,6 +53,10 @@ class TestEnrichAndSkills(unittest.TestCase):
         self.assertEqual(enrich.country("Zurich, Switzerland"), "CH")
         self.assertEqual(enrich.country("Bogotá, Colombia"), "CO")
         self.assertEqual(enrich.country("San Francisco, CA"), "US")
+        # Regresyon: 'cali' California ile, 'roma' Romania ile çakışmamalı
+        self.assertEqual(enrich.country("Mountain View, California (HQ)"), "US")
+        self.assertEqual(enrich.country("San Mateo, California, United States"), "US")
+        self.assertEqual(enrich.country("Romania"), "RO")
         self.assertEqual(enrich.country("Remote, Global"), "")
 
     def test_work_mode_contract(self):
@@ -66,6 +70,11 @@ class TestEnrichAndSkills(unittest.TestCase):
         self.assertEqual(skills.field_of("Security Engineer"), "guvenlik")
         self.assertIsNone(skills.field_of("Account Executive"))
         self.assertIsNone(skills.field_of("Engineering Manager"))
+        # Regresyon: Air / MLRO / Physical Security / BDR yanlış alana düşmemeli
+        self.assertIsNone(skills.field_of("Senior Operations Associate, Air Freight"))
+        self.assertIsNone(skills.field_of("Compliance Officer and MLRO - Indonesia"))
+        self.assertIsNone(skills.field_of("Senior Specialist, Physical Security"))
+        self.assertIsNone(skills.field_of("AI Growth Specialist (BDR)"))
         found = skills.extract("We use Python, PostgreSQL, Docker and Kubernetes on AWS.")
         for expected in ("Python", "SQL", "Docker", "Kubernetes", "AWS"):
             self.assertIn(expected, found)

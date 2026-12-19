@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: İlanları topla
         run: python collector/run.py
+      - name: Bütünlük testlerini çalıştır
+        run: python -m unittest discover -s tests -v
       - name: Değiştiyse commit'le
         run: |
           git config user.name "skadi-veri"

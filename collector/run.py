@@ -49,13 +49,25 @@ def plain(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(s or ""))))
 
 
-def get(url):
+def get(url, retries=2):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        raw = r.read()
-        if r.headers.get("Content-Encoding", "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
-            raw = gzip.decompress(raw)
-        return json.loads(raw.decode("utf-8"))
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding", "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
 
 
 def normalize(source, d):
@@ -89,7 +101,10 @@ def normalize(source, d):
             except Exception:
                 continue
             loc_obj = det.get("location") or p.get("location") or {}
-            parts = [loc_obj.get("fullLocation") or loc_obj.get("city") or "", "Turkey"]
+            base_loc = re.sub(r",\s*,+", ",", (loc_obj.get("fullLocation") or loc_obj.get("city") or "").strip(", "))
+            parts = [base_loc] if base_loc else []
+            if not TR.search(base_loc):
+                parts.append("Turkey")
             if loc_obj.get("remote"):
                 parts.append("Remote")
             if loc_obj.get("hybrid"):

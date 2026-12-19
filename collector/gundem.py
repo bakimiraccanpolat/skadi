@@ -10,6 +10,8 @@ import html
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -40,10 +42,17 @@ NOISE_RX = re.compile(
 )
 
 
-def fetch(url, timeout=20):
+def fetch(url, timeout=20, retries=2):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "ignore")
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "ignore")
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
 
 
 def gnews(query, hl, gl, ceid, cat, limit=12):
@@ -78,10 +87,19 @@ def gnews(query, hl, gl, ceid, cat, limit=12):
 def hackernews(limit=8):
     cutoff = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=365)).timestamp())
     out = []
-    for q in ("junior developers AI", "entry-level software engineers AI", "computer science graduates AI", "new grad software AI"):
+    queries = (
+        "junior developers AI",
+        "entry-level software engineers AI",
+        "computer science graduates AI",
+        "new grad software AI",
+        "hiring software engineers AI",
+        "software engineering jobs AI",
+        "tech job market AI",
+    )
+    for q in queries:
         url = (
             "https://hn.algolia.com/api/v1/search_by_date?"
-            + urllib.parse.urlencode({"query": q, "tags": "story", "numericFilters": f"points>=15,created_at_i>{cutoff}"})
+            + urllib.parse.urlencode({"query": q, "tags": "story", "numericFilters": f"points>=10,created_at_i>{cutoff}"})
         )
         data = json.loads(fetch(url))
         for h in data.get("hits", []):
