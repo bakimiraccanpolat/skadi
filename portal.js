@@ -82,7 +82,7 @@ const portal = (() => {
     gfx.cv.style.opacity = Math.min(1, p / .05);
   };
   const held = (el, frames, easing = "linear") => { const a = el.animate(frames, { duration: 1000, fill: "both", easing }); a.pause(); anims.push(a); };
-  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qs .panel,.news-band,footer,.d-open")];
+  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qs-top .horizon,.qs .panel,.news-band,footer,.d-open")];
 
   function arrange(q) {
     anims.forEach(a => a.cancel()); anims = [];
@@ -111,10 +111,11 @@ const portal = (() => {
     const film = $("#back video");
     if (inside) {
       body.classList.add("inside"); box.classList.add("here"); film?.pause();
-      $("#portal-t").focus({ preventScroll: true }); wakeEmbeds(box);
+      $("#portal-t").classList.add("reveal"); $("#portal-t").focus({ preventScroll: true }); wakeEmbeds(box);
+      // Portal her zaman en üstten başlar. İstenen bölüm içindekiler listesinde işaretlenir, sayfa kaydırılmaz.
       const at = want; want = "";
-      // Yazı tipleri ve görseller yerleşince konum kayabilir; bir kez daha yerleştirilir.
-      place(at); setTimeout(() => { if (id && box.classList.contains("here") && (at ? true : box.scrollTop < 40)) place(at); }, 160);
+      place(""); setTimeout(() => { if (id && box.classList.contains("here")) place(""); }, 160);
+      if (at) $(`.toc [data-to="${at}"]`, box)?.classList.add("want");
     } else {
       anims.forEach(a => a.cancel()); anims = []; body.classList.remove("warp"); root.classList.remove("lock"); box.hidden = true; box.innerHTML = "";
       for (const el of [$("header"), $("main"), $("footer")]) el.inert = false;
