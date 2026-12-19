@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Skadi AI">
+  <defs>
+    <linearGradient id="fur" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#dccaff"/><stop offset=".35" stop-color="#ad81ff"/><stop offset=".76" stop-color="#8048ef"/><stop offset="1" stop-color="#5423c5"/>
+    </linearGradient>
+    <linearGradient id="ear" x2=".1" y2="1">
+      <stop stop-color="#5623ba"/><stop offset=".6" stop-color="#7033d5"/><stop offset="1" stop-color="#e39df9"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".22" y2="1">
+      <stop stop-color="#fff"/><stop offset=".53" stop-color="#f8f2ff"/><stop offset="1" stop-color="#d2bdff"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#a184ff"/><stop offset=".4" stop-color="#f3eaff"/><stop offset=".85" stop-color="#b39bff"/><stop offset="1" stop-color="#f4efff"/>
+    </linearGradient>
+    <path id="spark" d="M0-20C3-5 5-3 19 0 5 3 3 5 0 20-3 5-5 3-19 0-5-3-3-5 0-20Z"/>
+    <path id="head" d="M128 62Q105 61 85 70C72 51 46 28 33 28 20 28 21 86 41 117L33 143Q30 151 22 157Q19 160 24 164L44 171 38 178Q35 182 42 184C72 192 93 219 128 219S184 192 214 184Q221 182 218 178L212 171 232 164Q237 160 234 157Q226 151 223 143L215 117C235 86 236 28 223 28 210 28 184 51 171 70Q151 61 128 62Z"/>
+    <path id="inner" d="M40 49Q57 59 72 81Q58 92 50 105Q39 83 40 49Z"/>
+  </defs>
+  <g transform="rotate(-19 128 165)" fill="none" stroke="url(#ice)" stroke-width="6">
+    <path d="M7 165a121 35 0 0 1 242 0"/>
+  </g>
+  <g transform="rotate(0 128 148)">
+    <use href="#head" stroke="#3a196e" stroke-width="9" stroke-linejoin="round"/>
+    <use href="#head" fill="url(#fur)" stroke="#d7beff" stroke-width="3"/>
+    <use href="#inner" fill="url(#ear)"/>
+    <use href="#inner" fill="url(#ear)" transform="translate(256 0) scale(-1 1)"/>
+    <path fill="#6230ce" d="M38 157Q61 144 69 132L128 151 187 132Q195 144 218 157Q205 170 188 179C170 191 152 209 128 209S86 191 68 179Q51 170 38 157Z"/>
+    <path fill="url(#snow)" d="M128 149C107 107 83 102 58 111Q60 139 39 154L65 164 57 170C80 175 103 203 128 203S176 175 199 170L191 164 217 154Q196 139 198 111C173 102 149 107 128 149Z"/>
+    <use href="#spark" transform="translate(128 99) scale(1)" fill="#fffaff"/>
+    <path d="M77 146q12-22 24 0" fill="none" stroke="#29154f" stroke-width="9" stroke-linecap="round"/><path d="M155 146q12-22 24 0" fill="none" stroke="#29154f" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#e69bdb" opacity=".7"><ellipse cx="76" cy="161" rx="10" ry="4"/><ellipse cx="180" cy="161" rx="10" ry="4"/></g>
+    <path fill="#31175b" d="M118 160Q118 156 128 156T138 160Q138 165 128 170Q118 165 118 160Z"/>
+    <path d="M115 171Q128 176 141 171Q139 187 128 187T115 171" fill="#3c1a68"/><path d="M120 183Q128 176 136 183Q128 190 120 183" fill="#ff9ec7"/>
+  </g>
+  <g transform="rotate(-19 128 165)" fill="none" stroke-linecap="butt">
+    <path d="M7 165a121 35 0 0 0 242 0" stroke="#36166a" stroke-width="10"/>
+    <path d="M7 165a121 35 0 0 0 242 0" stroke="url(#ice)" stroke-width="6"/>
+  </g>
+  <use href="#spark" transform="translate(207 171) scale(0.88)" fill="#fff8ff" stroke="#9667f5" stroke-width="2"/>
+  <use href="#spark" fill="#ffe1ff" transform="translate(107 36) scale(.8)"/><use href="#spark" fill="#c997ff" transform="translate(144 21) scale(.5)"/>
+</svg>

@@ -189,7 +189,7 @@ const views = {
       <ul class="parts">${q.parts.slice(0, 3).map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>
       <a class="enter" href="#v-${q.id}" data-enter="${q.id}">Tümünü keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
     </section>`;
-    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="qs-top"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p></div></div>
+    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="qs-top"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p><a class="skadi-ai-link" href="#sohbet" aria-label="Skadi AI ile konuşarak yönünü bul"><img src="SkadiAI/skadi-ai-mini.svg" width="46" height="46" alt=""><span>Skadi <strong>AI</strong> ile konuş</span></a></div></div>
       <div class="doors">${QUESTIONS.map(door).join("")}</div>
       ${newsBand(icon)}</section>`;
     return `${qs}
@@ -317,6 +317,7 @@ const views = {
   endeks: () => endeksView(),
   veri: () => veriView(),
   meslek: () => meslekView(),
+  sohbet: () => window.sohbetView ? sohbetView() : "",
   turkiye() {
     const all = pool("tr"), have = new Set(state.skills), f = trView.field, jr = trView.junior;
     const ps = all.filter(p => (!f || p.field === f) && (!jr || p.junior));
