@@ -3,6 +3,7 @@
 const SRC = {
   tuik: ["TÜİK Yükseköğretim İstihdam Göstergeleri 2025", ALO],
   dunya: ["TÜİK 2025, Dünya Gazetesi", DUNYA],
+  eko: ["TÜİK 2025, Ekonomist", EKO],
   bolum: ["Tercih Rehberim, TÜİK 2025 bölüm geneli (ikincil kaynak)", "https://tercihrehberim.com/universite/istanbul-teknik-universitesi/bilgisayar-muhendisligi-105510608"],
   emin: ["Youthall anketi, BirGün", FACTS.emin.u],
   ilo: ["ILO 2024", FACTS.ilo.u],
@@ -20,7 +21,7 @@ const SRC = {
 const tr = (n, d = 1) => n.toLocaleString("tr", { maximumFractionDigits: d });
 const out = (t, u) => `<a href="${link(u)}" target="_blank" rel="noopener">${t}</a>`;
 const from = (...k) => `<p class="src">Kaynak: ${k.map(x => out(...SRC[x])).join("; ")}</p>`;
-const own = () => `<p class="src">Kaynak: ${DATA.meta.companies} şirketten topladığımız ${pool("dunya").length} dünya ilanı, ${DATA.meta.updated.split("-").reverse().join(".")}. Teknoloji şirketleri ağırlıkta, bütün iş piyasasını göstermez.</p>`;
+const own = () => `<p class="src">Kaynak: ${DATA.meta.companies} şirketten topladığımız ${tr(pool("dunya").length, 0)} dünya ilanı, ${DATA.meta.updated.split("-").reverse().join(".")}. Teknoloji şirketleri ağırlıkta, bütün iş piyasasını göstermez.</p>`;
 const share = (ps, s) => pct(ps.filter(p => p.skills.includes(s)).length, ps.length);
 const hasAI = ps => pct(ps.filter(p => p.skills.some(s => DATA.skills[s] === "Yapay zekâ")).length, ps.length);
 const CORE = ["web", "guvenlik", "ai", "veri", "devops"];
@@ -40,13 +41,19 @@ const trend = (pts, lo, hi, label) => {
 };
 // Pasta (halka) grafik: en çok 6 dilim, sabit renk sırası, dilimler arasında ince boşluk, yanında ad ve yüzde.
 const PIE = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#9887ef"];
-const donut = (rows, unit) => { const tot = rows.reduce((t, x) => t + x[1], 0) || 1, R = 70, C = 2 * Math.PI * R; let at = 0;
+const donut = (rows, unit, mid) => { const tot = rows.reduce((t, x) => t + x[1], 0) || 1, R = 70, C = 2 * Math.PI * R; let at = 0;
   const arcs = rows.map(([n, v], i) => { const len = C * v / tot, gap = rows.length > 1 ? Math.min(3, len / 3) : 0;
-    const el = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${PIE[i % PIE.length]}" stroke-width="30" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-at}"><title>${n}: ${tr(v, 0)} ${unit} (%${tr(100 * v / tot, 0)})</title></circle>`; at += len; return el; }).join("");
-  return `<div class="pie"><svg viewBox="0 0 180 180" role="img" aria-label="${rows.map(([n, v]) => `${n} yüzde ${Math.round(100 * v / tot)}`).join(", ")}"><g transform="rotate(-90 90 90)">${arcs}</g><text x="90" y="86" class="pie-t">${tr(tot, 0)}</text><text x="90" y="106" class="pie-u">${unit}</text></svg>
-    <ul class="pie-l">${rows.map(([n, v], i) => `<li><i style="background:${PIE[i % PIE.length]}"></i><span>${n}</span><b>%${tr(100 * v / tot, 0)}</b></li>`).join("")}</ul></div>`; };
+    const el = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${PIE[i % PIE.length]}" stroke-width="30" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-at}"><title>${n}: ${unit === "%" ? "%" + tr(v) : tr(v, 0) + " " + unit} (%${tr(100 * v / tot, unit === "%" ? 1 : 0)})</title></circle>`; at += len; return el; }).join("");
+  return `<div class="pie"><svg viewBox="0 0 180 180" role="img" aria-label="${rows.map(([n, v]) => `${n} yüzde ${Math.round(100 * v / tot)}`).join(", ")}"><g transform="rotate(-90 90 90)">${arcs}</g><text x="90" y="86" class="pie-t">${mid ? mid[0] : tr(tot, 0)}</text><text x="90" y="106" class="pie-u">${mid ? mid[1] : unit}</text></svg>
+    <ul class="pie-l">${rows.map(([n, v], i) => `<li><i style="background:${PIE[i % PIE.length]}"></i><span>${n}</span><b>%${tr(100 * v / tot, unit === "%" ? 1 : 0)}</b></li>`).join("")}</ul></div>`; };
 // Açıklama üstte, çizginin üzerinde; sayı altında.
-const tiles = list => `<dl class="tiles">${list.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
+const cap = t => String(t).replace(/^\s*\S/, c => c.toLocaleUpperCase("tr"));
+const tiles = list => `<dl class="tiles">${list.map(([n, t]) => `<div><dt>${cap(t)}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
+// Yüzdelik halka: [ad, yüzde] satırları, ortada ilk dilim.
+const share100 = (rows, mid) => donut(rows, "%", mid || ["%" + tr(rows[0][1]), rows[0][0].toLocaleLowerCase("tr")]);
+// 11 alan 6 renkle çizilince dilimler karışıyordu: ilk 5 alan ayrı, kalanı "Diğer".
+const fieldsPie = (list, unit = "ilan") => { const r = Object.keys(FIELDS).map(f => [FIELDS[f].name, list.filter(p => p.field === f).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const rest = r.slice(5).reduce((t, x) => t + x[1], 0); return donut(rest ? [...r.slice(0, 5), [`Diğer (${r.length - 5} alan)`, rest]] : r, unit); };
 const matrix = (skills, fields) => `<div class="scroll" tabindex="0" role="region" aria-label="Alan ve beceri tablosu"><table class="heat"><thead><tr><th scope="col">Beceri</th>${fields.map(f => `<th scope="col">${FIELDS[f].name}</th>`).join("")}</tr></thead><tbody>${skills.map(s => `<tr><th scope="row">${esc(s)}</th>${fields.map(f => { const v = share(pool("dunya", f), s); return `<td style="--v:${v}%"${v > 55 ? ' class="dark"' : ""}>%${v}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
 // "wide": açıklama üstte geniş, grafikler altta alt alta.
 const part = (id, title, words, figs, wide) => `<section class="part${wide ? " wide" : ""}" id="d-${id}"><div class="words"><h2>${title}</h2>${words}</div><div class="figs">${figs}</div></section>`;
@@ -57,32 +64,47 @@ const fieldView = f => { const ps = pool("dunya", f), j = ps.filter(p => p.junio
     <p><b>Bir saat dene:</b> ${J.trial}</p><p>Sonunda kendine sor: ${J.like}</p>${j.length ? `<p><b>Bu alandan bir ilan:</b> ${out(esc(j[0].title), j[0].url)} <span class="firm">${esc(j[0].company)}</span></p>` : ""}`; };
 const fieldPick = f => `<div class="pick" role="group" aria-label="Alan seç">${CORE.map(k => `<button type="button" data-f="${k}" aria-pressed="${k === f}">${FIELDS[k].name}</button>`).join("")}</div><div class="fview" aria-live="polite">${fieldView(f)}</div>`;
 
-const juniors = () => { const l = Object.keys(FIELDS).map(f => [FIELDS[f].name, pool("dunya", f).filter(p => p.junior).length]).sort((a, b) => b[1] - a[1]); return hbars(l, v => v, l[0][1]); };
 const when = d => new Date(d + "T12:00").toLocaleDateString("tr", { day: "numeric", month: "long", year: "numeric" });
 
 const DETAILS = {
-  is: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior), n = hasAI(ps), firms = [...new Map(j.filter(p => !/government|clearance|federal|phd/i.test(p.title)).map(p => [p.company, p])).values()].slice(0, 6);
-    return tiles([["%80,8", "bilgisayar mühendisliği mezunlarının kayıtlı istihdam oranı, bölüm geneli*"], ["11,2 ay", "bilgisayar mühendisliğinde ilk işi bulma süresi, ortalama*"], ["%73,9", "bütün lisans mezunlarının kayıtlı istihdam oranı"], ["14,2 ay", "bütün lisans mezunlarında ilk işi bulma süresi"]]) + `<p class="src">* Bölüm düzeyindeki iki rakamı TÜİK verisinden Tercih Rehberim aktarıyor; haber kaynaklarında yalnızca alan düzeyi (bilişim ve iletişim: %76,7, 11,4 ay) var.</p>` + from("tuik", "bolum")
-    + part("sans", "İş bulabilecek miyim?", `<p>Bilgisayar mühendisliği mezunlarının kayıtlı istihdam oranı, lisans ortalamasından yaklaşık 7 puan yüksek.</p><p>Genel tabloda ise küçük bir gerileme var: Lisans mezunlarının oranı 2023'ten bu yana düşüyor. Yani iş bulmanın zorlaştığı hissi yalnızca senin kafanda değil.</p><p class="src">Kayıtlı istihdam, sigortalı çalışmayı sayar. Yurt dışında çalışanlar ve yüksek lisans yapanlar farklı görünebilir.</p>`,
-      fig("Kayıtlı istihdam oranı, lisans mezunları, 2025", hbars([["Sağlık ve refah", 84.5], ["Mühendislik, imalat, inşaat", 82.1], ["Bilgisayar mühendisliği", 80.8, 1], ["Bilişim ve iletişim", 76.7], ["Eğitim", 75.4], ["İş, yönetim, hukuk", 74.1], ["Bütün lisans mezunları", 73.9]]), from("tuik", "bolum"))
+  is: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior), n = hasAI(ps), jp = Math.round(1000 * j.length / ps.length) / 10, N = x => tr(x, 0), firms = [...new Map(j.filter(p => !/government|clearance|federal|phd/i.test(p.title)).map(p => [p.company, p])).values()].slice(0, 6);
+    const two = (a, b) => `<div class="pies2"><div><h4>${a[0]}</h4>${a[1]}</div><div><h4>${b[0]}</h4>${b[1]}</div></div>`;
+    return tiles([["%80,8", "Bilgisayar mühendisliği mezunlarında kayıtlı istihdam (bölüm geneli)*"], ["11,2 ay", "Bilgisayar mühendisliğinde ilk işi bulma süresi (ortalama)*"], ["%73,9", "Bütün lisans mezunlarının kayıtlı istihdam oranı"], ["14,2 ay", "Bütün lisans mezunlarının ilk işi bulma süresi (ortalama)"]]) + `<p class="src">* Bölüm düzeyindeki iki rakamı TÜİK verisinden Tercih Rehberim aktarıyor; haber kaynaklarında yalnızca alan düzeyi (bilişim ve iletişim: %76,7, 11,4 ay) var.</p>` + from("tuik", "bolum")
+    + `<section class="brief" aria-labelledby="d-kisaca"><h2 id="d-kisaca">Kısaca</h2><ul>
+      <li><b>İş bulma ihtimalin ortalamanın üstünde.</b> 100 bilgisayar mühendisliği mezunundan yaklaşık 81'i kayıtlı bir işte; bütün lisans mezunlarında bu sayı 74.</li>
+      <li><b>Bekleme daha kısa.</b> İlk iş ortalama 11,2 ayda geliyor; bütün lisans mezunlarında 14,2 ay.</li>
+      <li><b>Alan uyumu yarı yarıya.</b> Ücretli çalışan bilişim mezunlarının %56,1'i alanıyla uyumlu bir işte.</li>
+      <li><b>Giriş kapısı daralıyor, kapanmıyor.</b> ABD'de en çok 2 yıl deneyim isteyen yazılımcı ilanlarının payı dört yılda %19,3'ten %14,1'e indi.</li>
+      <li><b>Yeni başlayana açık ilan var.</b> Topladığımız ${N(ps.length)} dünya ilanının ${N(j.length)} tanesi staj veya yeni mezun ilanı.</li></ul></section>`
+    + part("sans", "İş bulabilecek miyim?", `<p>Bilgisayar mühendisliği mezunlarının kayıtlı istihdam oranı <b>%80,8</b>. Bu, bütün lisans mezunlarının ortalamasından (%73,9) yaklaşık <b>7 puan</b> yüksek.</p>
+      <p>Genel tabloda küçük bir gerileme var: Lisans mezunlarının oranı 2023'te %75,6 iken 2025'te %73,9'a düştü. Yani iş bulmanın zorlaştığı hissi yalnızca senin kafanda değil.</p>
+      <ul class="bul"><li><b>Kayıtlı istihdam</b> sigortalı çalışmayı sayar.</li><li>Kayıtlı istihdamda görünmeyenlerin hepsi işsiz değildir: yüksek lisans yapanlar, askerdekiler ve yurt dışında çalışanlar da bu grupta olabilir.</li></ul>`,
+      fig("100 mezundan kaçı kayıtlı bir işte?", two(["Bilgisayar mühendisliği*", share100([["Kayıtlı bir işte", 80.8], ["Kayıtlı istihdamda görünmüyor", 19.2]], ["%80,8", "kayıtlı işte"])], ["Bütün lisans mezunları", share100([["Kayıtlı bir işte", 73.9], ["Kayıtlı istihdamda görünmüyor", 26.1]], ["%73,9", "kayıtlı işte"])]), from("tuik", "bolum"))
+      + fig("Kayıtlı istihdam oranı, lisans mezunları, 2025", hbars([["Sağlık ve refah", 84.5], ["Mühendislik, imalat, inşaat", 82.1], ["Bilgisayar mühendisliği", 80.8, 1], ["Bilişim ve iletişim", 76.7], ["Eğitim", 75.4], ["İş, yönetim, hukuk", 74.1], ["Bütün lisans mezunları", 73.9]]), from("tuik", "bolum"))
       + fig("Lisans mezunlarında dört yıllık değişim", trend([["2022", 75.1], ["2023", 75.6], ["2024", 75], ["2025", 73.9]], 72, 78, "2022 yüzde 75,1; 2023 yüzde 75,6; 2024 yüzde 75; 2025 yüzde 73,9"), `<p class="src">Dikey eksen %72'den başlıyor, değişim görünsün diye.</p>` + from("dunya", "tuik")))
-    + part("sure", "Ne kadar beklerim?", `<p>Bilgisayar mühendisliğinde ortalama <b>11,2 ay</b>. İlk üç ayda iş bulamamak geride kaldığın anlamına gelmiyor.</p><p>Bu bir ortalama: Kimisi mezun olmadan buluyor, kimisi bir yılı geçiyor. Askerlik ya da yüksek lisans gibi nedenlerle iş aramaya geç başlayanlar da süreyi uzatıyor olabilir.</p><p>TÜİK'in kazanç gruplarında bilgisayar mühendisliği <b>“çok yüksek”</b> grubunda.</p>`,
+    + part("sure", "Ne kadar beklerim?", `<p>Bilgisayar mühendisliğinde ilk iş ortalama <b>11,2 ayda</b> geliyor. Bütün lisans mezunlarında bu süre <b>14,2 ay</b>; yani yaklaşık 3 ay daha kısa.</p>
+      <ul class="bul"><li>Bu bir ortalama: Kimisi mezun olmadan buluyor, kimisi bir yılı geçiyor.</li><li>Askerlik ya da yüksek lisans nedeniyle iş aramaya geç başlayanlar ortalamayı uzatıyor olabilir.</li><li>İlk üç ayda iş bulamamak geride kaldığın anlamına gelmiyor.</li></ul>
+      <p>TÜİK'in kazanç gruplarında bilgisayar mühendisliği <b>“çok yüksek”</b> grubunda.</p>`,
       fig("Mezuniyetten ilk işe kadar geçen süre", hbars([["Sağlık ve refah", 9], ["Bilgisayar mühendisliği", 11.2, 1], ["Bilişim ve iletişim", 11.4], ["Mühendislik, imalat, inşaat", 11.6], ["Eğitim", 12.9], ["Hizmetler", 13.4], ["Bütün lisans mezunları", 14.2], ["İş, yönetim, hukuk", 18.3]], v => tr(v) + " ay", 18.3), from("tuik", "dunya", "bolum")))
-    + part("uyum", "Kendi alanımda mı çalışırım?", `<p>Ücretli çalışan lisans mezunlarının yarısından biraz fazlası eğitimine uygun bir işte. Diğerleri başka bir yola geçmiş.</p><p>Bunu iki türlü okuyabilirsin: Alanında kalmak garanti değil, ama bölümün seni tek bir mesleğe de kilitlemiyor.</p>`,
-      fig("Ücretli çalışan 100 mezundan 57'si kendi alanında", crowd(57, "100 kişiden 57'si dolu"), `<p>Oran <b>%56,7</b>. En uyumlu alan <b>%80,4</b> ile sağlık ve refah.</p>` + from("tuik")))
-    + part("geri", "Herkes benden ileride mi?", `<p>Öğrencilerin neredeyse yarısı altı ay içinde iş bulacağından emin değil. Yanında oturan da aynı şeyi düşünüyor olabilir, yalnızca söylemiyordur.</p><p>İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz.</p>`,
-      fig("6 ayda iş bulacağından emin olmayan öğrenciler", crowd(47, "100 öğrenciden 47'si dolu"), `<p>Oran <b>%46,6</b>.</p>` + from("emin")))
-    + part("yz", "Yapay zekâ işimi elimden alacak mı?", `<p>Dürüst cevap: Giriş kapısı daralıyor, ama meslek bitmiyor.</p><p>ABD'de yazılımcı ilanları içinde en çok iki yıl deneyim isteyenlerin payı dört yılda düştü, on yıl ve üstü isteyenlerin payı arttı. Aynı rapora göre toplam yazılımcı istihdamı 2023'ten beri büyümeye devam ediyor.</p><p>Son üç yılda giriş seviyesi ilanlarda problem çözme ve iletişim gibi becerilerin geçişi <b>%18 arttı</b>, belirli araç adlarının geçişi <b>%11 azaldı</b>. Araç ezberlemek yerine problem çözdüğünü göstermek daha değerli hâle geliyor.</p><p>Stanford'un araştırmasında ise yapay zekâdan en çok etkilenen mesleklerde 22-25 yaş istihdamı, daha az etkilenen mesleklerdeki yaşıtlarının <b>%19</b> gerisinde. Önceki sürümde bu fark %13'tü.</p><p class="src">Bunlar ABD verisi. Türkiye için aynı ölçümü bulamadık.</p>${from("burning", "stanford")}`,
+    + part("uyum", "Kendi alanımda mı çalışırım?", `<p>Ücretli çalışan lisans mezunlarının <b>%56,7</b>'si eğitimine uygun bir işte. Bilişim mezunlarında bu oran <b>%56,1</b>, yani neredeyse aynı.</p>
+      <ul class="bul"><li>Alanında kalmak garanti değil.</li><li>Ama bölümün seni tek bir mesleğe de kilitlemiyor: Yazılım becerisi finanstan sağlığa her sektörde iş görüyor.</li><li>En uyumlu alan <b>%80,4</b> ile sağlık ve refah.</li></ul>`,
+      fig("Ücretli çalışan mezunların kaçı kendi alanında?", two(["Bilişim mezunları", share100([["Alanıyla uyumlu işte", 56.1], ["Başka bir alanda", 43.9]], ["%56,1", "kendi alanında"])], ["Bütün lisans mezunları", share100([["Alanıyla uyumlu işte", 56.7], ["Başka bir alanda", 43.3]], ["%56,7", "kendi alanında"])]), from("eko", "tuik")))
+    + part("geri", "Herkes benden ileride mi?", `<p>Öğrencilerin <b>%46,6</b>'sı mezun olduktan sonraki altı ay içinde iş bulacağından emin değil. İş bulabileceğine inananlar <b>%41,8</b>'de kaldı ve bir önceki yıla göre düştü.</p>
+      <ul class="bul"><li>Yanında oturan da aynı şeyi düşünüyor olabilir, yalnızca söylemiyordur.</li><li>İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz.</li></ul>`,
+      fig("6 ay içinde iş bulacağına inanıyor musun?", share100([["Emin değil", 46.6], ["İnanıyor", 41.8], ["Diğer cevaplar", 11.6]], ["%46,6", "emin değil"]), `<p class="src">Ankete 197 üniversiteden 3.600 genç katıldı. "Diğer cevaplar" iki oranın dışında kalan pay.</p>` + from("youthall", "emin")))
+    + part("yz", "Yapay zekâ işimi alacak mı?", `<p>Dürüst cevap: Giriş kapısı daralıyor, ama meslek bitmiyor.</p>
+      <ul class="bul"><li>ABD'de yazılımcı ilanlarında en çok iki yıl deneyim isteyenlerin payı dört yılda <b>%19,3'ten %14,1'e</b> düştü; on yıl ve üstü isteyenlerin payı <b>%10,7'den %15,9'a</b> çıktı.</li><li>Aynı rapora göre toplam yazılımcı istihdamı 2023'ten beri büyümeye devam ediyor.</li><li>Son üç yılda giriş seviyesi ilanlarda problem çözme ve iletişim gibi becerilerin geçişi <b>%18 arttı</b>, belirli araç adlarının geçişi <b>%11 azaldı</b>.</li><li>Stanford'un araştırmasında yapay zekâdan en çok etkilenen mesleklerde 22-25 yaş istihdamı, daha az etkilenen mesleklerdeki yaşıtlarının <b>%19</b> gerisinde. Önceki sürümde bu fark %13'tü.</li></ul>
+      <p>Topladığımız ilanların <b>%${n}</b> kadarında en az bir yapay zekâ becerisi geçiyor. İlanlar yazılımcıyı bırakmıyor, yanına yapay zekâ araçlarını kullanabilmeyi ekliyor.</p><p class="src">ABD verileri dışında Türkiye için aynı ölçümü bulamadık.</p>${from("burning", "stanford")}`,
       fig("ABD'deki yazılımcı ilanlarında istenen deneyim", pairs([["En çok 2 yıl deneyim", 19.3, 14.1], ["10 yıl ve üstü deneyim", 10.7, 15.9]], ["2022 başı", "2026 başı"], P, 20), from("burning"))
-      + fig("En az bir yapay zekâ becerisi isteyen ilanlar", hbars([["Bütün ilanlar", n, 1], ...Object.keys(FIELDS).map(f => [FIELDS[f].name, pool("dunya", f)]).filter(x => x[1].length >= SMALL).map(([a, b]) => [a, hasAI(b)]).sort((a, b) => b[1] - a[1])]), own()))
-    + part("yurtdisi", "Yurt dışında şansım var mı?", `<p>Topladığımız ${ps.length} dünya ilanının <b>${j.length}</b> tanesinin başlığında staj veya yeni mezun yazıyor. Yani yeni başlayana açık kapı var.</p><p>Vize ve dil koşullarını ölçmedik. Bazı ilanlar yalnızca o ülkede çalışma izni olanları alıyor, başvurmadan önce mutlaka bak.</p>`,
-      fig("Staj ve yeni mezun ilanlarının alanlara dağılımı", juniors(), own())
-      + fig("Gerçek ilanlardan örnekler", `<ul class="jobs">${firms.map(p => `<li>${out(esc(p.title), p.url)} <span>${esc(p.company)}</span></li>`).join("")}</ul>`)); },
+      + fig("Topladığımız ilanlarda yapay zekâ becerisi", share100([["En az bir yapay zekâ becerisi istiyor", n], ["Yapay zekâ becerisi istemiyor", 100 - n]], ["%" + n, "yapay zekâ istiyor"]), own())
+      + fig("Alanlara göre en az bir yapay zekâ becerisi isteyen ilanlar", hbars([["Bütün ilanlar", n, 1], ...Object.keys(FIELDS).map(f => [FIELDS[f].name, pool("dunya", f)]).filter(x => x[1].length >= SMALL).map(([a, b]) => [a, hasAI(b)]).sort((a, b) => b[1] - a[1])]), own()))
+    + part("yurtdisi", "Yurt dışında şansım var mı?", `<p>Topladığımız ${N(ps.length)} dünya ilanının <b>${N(j.length)}</b> tanesinin (%${tr(jp)}) başlığında staj veya yeni mezun yazıyor. Yani yeni başlayana açık kapı var, ama ilanların çoğu deneyim istiyor.</p>
+      <ul class="bul"><li>Staj ve yeni mezun ilanlarının çoğu Full-Stack ve yapay zekâ alanında.</li><li>Vize ve dil koşullarını ölçmedik. Bazı ilanlar yalnızca o ülkede çalışma izni olanları alıyor; başvurmadan önce mutlaka bak.</li></ul>`,
+      fig("Dünya ilanlarının kaçı yeni başlayana açık?", share100([["Staj veya yeni mezun", jp], ["Deneyim isteyen ya da belirtmeyen", Math.round(10 * (100 - jp)) / 10]], ["%" + tr(jp), "yeni başlayana"]), own())
+      + fig(`Staj ve yeni mezun ilanları hangi alanlarda? (${N(j.length)} ilan)`, fieldsPie(j), own())
+      + fig("Gerçek ilanlardan örnekler", `<ul class="jobs">${firms.map(p => `<li>${out(esc(p.title), p.url)} <span>${firm(p.company)}</span></li>`).join("")}</ul>`)); },
 
   yol: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior), top = topSkills(ps), one = top[0][0], w = ps.filter(p => p.skills.includes(one)), least = Math.min(...CORE.map(f => share(pool("dunya", f), "Python")));
-    // 6 renk var: ilk 5 alan ayrı, kalanı "Diğer" dilimi (11 alan 6 renkle çizilince dilimler karışıyordu).
-    const fieldsPie = list => { const r = Object.keys(FIELDS).map(f => [FIELDS[f].name, list.filter(p => p.field === f).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
-      const rest = r.slice(5).reduce((t, x) => t + x[1], 0); return donut(rest ? [...r.slice(0, 5), [`Diğer (${r.length - 5} alan)`, rest]] : r, "ilan"); };
     const langs = Object.keys(DATA.skills).filter(s => DATA.skills[s] === "Diller").map(s => [s, ps.filter(p => p.skills.includes(s)).length]).sort((a, b) => b[1] - a[1]);
     const langPie = donut([...langs.slice(0, 5), ["Diğer diller", langs.slice(5).reduce((t, x) => t + x[1], 0)]].filter(x => x[1]), "anılma");
     // Her alanda en az bu kadar istenen beceriler: alan seçmeden öğrenilebilecek ortak temel.

@@ -82,17 +82,24 @@ function predictFieldAI(have) {
 }
 
 function skillPopup(s) {
-  const have = new Set(state.skills), f = state.field || rank(have)[0].f, ps = pool("dunya", f), hit = ps.filter(p => p.skills.includes(s));
+  // Meslek sayfasında o mesleğe göre, başka yerlerde seçili ya da en yakın alana göre hesaplanır.
+  const have = new Set(state.skills), f = document.body.dataset.view === "meslek" ? ROLE : state.field || rank(have)[0].f, ps = pool("dunya", f), hit = ps.filter(p => p.skills.includes(s));
+  const where = Object.keys(FIELDS).map(k => { const q = pool("dunya", k); return { k, n: q.length, v: pct(q.filter(p => p.skills.includes(s)).length, q.length) }; })
+    .filter(x => x.n >= SMALL && x.v > 0).sort((a, b) => b.v - a.v).slice(0, 4);
+  const wmax = where.length ? where[0].v : 1;
+  const whereHtml = where.length ? `<h3>Hangi alanlarda isteniyor?</h3><ul class="sk-fields">${where.map(x => `<li class="${x.k === f ? "now" : ""}"><span>${FIELDS[x.k].name}</span><i><u style="width:${100 * x.v / wmax}%"></u></i><b>%${x.v}</b></li>`).join("")}</ul><p class="note">O alandaki dünya ilanlarının yüzde kaçında geçtiği.</p>` : "";
   const gain = (gains(ps, have).find(x => x[0] === s) || [0, 0])[1];
   const rel = (AI && AI.skillGraph && AI.skillGraph[s]) ? AI.skillGraph[s].slice(0, 5) : [];
   const relHtml = rel.length
     ? `<h3>İlanlarda birlikte en sık istenenler</h3><div class="chips mini">${rel.map(e =>
         `<button type="button" class="chip-i" data-info="${esc(e.s)}">${esc(e.s)} <small>%${Math.round(e.cond * 100)}</small></button>`).join("")}</div>`
     : "";
-  popup(s, `<p>${FIELDS[f].name} alanındaki ${ps.length} ilanın <b>${hit.length}</b> tanesinde geçiyor.</p>
+  popup(s, `${SKILL_INFO[s] ? `<p class="sk-what">${SKILL_INFO[s]}</p>` : ""}${DATA.skills[s] ? `<p class="note">Grup: ${esc(DATA.skills[s])}</p>` : ""}
+    ${whereHtml}
+    <h3>${FIELDS[f].name} ilanlarında</h3><p>${ps.length} ilanın <b>${hit.length}</b> tanesinde (%${pct(hit.length, ps.length)}) geçiyor.</p>
     <p>${have.has(s) ? "Bunu zaten biliyorsun." : `Öğrenirsen bu alana yakınlığın yaklaşık <b>${gain.toLocaleString("tr", { maximumFractionDigits: 1 })} puan</b> artar.`}</p>
     ${relHtml}
-    <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${hit.slice().sort((a, b) => b.junior - a.junior).slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`);
+    <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${[...new Map(hit.slice().sort((a, b) => b.junior - a.junior).map(p => [p.title, p])).values()].slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`);
 }
 const POPS = {
   yuzde: ["Bu yüzde ne demek?", "<p>O alandaki her ilanın istediği becerilerden kaçını bildiğine bakıp ortalamasını alıyoruz.</p><p>İşe alınma ihtimalin <b>değil</b>. İlanlar çoğu zaman birbirinin yerine geçen becerileri birlikte sayar: “Python, Java veya Go” gibi. Bu yüzden kimseden %100 beklenmez.</p>"],
@@ -211,21 +218,16 @@ const views = {
       ${newsBand(icon)}</section>`;
     const railItems = [
       ["s-sorular", "Sorular", "M12 17h.01M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"],
+      ["s-meslekler", "Meslekler", "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"],
+      ["s-nasil", "Nasıl çalışır", "M4 6h16M4 12h16M4 18h10"],
       ["s-araclar", "Kendine bak", "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"],
       ["s-nabiz", "Piyasa nabzı", "M3 12h4l3-7 4 14 3-7h4"],
-      ["s-meslekler", "Meslekler", "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"],
       ["s-sorun", "İstihdam", "M4 19h16M7 16v-5M12 16V8M17 16v-8"],
-      ["s-nasil", "Nasıl çalışır", "M4 6h16M4 12h16M4 18h10"],
       ["s-fark", "Neden Skadi", "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3Z"],
     ];
     const rail = `<nav class="home-rail" aria-label="Ana sayfa akışı">${railItems.map(([id, t, d], i) =>
       `<a href="#${id}" title="${t}"${i === 0 ? ' aria-current="true"' : ""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></a>`).join("")}</nav>`;
     return `${rail}${qs}
-
-      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
-        <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
-
-      ${nabiz()}
 
       <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Mesleğini seç", `${dept.t} mezunu ne iş yapar?`, "Bir meslek seç ya da tabloda yan yana karşılaştır. İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan.")}
         <div class="pick wide" role="group" aria-label="Bölüm ve meslek">
@@ -235,11 +237,29 @@ const views = {
         </div>
         <div id="lb">${leaderboard()}</div></section>
 
-      <section class="sec band" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "Türkiye'de durum", PROBLEM.h, PROBLEM.text)}<ul class="stats">${facts}</ul></section>
-
       <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri bu ölçüye göre kesin en iyi seçimdir. Becerilerin öğrenme süresi farklıdır, bunu hesaba katmaz. <a href="#nasil">Yöntemi oku</a></p></section>
+
+      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
+        <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
+
+      ${nabiz()}
+
+      <section class="sec band emp" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "İstihdam · Türkiye'de durum", PROBLEM.h, PROBLEM.text)}
+        <div class="emp-grid">
+          <div class="emp-card"><h3>Bilişim mezunu, bütün lisans mezunlarına göre</h3>
+            <p class="legend"><span><i class="k1"></i>Bilişim ve iletişim</span><span><i class="k2"></i>Bütün lisans mezunları</span></p>
+            <ul class="emp-rows">${[["Kayıtlı istihdam oranı", 76.7, 73.9, v => "%" + tr(v), 100, "Yüksek olan iyi"], ["İlk işi bulma süresi", 11.4, 14.2, v => tr(v) + " ay", 18, "Kısa olan iyi"], ["Alanıyla uyumlu işte çalışan", 56.1, 56.7, v => "%" + tr(v), 100, "Ücretli çalışanlar içinde"]].map(([t, a, b, f, m, n]) =>
+              `<li><p><b>${t}</b><small>${n}</small></p><span class="emp-bar k1"><u style="width:${100 * a / m}%"></u><b>${f(a)}</b></span><span class="emp-bar k2"><u style="width:${100 * b / m}%"></u><b>${f(b)}</b></span></li>`).join("")}</ul>
+            <p class="src">Kaynak: <a href="${FACTS.bitIs.u}" target="_blank" rel="noopener">TÜİK 2025, Ekonomist</a></p></div>
+          <div class="emp-card"><h3>Öğrenciler ne düşünüyor?</h3>${share100([["Emin değil", 46.6], ["İnanıyor", 41.8], ["Diğer cevaplar", 11.6]], ["%46,6", "emin değil"])}
+            <p class="emp-q">“Mezun olduktan sonra 6 ay içinde iş bulabilecek miyim?”</p>
+            <p class="src">Kaynak: <a href="${SRC.youthall[1]}" target="_blank" rel="noopener">Youthall Gençlik Raporu 2025</a>, 3.600 genç</p></div>
+          <div class="emp-card emp-n"><b>${FACTS.ogrenci.n}</b><p>${FACTS.ogrenci.t}.</p><p class="src">Kaynak: <a href="${FACTS.ogrenci.u}" target="_blank" rel="noopener">${FACTS.ogrenci.s}</a></p>
+            <b>${FACTS.ilo.n}</b><p>Dünyada işini kaybetmekten endişe ediyor.</p><p class="src">Kaynak: <a href="${FACTS.ilo.u}" target="_blank" rel="noopener">${FACTS.ilo.s}</a></p></div>
+        </div>
+        <div class="emp-go"><p>Ayrıntısı, grafikleri ve kaynaklarıyla:</p>${QUESTIONS[0].parts.map(([at, t]) => `<a href="#v-is" data-enter="is" data-at="${at}">${t}</a>`).join("")}</div></section>
 
       <section class="sec" id="s-fark" aria-labelledby="h-fark">${head("fark", "Neden Skadi", "Bugün öğrencinin elinde ne var?")}
         <div class="cmp" role="table" aria-label="Alternatiflerle karşılaştırma"><div class="cmp-row cmp-head" role="row"><span role="columnheader"></span>${COMPARE.cols.map(c => `<span role="columnheader">${c}</span>`).join("")}</div>
@@ -502,6 +522,18 @@ function nameTips(root) { root.querySelectorAll('[tabindex="0"][data-tip]:not([a
 new MutationObserver(() => nameTips($("#app"))).observe($("#app"), { childList: true, subtree: true });
 
 /* ---------- yönlendirme ---------- */
+// Ana sayfadaki konumu o geçmiş kaydına yazar; sonradan yüklenen bölümler (piyasa nabzı) sayfayı uzatırsa bir kez daha uygular.
+let saveY = 0;
+const keepY = () => { if (document.body.dataset.view !== "ana" || portal.id) return; try { history.replaceState({ ...(history.state || {}), y: Math.round(scrollY) }, ""); } catch { /* sınır */ } };
+addEventListener("scroll", () => { clearTimeout(saveY); saveY = setTimeout(keepY, 150); }, { passive: true });
+// Bir bağlantıya basıldığı anda da yaz: sayfa değişmeden önceki son konum kesin kaydedilsin.
+document.addEventListener("click", e => { if (e.target.closest("a[href^='#'],[data-go],[data-enter]")) keepY(); }, true);
+addEventListener("pagehide", keepY);
+function restoreHome(y) {
+  bars.jump(); scrollTo({ top: y, behavior: "instant" });
+  let moved = false; const off = () => { moved = true; }; addEventListener("wheel", off, { once: true, passive: true }); addEventListener("touchstart", off, { once: true, passive: true });
+  [120, 400, 900].forEach(t => setTimeout(() => { if (!moved && document.body.dataset.view === "ana" && Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: "instant" }); }, t));
+}
 function render(focus) {
   const app = $("#app");
   if (!DATA) { app.innerHTML = `<h1>İlan verisi henüz toplanmadı</h1><p class="lead">Proje klasöründe <code>python collector/run.py</code> komutunu çalıştırıp sayfayı yenile.</p>`; return; }
@@ -525,8 +557,11 @@ function render(focus) {
   document.dispatchEvent(new Event("skadi:render"));
   nameTips(app);
   if (v === "ana") startPanels();
+  // Geri/ileri ile ana sayfaya dönülünce kalınan yer geçmiş kaydında saklı (yenilemeden de sağ çıkar).
+  const back = v === "ana" && !deep && history.state && history.state.y > 0 ? history.state.y : 0;
+  if (back && focus) { restoreHome(back); app.focus({ preventScroll: true }); return; }
   if (jump && document.getElementById(jump)) { bars.jump(); document.getElementById(jump).scrollIntoView({ behavior: "instant" }); if (deep) portal.open(deep, true); return; }
-  if (v === "ana" && homeScrollY > 0 && focus) { scrollTo({ top: homeScrollY, behavior: "instant" }); app.focus({ preventScroll: true }); return; }
+  if (v === "ana" && homeScrollY > 0 && focus) { restoreHome(homeScrollY); app.focus({ preventScroll: true }); return; }
   if (focus) { scrollTo({top: 0, behavior: "instant"}); app.focus({ preventScroll: true }); }
 }
 document.addEventListener("click", e => {

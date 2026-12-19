@@ -14,6 +14,7 @@ const FACTS = {
   bitIs: { n: "%76,7", t: "bilişim lisans mezunlarının kayıtlı istihdam oranı. Bütün lisans mezunlarında %73,9", s: "TÜİK 2025, Ekonomist", u: EKO },
   bitSure: { n: "11,4 ay", t: "bilişim lisans mezunlarının ilk işini bulma süresi, ortalama. Bütün lisans mezunlarında 14,2 ay", s: "TÜİK 2025, Ekonomist", u: EKO },
   bitUyum: { n: "%56,1", t: "ücretli çalışan bilişim mezunlarından alanıyla uyumlu bir işte olanlar. Bütün lisans mezunlarında %56,7", s: "TÜİK 2025, Ekonomist", u: EKO },
+  ogrenci: { n: "87.788", t: "Türkiye'de bilgisayar mühendisliği lisans öğrencisi. Önlisans bilgisayar programcılığında ayrıca 56.615", s: "YÖK, Kasım 2025", u: "https://www.cumhuriyet.com.tr/egitim/yok-turkiye-de-6-7-milyon-yuksekogretim-ogrencisi-187-bin-ogretim-elemani-bulunuyor-2450609" },
   ilo: { n: "3 gençten 2'si", t: "dünyada işini kaybetmekten endişeli", s: "ILO 2024", u: "https://www.ilo.org/resource/article/global-employment-trends-youth-2024-figures" },
 };
 
