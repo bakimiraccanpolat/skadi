@@ -10,6 +10,12 @@ const SRC = {
   stanford: ["Stanford araştırması, AI Weekly, 25 Ağustos 2026", "https://aiweekly.co/alerts/stanfords-brynjolfsson-study-entry-level-employment-in-ai-exposed-jobs-now-19"],
   so: ["Stack Overflow Geliştirici Anketi 2026", "https://survey.stackoverflow.co/2026/ai"],
   octo: ["GitHub Octoverse, 28 Ekim 2026", "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/"],
+  signalfire: ["SignalFire State of Talent 2026", "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026"],
+  youthall: ["Youthall Gençlik Raporu 2025", "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda"],
+  manpower: ["ManpowerGroup Global Talent Shortage 2026", "https://investor.manpowergroup.com/node/68796"],
+  wef: ["WEF Future of Jobs 2025", "https://digital-skills-jobs.europa.eu/en/latest/news/great-skills-reset-wefs-future-jobs-report-2025-catch-22-future-work"],
+  deloitte: ["Deloitte Gen Z ve Millennial Anketi 2026", "https://www.deloitte.com/global/en/about/press-room/deloitte-2026-gen-z-and-millennial-survey.html"],
+  bls: ["ABD BLS Meslek Görünümü 2025–35", "https://www.bls.gov/ooh/"],
 };
 const tr = (n, d = 1) => n.toLocaleString("tr", { maximumFractionDigits: d });
 const out = (t, u) => `<a href="${link(u)}" target="_blank" rel="noopener">${t}</a>`;
@@ -79,23 +85,93 @@ const DETAILS = {
       fig("Dört basamak", `<ol class="path"><li><b>Bu hafta</b>Merak ettiğin bir konuyu bir saat dene.</li><li><b>Bu dönem</b>Küçük bir proje bitir, GitHub'a koy.</li><li><b>Yazın</b>Staj ara ya da bir topluluğun projesine katıl.</li><li><b>Üçüncü sınıfta</b>Sevdiğin şeyde biraz derinleş.</li></ol>`)
       + fig(`Staj ve yeni mezun ilanlarının istedikleri (${j.length} ilan)`, hbars(topSkills(j).slice(0, 8).map(([s], i) => [esc(s), share(j, s), !i])), own())); },
 
-  gundem: () => `<p class="src">Son güncelleme: ${when(NEWS_DATE)}. Paylaşımların özeti bize ait, aslı bağlantıda.</p>`
-    + part("haber", "Son gelişmeler", `<p>Yazılım ve yapay zekâ tarafında son üç ayın öne çıkanları. Her birinin kaynağı altında.</p>`,
-      `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`)
+  gundem: () => {
+    const G = window.SKADI_GUNDEM || null;
+    const liveN = G ? G.items.length : 0;
+    const upd = G && G.updated ? when(G.updated) : when(NEWS_DATE);
+    return tiles([
+      [STUDIES.length, "bir araya getirilen araştırma (2019–2035)"],
+      [POSTS.length, "ileri gelenin röportaj ve X paylaşımı"],
+      [liveN || NEWS.length, liveN ? "son 14 günde otomatik toplanan gündem" : "öne çıkan gelişme"],
+      [upd, "son güncelleme"],
+    ])
+    + `<p class="src">Geçmiş veriler ve araştırmalar kaynağından doğrulandı; günlük akış her sabah otomatik yenilenir. Türkçe özetler bize ait, aslı bağlantılarda.</p>`
+    + part("arastirma", "Geçmişten geleceğe: araştırmalar ne diyor?",
+      `<p>Tek bir habere ya da tek bir yıla bakmak resmi çarpıtır. Geçmiş veriler giriş kapısının daraldığını, bugünkü anketler işverenin yine de nitelikli yetenek bulamadığını, 2030–2035 projeksiyonları ise alanın büyümeye devam ettiğini gösteriyor.</p>
+       <p>Aşağıda <b>${STUDIES.length} farklı araştırmayı</b> geçmişten geleceğe yan yana getirdik. Her satırın yanında kapsamı ve doğrudan kaynağı duruyor.</p>`,
+      fig("Geçmişten bugüne: daralan giriş ve artan belirsizlik",
+        pairs([
+          ["İş bulacağına inanan öğrenci (TR, 2024 → 2025)", 61.5, 41.8],
+          ["En çok 2 yıl deneyim isteyen yazılım ilanı (ABD, 2022 → 2026)", 19.3, 14.1],
+          ["Lisans kayıtlı istihdamı (TR, 2023 → 2025)", 75.6, 73.9],
+        ], ["Önceki dönem", "Son dönem"], P, 80)
+        + `<p class="src">SignalFire 2026'ya göre büyük teknoloji şirketlerinde yeni mezun alımı 2019'a kıyasla <b>%65</b> azaldı.</p>`
+        + from("youthall", "burning", "tuik", "signalfire"))
+      + fig("Bugün ve geleceğe bakış (2025–2035)",
+        hbars([
+          ["İşveren yetenek açığı (41 ülke, 2026)", 72],
+          ["YZ'den kariyer tavsiyesi alan Z kuşağı (2026)", 72],
+          ["Beceri açığını en büyük engel gören işveren (WEF)", 63],
+          ["Veri bilimi istihdam büyümesi (ABD, 2025–35)", 35, 1],
+          ["Bilgi güvenliği büyümesi (ABD, 2025–35)", 21, 1],
+          ["Yazılım geliştirici büyümesi (ABD, 2025–35)", 10, 1],
+        ], P, 80), from("manpower", "deloitte", "wef", "bls"))
+      + fig("Bütün araştırmalar bir arada", studyTable(), `<p class="src">Her bağlantı ilgili kurumun raporu ya da o raporu aktaran doğruladığımız haberdir.</p>`))
+    + part("paylasim", "İleri gelenlerin röportaj ve X paylaşımları",
+      `<p>Aynı tabloya bakan liderler ve akademisyenler bile farklı sonuçlar çıkarıyor: kimisi giriş seviyesi işler için sert uyarı veriyor, kimisi yeni mezunları almayı bırakmanın hata olduğunu söylüyor, kimisi de nasıl öğrenmek gerektiğini anlatıyor.</p>
+       <p>Özetler bize ait, her kartın altında asıl röportaj veya X paylaşımının bağlantısı var.</p>`,
+      `<div class="pick" role="group" aria-label="Sesleri süz">${POST_FILTERS.map(([k, t], i) => `<button type="button" data-pf="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+       <div class="posts" id="post-list" aria-live="polite">${renderPosts("all")}</div>`)
+    + part("haber", "Son gelişmeler ve günlük akış",
+      `<p>Üstte son ayların kalıcı kırılımları, altında ise her sabah otomatik taranan haberler, lider açıklamaları ve geliştirici tartışmaları yer alıyor.</p>`,
+      `<ol class="news">${NEWS.map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><h3>${n.t}</h3><p>${n.x}</p><p class="why"><b>Neden önemli?</b> ${n.w}</p><p class="src">Kaynak: ${out(n.s, n.u)}</p></li>`).join("")}</ol>`
+      + liveFeedBox(G))
     + part("rakam", "Yazılımcılar yapay zekâyı nasıl kullanıyor?", `<p>GitHub'a göre geliştiriciler eylülde çekme isteklerinin <b>%40'tan fazlasını</b> bir ajanla başlattı. Mart ayında bu oran %17'ydi.</p><p>Kullanım yüksek, güven ise koşullu: Stack Overflow anketine katılanların <b>%48'i</b> yapay zekâya, cevabı kolayca doğrulayabildiğinde güveniyor.</p><p class="src">Stack Overflow anketi gönüllü katılıma dayanır, bütün yazılımcıları temsil etmeyebilir.</p>`,
       fig("Bir ajanla başlatılan çekme istekleri, 2026", hbars([["Mart", 17], ["Eylül", 40, 1]], v => v === 40 ? "%40+" : P(v), 50), from("octo"))
       + fig("Yapay zekâyla günde geçirilen süre", hbars([["4 saatten fazla", 30.9, 1], ["2-4 saat", 24.1], ["1-2 saat", 25.3], ["Her gün, 1 saatten az", 12.2], ["Her gün değil", 7], ["Hiç", .5]], P, 35), from("so"))
       + fig("En çok hangi işte kullanıyorlar?", hbars([["Bildiği alanda kod üretme", 69.3, 1], ["Hata ayıklama, düzenleme", 63.8], ["Teknik soruya cevap", 59.4], ["Test yazma", 58.1], ["Bilmediği alanda kod üretme", 56]]), from("so"))
-      + fig("GitHub'daki geliştirici sayısı, eylül 2026", hbars([["ABD", 38.3], ["Hindistan", 32], ["Çin", 12.4], ["Brezilya", 10.2], ["Japonya", 7.15], ["Birleşik Krallık", 6.47], ["Endonezya", 6.34], ["Almanya", 6.3], ["Rusya", 5.07], ["Fransa", 4.75]], v => tr(v, 2) + " milyon", 38.3), `<p class="src">Raporun ilk on listesi. Türkiye bu listede yok.</p>` + from("octo")))
-    + part("paylasim", "Alanın içinden sesler", `<p>Alanın tanınmış isimlerinden üç paylaşım. Türkçe özetler bize ait, aslını bağlantıdan okuyabilirsin.</p>`,
-      `<div class="posts">${POSTS.map(postCard).join("")}</div>`)
+      + fig("GitHub'daki geliştirici sayısı, eylül 2026", hbars([["ABD", 38.3], ["Hindistan", 32], ["Çin", 12.4], ["Brezilya", 10.2], ["Japonya", 7.15], ["Birleşik Krallık", 6.47], ["Endonezya", 6.34], ["Almanya", 6.3], ["Rusya", 5.07], ["Fransa", 4.75]], v => tr(v, 2) + " milyon", 38.3), `<p class="src">Raporun ilk on listesi. Türkiye bu listede yok.</p>` + from("octo")));
+  }
 };
-function postCard(p) { return `<article class="post"><p><b>${p.who}</b> <span>${p.role}</span></p><p>${p.gist}</p><p class="src">${out("Paylaşımı X'te aç", `https://x.com/${p.at}/status/${p.id}`)}</p></article>`; }
+const STANCE = { uyari: "Uyarı", firsat: "Fırsat", yontem: "Nasıl öğrenmeli?" };
+const POST_FILTERS = [["all", "Hepsi"], ["roportaj", "Röportaj & açıklama"], ["x", "X paylaşımları"], ["uyari", "Uyaranlar"], ["firsat", "Fırsat görenler"], ["tr", "Türkiye"]];
+function studyTable() {
+  return `<div class="scroll" tabindex="0" role="region" aria-label="Araştırma özeti tablosu"><table class="stbl"><thead><tr><th scope="col">Dönem</th><th scope="col">Araştırma</th><th scope="col">Kapsam</th><th scope="col">Temel bulgu</th></tr></thead><tbody>
+    ${STUDIES.map(s => `<tr><td><span class="stag">${s.era}</span><small>${s.y}</small></td><th scope="row">${out(s.org, s.u)}</th><td>${s.scope}</td><td>${s.find}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+function renderPosts(f) {
+  const list = POSTS.filter(p => f === "all" || p.kind === f || p.stance === f || (f === "tr" && p.tr));
+  return list.length ? list.map(postCard).join("") : `<p class="src">Bu süzgeçte kayıt yok.</p>`;
+}
+function postCard(p) {
+  const tag = p.kind === "x" ? "X" : (STANCE[p.stance] || "Röportaj");
+  return `<article class="post"><div class="pmeta"><span class="ptag ${p.stance}">${tag}</span><time datetime="${p.d}">${when(p.d)}</time></div>
+    <p><b>${p.who}</b> <span>${p.role}</span></p><p>${p.gist}</p>
+    <p class="src">${p.where} · ${out(p.src || "Kaynağı aç", p.u)}</p></article>`;
+}
+const FEED_FILTERS = [["all", "Hepsi"], ["lider", "Lider açıklamaları"], ["tr", "Türkiye"], ["dunya", "Dünya haberleri"], ["hn", "Geliştirici tartışmaları"]];
+const FEED_TAG = { lider: "Lider sesi", tr: "Türkiye", dunya: "Haber", hn: "Hacker News" };
+function renderFeed(f) {
+  const G = window.SKADI_GUNDEM;
+  if (!G || !G.items || !G.items.length) return `<p class="src">Günlük akış henüz toplanmadı. <code>python collector/gundem.py</code> ile güncellenir.</p>`;
+  const list = G.items.filter(x => f === "all" || x.cat === f).slice(0, 12);
+  return list.length ? `<ul class="feed">${list.map(x => `<li><span class="ptag ${x.cat}">${FEED_TAG[x.cat] || x.cat}</span><div>${out(esc(x.t), x.u)}<small>${esc(x.s)} · ${when(x.d)}${x.pts ? ` · ${x.pts} puan` : ""}</small></div></li>`).join("")}</ul>` : `<p class="src">Bu kategoride son 14 günde kayıt yok.</p>`;
+}
+function liveFeedBox(G) {
+  const sub = G && G.updated ? `Otomatik günlük akış · son tarama ${when(G.updated)}` : "Otomatik günlük akış";
+  return fig(sub,
+    `<div class="pick" role="group" aria-label="Akışı süz">${FEED_FILTERS.map(([k, t], i) => `<button type="button" data-ff="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+     <div id="feed-list" aria-live="polite">${renderFeed("all")}</div>`,
+    `<p class="src">Google Haberler (TR ve dünya) ile Hacker News'tan her sabah otomatik taranır. Başlıklar özgün kaynaklarındandır; Skadi içeriği değiştirmez.</p>`);
+}
 
 // Dış gömme yok: paylaşımlar özet ve bağlantıyla gösterilir, site çevrimdışı da tam açılır.
 function wakeEmbeds() {}
 function detailClick(e) {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.f) { const g = b.closest(".fig"); g.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); g.querySelector(".fview").innerHTML = fieldView(b.dataset.f); }
+  if (b.dataset.pf) { const g = b.closest(".pick"); g.querySelectorAll("[data-pf]").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("post-list").innerHTML = renderPosts(b.dataset.pf); }
+  if (b.dataset.ff) { const g = b.closest(".pick"); g.querySelectorAll("[data-ff]").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("feed-list").innerHTML = renderFeed(b.dataset.ff); }
   if (b.dataset.to) document.getElementById("d-" + b.dataset.to).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }

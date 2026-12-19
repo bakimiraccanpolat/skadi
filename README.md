@@ -154,7 +154,7 @@ Sitedeki elle yazılmış her rakam 19 Aralık 2026'da kaynağından tekrar okun
 - Türkiye verisi yüzde vermek için çok az (her alanda 30'dan az ilan). Bu yüzden ilanlar liste olarak gösterilir. Türkiye ilanları çoğunlukla İstanbul'daki teknoloji ve oyun şirketlerinden geliyor.
 - Beceriler kurallarla otomatik bulunur. 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. **Kaçan beceriler ölçülmedi.** Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
 - Yapay zekânın işe etkisini gösteren rakamlar ABD verisidir. Türkiye için aynı ölçümü bulamadık.
-- Haberler ve paylaşımlar elle seçilir, kendiliğinden güncellenmez.
+- Kalıcı araştırmalar ve öne çıkan röportaj/X özetleri kaynağından doğrulanarak eklenir; günlük gündem ve lider akışı ise `collector/gundem.py` ile her sabah otomatik güncellenir (`data/gundem.js`).
 - Bilgisayar mühendisliğine özel istihdam rakamı (%80,8, 11,2 ay) ikincil kaynaktan (Tercih Rehberim, TÜİK 2025 bölüm geneli); sitede böyle işaretli.
 - İlan metinleri ve kişisel veri saklanmaz. Yalnızca başlık, şirket, konum, tarih, beceriler ve bağlantı tutulur.
 
@@ -170,6 +170,7 @@ Veri hattı her sabah bütün teknik ilanları ayrıca bir araştırma arşivine
 | `data/kayit.csv` | Görülen her ilanın ilk ve son görüldüğü gün (ilan ömrü, kapanma) |
 | `data/seri.csv` | Gün × bölge × alan × beceri sayıları (zaman serisi) |
 | `data/ozet.js` | Sitenin okuduğu günlük özet |
+| `data/gundem.js` | Google Haberler (TR ve dünya) ile Hacker News'tan her sabah otomatik toplanan gündem ve lider açıklamaları |
 
 Ek olgular (`collector/enrich.py`) kural tabanlıdır ve yalnızca ilanda açıkça yazanı okur: seviye başlıktan, çalışma biçimi konumdan, deneyim yılı "3+ years of experience" gibi kalıplardan, ücret "$120,000 – $160,000" gibi aralıklardan. Yazmıyorsa alan boş kalır. İlan metni saklanmaz. Ücret özetinde yalnızca ABD konumlu ve dolar yazan ilanlar kullanılır; Kanada, Avustralya ve Singapur'daki "$" kendi para birimi sayılır.
 
