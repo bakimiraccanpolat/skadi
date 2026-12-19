@@ -342,3 +342,8 @@ header .brand{margin-right:2vw}
 [data-view=ana]:not(.scrolled) .sky{opacity:1}
 @media(max-width:760px){.qs .horizon{top:300px;height:420px;background-size:180% 100%}}
 [data-view=ana] main{overflow-x:clip}
+
+/* Giriş ekranı: kartlar saydam, arkadaki uzay görünür */
+.door .pbody{backdrop-filter:none;box-shadow:none;background:radial-gradient(ellipse 96% 51% at 50% 0%,color-mix(in srgb,var(--light) 14%,transparent),transparent),linear-gradient(180deg,#0b0b1e33,#0b0b1e8c 70%)}
+.news-band{background:radial-gradient(ellipse 70% 60% at 100% 0%,#ffab791c,transparent 70%),linear-gradient(180deg,#0b0b1e40,#0b0b1e99)}
+.door h2,.door p,.door .parts a{text-shadow:0 1px 10px #05061199}
