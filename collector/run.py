@@ -1,6 +1,6 @@
 """Skadi veri hattı: python collector/run.py
 
-Şirketlerin herkese açık ilan API'lerinden (Lever, Greenhouse, Ashby) teknik
+Şirketlerin herkese açık ilan API'lerinden (Lever, Greenhouse, Ashby, Recruitee) teknik
 ilanları çeker, becerilere ayırır ve sitenin okuduğu data/postings.js dosyasını yazar.
 İlan metni diske yazılmaz; yalnızca olgular ve ilan bağlantısı saklanır.
 """
@@ -32,6 +32,7 @@ URLS = {
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
+    "recruitee": "https://{}.recruitee.com/api/offers/",
 }
 
 
@@ -61,14 +62,28 @@ def normalize(source, d):
         for p in d["jobs"]:
             day = (p.get("first_published") or p.get("updated_at") or "")[:10]
             yield p["title"], (p.get("location") or {}).get("name") or "", day, p["absolute_url"], p.get("content")
+    elif source == "recruitee":
+        for p in d["offers"]:
+            loc = ", ".join(x for x in [p.get("city"), p.get("country"), p.get("location")] if x)
+            text = f"{p.get('description') or ''} {p.get('requirements') or ''}"
+            yield p["title"], loc, (p.get("published_at") or p.get("created_at") or "")[:10], p["careers_url"], text
     else:
         for p in d["jobs"]:
             locs = [p.get("location") or "", *[x.get("location") or "" for x in p.get("secondaryLocations") or []]]
             yield p["title"], ", ".join(locs), (p.get("publishedAt") or "")[:10], p["jobUrl"], p.get("descriptionHtml")
 
 
-def collect(source, companies):
-    """Bir kaynaktaki şirketleri sırayla, aralarda bekleyerek gezer."""
+def same(a, b):
+    return re.sub(r"[\W_]+", "", a.lower()) == re.sub(r"[\W_]+", "", b.lower())
+
+
+def collect(source, companies, hq=None):
+    """Bir kaynaktaki şirketleri sırayla, aralarda bekleyerek gezer.
+
+    hq: konum alanına şehir yerine şirket adını yazan şirketler için bilinen merkez
+    (ör. "good-job-games": "Istanbul, Turkey"). Yalnızca konum boşsa ya da şirket adıysa kullanılır.
+    """
+    hq = hq or {}
     out, log = [], []
     for company in companies:
         try:
@@ -83,12 +98,20 @@ def collect(source, companies):
         other = [r for r in rows if not field_of(r[0])][:30]
         seen = Counter(s for r in other for s in extract(plain(r[4])))
         boiler = {s for s, n in seen.items() if len(other) >= 5 and n > len(other) / 2}
+        # Şirketin bütün ilanlarının başında aynı tanıtım paragrafı varsa ("AI & ML teknolojileriyle çalışıyoruz"),
+        # neredeyse her ilanda geçen beceri o şirket için sayılmaz.
+        everywhere = Counter(s for r in rows for s in extract(plain(r[4])))
+        boiler |= {s for s, n in everywhere.items() if len(rows) >= 8 and n >= .8 * len(rows)}
         oldest = (dt.date.today() - dt.timedelta(days=MAX_AGE)).isoformat()
         for title, loc, day, url, text in rows:
+            if company in hq and (not loc.strip(", ") or same(loc, company)):
+                loc = hq[company]
             region = "tr" if TR.search(loc) else "dunya"
             tr += region == "tr"
             field = field_of(title)
-            if not field or day < oldest:
+            # API yalnızca şu an açık ilanları verir. Türkiye'de stüdyolar aynı ilanı yıllarca açık tuttuğu için
+            # yaş sınırı yalnızca dünya setine uygulanır; Türkiye setinde açık olan her ilan sayılır.
+            if not field or (region == "dunya" and day < oldest):
                 continue
             kept += 1
             out.append({"source": source, "company": company, "title": title.strip(), "location": loc.strip(", "),
@@ -102,8 +125,10 @@ def collect(source, companies):
 
 def main():
     cfg = json.loads((Path(__file__).parent / "companies.json").read_text("utf-8"))
+    hq = cfg.pop("hq", {})
+    cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
     # Kaynak başına en çok 3 eşzamanlı istek: hızlı ama sunucuları zorlamaz.
-    batches = [(src, names[i::3]) for src, names in cfg.items() for i in range(3)]
+    batches = [(src, names[i::3], hq) for src, names in cfg.items() for i in range(3) if names[i::3]]
     with ThreadPoolExecutor(len(batches)) as ex:
         results = list(ex.map(lambda b: collect(*b), batches))
     found = list({p["url"]: p for r in results for p in r[0]}.values())
@@ -123,6 +148,12 @@ def main():
         items += group if len(group) <= CAP else rng.sample(group, CAP)
     if len(items) < 50:
         sys.exit(f"Yalnızca {len(items)} ilan geldi; eski veri korunuyor, dosya yazılmadı.")
+    # Otomatik çalışmada bir kaynak çökerse veri sessizce küçülmesin: öncekinin %60'ından azsa yazma.
+    old = DATA / "postings.js"
+    if old.exists() and "--zorla" not in sys.argv:
+        before = old.read_text("utf-8").count('"url":')
+        if len(items) < before * .6:
+            sys.exit(f"{before} ilandan {len(items)} ilana düştü; kaynaklardan biri çalışmıyor olabilir. Dosya yazılmadı. Yine de yazmak için --zorla ekleyin.")
 
     DATA.mkdir(exist_ok=True)
     cols = ["source", "company", "title", "location", "date", "url", "region", "field", "junior", "senior", "skills"]

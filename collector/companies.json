@@ -1,5 +1,8 @@
 {
-  "lever": ["trendyol", "dreamgames", "getmidas", "insiderone", "commencis", "cypher-games", "picus", "dataroid", "iyzico", "codeway", "palantir", "spotify"],
-  "greenhouse": ["rollic", "udemybedi", "stripe", "datadog", "cloudflare", "gitlab", "databricks", "figma", "mongodb", "elastic", "twilio", "airbnb", "coinbase", "reddit", "discord", "dropbox", "robinhood", "okta", "duolingo", "grafanalabs", "canonical", "lyft", "pinterest", "asana", "intercom", "monzo", "adyen", "n26", "contentful", "bybit"],
-  "ashby": ["appnation", "fal-ai", "openai", "notion", "ramp", "linear", "supabase", "cohere", "elevenlabs", "vanta", "sentry", "posthog", "replit", "deel"]
+  "_not": "Her ad, o şirketin herkese açık ilan sayfasındaki kısa adıdır. Türkiye ilanı veren şirketler önce gelir. 'hq', konum alanına şehir yerine şirket adını yazan şirketler içindir. Workable denendi (wingieenuygun) ama sık istekte 429 verdiği için eklenmedi.",
+  "lever": ["trendyol", "dreamgames", "getmidas", "insiderone", "commencis", "cypher-games", "picus", "dataroid", "spyke-games", "pinegames", "loopgames", "iyzico", "palantir", "spotify"],
+  "greenhouse": ["rollic", "stripe", "datadog", "cloudflare", "gitlab", "databricks", "figma", "mongodb", "elastic", "twilio", "airbnb", "coinbase", "reddit", "discord", "dropbox", "robinhood", "okta", "duolingo", "grafanalabs", "canonical", "lyft", "pinterest", "asana", "intercom", "monzo", "adyen", "n26", "contentful", "bybit"],
+  "ashby": ["appnation", "biggergames", "agavegames", "good-job-games", "codeway", "fal-ai", "openai", "notion", "ramp", "linear", "supabase", "cohere", "elevenlabs", "vanta", "sentry", "posthog", "replit"],
+  "recruitee": ["obilet"],
+  "hq": { "good-job-games": "Istanbul, Turkey" }
 }
