@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -43,29 +44,44 @@ def _read(path):
         return list(csv.DictReader(f))
 
 
+def _atomic_bytes(path, data):
+    tmp = path.with_name(f".{path.name}.tmp")
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+
+
+def _atomic_text(path, text, encoding="utf-8"):
+    _atomic_bytes(path, text.encode(encoding))
+
+
 def _write(path, cols, rows):
-    with open(path, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, cols)
-        w.writeheader()
-        w.writerows(rows)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, cols)
+    w.writeheader()
+    w.writerows(rows)
+    _atomic_text(path, buf.getvalue(), encoding="utf-8-sig")
 
 
 def _share(n, t):
     return round(100 * n / t) if t else 0
 
 
-def write(found, data, today=None):
+def write(found, data, today=None, failed_companies=None):
     today = today or dt.date.today().isoformat()
+    failed = set(failed_companies or ())
     (data / "arsiv").mkdir(parents=True, exist_ok=True)
     rows = [_row(p, today) for p in found]
 
-    # 1) günlük anlık görüntü
+    # 1) günlük anlık görüntü (atomik yazma)
     buf = io.StringIO()
     w = csv.DictWriter(buf, COLS)
     w.writeheader()
     w.writerows(rows)
-    with gzip.GzipFile(data / "arsiv" / f"{today}.csv.gz", "wb", compresslevel=9, mtime=0) as f:
+    gz_buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=gz_buf, mode="wb", compresslevel=9, mtime=0) as f:
         f.write(buf.getvalue().encode("utf-8"))
+    _atomic_bytes(data / "arsiv" / f"{today}.csv.gz", gz_buf.getvalue())
 
     # 2) ilan ömrü kaydı
     reg = {r["id"]: r for r in _read(data / "kayit.csv")}
@@ -89,9 +105,12 @@ def write(found, data, today=None):
         seri += [{"tarih": today, "bolge": reg_, "alan": fld, "beceri": s, "ilan": n, "toplam": len(ps)} for s, n in sorted(c.items())]
     _write(data / "seri.csv", SERI, seri)
 
-    # 4) site özeti
-    (data / "ozet.js").write_text("window.SKADI_OZET=" + json.dumps(summary(found, reg, seri, today), ensure_ascii=False,
-                                                                        separators=(",", ":")) + ";\n", "utf-8")
+    # 4) site özeti (atomik yazma)
+    _atomic_text(
+        data / "ozet.js",
+        "window.SKADI_OZET=" + json.dumps(summary(found, reg, seri, today, failed_companies=failed),
+                                          ensure_ascii=False, separators=(",", ":")) + ";\n",
+    )
     return len(rows), len(reg)
 
 
@@ -115,12 +134,14 @@ def _profile(ps):
     }
 
 
-def summary(found, reg, seri, today):
+def summary(found, reg, seri, today, failed_companies=None):
+    failed = set(failed_companies or ())
     days = sorted({r["tarih"] for r in seri})
     daily = [{"d": d, "n": int(r["ilan"])} for d in days for r in seri
              if r["tarih"] == d and r["bolge"] == "*" and r["alan"] == "*" and r["beceri"] == "*"]
     prev = days[-2] if len(days) > 1 else None
-    closed = sum(1 for r in reg.values() if r["son_gorulme"] == prev) if prev else 0
+    # Bugün erişilemeyen şirketlerin dünkü ilanları yanlışlıkla kapanan sayılmasın.
+    closed = sum(1 for r in reg.values() if r["son_gorulme"] == prev and r["sirket"] not in failed) if prev else 0
     fresh = sum(1 for r in reg.values() if r["ilk_gorulme"] == today and len(days) > 1)
     skills = Counter(s for p in found for s in p["skills"])
 
@@ -135,13 +156,16 @@ def summary(found, reg, seri, today):
     by_field = defaultdict(list)
     for p in found:
         by_field[p["field"]].append(p)
+    known_countries = {p["ulke"] for p in found if p["ulke"] and p["ulke"] != "?"}
     return {
         "updated": today, "days": days, "daily": daily, "new": fresh, "closed": closed,
         "ever": len(reg), "n": len(found), "companies": len({p["company"] for p in found}),
         "regions": dict(Counter(p["region"] for p in found)),
+        "countryCount": len(known_countries),
         "countries": Counter(p["ulke"] or "?" for p in found).most_common(12),
         "skills": [[s, n] for s, n in skills.most_common(20)],
         "movers": movers,
+        "failedCompanies": sorted(failed),
         "all": _profile(found),
         "fields": {f: _profile(ps) for f, ps in sorted(by_field.items())},
     }

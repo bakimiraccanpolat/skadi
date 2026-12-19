@@ -8,8 +8,11 @@ ilanları çeker, becerilere ayırır ve sitenin okuduğu data/postings.js dosya
 """
 import csv
 import datetime as dt
+import gzip
 import html
+import io
 import json
+import os
 import random
 import re
 import sys
@@ -21,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import arsiv
-from enrich import enrich
+from enrich import TR_RE as TR, enrich
 from skills import SKILLS, extract, field_of, is_junior, is_senior
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -31,7 +34,8 @@ UA = "skadi-student-research/0.1"
 MIN_SKILLS = 3        # daha az beceri sayan ilan eşleştirmede yanıltıcı olur
 CAP = 60              # dünya setinde tek şirket sonucu belirlemesin
 MAX_AGE = 365         # günden eski ilanlar alınmaz
-TR = re.compile(r"istanbul|i̇stanbul|turkey|türkiye|turkiye|izmir|i̇zmir|ankara", re.I)
+MAX_FAIL_RATIO = 0.35 # şirketlerin bu oranından fazlası hata verirse yazma
+WORKERS = {"greenhouse": 10, "ashby": 10, "lever": 6, "recruitee": 4}
 URLS = {
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
@@ -45,9 +49,12 @@ def plain(s):
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        raw = r.read()
+        if r.headers.get("Content-Encoding", "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        return json.loads(raw.decode("utf-8"))
 
 
 def normalize(source, d):
@@ -97,50 +104,77 @@ def collect(source, companies, hq=None):
             continue
         kept = 0
         tr = 0
+        # Her ilanın başlık alanını ve yalnızca gereken metinleri bir kez çözümle.
+        fields = [field_of(r[0]) for r in rows]
+        cache = {}
+        def _body_skills(idx):
+            val = cache.get(idx)
+            if val is None:
+                b = plain(rows[idx][4])
+                val = (b, extract(b))
+                cache[idx] = val
+            return val
         # Şirketin teknik olmayan ilanlarının yarısından çoğunda geçen beceri,
         # ilanın şartı değil tanıtım metnidir; o şirket için sayılmaz.
-        other = [r for r in rows if not field_of(r[0])][:30]
-        seen = Counter(s for r in other for s in extract(plain(r[4])))
-        boiler = {s for s, n in seen.items() if len(other) >= 5 and n > len(other) / 2}
+        other_idx = [i for i, f in enumerate(fields) if not f][:30]
+        seen = Counter(s for i in other_idx for s in _body_skills(i)[1])
+        boiler = {s for s, n in seen.items() if len(other_idx) >= 5 and n > len(other_idx) / 2}
         # Şirketin bütün ilanlarının başında aynı tanıtım paragrafı varsa ("AI & ML teknolojileriyle çalışıyoruz"),
-        # neredeyse her ilanda geçen beceri o şirket için sayılmaz.
-        everywhere = Counter(s for r in rows for s in extract(plain(r[4])))
-        boiler |= {s for s, n in everywhere.items() if len(rows) >= 8 and n >= .8 * len(rows)}
+        # neredeyse her ilanda geçen beceri o şirket için sayılmaz. Büyük şirketlerde en çok 60 ilan örneklenir.
+        step = max(1, len(rows) // 60)
+        sample_idx = list(range(0, len(rows), step))[:60]
+        everywhere = Counter(s for i in sample_idx for s in _body_skills(i)[1])
+        boiler |= {s for s, n in everywhere.items() if len(sample_idx) >= 8 and n >= .8 * len(sample_idx)}
         oldest = (dt.date.today() - dt.timedelta(days=MAX_AGE)).isoformat()
-        for title, loc, day, url, text in rows:
-            if company in hq and (not loc.strip(", ") or same(loc, company)):
+        for idx, (title, loc, day, url, text) in enumerate(rows):
+            if company in hq and (not loc.strip(", ") or same(loc, company) or loc.strip().lower() in ("full-time", "part-time")):
                 loc = hq[company]
             region = "tr" if TR.search(loc) else "dunya"
             tr += region == "tr"
-            field = field_of(title)
+            field = fields[idx]
             # API yalnızca şu an açık ilanları verir. Türkiye'de stüdyolar aynı ilanı yıllarca açık tuttuğu için
             # yaş sınırı yalnızca dünya setine uygulanır; Türkiye setinde açık olan her ilan sayılır.
             if not field or (region == "dunya" and day < oldest):
                 continue
             kept += 1
-            body = plain(text)
+            body, sk = _body_skills(idx)
             out.append({"source": source, "company": company, "title": title.strip(), "location": loc.strip(", "),
                         "date": day, "url": url, "region": region, "field": field,
                         "junior": is_junior(title), "senior": is_senior(title),
-                        "skills": [s for s in extract(body) if s not in boiler],
+                        "skills": [s for s in sk if s not in boiler],
                         **enrich(title, loc, body)})
         log.append((source, company, len(rows), tr, kept))
-        time.sleep(0.4)
+        time.sleep(0.1)
     return out, log
+
+
+def _atomic_text(path, text, encoding="utf-8"):
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding=encoding)
+    os.replace(tmp, path)
 
 
 def main():
     cfg = json.loads((Path(__file__).parent / "companies.json").read_text("utf-8"))
     hq = cfg.pop("hq", {})
     cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
-    # Kaynak başına en çok 3 eşzamanlı istek: hızlı ama sunucuları zorlamaz.
-    batches = [(src, names[i::3], hq) for src, names in cfg.items() for i in range(3) if names[i::3]]
+    total_boards = sum(len(v) for v in cfg.values())
+    batches = [(src, names[i::WORKERS.get(src, 5)], hq)
+               for src, names in cfg.items()
+               for i in range(WORKERS.get(src, 5)) if names[i::WORKERS.get(src, 5)]]
     with ThreadPoolExecutor(len(batches)) as ex:
         results = list(ex.map(lambda b: collect(*b), batches))
     found = list({p["url"]: p for r in results for p in r[0]}.values())
-    print(f"{'kaynak':<11}{'şirket':<15}{'toplam':>8}{'TR':>5}{'teknik':>8}")
-    for row in (x for r in results for x in r[1]):
-        print(f"{row[0]:<11}{row[1]:<15}{row[2]!s:>8}{row[3]:>5}{row[4]:>8}")
+    all_logs = [x for r in results for x in r[1]]
+    failed = {row[1] for row in all_logs if isinstance(row[2], str) and row[2].startswith("hata:")}
+    print(f"{'kaynak':<11}{'şirket':<20}{'toplam':>8}{'TR':>5}{'teknik':>8}")
+    for row in all_logs:
+        print(f"{row[0]:<11}{row[1]:<20}{row[2]!s:>8}{row[3]:>5}{row[4]:>8}")
+    if failed:
+        print(f"\nHata veren pano sayısı: {len(failed)}/{total_boards} ({', '.join(sorted(failed)[:15])}{'...' if len(failed) > 15 else ''})")
+
+    if total_boards and len(failed) / total_boards > MAX_FAIL_RATIO and "--zorla" not in sys.argv:
+        sys.exit(f"{total_boards} panonun {len(failed)} tanesi hata verdi; eski veri korunuyor, dosya yazılmadı. Yine de yazmak için --zorla ekleyin.")
 
     usable = [p for p in found if len(p["skills"]) >= MIN_SKILLS]
     rng = random.Random(42)
@@ -163,10 +197,11 @@ def main():
 
     DATA.mkdir(exist_ok=True)
     cols = ["source", "company", "title", "location", "date", "url", "region", "field", "junior", "senior", "skills"]
-    with open(DATA / "postings.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, cols, extrasaction="ignore")
-        w.writeheader()
-        w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
+    csv_buf = io.StringIO()
+    w = csv.DictWriter(csv_buf, cols, extrasaction="ignore")
+    w.writeheader()
+    w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
+    _atomic_text(DATA / "postings.csv", csv_buf.getvalue(), encoding="utf-8-sig")
 
     sample = rng.sample(items, min(40, len(items)))
     vpath = DATA / "dogrulama.csv"
@@ -174,12 +209,13 @@ def main():
         r["dogru_alan"] or r["yanlis_beceriler"] or r["eksik_beceriler"]
         for r in csv.DictReader(open(vpath, encoding="utf-8-sig")))
     if not labelled:  # elle doldurulmuş etiketlerin üstüne yazma
-        with open(vpath, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
-            w.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
-            w.writerows([p["url"], p["title"], p["field"], "; ".join(p["skills"]), "", "", ""] for p in sample)
+        vbuf = io.StringIO()
+        vw = csv.writer(vbuf)
+        vw.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
+        vw.writerows([p["url"], p["title"], p["field"], "; ".join(p["skills"]), "", "", ""] for p in sample)
+        _atomic_text(vpath, vbuf.getvalue(), encoding="utf-8-sig")
 
-    n_rows, n_ever = arsiv.write(found, DATA)
+    n_rows, n_ever = arsiv.write(found, DATA, failed_companies=failed)
     print(f"Arşiv: bugün {n_rows} teknik ilan, kayıtta toplam {n_ever} ilan.")
 
     payload = {
@@ -188,7 +224,7 @@ def main():
         "skills": {k: v[0] for k, v in SKILLS.items()},
         "items": [{k: p[k] for k in ("company", "title", "url", "region", "field", "junior", "senior", "skills")} for p in items],
     }
-    (DATA / "postings.js").write_text("window.PUSULA_DATA=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", "utf-8")
+    _atomic_text(DATA / "postings.js", "window.PUSULA_DATA=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"\nTeknik {len(found)}, kullanılan {len(items)}:", dict(Counter(p["region"] for p in items)))
     for region in ("dunya", "tr"):
         print(region, dict(Counter(p["field"] for p in items if p["region"] == region)),
@@ -196,7 +232,7 @@ def main():
 
     try:
         import gundem
-        gundem.collect()
+        gundem.collect(DATA / "gundem.js")
     except Exception as e:
         print(f"Gündem atlandı: {e}")
 

@@ -8,6 +8,7 @@ import datetime as dt
 import email.utils
 import html
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -105,7 +106,8 @@ def dedup(items):
     return out
 
 
-def collect():
+def collect(out_path=None):
+    target = Path(out_path) if out_path else OUT
     items = []
     sources = [
         ("lider", lambda: gnews(f"({LEADERS}) (jobs OR \"entry-level\" OR junior OR graduates OR career) when:90d", "en-US", "US", "US:en", "lider", 10)),
@@ -130,9 +132,15 @@ def collect():
             continue
         buckets[c] = buckets.get(c, 0) + 1
         final.append(it)
+    if not final:
+        print(f"Gündem: hiç kayıt gelmedi; eski {target.name} korunuyor.")
+        return []
     payload = {"updated": dt.date.today().isoformat(), "items": final}
-    OUT.write_text("window.SKADI_GUNDEM=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    print(f"Gündem: {len(final)} kayıt -> {OUT.name}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_name(f".{target.name}.tmp")
+    tmp.write_text("window.SKADI_GUNDEM=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    os.replace(tmp, target)
+    print(f"Gündem: {len(final)} kayıt -> {target.name}")
     return final
 
 
