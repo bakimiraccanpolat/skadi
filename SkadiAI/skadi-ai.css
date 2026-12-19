@@ -58,10 +58,12 @@ body:has(.skadi-ai-link) .d-open{bottom:100px}
 .sai-bubble code{background:#ffffff18;padding:1px 5px;border-radius:5px;font-size:13.5px}
 
 .sai-sources{margin-top:10px;padding-top:8px;border-top:1px solid #ffffff16;font-size:13px}
-.sai-sources summary{cursor:pointer;color:#b8a7e5;font-weight:600;list-style:none}
+.sai-sources summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:#241b47;border:1px solid #a48ee155;color:#f3eeff;font-weight:600;list-style:none;transition:background .2s,border-color .2s}
+.sai-sources summary:hover{background:#2f235c;border-color:#d6c6ff}
 .sai-sources summary::-webkit-details-marker{display:none}
-.sai-sources summary::before{content:"▸ ";font-size:11px}
-.sai-sources[open] summary::before{content:"▾ "}
+.sai-sources summary::after{content:none !important}
+.sai-sources summary::before{content:"▸";font-size:11px;color:#c6a9ff}
+.sai-sources[open] summary::before{content:"▾"}
 .sai-sources ul{margin:6px 0 0;padding-left:16px}
 .sai-sources a{color:#9de0ff;text-decoration:underline}
 .sai-sources span{color:#aba2c9;font-size:12px}
