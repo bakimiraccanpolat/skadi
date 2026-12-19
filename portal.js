@@ -70,7 +70,7 @@ const portal = (() => {
   })();
 
   /* ---------- zaman çizgisi: p = 0 ana sayfa, p = 1 içerisi ---------- */
-  let p = 0, dir = 0, raf = 0, last = 0, start = 0, go = 0, id = null, inner = false, y0 = 0, from = [.5, .5], anims = [], want = "";
+  let p = 0, dir = 0, raf = 0, last = 0, start = 0, go = 0, id = null, inner = false, y0 = 0, from = [.5, .5], anims = [], want = "", guard = 0;
   // Adres değişince tarayıcı sayfayı kaydırabilir; çıkan kişi girdiği yere döner.
   const stay = () => { if (Math.abs(scrollY - y0) > 1) scrollTo({ top: y0, behavior: "instant" }); };
   const ease = t => t * t * (3 - 2 * t);
@@ -101,13 +101,20 @@ const portal = (() => {
     else held(box, [{ opacity: 0 }, { opacity: 1 }]);
     held($(".portal-bar", box), [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .8 }, { opacity: 1, offset: 1 }]);
   }
+  // Seçilen bölümün başlığı üstteki çubuğun hemen altına gelir; bölüm yoksa sayfa en üstten başlar.
+  const place = at => {
+    const el = at && $("#d-" + at, box), bar = $(".portal-bar", box);
+    box.scrollTop = el ? Math.max(0, el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - (bar ? bar.offsetHeight : 0) - 18) : 0;
+  };
   function settle() {
-    cancelAnimationFrame(raf); raf = 0; const inside = dir > 0; dir = 0; p = inside ? 1 : 0; seek();
+    cancelAnimationFrame(raf); raf = 0; clearTimeout(guard); const inside = dir > 0; dir = 0; p = inside ? 1 : 0; seek();
     const film = $("#back video");
     if (inside) {
       body.classList.add("inside"); box.classList.add("here"); film?.pause();
       $("#portal-t").focus({ preventScroll: true }); wakeEmbeds(box);
-      if (want) { $("#d-" + want)?.scrollIntoView({ behavior: "instant" }); want = ""; }
+      const at = want; want = "";
+      // Yazı tipleri ve görseller yerleşince konum kayabilir; bir kez daha yerleştirilir.
+      place(at); setTimeout(() => { if (id && box.classList.contains("here") && (at ? true : box.scrollTop < 40)) place(at); }, 160);
     } else {
       anims.forEach(a => a.cancel()); anims = []; body.classList.remove("warp"); root.classList.remove("lock"); box.hidden = true; box.innerHTML = "";
       for (const el of [$("header"), $("main"), $("footer")]) el.inert = false;
@@ -123,6 +130,8 @@ const portal = (() => {
   function run(d) {
     dir = d; if (calm() || document.hidden) { p = d > 0 ? 1 : 0; settle(); return; }
     last = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
+    // Tarayıcı kare çizmeyi durdurursa geçiş yarıda kalmasın: süre dolunca sonuca atlanır.
+    clearTimeout(guard); guard = setTimeout(() => { if (dir === d) { p = d > 0 ? 1 : 0; settle(); } }, theme.portal * 1.6 + 600);
   }
   // Sekme arkaya atılırsa tarayıcı kareleri durdurur; yarım kalmasın.
   document.addEventListener("visibilitychange", () => { if (document.hidden && dir) { p = dir > 0 ? 1 : 0; settle(); } });
