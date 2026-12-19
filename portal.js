@@ -82,11 +82,11 @@ const portal = (() => {
     gfx.cv.style.opacity = Math.min(1, p / .05);
   };
   const held = (el, frames, easing = "linear") => { const a = el.animate(frames, { duration: 1000, fill: "both", easing }); a.pause(); anims.push(a); };
-  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qcard,footer,.d-open")];
+  const blocks = () => [$("header"), ...document.querySelectorAll(".htext,.pick,.sec:not(.qs),.qs .sechead,.qs .panel,footer,.d-open")];
 
   function arrange(q) {
     anims.forEach(a => a.cancel()); anims = [];
-    const art = $(`#s-${q} .art`), r = art.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    const art = $(`#s-${q} .art`) || $(`#s-${q}`) || $("main"), r = art.getBoundingClientRect(), W = innerWidth, H = innerHeight;
     const keep = (v, m) => Math.min(m * .85, Math.max(m * .15, v));
     const x = keep(r.left + r.width / 2, W), y = keep(r.top + r.height / 2, H);
     from = [x / W, 1 - y / H];

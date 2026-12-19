@@ -168,9 +168,9 @@ const views = {
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
 
       <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Merak ettiklerin", "Mezun olunca ne olacak?", "Üç kapı, her birinin içinde kaynaklı grafikler. Birine dokun, içeri gir.")}
-        <div class="doors">${door(is)}${door(yol)}</div>
-        <section class="panel band door" id="s-gundem" data-enter="gundem" aria-labelledby="h-gundem"><div class="pbody"><div class="bhead"><div><h2 id="h-gundem" data-t="s-gundem-soru">${gundem.q}</h2><p data-t="s-gundem-metin">${gundem.punch}</p>${go(gundem)}</div>
-        <ol class="heads">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol></div>${list(gundem)}</div></section></section>
+        <div class="doors">${door(is)}${door(yol)}
+        <section class="panel door gwide" id="s-gundem" data-enter="gundem" aria-labelledby="h-gundem"><div class="pbody"><div class="bhead"><div><h2 id="h-gundem" data-t="s-gundem-soru">${gundem.q}</h2><p data-t="s-gundem-metin">${gundem.punch}</p>${go(gundem)}</div>
+        <ol class="heads">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol></div>${list(gundem)}</div></section></div></section>
 
       <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Diğer araçlar")}
         <div class="tgrid">${TOOLS.map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
@@ -358,6 +358,7 @@ function startPanels() {
   const panels = [...document.querySelectorAll(".panel")], strip = $(".strip");
   // Yaklaşınca açılır; ekrandan çıkınca çizim durur, böylece bilgisayar yorulmaz.
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("open"); e.target.classList.toggle("live", e.isIntersecting); }), { rootMargin: "0px 0px -22% 0px" });
+  if (!strip) { panels.forEach(p => io.observe(p)); return; }
   const here = new IntersectionObserver(es => es.forEach(e => {
     const a = strip.querySelector(`[href="#${e.target.id}"]`);
     if (!e.isIntersecting) { a.removeAttribute("aria-current"); return; }
