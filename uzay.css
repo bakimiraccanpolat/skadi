@@ -624,3 +624,8 @@ html{scroll-padding-top:96px}
 #portal .stbl{font-size:16px}
 #portal .fig figcaption{font-size:18px}
 #portal .hb{font-size:16px}
+/* Meslek tablosu kaydırmadan sığsın: çubuklar biraz dar, tablo bölümden iki yana hafif taşar */
+.lb th,.lb td{padding:13px 12px}
+.lb-bar{min-width:150px;grid-template-columns:minmax(70px,1fr) 58px}
+.lb .skills{min-width:150px}
+@media (min-width:1300px){#s-meslekler #lb{margin-inline:-48px}}
