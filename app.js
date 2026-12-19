@@ -67,46 +67,6 @@ const worryBody = w => `<p class="said">“${w.say}”</p><h1>${w.ask}</h1><p cl
     ${(w.voices || []).map(voice).join("")}
     <div class="facts">${w.facts.map(fact).join("")}</div>`;
 
-// Sorulardaki sayılar her açılışta toplanan ilanlardan hesaplanır.
-const share = (ps, s) => pct(ps.filter(p => p.skills.includes(s)).length, ps.length);
-const meter = (name, n) => `<li><span>${name}</span><i><u style="width:${n}%"></u></i><b>%${n}</b></li>`;
-const CORE = ["web", "guvenlik", "ai", "veri", "devops"];
-const card = (title, html, cls = "") => `<section class="dcard ${cls}"><h2>${title}</h2>${html}</section>`;
-const src = k => `<p class="src">Kaynak: <a href="${FACTS[k].u}" target="_blank" rel="noopener">${FACTS[k].s}</a></p>`;
-const crowd = (n, label) => `<div class="crowd" role="img" aria-label="${label}">${Array.from({ length: 100 }, (_, i) => `<i${i < n ? ' class="on"' : ""} style="--i:${i}"></i>`).join("")}</div>`;
-const big = k => `<p class="big"><b>${FACTS[k].n}</b> ${FACTS[k].t}</p>`;
-const meters = list => `<ul class="meters">${list.join("")}</ul>`;
-const count = (name, n, max) => `<li><span>${name}</span><i><u style="width:${pct(n, max)}%"></u></i><b>${n}</b></li>`;
-const origin = () => `<p class="src">Kaynak: ${DATA.meta.companies} şirketten topladığımız ${pool("dunya").length} dünya ilanı, ${DATA.meta.updated.split("-").reverse().join(".")}. Teknoloji şirketleri ağırlıkta, bütün iş piyasasını göstermez.</p>`;
-const juniorByField = () => { const l = Object.keys(FIELDS).map(f => [FIELDS[f].name, pool("dunya", f).filter(p => p.junior).length]).sort((a, b) => b[1] - a[1]); return meters(l.map(([n, c]) => count(n, c, l[0][1]))); };
-const withAI = ps => pct(ps.filter(p => p.skills.some(s => DATA.skills[s] === "Yapay zekâ")).length, ps.length);
-
-// Portalın içinde görünen ayrıntılar. Her sorunun kendi verisi var.
-const DETAILS = {
-  is: () => `<div class="deck">${card("100 mezundan 74'ü kayıtlı bir işte", crowd(74, "100 kişiden 74'ü dolu") + big("istihdam") + src("istihdam"))}
-    ${card("İlk iş ortalama bir yıldan uzun sürüyor", `<div class="months" role="img" aria-label="14,2 ay">${Array.from({ length: 15 }, (_, i) => `<i style="--i:${i * 5};--f:${i < 14 ? 1 : .2}"><em>${i + 1}</em></i>`).join("")}</div>` + big("sure") + src("sure"))}
-    ${card("Herkes kendi alanında çalışmıyor", crowd(57, "100 kişiden 57'si dolu") + big("uyum") + src("uyum"))}
-    ${card("Staj ve yeni mezun ilanları nerede?", juniorByField() + origin())}</div>`,
-  alan: () => `<div class="deck">${CORE.map(f => { const ps = pool("dunya", f); return card(FIELDS[f].name, `<p>${ps.length} ilan, ${ps.filter(p => p.junior).length} tanesi staj veya yeni mezun.</p>${meters(topSkills(ps).slice(0, 5).map(([s]) => meter(esc(s), share(ps, s))))}<p class="try"><b>Bir saat dene:</b> ${FIELDS[f].trial}</p>`); }).join("")}
-    ${card("Beşinin ortak zemini: Python", `<p>Hangi alanı seçersen seç, ilanların en az %${Math.min(...CORE.map(f => share(pool("dunya", f), "Python")))} kadarında karşına çıkıyor.</p>${meters(CORE.map(f => meter(FIELDS[f].name, share(pool("dunya", f), "Python"))))}${origin()}`, "hi")}</div>`,
-  ders: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior); return `<div class="deck">${card("Derste gördüklerin ilanlarda da var", meters([["Programlama (Python)", "Python"], ["Veritabanı (SQL)", "SQL"], ["İşletim sistemi (Linux)", "Linux"], ["Sürüm kontrolü (Git)", "Git"]].map(([n, s]) => meter(n, share(ps, s)))) + `<p class="src">Ders içerikleri üniversiteye göre değişir.</p>`)}
-    ${card(`Staj ve yeni mezun ilanları en çok ne istiyor?`, `<p>Başlığında staj veya yeni mezun yazan ${j.length} ilan:</p>` + meters(topSkills(j).slice(0, 6).map(([s]) => meter(esc(s), share(j, s)))))}
-    ${card("Derslerin yanında karşına çıkabilecekler", meters(["Kubernetes", "AWS", "Docker", "CI/CD"].map(s => meter(s, share(ps, s)))) + `<p>Hepsini bilmen beklenmiyor. Bir projende birini denemen yeter.</p>${origin()}`)}</div>`; },
-  geri: () => `<div class="deck">${card("Emin olmayan tek kişi sen değilsin", crowd(47, "100 öğrenciden 47'si dolu") + big("emin") + src("emin"), "wide")}
-    ${card("Bu kaygı yalnızca burada değil", `<div class="trio" role="img" aria-label="3 gençten 2'si"><i class="on"></i><i class="on"></i><i></i></div>` + big("ilo") + src("ilo"))}</div>`,
-  yz: () => { const ps = pool("dunya"), n = withAI(ps); return `<div class="deck">${card("İlanların yarısından fazlasında yapay zekâ becerisi geçmiyor", crowd(n, `100 ilandan ${n} tanesi dolu`) + `<p class="big"><b>%${n}</b> en az bir yapay zekâ becerisi isteyen ilanlar</p>${origin()}`)}
-    ${card("Hangi alanda ne kadar geçiyor?", meters(Object.keys(FIELDS).map(f => [FIELDS[f].name, pool("dunya", f)]).filter(x => x[1].length >= SMALL).map(([a, b]) => [a, withAI(b)]).sort((a, b) => b[1] - a[1]).map(x => meter(...x))) + `<p>Yani yalnızca yapay zekâ alanında değil, diğer alanlarda da soruluyor. Biraz tanımak işine yarar.</p>`)}
-    ${card("Endişelenen çok", `<div class="trio" role="img" aria-label="3 gençten 2'si"><i class="on"></i><i class="on"></i><i></i></div>` + big("ilo") + src("ilo"))}</div>${(QUESTIONS.find(q => q.id === "yz").voices || []).map(voice).join("")}`; },
-  teknoloji: () => { const ps = pool("dunya"), top = topSkills(ps), one = top[0][0], w = ps.filter(p => p.skills.includes(one)); return `<div class="deck">${card("İlanlarda en çok geçenler", meters(top.slice(0, 8).map(([s]) => meter(esc(s), share(ps, s)))) + origin(), "wide")}
-    ${card(`${esc(one)} yanında ne isteniyor?`, meters(topSkills(w).slice(1, 6).map(([s]) => meter(esc(s), share(w, s)))))}
-    ${card("Tek bir yerden başla", `<p>${FIELDS.web.trial}</p><p class="src">En çok geçen, senin için en doğrusu demek değil.</p>`, "hi")}</div>`; },
-  sinif: () => { const j = pool("dunya").filter(p => p.junior); return `<div class="deck">${card("Önündeki dört basamak", QUESTIONS.find(q => q.id === "sinif").more, "wide")}
-    ${card("Staj ilanları en çok bunları istiyor", `<p>Staj veya yeni mezun yazan ${j.length} ilana göre. Birini seçmen yeter.</p>` + meters(topSkills(j).slice(0, 5).map(([s]) => meter(esc(s), share(j, s)))) + origin())}
-    ${card("Bu hafta bir saatin varsa", `<ul class="road">${["web", "guvenlik", "ai"].map(f => `<li><b>${FIELDS[f].name}:</b> ${FIELDS[f].trial}</li>`).join("")}</ul>`, "hi")}</div>`; },
-  yurtdisi: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior), firms = [...new Map(j.filter(p => !/government|clearance|federal/i.test(p.title)).map(p => [p.company, p])).values()].slice(0, 6); return `<div class="deck">${card("Yeni başlayana açık ilanlar", crowd(pct(j.length, ps.length), `100 ilandan ${pct(j.length, ps.length)} tanesi dolu`) + `<p class="big"><b>${j.length}</b> ilanın başlığında staj veya yeni mezun yazıyor, toplam ${ps.length} ilandan</p>${origin()}`)}
-    ${card("Hangi alanlarda?", juniorByField() + `<p>Vize ve dil koşullarını ölçmedik. Başvurmadan önce ilanda mutlaka bak.</p>`)}
-    ${card("Gerçek ilanlardan örnekler", `<ul class="jobs">${firms.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${esc(p.company)}</span></li>`).join("")}</ul>`)}</div>`; },
-};
 const others = (title, items, now) => `<section class="extra"><h2>${title}</h2><ul class="more">${items.filter(x => x[1] !== now).map(([l, v]) => `<li><a href="#${v}">${l}</a></li>`).join("")}</ul></section>`;
 
 
@@ -180,8 +140,11 @@ const views = {
       <span class="rm"><span><b>${s.n}</b> ilan</span><span>${s.n < SMALL ? "az veri" : `<b>%${s.jr}</b> yeni mezun`}</span><span>ABD <b>+%${r.bls.g}</b></span></span></a>`; };
     const facts = PROBLEM.facts.map(k => { const f = FACTS[k]; return `<li><b>${f.n}</b><span>${f.t}</span><a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`; }).join("");
     const tick = v => v ? `<span class="yes" aria-label="var">✓</span>` : `<span class="no" aria-label="yok">–</span>`;
-    const qcard = q => `<article class="qcard" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}"><div class="art">${SCENES[q.id]}</div>
-      <h3 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h3><p data-t="s-${q.id}-vurgu">${q.punch}</p><a class="enter" href="#v-${q.id}" data-enter="${q.id}">Verilere gir →</a></article>`;
+    const list = q => `<ul class="parts">${q.parts.map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>`;
+    const go = q => `<a class="enter" href="#v-${q.id}" data-enter="${q.id}">İçeri gir</a>`;
+    const [is, yol, gundem] = QUESTIONS;
+    const door = q => `<section class="panel door" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}"><div class="pbody"><div class="art">${SCENES[q.scene]}</div>
+      <h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2><p data-t="s-${q.id}-metin">${q.text}</p>${list(q)}${go(q)}</div></section>`;
     return `<section class="hero"><div class="hwrap"><div class="htext">
         <p class="eyebrow">${HERO.eyebrow}</p><h1 data-t="acilis">${HERO.title}</h1><p class="hsub" data-t="acilis-alt">${HERO.sub}</p>
         <p class="pitch">${HERO.pitch}</p>
@@ -204,8 +167,10 @@ const views = {
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
 
-      <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Sorular", "Öğrencilerin en çok sorduğu sekiz soru", "Birine dokun, o sorunun kaynaklı verilerine gir.")}
-        <div class="qgrid">${QUESTIONS.map(qcard).join("")}</div></section>
+      <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Merak ettiklerin", "Mezun olunca ne olacak?", "Üç kapı, her birinin içinde kaynaklı grafikler. Birine dokun, içeri gir.")}
+        <div class="doors">${door(is)}${door(yol)}</div>
+        <section class="panel band door" id="s-gundem" data-enter="gundem" aria-labelledby="h-gundem"><div class="pbody"><div class="bhead"><div><h2 id="h-gundem" data-t="s-gundem-soru">${gundem.q}</h2><p data-t="s-gundem-metin">${gundem.punch}</p>${go(gundem)}</div>
+        <ol class="heads">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol></div>${list(gundem)}</div></section></section>
 
       <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Diğer araçlar")}
         <div class="tgrid">${TOOLS.map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
@@ -434,7 +399,7 @@ $("#app").addEventListener("click", e => {
 });
 $("#app").addEventListener("click", e => {
   const into = e.target.closest("[data-enter]"), other = e.target.closest("a,button");
-  if (into && (!other || other === into) && !e.ctrlKey && !e.metaKey && !e.shiftKey && !String(getSelection())) { e.preventDefault(); portal.enter(into.dataset.enter); return; }
+  if (into && (!other || other === into) && !e.ctrlKey && !e.metaKey && !e.shiftKey && !String(getSelection())) { e.preventDefault(); portal.enter(into.dataset.enter, into.dataset.at); return; }
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.pop) { popup(...POPS[d.pop]); return; }

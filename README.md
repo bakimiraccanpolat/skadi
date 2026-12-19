@@ -25,6 +25,7 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 1. **Bildiklerini seç.** Derste görüp küçük bir şey yapabildiğin becerileri işaretlersin. Hesap açman gerekmez.
 2. **Gerçek ilanlarla karşılaştır.** Her alanın (web, veri, yapay zekâ, siber güvenlik, DevOps, mobil) ilanlarının istediği becerilerin ne kadarını bildiğini görürsün.
 3. **Tek bir adım al.** Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz.
+4. **Merak ettiklerin.** Ana sayfadaki üç kapı ("Mezun olunca beni ne bekliyor?", "Nereden başlamalıyım?", "Yazılım dünyasında neler oluyor?") girdap geçişiyle o konunun kaynaklı grafiklerine açılır: TÜİK istihdam rakamları, alan–beceri ısı haritası, giriş seviyesi ilanlardaki değişim, GitHub ve Stack Overflow verileri.
 
 Bunların yanında:
 
@@ -77,9 +78,9 @@ sw.js                 son kopyayı saklar, internet yokken de açılır
 
 | Dosya | Görevi |
 |---|---|
-| `content.js` | Sorular, metinler, kaynaklar, karşılaştırma tablosu |
+| `content.js` | Sorular, metinler, kaynaklar, haberler, karşılaştırma tablosu |
+| `detail.js` | Kapıların içindeki ayrıntılı grafikler ve kaynak listesi |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
-| `portal.js` | Sorunun içine giriş geçişi (WebGL) |
 | `scenes.js` | Hareketli çizimler (SVG) |
 | `endeks.js` | Beceri Endeksi: grafikler, süzgeçler, tablo |
 | `portal.js` | Sorunun içine giriş geçişi (WebGL girdap) |
@@ -128,6 +129,9 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 - İlanlar bütün iş piyasasını temsil etmez, teknoloji şirketleri ağırlıktadır.
 - Türkiye verisi yüzde vermek için çok az (her alanda 30'dan az ilan). Bu yüzden ilanlar liste olarak gösterilir. Türkiye ilanları çoğunlukla İstanbul'daki teknoloji ve oyun şirketlerinden geliyor.
 - Beceriler kurallarla otomatik bulunur. 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. **Kaçan beceriler ölçülmedi.** Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
+- Yapay zekânın işe etkisini gösteren rakamlar ABD verisidir. Türkiye için aynı ölçümü bulamadık.
+- Haberler ve paylaşımlar elle seçilir, kendiliğinden güncellenmez.
+- Bilgisayar mühendisliğine özel istihdam rakamı (%80,8, 11,2 ay) ikincil kaynaktan (Tercih Rehberim, TÜİK 2025 bölüm geneli); sitede böyle işaretli.
 - İlan metinleri ve kişisel veri saklanmaz. Yalnızca başlık, şirket, konum, tarih, beceriler ve bağlantı tutulur.
 
 ![Veri ve yöntem sayfası](docs/nasil.jpg)
@@ -142,3 +146,5 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 ## Lisans ve kaynaklar
 
 Çizimler, harita arka planı ve simge proje için kodla hazırlandı. İlan verisi şirketlerin herkese açık ilan sayfalarından alınır; her ilan kendi sayfasına bağlanır.
+
+Paylaşımlar gömülmez; özet ve bağlantı gösterilir, kopyaları projede tutulmaz.

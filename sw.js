@@ -1,7 +1,7 @@
 // Çevrimdışı çalışma: önce ağdan dener, ağ yoksa son kaydedilen kopyayı verir.
 // Böylece veri hep güncel kalır, internet kesilse de site açılır.
-const CACHE = "skadi-v5";
-const SHELL = ["./", "index.html", "style.css", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "app.js", "portal.js", "design.js", "data/postings.js", "icon.svg", "manifest.webmanifest"];
+const CACHE = "skadi-v6";
+const SHELL = ["./", "index.html", "style.css", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
