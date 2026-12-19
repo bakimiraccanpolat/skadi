@@ -155,7 +155,7 @@ const views = {
         <div class="depts">${DEPTS.map(d => d.live ? `<button type="button" data-dept="${d.id}" aria-pressed="${d.id === dept.id}">${d.t}</button>` : `<button type="button" disabled title="Yakında">${d.t} <small>yakında</small></button>`).join("")}</div>
         <p class="step"><b>2</b> Hangi meslek seni çekiyor?</p>
         <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
-        <p class="pick-foot"><a href="#s-meslekler">Kararsızım, meslekleri yan yana göster ↓</a></p>
+        <p class="pick-foot"><a href="#s-meslekler">Kararsızım, meslekleri yan yana göster ↓</a><a class="demo" href="#sonuc?b=Python|Git|SQL">Örnek öğrenciyle dene: Python, Git ve SQL bilen 2. sınıf →</a></p>
       </div></div></section>
 
       <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Meslekleri karşılaştır", `${dept.t} mezunu ne iş yapar?`, "İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan. Başlığa dokunarak sırala, satıra dokunarak mesleğe gir.")}
@@ -223,7 +223,7 @@ const views = {
          <ul class="jobs">${ps.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}, istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun</span></li>`).join("")}</ul>`
       : `<p>${ps.length} ilanın istediği becerilerin ortalama <b>%${Math.round(closeness(ps, have))}</b> kadarını biliyorsun. ${ps.filter(p => p.junior).length} tanesinin başlığında staj veya yeni mezun yazıyor.</p>
          <h3>En çok istenenler</h3><p class="note">Ayrıntısını görmek için bir beceriye dokun.</p><ul class="bars">${tops.map(([s, n]) => `<li class="${have.has(s) ? "have" : ""}"><button type="button" data-info="${esc(s)}"><span>${esc(s)}${have.has(s) ? " ✓" : ""}</span><i><u style="width:${pct(n, ps.length)}%"></u></i><b>%${pct(n, ps.length)}</b></button></li>`).join("")}</ul>`}
-    </section><p><button class="go" data-go="adim">Adımımı göster</button> <a class="ghost" href="#endeks">Piyasanın genel resmi →</a></p>`;
+    </section><p><button class="go" data-go="adim">Adımımı göster</button> <a class="ghost" href="#endeks">Piyasanın genel resmi →</a> <button type="button" class="plain" data-share>Bu sonucu paylaş</button></p><p class="note" id="shared" aria-live="polite"></p>`;
   },
   adim() {
     const have = new Set(state.skills);
@@ -375,6 +375,8 @@ function render(focus) {
   if (!DATA) { app.innerHTML = `<h1>İlan verisi henüz toplanmadı</h1><p class="lead">Proje klasöründe <code>python collector/run.py</code> komutunu çalıştırıp sayfayı yenile.</p>`; return; }
   let v = location.hash.slice(1);
   const deep = v.startsWith("v-") && QUESTIONS.some(q => "v-" + q.id === v) ? v.slice(2) : "", jump = deep ? "s-" + deep : v.startsWith("s-") ? v : "";
+  if (v.startsWith("sonuc?")) { const q = new URLSearchParams(v.slice(6)), b = (q.get("b") || "").split("|").filter(x => Object.hasOwn(DATA.skills, x)), a = q.get("a");
+    state = { ...state, skills: b, field: Object.hasOwn(FIELDS, a || "") ? a : null }; save(); history.replaceState(null, "", "#sonuc"); v = "sonuc"; }
   if (v.startsWith("m-") && ROLES[v.slice(2)]) { ROLE = v.slice(2); if (state.field !== ROLE) { state.field = ROLE; save(); } v = "meslek"; }
   if (!Object.hasOwn(views, v)) v = "ana";
   if (v === "bakis" && !(state.worry && state.before)) v = "kaygi";
@@ -408,6 +410,9 @@ $("#app").addEventListener("click", e => {
   if ("pause" in d) { slider.toggle(b); return; }
   if (d.info) { skillPopup(d.info); return; }
   if (d.go) { location.hash = d.go; return; }
+  if ("share" in d) { const url = location.href.split("#")[0] + "#sonuc?b=" + state.skills.map(encodeURIComponent).join("|") + (state.field ? "&a=" + state.field : ""), out = $("#shared");
+    const show = ok => { out.innerHTML = `${ok ? "Bağlantı kopyalandı. " : ""}Bu bağlantıyı açan aynı sonucu görür: <input class="sharebox" readonly value="${esc(url)}" aria-label="Paylaşım bağlantısı">`; out.querySelector("input").select(); };
+    navigator.clipboard?.writeText(url).then(() => show(true), () => show(false)) ?? show(false); return; }
   if ("reset" in d) { state = { ...blank }; save(); location.hash = "kaygi"; return; }
   if (d.skill) {
     const on = !state.skills.includes(d.skill);
