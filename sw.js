@@ -1,13 +1,24 @@
 // Çevrimdışı çalışma: önce ağdan dener, ağ yoksa son kaydedilen kopyayı verir.
 // Böylece veri hep güncel kalır, internet kesilse de site açılır.
-const CACHE = "skadi-v8";
-const SHELL = ["./", "index.html", "style.css", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "icon.svg", "manifest.webmanifest"];
+const CACHE = "skadi-v9";
+const SHELL = ["./", "index.html", "style.css", "uzay.css", "uzay.js", "ufuk.webp", "is.webp", "yol.webp", "gundem.webp", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "icon.svg", "manifest.webmanifest"];
 
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// Açık veri indirmelerini de ilk bağlantıda hazırla. Eksik bir arşiv kurulumun önüne geçmesin.
+async function install() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(SHELL);
+  const summary = await cache.match("data/ozet.js");
+  const date = (await summary.text()).match(/"updated"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
+  const files = ["data/seri.csv", "data/kayit.csv", "data/postings.csv"];
+  if (date) files.push(`data/arsiv/${date}.csv.gz`);
+  await Promise.allSettled(files.map(file => cache.add(file)));
+  await self.skipWaiting();
+}
+self.addEventListener("install", e => e.waitUntil(install()));
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('skadi-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })
-    .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
+    .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || (e.request.mode === "navigate" && !u.pathname.includes("/data/") ? caches.match("index.html") : Response.error()))));
 });
