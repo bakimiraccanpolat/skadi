@@ -1,4 +1,4 @@
-# İlan verisini her gün yeniler. Kaynaklar şirketlerin herkese açık ilan API'leridir.
+# İlan verisini her gün yeniler ve araştırma arşivine o günü ekler. Kaynaklar şirketlerin herkese açık ilan API'leridir.
 # Veri bozuk ya da çok küçük gelirse collector/run.py hata verir ve hiçbir şey commit'lenmez.
 name: Veriyi yenile
 
@@ -13,7 +13,7 @@ permissions:
 jobs:
   yenile:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name "skadi-veri"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/postings.csv data/postings.js
+          git add data/postings.csv data/postings.js data/ozet.js data/seri.csv data/kayit.csv data/arsiv
           git diff --cached --quiet && echo "Değişiklik yok" || git commit -m "Veri: $(date -u +%F) ilanları"
           git push

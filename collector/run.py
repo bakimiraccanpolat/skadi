@@ -1,5 +1,7 @@
 """Skadi veri hattı: python collector/run.py
 
+Ayrıca araştırma arşivini (data/arsiv, kayit.csv, seri.csv, ozet.js) günceller; ayrıntı: arsiv.py.
+
 Şirketlerin herkese açık ilan API'lerinden (Lever, Greenhouse, Ashby, Recruitee) teknik
 ilanları çeker, becerilere ayırır ve sitenin okuduğu data/postings.js dosyasını yazar.
 İlan metni diske yazılmaz; yalnızca olgular ve ilan bağlantısı saklanır.
@@ -18,6 +20,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import arsiv
+from enrich import enrich
 from skills import SKILLS, extract, field_of, is_junior, is_senior
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -114,10 +118,12 @@ def collect(source, companies, hq=None):
             if not field or (region == "dunya" and day < oldest):
                 continue
             kept += 1
+            body = plain(text)
             out.append({"source": source, "company": company, "title": title.strip(), "location": loc.strip(", "),
                         "date": day, "url": url, "region": region, "field": field,
                         "junior": is_junior(title), "senior": is_senior(title),
-                        "skills": [s for s in extract(plain(text)) if s not in boiler]})
+                        "skills": [s for s in extract(body) if s not in boiler],
+                        **enrich(title, loc, body)})
         log.append((source, company, len(rows), tr, kept))
         time.sleep(0.4)
     return out, log
@@ -158,7 +164,7 @@ def main():
     DATA.mkdir(exist_ok=True)
     cols = ["source", "company", "title", "location", "date", "url", "region", "field", "junior", "senior", "skills"]
     with open(DATA / "postings.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, cols)
+        w = csv.DictWriter(f, cols, extrasaction="ignore")
         w.writeheader()
         w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
 
@@ -172,6 +178,9 @@ def main():
             w = csv.writer(f)
             w.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
             w.writerows([p["url"], p["title"], p["field"], "; ".join(p["skills"]), "", "", ""] for p in sample)
+
+    n_rows, n_ever = arsiv.write(found, DATA)
+    print(f"Arşiv: bugün {n_rows} teknik ilan, kayıtta toplam {n_ever} ilan.")
 
     payload = {
         "meta": {"updated": dt.date.today().isoformat(), "companies": len({p["company"] for p in items}),
