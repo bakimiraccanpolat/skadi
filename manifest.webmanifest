@@ -1,0 +1,12 @@
+{
+  "name": "Skadi",
+  "short_name": "Skadi",
+  "description": "Bildiğin becerileri gerçek iş ilanlarıyla karşılaştırır, bu hafta öğrenmen gereken tek beceriyi söyler.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e9",
+  "theme_color": "#22345a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
