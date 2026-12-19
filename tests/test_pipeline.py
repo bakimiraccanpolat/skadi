@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
 
 import arsiv
+import degerlendir
 import enrich
 import gundem
 import skills
@@ -116,6 +117,48 @@ class TestArsivResilience(unittest.TestCase):
             self.assertEqual(oz["closed"], 1)
             self.assertEqual(oz["failedCompanies"], ["gamma"])
 
+    def test_wilson_ci_istatistik_and_manifest(self):
+        lo, hi = arsiv.wilson95(50, 100)
+        self.assertGreater(lo, 0.40)
+        self.assertLess(hi, 0.60)
+        found = [_posting(f"https://example.com/{i}", ulke="US" if i % 2 else "TR", region="dunya" if i % 2 else "tr")
+                 for i in range(10)]
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            arsiv.write(found, data, today="2026-12-19")
+            manifest = arsiv.write_manifest(data, {"boardsTotal": 10})
+            self.assertIn("istatistik.csv", manifest["files"])
+            self.assertIn("ozet.js", manifest["files"])
+            oz = json.loads((data / "ozet.js").read_text("utf-8").split("=", 1)[1].rstrip(";\n"))
+            self.assertIn("wilson95", oz)
+            self.assertIn("missingness", oz)
+            self.assertIn("sourceMix", oz)
+            with open(data / "istatistik.csv", encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f))
+            self.assertGreater(len(rows), 0)
+            for r in rows[:5]:
+                self.assertLessEqual(float(r["ci95_alt"]), float(r["oran"]))
+                self.assertGreaterEqual(float(r["ci95_ust"]), float(r["oran"]))
+
+
+class TestAcademicEvaluator(unittest.TestCase):
+    def test_precision_recall_f1_and_kappa(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "val.csv"
+            with open(p, "w", encoding="utf-8-sig", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
+                w.writerow(["https://a/1", "BE", "web", "Python; SQL; Git; Go", "web", "Go", "Docker"])
+                w.writerow(["https://a/2", "ML", "ai", "Python; PyTorch; SQL", "ai", "", ""])
+            res = degerlendir.evaluate(p)
+            self.assertEqual(res["labelled"], 2)
+            self.assertEqual(res["field"]["accuracy"], 1.0)
+            self.assertEqual(res["field"]["kappa"], 1.0)
+            self.assertEqual(res["skills"]["tp"], 6)
+            self.assertEqual(res["skills"]["fp"], 1)
+            self.assertEqual(res["skills"]["fn"], 1)
+            self.assertAlmostEqual(res["skills"]["micro_f1"], 6 / 7, places=3)
+
 
 class TestGundemGuard(unittest.TestCase):
     def test_empty_fetch_preserves_existing_file(self):
@@ -174,6 +217,18 @@ class TestDataIntegrity(unittest.TestCase):
         for it in gd["items"]:
             self.assertIn(it["cat"], {"lider", "dunya", "tr", "hn"})
             self.assertTrue(it["u"].startswith("https://"))
+
+        # Akademik manifest ve SHA-256 doğrulaması
+        import hashlib
+        manifest = json.loads((data / "manifest.json").read_text("utf-8"))
+        for rel, info in manifest["files"].items():
+            fpath = data / rel
+            self.assertTrue(fpath.exists(), f"Missing manifest file: {rel}")
+            self.assertEqual(hashlib.sha256(fpath.read_bytes()).hexdigest(), info["sha256"], f"SHA-256 mismatch: {rel}")
+        # Frictionless datapackage.json geçerliliği
+        dp = json.loads((data / "datapackage.json").read_text("utf-8"))
+        self.assertEqual(dp["profile"], "tabular-data-package")
+        self.assertGreaterEqual(len(dp["resources"]), 5)
 
 
 if __name__ == "__main__":
