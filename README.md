@@ -4,7 +4,7 @@ Gelecek kaygısı yaşayan bilişim öğrencileri için açık kaynak bir web uy
 
 CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 
-**Canlı demo:** https://bakimiraccanpolat.github.io/skadi/ · **Yedek demo videosu (37 sn):** [`docs/demo.webm`](docs/demo.webm) · Yerelde çalıştırmak için aşağıdaki [Kurulum](#kurulum) bölümü.
+**Demo videosu (37 sn):** [`docs/demo.webm`](docs/demo.webm) · Siteyi yerelde açmak için aşağıdaki [Kurulum](#kurulum) bölümü (tek komut, kurulum gerektirmez).
 
 ![Skadi açılış ekranı](docs/giris.jpg)
 
