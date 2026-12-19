@@ -48,18 +48,18 @@ const FIELDS = {
   devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
 };
 
-// Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
+// Açılış cümlesi ve aşağı indikçe açılan sorular. İçeri girince görünen veriler app.js içindeki DETAILS'te.
 const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı." };
 const QUESTIONS = [
-  { id: "is", tab: "İş bulur muyum?", q: "Mezun olunca iş bulabilecek miyim?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İlk işi bulmak çoğu kişi için aylar sürüyor. Uzun sürmesi, yetersiz olduğun anlamına gelmez.", facts: ["istihdam", "sure"] },
-  { id: "alan", tab: "Hangi alan?", q: "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ortak bir zemini var. Birinde öğrendiğin şeyin çoğu diğerinde de işine yarar.", data: "alan" },
-  { id: "ders", tab: "Derslerim yeter mi?", q: "Üniversitede öğrendiklerim yeterli mi?", punch: "Çantanda sandığından fazlası var.", text: "Dersler temeli verir, tek başına yetmez. Eksik kalan çoğu zaman yeni bir bilgi değil, bildiğinle yapılmış küçük bir projedir.", data: "ders" },
-  { id: "geri", tab: "Geride miyim?", q: "Herkes benden daha mı ileride?", punch: "Aynı yarışta değilsiniz ki.", text: "İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz. Gördüğün sıralama gerçek sıralama değil.", facts: ["emin"] },
-  { id: "yz", tab: "Yapay zekâ?", q: "Yapay zekâ mesleğimi elimden alacak mı?", punch: "O pencereleri açıyor. Hangisinin doğru olduğuna kim bakacak?", text: "Bunu kimse kesin bilmiyor. Ama kontrol etmek, seçmek ve sorumluluk almak hâlâ insanın işi.", facts: ["ilo"], voices: ["hinton", "acemoglu"] },
-  { id: "teknoloji", tab: "Neyle başlasam?", q: "Hangi teknolojiyi öğrenmeye başlamalıyım?", punch: "Bütün kutuları taşımana gerek yok. Bir tane al.", text: "Bir dili küçük bir proje bitirecek kadar öğrenmek, beş dile göz atmaktan daha çok işe yarar.", data: "teknoloji" },
+  { id: "is", tab: "İş bulur muyum?", q: "Mezun olunca iş bulabilecek miyim?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İlk işi bulmak çoğu kişi için aylar sürüyor. Uzun sürmesi, yetersiz olduğun anlamına gelmez." },
+  { id: "alan", tab: "Hangi alan?", q: "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ortak bir zemini var. Birinde öğrendiğin şeyin çoğu diğerinde de işine yarar." },
+  { id: "ders", tab: "Derslerim yeter mi?", q: "Üniversitede öğrendiklerim yeterli mi?", punch: "Çantanda sandığından fazlası var.", text: "Dersler temeli verir, tek başına yetmez. Eksik kalan çoğu zaman yeni bir bilgi değil, bildiğinle yapılmış küçük bir projedir." },
+  { id: "geri", tab: "Geride miyim?", q: "Herkes benden daha mı ileride?", punch: "Aynı yarışta değilsiniz ki.", text: "İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz. Gördüğün sıralama gerçek sıralama değil." },
+  { id: "yz", tab: "Yapay zekâ?", q: "Yapay zekâ mesleğimi elimden alacak mı?", punch: "O pencereleri açıyor. Hangisinin doğru olduğuna kim bakacak?", text: "Bunu kimse kesin bilmiyor. Ama kontrol etmek, seçmek ve sorumluluk almak hâlâ insanın işi.", voices: ["hinton", "acemoglu"] },
+  { id: "teknoloji", tab: "Neyle başlasam?", q: "Hangi teknolojiyi öğrenmeye başlamalıyım?", punch: "Bütün kutuları taşımana gerek yok. Bir tane al.", text: "Bir dili küçük bir proje bitirecek kadar öğrenmek, beş dile göz atmaktan daha çok işe yarar." },
   { id: "sinif", tab: "2. sınıftayım", q: "Şu an ikinci sınıftaysam ne yapmam gerekiyor?", punch: "Bir basamak yeter. Merdivenin tamamı değil.", text: "İkinci sınıf geç değil, denemek için en rahat zaman. Şimdi yanlış seçmenin bedeli çok küçük.",
     more: `<ol class="road"><li><b>Bu hafta:</b> Merak ettiğin bir konuyu bir saat dene.</li><li><b>Bu dönem:</b> Küçük bir proje bitir ve GitHub'a koy.</li><li><b>Yazın:</b> Staj ara ya da bir topluluğun projesine katıl.</li><li><b>Üçüncü sınıfta:</b> Sevdiğin şeyde biraz derinleş.</li></ol><p class="note">Bu bizim önerimiz, kesin bir kural değil.</p>` },
-  { id: "yurtdisi", tab: "Yurt dışı?", q: "Yurt dışında çalışma şansım var mı?", punch: "Kapı var. Anahtarı herkes için farklı.", text: "Yeni başlayanlara açık ilanlar var. Vize ve dil koşulları ülkeye göre değişiyor, bunları ölçmedik.", data: "yurtdisi" },
+  { id: "yurtdisi", tab: "Yurt dışı?", q: "Yurt dışında çalışma şansım var mı?", punch: "Kapı var. Anahtarı herkes için farklı.", text: "Yeni başlayanlara açık ilanlar var. Vize ve dil koşulları ülkeye göre değişiyor, bunları ölçmedik." },
 ];
 
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.

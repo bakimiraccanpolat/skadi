@@ -3,7 +3,7 @@ const THEME = {
   s1: "#dfe6f8", s2: "#fae5da",
   c1: "#dfe6f8", c2: "#f3e6f1", c3: "#fae5da", angle: 135, shape: "linear", move: true,
   hero: "#27324d", paper: "#ffffff", ink: "#27324d", btn: "#4b5c93", accent: "#f2b093",
-  radius: 22, font: "modern", popup: "center", dim: 40, speed: 260, slide: 900, wait: 7,
+  radius: 22, font: "modern", popup: "center", dim: 40, speed: 260, slide: 900, wait: 7, portal: 1900,
   back: "video", glass: 45, // arkadaki görüntü ve üstteki yüzeylerin saydamlığı (%)
   texts: {}, // tek tek taşınan ya da biçimlendirilen yazılar
 };
@@ -75,7 +75,7 @@ applyTheme(theme);
 // Arka plan katmanı bütün sayfalarda sabit durur: video ya da ışıklar. Hangisinin görüneceğini theme.back belirler.
 document.addEventListener("DOMContentLoaded", () => {
   const back = document.getElementById("back"); if (!back) return;
-  back.innerHTML = `<div class="lights"><i></i><i></i><i></i></div><div class="film"></div>`;
+  back.insertAdjacentHTML("afterbegin", `<div class="lights"><i></i><i></i><i></i></div><div class="film"></div>`);
   startFilm(back.querySelector(".film"));
 });
 document.addEventListener("skadi:render", applyTexts);

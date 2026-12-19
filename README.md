@@ -22,7 +22,7 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 1. **Açılış:** Sayfa boyunca arkada akan bir video ve tek bir cümle: "Haritasız başladın. Herkes öyle başladı."
 2. **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, aşağı indikçe açılan sekmelerde.
 3. **Hareketli çizimler:** Her sorunun kodla çizilmiş kendi sahnesi var. Önce çizim, sonra iki cümle.
-4. **Devamını gör:** İsteyen kaynaklı verilere ve gerçek ilan sayılarına bakar.
+4. **Portal:** Bir soruya tıklayınca sayfa girdap gibi içeri çekilir ve yalnızca o sorunun kaynaklı verileri kalır.
 
 Kariyer siteleri çoğunlukla ilandan başlar ve uzun yazılarla anlatır. Skadi kaygıdan başlar, çizimle anlatır ve kimseyi başkasıyla karşılaştırmaz.
 
@@ -51,6 +51,7 @@ index.html + app.js   ekranlar ve hesap
 |---|---|
 | `content.js` | Sorular, metinler, kaynaklar |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
+| `portal.js` | Sorunun içine giriş geçişi (WebGL) |
 | `scenes.js` | Hareketli çizimler (SVG) |
 | `world.js` | Arka plan videosu, yüklenmezse kodla çizilen bloklu dünya |
 | `theme.js` | Renk ve biçim ayarları |

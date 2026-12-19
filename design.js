@@ -15,6 +15,7 @@
     ["Renkler", [["hero", "Giriş yazısı", "color"], ["paper", "Kart zemini", "color"], ["ink", "Kart yazısı", "color"], ["btn", "Düğmeler", "color"], ["accent", "Vurgu", "color"]]],
     ["Arka plan renkleri", [["c1", "Başlangıç rengi", "color"], ["c2", "Orta renk", "color"], ["c3", "Bitiş rengi", "color"], ["shape", "Geçiş türü", { linear: "Düz", radial: "Dairesel" }], ["angle", "Geçiş açısı", [0, 360, 5, "°"]], ["move", "Yavaşça hareket etsin", "check"]]],
     ["Biçim", [["font", "Başlık yazı tipi", FONT_NAMES], ["radius", "Köşe yuvarlaklığı", [0, 48, 1, "px"]]]],
+    ["Portal", [["portal", "Giriş süresi", [900, 4000, 100, " ms"]]]],
     ["Açılır pencere", [["popup", "Nereden açılsın", { center: "Ortada", bottom: "Alttan", side: "Yandan" }], ["speed", "Açılma süresi", [0, 800, 20, " ms"]], ["dim", "Arka plan karartma", [0, 90, 5, "%"]]]],
   ];
   const TEXT_ROWS = [["color", "Renk", "color"], ["size", "Boyut", [40, 250, 5, "%"]], ["font", "Yazı tipi", { "": "Değiştirme", ...FONT_NAMES }], ["weight", "Kalınlık", { "": "Değiştirme", 300: "İnce", 400: "Normal", 700: "Kalın", 900: "Çok kalın" }], ["align", "Hizalama", { "": "Değiştirme", left: "Sola", center: "Ortaya", right: "Sağa" }], ["italic", "İtalik", "check"]];
@@ -129,7 +130,7 @@
   });
   box.addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.preset) { const { font, radius, popup: p, dim, speed, slide, wait, texts, angle, shape, move, back, glass, ...colors } = { ...THEME, ...PRESETS[d.preset] }; change({ ...theme, ...colors }, true); }
+    if (d.preset) { const { font, radius, popup: p, dim, speed, slide, wait, texts, angle, shape, move, back, glass, portal: w, ...colors } = { ...THEME, ...PRESETS[d.preset] }; change({ ...theme, ...colors }, true); }
     if ("edit" in d) setEditing(!editing);
     if ("undo" in d) undo();
     if ("close" in d) toggle(false);
