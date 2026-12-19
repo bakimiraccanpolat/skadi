@@ -2,7 +2,7 @@
 (() => {
   if (!["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("tasarim")) return;
   const PRESETS = {
-    "Pastel şafak": {},
+    "Harita": {},
     "Nane": { s1: "#d9efe5", s2: "#f4f0d3", c1: "#d9efe5", c2: "#eaf3dc", c3: "#f4f0d3", hero: "#1f3b36", ink: "#1f3b36", btn: "#37705f", accent: "#f0c987" },
     "Lavanta": { s1: "#e6dff7", s2: "#d9e9f7", c1: "#e6dff7", c2: "#e3e4f8", c3: "#d9e9f7", hero: "#332a52", ink: "#332a52", btn: "#65529c", accent: "#f3b6c8" },
     "Şeftali": { s1: "#fde2d6", s2: "#fbf0cf", c1: "#fde2d6", c2: "#fceadb", c3: "#fbf0cf", hero: "#4a2c2a", ink: "#4a2c2a", btn: "#a04c43", accent: "#f7c873" },
@@ -11,7 +11,7 @@
   const FONT_NAMES = { modern: "Modern", klasik: "Klasik", yuvarlak: "Yumuşak", guclu: "Güçlü", elyazisi: "El yazısı" };
   const ROWS = [
     ...(!SHOW_SPEAKERS ? [] : [["Giriş sahneleri", [["s1", "1. sahne zemini", "color"], ["s2", "2. sahne zemini", "color"], ["wait", "Sahnede kalma", [3, 20, 1, " sn"]], ["slide", "Geçiş süresi", [200, 2000, 100, " ms"]]]]]),
-    ["Arka plan", [["back", "Arkadaki görüntü", { video: "Video", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
+    ["Arka plan", [["back", "Arkadaki görüntü", { harita: "Harita çizgileri", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
     ["Renkler", [["hero", "Giriş yazısı", "color"], ["paper", "Kart zemini", "color"], ["ink", "Kart yazısı", "color"], ["btn", "Düğmeler", "color"], ["accent", "Vurgu", "color"]]],
     ["Arka plan renkleri", [["c1", "Başlangıç rengi", "color"], ["c2", "Orta renk", "color"], ["c3", "Bitiş rengi", "color"], ["shape", "Geçiş türü", { linear: "Düz", radial: "Dairesel" }], ["angle", "Geçiş açısı", [0, 360, 5, "°"]], ["move", "Yavaşça hareket etsin", "check"]]],
     ["Biçim", [["font", "Başlık yazı tipi", FONT_NAMES], ["radius", "Köşe yuvarlaklığı", [0, 48, 1, "px"]]]],

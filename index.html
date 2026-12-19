@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Gelecek kaygını cevaplanabilir bir soruya ve bu hafta atabileceğin bir adıma çevirir.">
+<meta name="description" content="Bildiğin becerileri gerçek iş ilanlarıyla karşılaştırır, bu hafta öğrenmen gereken tek beceriyi söyler.">
+<meta name="theme-color" content="#22345a">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Skadi</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=20">
-<script src="theme.js?v=20"></script>
+<link rel="stylesheet" href="style.css?v=22">
+<script src="theme.js?v=22"></script>
 </head>
 <body>
 <header>
@@ -16,14 +18,18 @@
   <nav id="menu" aria-label="Ana menü"></nav>
 </header>
 <main id="app" tabindex="-1"></main>
-<footer id="ekip"><p class="names"><span data-t="isim-1">Miraç</span> <span class="and" data-t="isim-ve">ve</span> <span data-t="isim-2">Deniz</span></p></footer>
+<footer id="ekip"><div class="fwrap">
+  <div><a class="brand" href="#ana"><img src="icon.svg" alt="" width="26" height="26">Skadi</a><p>Gelecek kaygısını bir sonraki adıma çeviren açık kaynak bir araç. CampusHack 2026 için yapıldı.</p></div>
+  <div><h2>Ekip</h2><p class="names"><span data-t="isim-1">Miraç</span> <span class="and" data-t="isim-ve">ve</span> <span data-t="isim-2">Deniz</span></p><p>Bilgisayar mühendisliği öğrencileri</p></div>
+  <div><h2>Bağlantılar</h2><p><a href="#nasil">Veri ve yöntem</a><br><a href="#destek">Destek</a><br><a href="https://github.com/bakimiraccanpolat/skadi" target="_blank" rel="noopener">Kaynak kod</a></p></div>
+</div></footer>
 <dialog id="pop" aria-labelledby="pop-t"><button type="button" class="x" aria-label="Pencereyi kapat">✕</button><h2 id="pop-t"></h2><div id="pop-b"></div></dialog>
 <div id="back" aria-hidden="true"></div>
-<script src="data/postings.js"></script>
-<script src="content.js?v=20"></script>
-<script src="world.js?v=20"></script>
-<script src="scenes.js?v=20"></script>
-<script src="app.js?v=20"></script>
-<script src="design.js?v=20"></script>
+<script src="data/postings.js?v=22"></script>
+<script src="content.js?v=22"></script>
+<script src="map.js?v=22"></script>
+<script src="scenes.js?v=22"></script>
+<script src="app.js?v=22"></script>
+<script src="design.js?v=22"></script>
 </body>
 </html>

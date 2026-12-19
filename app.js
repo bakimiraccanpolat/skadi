@@ -9,6 +9,8 @@ const pool = (region, field) => DATA.items.filter(p => p.region === region && (!
 // Bir ilanın istediği becerilerden kaçını biliyorsun; "yakınlık" bunun bütün ilanlardaki ortalamasıdır.
 const known = (p, have) => p.skills.filter(s => have.has(s)).length;
 const closeness = (ps, have) => ps.length ? 100 * ps.reduce((t, p) => t + known(p, have) / p.skills.length, 0) / ps.length : 0;
+const COMPANY = { insiderone: "Insider", pinegames: "Pine Games", dreamgames: "Dream Games", getmidas: "Midas", appnation: "AppNation", biggergames: "Bigger Games", "fal-ai": "fal", obilet: "obilet", agavegames: "Agave Games", loopgames: "Loop Games" };
+const firm = c => esc(COMPANY[c] || c.replace(/-/g, " ").replace(/(^| )./g, x => x.toLocaleUpperCase("tr")));
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 
 function topSkills(ps) {
@@ -54,7 +56,7 @@ function skillPopup(s) {
   const gain = (gains(ps, have).find(x => x[0] === s) || [0, 0])[1];
   popup(s, `<p>${FIELDS[f].name} alanındaki ${ps.length} ilanın <b>${hit.length}</b> tanesinde geçiyor.</p>
     <p>${have.has(s) ? "Bunu zaten biliyorsun." : `Öğrenirsen bu alana yakınlığın yaklaşık <b>${gain.toLocaleString("tr", { maximumFractionDigits: 1 })} puan</b> artar.`}</p>
-    <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${hit.slice().sort((a, b) => b.junior - a.junior).slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${esc(p.company)}</span></li>`).join("")}</ul>`);
+    <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${hit.slice().sort((a, b) => b.junior - a.junior).slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`);
 }
 const POPS = {
   yuzde: ["Bu yüzde ne demek?", "<p>O alandaki her ilanın istediği becerilerden kaçını bildiğine bakıp ortalamasını alıyoruz.</p><p>İşe alınma ihtimalin <b>değil</b>. İlanlar çoğu zaman birbirinin yerine geçen becerileri birlikte sayar: “Python, Java veya Go” gibi. Bu yüzden kimseden %100 beklenmez.</p>"],
@@ -72,7 +74,7 @@ const DATA_BLOCKS = {
   alan: () => `<div class="fields">${["web", "guvenlik", "ai", "veri", "devops"].map(f => { const ps = pool("dunya", f); return `<div><h3>${FIELDS[f].name}</h3><p>En çok istenenler: <b>${topSkills(ps).slice(0, 3).map(x => esc(x[0])).join(", ")}</b></p><p class="note">${ps.length} ilan, ${ps.filter(p => p.junior).length} tanesi staj veya yeni mezun</p></div>`; }).join("")}</div>`,
   ders: () => { const ps = pool("dunya"); return `<p>Derslerde karşına çıkabilecek konular, topladığımız ${ps.length} dünya ilanının ne kadarında geçiyor:</p><ul class="meters">${[["Programlama (Python)", "Python"], ["Veritabanı (SQL)", "SQL"], ["Sürüm kontrolü (Git)", "Git"], ["İşletim sistemi (Linux)", "Linux"]].map(([n, s]) => meter(n, share(ps, s))).join("")}</ul><p class="note">Ders içerikleri üniversiteye göre değişir.</p>`; },
   teknoloji: () => { const ps = pool("dunya"); return `<p>Topladığımız ${ps.length} dünya ilanında en çok geçenler:</p><ul class="meters">${topSkills(ps).slice(0, 5).map(([s]) => meter(esc(s), share(ps, s))).join("")}</ul><p class="note">En çok geçen, senin için en doğrusu demek değil. Teknoloji şirketleri ağırlıkta.</p>`; },
-  yurtdisi: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior); const firms = [...new Map(j.filter(p => !/government|clearance|federal/i.test(p.title)).map(p => [p.company, p])).values()].slice(0, 5); return `<p>Türkiye dışındaki ${ps.length} ilanın <b>${j.length}</b> tanesinin başlığında staj veya yeni mezun yazıyor. Birkaç örnek:</p><ul class="jobs">${firms.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${esc(p.company)}</span></li>`).join("")}</ul>`; },
+  yurtdisi: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior); const firms = [...new Map(j.filter(p => !/government|clearance|federal/i.test(p.title)).map(p => [p.company, p])).values()].slice(0, 5); return `<p>Türkiye dışındaki ${ps.length} ilanın <b>${j.length}</b> tanesinin başlığında staj veya yeni mezun yazıyor. Birkaç örnek:</p><ul class="jobs">${firms.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`; },
 };const others = (title, items, now) => `<section class="extra"><h2>${title}</h2><ul class="more">${items.filter(x => x[1] !== now).map(([l, v]) => `<li><a href="#${v}">${l}</a></li>`).join("")}</ul></section>`;
 
 const views = {
@@ -86,10 +88,45 @@ const views = {
       <div class="ctrl" data-noedit><button type="button" data-pause aria-label="Geçişi durdur">❚❚</button><button type="button" data-next aria-label="Sonraki sahne">→</button></div></section>`;
     const panel = (q, i) => `<section class="panel${i % 2 ? " flip" : ""}" id="s-${q.id}" aria-labelledby="h-${q.id}"><div class="ptab"><b>${i + 1}</b><h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2></div>
       <div class="pbody"><div class="art">${SCENES[q.id]}</div><div class="txt"><p class="punch" data-t="s-${q.id}-vurgu">${q.punch}</p><p data-t="s-${q.id}-metin">${q.text}</p>
-      <details><summary>Devamını gör</summary>${q.data ? DATA_BLOCKS[q.data]() : ""}${q.more || ""}${(q.voices || []).map(voice).join("")}${q.facts ? `<div class="facts">${q.facts.map(fact).join("")}</div>` : ""}</details></div></div></section>`;
-    return `<section class="hero"><div class="htext"><h1 data-t="acilis">${HERO.title}</h1><p data-t="acilis-alt">${HERO.sub}</p></div></section>
-      <nav class="strip" aria-label="Sorular">${QUESTIONS.map(q => `<a href="#s-${q.id}">${q.tab}</a>`).join("")}</nav>
-      ${QUESTIONS.map((q, i) => panel(q, i) + (q.id === "yz" && SHOW_SPEAKERS ? slides : "")).join("")}`;
+      <details><summary>Devamını gör</summary>${q.data ? DATA_BLOCKS[q.data]() + `<p><a class="go golink" href="#beceri">Kendi bildiklerinle karşılaştır →</a></p>` : ""}${q.more || ""}${(q.voices || []).map(voice).join("")}${q.facts ? `<div class="facts">${q.facts.map(fact).join("")}</div>` : ""}</details></div></div></section>`;
+    const m = DATA.meta, nW = pool("dunya").length, nT = pool("tr").length, date = m.updated.split("-").reverse().join(".");
+    const head = (id, eye, h, lead = "") => `<div class="sechead"><p class="eyebrow">${eye}</p><h2 id="h-${id}">${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
+    // Açılıştaki örnek: HERO.sample becerileriyle gerçek veriden hesaplanır, uydurma rakam yok.
+    const have = new Set(HERO.sample), best = rank(have).filter(x => x.n >= SMALL), top = best[0], ps = pool("dunya", top.f), g = gains(ps, have)[0];
+    const now = Math.round(closeness(ps, have)), after = Math.round(closeness(ps, have) + g[1]), ask = pct(ps.filter(p => p.skills.includes(g[0])).length, ps.length);
+    const preview = `<aside class="preview" aria-label="Örnek sonuç">
+      <p class="pv-who">Örnek: ${HERO.sample.join(", ").replace(/, ([^,]*)$/, " ve $1")} bilen biri</p>
+      <ul class="pv-paths">${best.slice(0, 4).map(x => `<li><span>${FIELDS[x.f].name}</span><i><u style="width:${x.r}%"></u></i><b>%${x.r}</b></li>`).join("")}</ul>
+      <div class="pv-next"><p class="eyebrow">Bu hafta öğren</p><p class="pv-skill">${esc(g[0])}</p>
+      <p>${FIELDS[top.f].name} ilanlarının %${ask} kadarında isteniyor. Öğrenirsen yakınlığın <b>%${now}</b> yerine <b>%${after}</b> olur.</p></div>
+      <a class="pv-link" href="#beceri">Kendi sonucunu gör →</a></aside>`;
+    const facts = PROBLEM.facts.map(k => { const f = FACTS[k]; return `<li><b>${f.n}</b><span>${f.t}</span><a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`; }).join("");
+    const tick = v => v ? `<span class="yes" aria-label="var">✓</span>` : `<span class="no" aria-label="yok">–</span>`;
+    return `<section class="hero"><div class="hwrap"><div class="htext">
+        <p class="eyebrow">${HERO.eyebrow}</p><h1 data-t="acilis">${HERO.title}</h1><p class="hsub" data-t="acilis-alt">${HERO.sub}</p>
+        <p class="pitch">${HERO.pitch}</p>
+        <div class="ctas"><a class="go" href="#beceri">${HERO.cta} →</a><a class="ghost" href="#s-sorular">${HERO.cta2}</a></div>
+        <ul class="live" aria-label="Veri"><li><b>${nW + nT}</b> açık ilan</li><li><b>${m.companies}</b> şirket</li><li><b>${nT}</b> Türkiye ilanı</li><li>Güncelleme <b>${date}</b></li></ul>
+      </div>${preview}</div></section>
+
+      <section class="sec band" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "Sorun", PROBLEM.h, PROBLEM.text)}<ul class="stats">${facts}</ul></section>
+
+      <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Kaygıdan bir adıma, iki dakikada")}
+        <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
+        <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
+
+      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Dört araç, istediğinden başla")}
+        <div class="tgrid">${TOOLS.map((x, i) => `<a class="tcard${i ? "" : " first"}" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div>
+        <p class="note center">${nW + nT} gerçek ilandan hesaplanır, ${date} tarihli. Seçimlerin yalnızca bu cihazda kalır.</p></section>
+
+      <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Sorular", "Öğrencilerin en çok sorduğu sekiz soru", "Her birine önce bir çizim, sonra iki cümle. İstersen kaynaklara ve gerçek ilan sayılarına inebilirsin.")}</section>
+      <div class="qwrap"><nav class="strip" aria-label="Sorular">${QUESTIONS.map(q => `<a href="#s-${q.id}">${q.tab}</a>`).join("")}</nav>
+      ${QUESTIONS.map((q, i) => panel(q, i) + (q.id === "yz" && SHOW_SPEAKERS ? slides : "")).join("")}</div>
+
+      <section class="sec" id="s-fark" aria-labelledby="h-fark">${head("fark", "Neden Skadi", "Bugün öğrencinin elinde ne var?")}
+        <div class="cmp" role="table" aria-label="Alternatiflerle karşılaştırma"><div class="cmp-row cmp-head" role="row"><span role="columnheader"></span>${COMPARE.cols.map(c => `<span role="columnheader">${c}</span>`).join("")}</div>
+        ${COMPARE.rows.map(r => `<div class="cmp-row${r.us ? " us" : ""}" role="row"><div role="rowheader"><b>${r.n}</b><small>${r.e}</small><p>${r.note}</p></div>${r.v.map((v, k) => `<span role="cell" data-col="${COMPARE.cols[k]}">${tick(v)}</span>`).join("")}</div>`).join("")}</div>
+        <p class="note center">Skadi bir tedavi veya teşhis aracı değildir. Kaygın günlük hayatını etkiliyorsa <a href="#destek">destek sayfasına</a> bak.</p></section>`;
   },  kaygi() {
     return `${steps(0)}<h1>Seni en çok ne kaygılandırıyor?</h1>
     <p class="lead">Sana en yakın cümleyi seç. Birlikte biraz daha yakından bakalım.</p>
@@ -102,7 +139,7 @@ const views = {
     <button class="go" data-go="dene">Küçük bir adım at</button>`;
   },  dene() {
     const F = FIELDS[state.trial];
-    return `${steps(2)}<h1>Bir saatliğine neyi merak edersin?</h1><p class="lead">Seçtiğin şey bir kariyer kararı değil. Yalnızca bir saat.</p>
+    return `${state.worry ? steps(2) : '<p class="said">Kendine bak</p>'}<h1>Bir saatliğine neyi merak edersin?</h1><p class="lead">Seçtiğin şey bir kariyer kararı değil. Yalnızca bir saat.</p>
     <div class="trials">${Object.entries(FIELDS).map(([k, x]) => `<button type="button" data-trial="${k}" aria-pressed="${state.trial === k}">${x.wonder}</button>`).join("")}</div>
     ${F ? `<section class="card"><p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p></section>
     ${scale("after", "Şimdi bir sonraki adımını ne kadar net görüyorsun?")}<p class="delta" aria-live="polite">${delta()}</p>` : ""}
@@ -112,7 +149,7 @@ const views = {
   beceri() {
     const groups = {};
     Object.entries(DATA.skills).forEach(([s, g]) => (groups[g] ||= []).push(s));
-    return `<p class="said">Meraklısına</p><h1>Neleri biliyorsun?</h1>
+    return `<p class="said">${state.worry ? "Meraklısına" : "Kendine bak"}</p><h1>Neleri biliyorsun?</h1>
     <p class="lead">Derste görüp küçük bir şey yapabildiğin her şeyi say. Hiçbirini bilmiyorsan boş geçebilirsin.</p>
     ${Object.entries(groups).map(([g, ss]) => `<section class="group"><h2>${g}</h2><div class="chips">${ss.map(s =>
       `<button type="button" data-skill="${esc(s)}" aria-pressed="${state.skills.includes(s)}">${esc(s)}</button>`).join("")}</div></section>`).join("")}
@@ -123,7 +160,7 @@ const views = {
     const ranked = rank(have);
     const field = state.field || ranked[0].f, ps = pool(state.region, field);
     const small = ps.length < SMALL, tops = topSkills(ps).slice(0, 8);
-    const ai = w.id === "yz" ? (() => { const all = pool("dunya"); const n = all.filter(p => p.skills.some(s => DATA.skills[s] === "Yapay zekâ")).length;
+    const ai = w && w.id === "yz" ? (() => { const all = pool("dunya"); const n = all.filter(p => p.skills.some(s => DATA.skills[s] === "Yapay zekâ")).length;
       return `<p class="fact"><b>%${pct(n, all.length)}</b> topladığımız ${all.length} dünya ilanından en az bir yapay zekâ becerisi geçenler. Kalan ilanlarda geçmiyor.</p>`; })() : "";
     return `<p class="said">Meraklısına</p><h1>Bildiklerin nereye yakın?</h1>${ai}    <h2>Bildiklerinle yollara yakınlığın</h2><p class="note">Yüzde, o alandaki ilanların istediği becerilerden ortalama ne kadarını bildiğin. İşe alınma ihtimalin değil. <button type="button" class="link" data-pop="yuzde">Bu yüzde ne demek?</button></p>
     <div class="paths">${ranked.map(x => `<button type="button" data-field="${x.f}" aria-pressed="${x.f === field}"><span>${FIELDS[x.f].name}</span><i><u style="width:${x.n < SMALL ? 0 : x.r}%"></u></i><b>${x.n < SMALL ? "az veri" : "%" + x.r}</b></button>`).join("")}</div>
@@ -131,7 +168,7 @@ const views = {
       ${[["dunya", "Dünya"], ["tr", "Türkiye"]].map(([r, t]) => `<button type="button" data-region="${r}" aria-pressed="${state.region === r}">${t}</button>`).join("")}</div></div>
     ${!ps.length ? `<p>Bu alanda Türkiye'den ilan bulamadık.</p>` : small
       ? `<p>Yalnızca ${ps.length} ilan var. Yüzde vermek yanıltıcı olur, bu yüzden ilanların kendisini gösteriyoruz.</p>
-         <ul class="jobs">${ps.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${esc(p.company)}, istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun</span></li>`).join("")}</ul>`
+         <ul class="jobs">${ps.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}, istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun</span></li>`).join("")}</ul>`
       : `<p>${ps.length} ilanın istediği becerilerin ortalama <b>%${Math.round(closeness(ps, have))}</b> kadarını biliyorsun. ${ps.filter(p => p.junior).length} tanesinin başlığında staj veya yeni mezun yazıyor.</p>
          <h3>En çok istenenler</h3><p class="note">Ayrıntısını görmek için bir beceriye dokun.</p><ul class="bars">${tops.map(([s, n]) => `<li class="${have.has(s) ? "have" : ""}"><button type="button" data-info="${esc(s)}"><span>${esc(s)}${have.has(s) ? " ✓" : ""}</span><i><u style="width:${pct(n, ps.length)}%"></u></i><b>%${pct(n, ps.length)}</b></button></li>`).join("")}</ul>`}
     </section><button class="go" data-go="adim">Adımımı göster</button>`;
@@ -151,14 +188,32 @@ const views = {
     <p class="note">Kaygın uykunu, derslerini veya günlük hayatını etkiliyorsa bunu tek başına taşımak zorunda değilsin. Üniversitenin psikolojik danışma birimine başvurabilirsin.</p>
     <p><button class="plain" data-go="sonuc">Başka bir yola bak</button> <button class="plain" data-reset>Baştan başla</button></p>`;
   },
+  turkiye() {
+    const all = pool("tr"), have = new Set(state.skills), f = trView.field, jr = trView.junior;
+    const ps = all.filter(p => (!f || p.field === f) && (!jr || p.junior));
+    const fs = Object.keys(FIELDS).filter(k => all.some(p => p.field === k));
+    const name = firm;
+    return `<p class="said">Kendine bak</p><h1>Türkiye'deki açık ilanlar</h1>
+    <p class="lead">${all.length} teknik ilan, ${new Set(all.map(p => p.company)).size} şirketten. Sayı az olduğu için yüzde vermiyoruz, ilanların kendisini gösteriyoruz.</p>
+    <div class="seg wrap" role="group" aria-label="Alan"><button type="button" data-trf="" aria-pressed="${!f}">Hepsi ${all.length}</button>${fs.map(k => `<button type="button" data-trf="${k}" aria-pressed="${f === k}">${FIELDS[k].name} ${all.filter(p => p.field === k).length}</button>`).join("")}</div>
+    <p><label class="check"><input type="checkbox" data-trj ${jr ? "checked" : ""}> Yalnızca staj ve yeni mezun ilanları (${all.filter(p => p.junior).length})</label></p>
+    ${have.size ? `<p class="note">Seçtiğin ${have.size} beceri ✓ ile işaretli.</p>` : `<p class="note">Bildiklerini <a href="#beceri">seçersen</a> ilanlarda işaretlenir.</p>`}
+    ${ps.length ? `<ul class="trlist">${ps.slice().sort((a, b) => b.junior - a.junior || known(b, have) / b.skills.length - known(a, have) / a.skills.length).map(p => `<li>
+      <div class="trhead"><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>${p.junior ? '<em class="badge">Yeni mezuna açık</em>' : ""}</div>
+      <p class="trmeta">${name(p.company)} · ${FIELDS[p.field].name}${have.size ? ` · istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun` : ""}</p>
+      <div class="chips mini">${p.skills.map(s => `<span class="${have.has(s) ? "have" : ""}">${esc(s)}${have.has(s) ? " ✓" : ""}</span>`).join("")}</div></li>`).join("")}</ul>`
+      : `<p>Bu seçimde ilan yok.</p>`}
+    <p class="note">Kaynak: şirketlerin kendi ilan sayfaları (Lever, Ashby, Recruitee). Kariyer.net, LinkedIn gibi sitelerdeki ilanlar burada yok. <a href="#nasil">Yöntem</a></p>`;
+  },
   nasil() {
     const m = DATA.meta, n = r => pool(r).length;
     return `<h1>Nasıl çalışır?</h1>
-    <p class="lead">Önce kaygına kulak veririz, sonra bir saatlik küçük bir deneme öneririz. İstersen bildiklerini gerçek iş ilanlarıyla karşılaştırırsın. Aşağıdakiler o karşılaştırma için.</p>
-    <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse ve Ashby'nin herkese açık kaynaklarından geliyor.</p>
-    <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p>
-    <h2>Neyi bilmiyoruz?</h2><ul><li>Bu ilanlar bütün iş piyasasını temsil etmez. Teknoloji şirketleri ağırlıktadır.</li><li>Dünya ilanları Türkiye'deki talebi birebir yansıtmaz.</li><li>Kıdemli ve yönetici ilanlarını dünya setinden çıkardık, çünkü burası öğrenciler için. Türkiye setinde ilan az olduğu için kıdemliler de duruyor.</li><li>Bir yıldan eski ilanları almadık.</li><li>${m.minSkills} beceriden az yazan ilanları çıkardık, dünya setinde şirket başına en çok ${m.cap} ilan aldık.</li><li>Beceriler otomatik bulunur, hata olabilir.</li></ul>
-    <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez.</p></div><button class="go" data-go="kaygi">Başla</button>`;
+    <p class="lead">Skadi bildiklerini şirketlerin açık iş ilanlarıyla karşılaştırır. Burada verinin nereden geldiğini, hesabın nasıl yapıldığını, ne kadar doğru olduğunu ve neyi bilmediğimizi yazıyoruz.</p>
+    <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse, Ashby ve Recruitee'nin şirketlerin kendi ilanlarını yayınladığı herkese açık kaynaklarından geliyor. İlan sitelerini kazımıyoruz.</p>
+    <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p><p>Her ilanda bir becerinin katkısı, o ilanın istediği beceri sayısına bölünmüş eşit bir paydır. Katkılar birbirinden bağımsız toplandığı için en büyük katkıyı seçmek kesin en iyi seçimdir. İlk üç öneri de, üç becerilik bütün seçenekler arasında en iyisidir.</p>
+    <h2>Neyi bilmiyoruz?</h2><ul><li>Bu ilanlar bütün iş piyasasını temsil etmez. Teknoloji şirketleri ağırlıktadır.</li><li>Dünya ilanları Türkiye'deki talebi birebir yansıtmaz.</li><li>Kıdemli ve yönetici ilanlarını dünya setinden çıkardık, çünkü burası öğrenciler için. Türkiye setinde ilan az olduğu için kıdemliler de duruyor.</li><li>Dünya setinde bir yıldan eski ilanları almadık. Türkiye setinde, şu an açık olduğu sürece eski tarihli ilanlar da duruyor; oyun stüdyoları aynı ilanı yıllarca açık tutuyor.</li><li>Türkiye verisi Lever, Ashby ve Recruitee kullanan, çoğu İstanbul\'daki teknoloji ve oyun şirketlerinden geliyor. Kariyer.net gibi sitelerdeki ilanlar burada yok.</li><li>${m.minSkills} beceriden az yazan ilanları çıkardık, dünya setinde şirket başına en çok ${m.cap} ilan aldık.</li><li>Beceriler otomatik bulunur, hata olabilir.</li></ul>
+    <h2>Doğruluk kontrolü</h2><p>${CHECK.date} tarihinde ${CHECK.n} rastgele ilanda (${CHECK.tr} Türkiye, ${CHECK.n - CHECK.tr} dünya) bulunan her becerinin ilan metninde nerede geçtiğine tek tek bakıldı. ${CHECK.skills} becerinin <b>${CHECK.right}</b> tanesi gerçekten ilanın istediği bir beceriydi (%${pct(CHECK.right, CHECK.skills)}). Yanlışların çoğu şirket tanıtım paragrafından geliyordu. Alan sınıflandırması ${CHECK.n} ilanın ${CHECK.fields} tanesinde doğruydu; yanlış çıkan ${CHECK.n - CHECK.fields} başlık kuralı düzeltildi.</p><p class="note">${CHECK.by} İlanın istediği ama bizim bulamadığımız beceriler (kaçanlar) henüz ölçülmedi.</p>
+    <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez.</p></div><button class="go" data-go="beceri">Bildiklerimi karşılaştır</button>`;
   },
 };
 for (const [k, p] of Object.entries(PAGES)) views[k] = () => `<p class="said">${p.group}</p><h1>${p.h}</h1><div class="prose">${p.body}</div>${p.facts ? `<div class="facts">${p.facts.map(fact).join("")}</div>` : ""}`;
@@ -195,6 +250,7 @@ const menu = (() => {
 })();
 
 function delta() {
+  if (state.after && !state.before) return `Şimdi ${state.after} diyorsun. Başlangıç puanın yok; kıyaslamak için “Kaygını adım adım ele al” bölümünden başlayabilirsin.`;
   if (!state.after) return "";
   const d = state.after - state.before;
   return d > 0 ? `Başta ${state.before} demiştin, şimdi ${state.after}. Bir soru kapandı.` : `Başta ${state.before} demiştin, şimdi ${state.after}. Henüz netleşmemesi normal. Başka bir yola bakabilirsin.`;
@@ -254,6 +310,8 @@ function startPanels() {
   panels.forEach(p => { io.observe(p); here.observe(p); });
 }
 
+const trView = { field: "", junior: false };
+
 /* ---------- yönlendirme ---------- */
 function render(focus) {
   const app = $("#app");
@@ -261,7 +319,7 @@ function render(focus) {
   let v = location.hash.slice(1);
   const jump = v.startsWith("s-") ? v : "";
   if (!Object.hasOwn(views, v)) v = "ana";
-  if (["bakis", "dene", "beceri", "sonuc", "adim"].includes(v) && !(state.worry && state.before)) v = "kaygi";
+  if (v === "bakis" && !(state.worry && state.before)) v = "kaygi";
   if (pop.open) pop.close();
   document.body.dataset.view = v;
   app.innerHTML = views[v]();
@@ -273,6 +331,7 @@ function render(focus) {
   if (focus) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 addEventListener("hashchange", () => { if (location.hash.startsWith("#s-")) bars.jump(); if (location.hash.startsWith("#s-") && document.getElementById(location.hash.slice(1))) return; render(true); });
+$("#app").addEventListener("change", e => { if ("trj" in e.target.dataset) { trView.junior = e.target.checked; render(); $("[data-trj]")?.focus({ preventScroll: true }); } });
 $("#app").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
@@ -293,7 +352,11 @@ $("#app").addEventListener("click", e => {
   if (d.scale) { state[d.scale] = +d.v; sel = `[data-scale="${d.scale}"][data-v="${d.v}"]`; }
   if (d.trial) { state.trial = d.trial; sel = `[data-trial="${d.trial}"]`; }
   if (d.field) { state.field = d.field; sel = `[data-field="${d.field}"]`; }
+  if (d.trf !== undefined) { trView.field = d.trf; sel = `[data-trf="${d.trf}"]`; render(); $(sel)?.focus({ preventScroll: true }); return; }
   if (d.region) { state.region = d.region; sel = `[data-region="${d.region}"]`; }
   if (sel) { save(); render(); $(sel)?.focus({ preventScroll: true }); }
 });
 render();
+
+// Çevrimdışı açılabilsin ve telefona uygulama gibi eklenebilsin.
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => { /* desteklenmiyorsa site yine çalışır */ });

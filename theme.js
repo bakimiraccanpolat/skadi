@@ -1,10 +1,10 @@
 // Sitenin görünümü. Tasarım panelindeki "Ayarları kopyala" çıktısını buraya yapıştırınca kalıcı olur.
 const THEME = {
-  s1: "#dfe6f8", s2: "#fae5da",
-  c1: "#dfe6f8", c2: "#f3e6f1", c3: "#fae5da", angle: 135, shape: "linear", move: true,
-  hero: "#27324d", paper: "#ffffff", ink: "#27324d", btn: "#4b5c93", accent: "#f2b093",
-  radius: 22, font: "modern", popup: "center", dim: 40, speed: 260, slide: 900, wait: 7,
-  back: "video", glass: 45, // arkadaki görüntü ve üstteki yüzeylerin saydamlığı (%)
+  s1: "#e6ecf5", s2: "#f7e6dc",
+  c1: "#f5f1e9", c2: "#f1ece2", c3: "#f6efe5", angle: 160, shape: "linear", move: false,
+  hero: "#1c2740", paper: "#fffdf9", ink: "#1c2740", btn: "#22345a", accent: "#e9774a",
+  radius: 18, font: "modern", popup: "center", dim: 40, speed: 240, slide: 900, wait: 7,
+  back: "harita", glass: 8, // arkadaki görüntü ve üstteki yüzeylerin saydamlığı (%)
   texts: {}, // tek tek taşınan ya da biçimlendirilen yazılar
 };
 
@@ -70,13 +70,13 @@ function applyTexts() {
 
 let theme = { ...THEME };
 try { theme = { ...THEME, ...JSON.parse(localStorage.getItem("skadi-tema") || "{}") }; } catch { /* bozuk kayıt */ }
-if (!["video", "isiklar", "bos"].includes(theme.back)) theme.back = "video"; // eski kayıtlarda dağlar seçili olabilir
+if (!["harita", "isiklar", "bos"].includes(theme.back)) theme.back = "harita"; // eski kayıtlarda video ya da dağlar seçili olabilir
 applyTheme(theme);
-// Arka plan katmanı bütün sayfalarda sabit durur: video ya da ışıklar. Hangisinin görüneceğini theme.back belirler.
+// Arka plan katmanı bütün sayfalarda sabit durur: harita çizgileri ya da ışıklar. Hangisinin görüneceğini theme.back belirler.
 document.addEventListener("DOMContentLoaded", () => {
   const back = document.getElementById("back"); if (!back) return;
-  back.innerHTML = `<div class="lights"><i></i><i></i><i></i></div><div class="film"></div>`;
-  startFilm(back.querySelector(".film"));
+  back.innerHTML = `<div class="lights"><i></i><i></i><i></i></div><div class="map"></div>`;
+  startMap(back.querySelector(".map"));
 });
 document.addEventListener("skadi:render", applyTexts);
 addEventListener("resize", applyTexts);

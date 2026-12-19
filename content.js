@@ -49,7 +49,35 @@ const FIELDS = {
 };
 
 // Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
-const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı." };
+const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı.",
+  eyebrow: "Gelecek kaygısı yaşayan bilişim öğrencileri için",
+  pitch: "Skadi, bildiğin becerileri şirketlerin bugün açık olan gerçek iş ilanlarıyla karşılaştırır. Hangi alana ne kadar yakın olduğunu ve bu hafta öğrenmen gereken tek beceriyi söyler.",
+  cta: "Bildiklerimi seç", cta2: "Önce soruları oku",
+  // Açılıştaki örnek sonuç bu becerilerle, gerçek veriden hesaplanır.
+  sample: ["Python", "SQL", "Git"] };
+
+// Açılıştan sonraki "sorun" bölümü. Rakamlar FACTS'ten gelir, kaynaksız rakam eklemeyin.
+const PROBLEM = { h: "Kaygı yaygın, pusula yok", facts: ["emin", "sure", "uyum", "ilo"],
+  text: "Öğrenciler ne öğrenmeleri gerektiğini sosyal medyadaki başarı hikâyelerinden ve birbirinden çelişen tavsiyelerden çıkarmaya çalışıyor. Piyasanın gerçekte ne istediğini gösteren, kişiye özel ve ücretsiz bir kaynak yok." };
+
+// Nasıl çalışır: üç adım.
+const HOW = [
+  { t: "Bildiklerini seç", d: "Derste görüp küçük bir şey yapabildiğin becerileri işaretle. Hesap yok, seçimlerin cihazından çıkmaz." },
+  { t: "Gerçek ilanlarla karşılaştır", d: "Şirketlerin kendi sitelerindeki açık ilanlardan, her alanın istediği becerilerin ne kadarını bildiğini görürsün." },
+  { t: "Tek bir adım al", d: "Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz. Yalnızca bir tane." },
+];
+
+// Alternatiflerle karşılaştırma. Rakiplerle ilgili yalnızca genel, doğrulanabilir şeyler yazın.
+const COMPARE = {
+  cols: ["Gerçek ilan verisi", "Sana özel", "Ne öğreneceğini söyler", "Kaynağını gösterir"],
+  rows: [
+    { n: "İlan siteleri", e: "Kariyer.net, LinkedIn", v: [1, 0, 0, 1], note: "İlanları tek tek gösterir, bir alanın bütününü özetlemez." },
+    { n: "Yol haritaları", e: "roadmap.sh gibi", v: [0, 0, 1, 1], note: "Herkese aynı sabit listeyi verir, piyasadaki talebe göre değişmez." },
+    { n: "Sohbet botuna sormak", e: "Genel amaçlı yapay zekâ", v: [0, 1, 1, 0], note: "Cevap her seferinde değişebilir, hangi veriye dayandığı belli değildir." },
+    { n: "Kariyer merkezi, danışman", e: "Üniversite birimleri", v: [0, 1, 1, 0], note: "Değerli ama randevu ister, herkese yetişemez." },
+    { n: "Skadi", e: "Bu proje", v: [1, 1, 1, 1], note: "Açık ilanlardan hesaplar, sana özel tek bir adım önerir, yöntemini ve sınırlarını açıkça yazar.", us: true },
+  ],
+};
 const QUESTIONS = [
   { id: "is", tab: "İş bulur muyum?", q: "Mezun olunca iş bulabilecek miyim?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İlk işi bulmak çoğu kişi için aylar sürüyor. Uzun sürmesi, yetersiz olduğun anlamına gelmez.", facts: ["istihdam", "sure"] },
   { id: "alan", tab: "Hangi alan?", q: "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ortak bir zemini var. Birinde öğrendiğin şeyin çoğu diğerinde de işine yarar.", data: "alan" },
@@ -62,10 +90,23 @@ const QUESTIONS = [
   { id: "yurtdisi", tab: "Yurt dışı?", q: "Yurt dışında çalışma şansım var mı?", punch: "Kapı var. Anahtarı herkes için farklı.", text: "Yeni başlayanlara açık ilanlar var. Vize ve dil koşulları ülkeye göre değişiyor, bunları ölçmedik.", data: "yurtdisi" },
 ];
 
+// Soruların altındaki "Kendine bak" bölümü ve menüsü. Sıra önemli: en çok işe yarayan önce.
+// Beceri tanıma doğruluk kontrolü (ayrıntı: data/kontrol.md). Kurallar düzeltilmeden önceki ölçüm.
+const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fields: 26,
+  by: "Kontrolü bir yapay zekâ asistanı (Claude) ilan metinlerindeki eşleşen cümleleri okuyarak yaptı, insan kontrolü değildir." };
+
+const TOOLS = [
+  { go: "beceri", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
+  { go: "turkiye", t: "Türkiye'deki açık ilanlar", d: "Türkiye'de şu an açık olan teknik ilanlar, istedikleri becerilerle birlikte. Yeni mezuna açık olanlar işaretli.", cta: "İlanlara bak" },
+  { go: "kaygi", t: "Kaygını adım adım ele al", d: "Seni en çok kaygılandıran cümleyi seç, kısa bir cevap oku ve bir saatlik bir deneme yap. Başta ve sonda ne kadar net hissettiğini karşılaştır.", cta: "Başla" },
+  { go: "nasil", t: "Veri nereden geliyor?", d: "İlanların kaynağı, hesabın nasıl yapıldığı, doğruluk kontrolü ve bilmediklerimiz.", cta: "Yöntemi oku" },
+];
+
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"]] },
   { t: "Sorular", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
+  { t: "Kendine bak", items: TOOLS.map(x => [x.t, x.go]) },
   ...(SHOW_SPEAKERS ? [{ t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) }] : []),
   { t: "Destek", go: "destek" },
   { t: "Ekip", go: "ekip" },
@@ -74,8 +115,8 @@ const PAGES = {
   hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısı yaşayan üniversite öğrencileri için hazırlanan bir site.</p>
     <p>Mezuniyet yaklaştıkça aynı sorular dönüp duruyor: İş bulabilecek miyim? Doğru bölümde miyim? Herkes benden ileride mi?</p>
     <p>Skadi bu soruları küçümsemeden ele alır. Güvenilir kaynakların ne gösterdiğini çizimlerle ve sade bir dille anlatır.</p>
-    <p>Skadi bir tedavi veya teşhis aracı değildir.</p>
-    <p class="note">Arka plan görüntüsü: GameplaysForFree (YouTube), “Minecraft Parkour Free To Use Gameplay”. Skadi resmî bir Minecraft ürünü değildir, Mojang veya Microsoft ile bağlantısı yoktur.</p>` },
+    <p>Sonra kaygıyı somut bir soruya çevirir: Bildiklerin, şirketlerin bugün aradığı becerilere ne kadar yakın? Bunu şirketlerin kendi sitelerinde yayınladığı açık iş ilanlarından hesaplar ve sana öğrenmen gereken tek bir sonraki beceriyi söyler.</p>
+    <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
     <p>Bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
   destek: { group: "Destek", h: "Bunu tek başına taşımak zorunda değilsin", body: `<p class="lead">Kaygı uykunu, derslerini veya günlük hayatını etkiliyorsa biriyle konuşmanın zamanı gelmiş olabilir.</p>
