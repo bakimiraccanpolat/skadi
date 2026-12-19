@@ -73,6 +73,7 @@ sw.js                 son kopyayı saklar, internet yokken de açılır
 |---|---|
 | `content.js` | Sorular, metinler, kaynaklar, karşılaştırma tablosu |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
+| `portal.js` | Sorunun içine giriş geçişi (WebGL) |
 | `scenes.js` | Hareketli çizimler (SVG) |
 | `endeks.js` | Beceri Endeksi: grafikler, süzgeçler, tablo |
 | `map.js` | Arka plandaki eş yükselti çizgileri |
