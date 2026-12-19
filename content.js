@@ -191,7 +191,7 @@ const COMPARE = {
   cols: ["Gerçek ilan verisi", "Sana özel", "Ne öğreneceğini söyler", "Kaynağını gösterir"],
   rows: [
     { n: "İlan siteleri", e: "Kariyer.net, LinkedIn ilan listesi", v: [1, 0, 0, 1], note: "İlanları tek tek gösterir, bir alanın bütününü özetlemez." },
-    { n: "CV ve ilan eşleştiriciler", e: "LinkedIn Skills Match, Youthall AI CV analizi", v: [1, 1, 1, 0], note: "Tek bir ilana ya da CV'ye bakar; çoğu hesap ya da ücretli üyelik ister, yöntemini açmaz. Skadi bir alanın bütün ilanlarına bakar, hesap istemez." },
+    { n: "CV ve ilan eşleştiriciler", e: "LinkedIn Skills Match, Youthall AI CV analizi", v: [1, 1, 1, 0], note: "Çoğu tek bir ilana ya da CV'ye bakar; çoğu hesap ya da ücretli üyelik ister, yöntemini açmaz. Skadi bir alanın bütün ilanlarına bakar, hesap istemez." },
     { n: "Yol haritaları", e: "roadmap.sh gibi", v: [0, 0, 1, 1], note: "Temel liste herkese aynıdır, piyasadaki talebe göre değişmez." },
     { n: "Sohbet botuna sormak", e: "Genel amaçlı yapay zekâ", v: [0, 1, 1, 0], note: "Cevap her seferinde değişebilir, hangi veriye dayandığı belli değildir." },
     { n: "Kariyer merkezi, danışman", e: "Üniversite birimleri", v: [0, 1, 1, 0], note: "Değerli ama randevu ister, herkese yetişemez." },

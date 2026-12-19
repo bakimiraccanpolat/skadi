@@ -68,7 +68,7 @@ Skadi bir tedavi veya teşhis aracı değildir. Kaygı ağırlaştığında nere
 | Kariyer merkezi, danışman | | ✓ | ✓ | |
 | **Skadi** | ✓ | ✓ | ✓ | ✓ |
 
-- **Eşleştiricilerden farkı:** Onlar tek bir ilana ya da CV'ye bakar, çoğu hesap veya ücretli üyelik ister ve yöntemini açmaz. Skadi bir alanın bütün ilanlarına bakar, hesap istemez, verisini ve yöntemini açık yayınlar.
+- **Eşleştiricilerden farkı:** Çoğu tek bir ilana ya da CV'ye bakar (Jobscan, Teal, LinkedIn Skills Match); çok ilanı tarayanlar İngilizce ve CV ister. Çoğu hesap veya ücretli üyelik ister ve yöntemini açmaz. Skadi bir alanın bütün ilanlarına bakar, hesap istemez, verisini ve yöntemini açık yayınlar.
 - **Önerinin doğruluğu:** Yakınlık, ilan başına "istenen becerilerin kaçını biliyorsun" oranının ortalamasıdır, dolayısıyla becerilerin katkıları toplanabilir. Bu yüzden katkısı en büyük beceri, **bu ölçüye göre** kesin en iyi seçimdir; ilk *k* beceri de *k* becerilik bütün seçenekler arasında en iyisidir (`app.js` içindeki `gains`). Ölçü becerilerin öğrenme süresini ve işe alınma ihtimalini hesaba katmaz.
 - **Hafiflik:** Çatı, paket, sunucu ya da hesap yok. Site tek bir statik klasördür ve ilk açılıştan sonra internet olmadan da çalışır.
 - **Gizlilik:** Seçimler yalnızca tarayıcıda saklanır, hiçbir yere gönderilmez. Tek istisna: Skadi AI'a kendi OpenRouter anahtarını girersen sohbet mesajların ve seçtiğin beceriler yanıt üretmek için OpenRouter'a gider. Anahtar yalnızca o sekmede (sessionStorage) durur, sekme kapanınca silinir.

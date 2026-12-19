@@ -71,6 +71,7 @@
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ msgs: chat.msgs.slice(-24) })); } catch {}
   }
 
+  const PUSULA_DATA_SKILL = s => !window.PUSULA_DATA || Object.hasOwn(window.PUSULA_DATA.skills, s);
   function extractFromText(text) {
     // Türkçe küçük harf: "İstatistik" -> "istatistik" (/i bayrağı İ'yi katlamaz).
     const low = " " + text.toLocaleLowerCase("tr") + " ";
@@ -79,6 +80,9 @@
       const rx = new RegExp(`(?:^|[\\s,.;:!?()/'’])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s,.;:!?()/'’])`, "i");
       if (rx.test(low)) typed.add(skill);
     }
+    // Çatıyı bilen dilini de bilir: "React biliyorum" diyene JavaScript önerilmesin.
+    const IMPLIES = { React: ["JavaScript"], Vue: ["JavaScript"], Angular: ["TypeScript", "JavaScript"], "Next.js": ["React", "JavaScript"], "Node.js": ["JavaScript"], "React Native": ["React", "JavaScript"], Spring: ["Java"], ".NET": ["C#"], "Django/FastAPI": ["Python"], PyTorch: ["Python"], TensorFlow: ["Python"], Flutter: [], Unity: ["C#"] };
+    for (const s of [...typed]) (IMPLIES[s] || []).forEach(x => { if (PUSULA_DATA_SKILL(x)) typed.add(x); });
     const known = typeof state !== "undefined" ? state.skills : [];
     const fields = [];
     for (const [f, rx] of Object.entries(FIELD_HINTS)) {
@@ -183,6 +187,7 @@
     alt: /alternatif|başka (bir )?alan|başka ne|diğer alan/i,
     next: /hangi beceri|önce ne|ne öğren|sıradaki|ilk adım|neyi öğren|öğrenmeliyim|adım ne/i,
     ai: /yapay zek.*(bitir|yok|alacak|elinden)|bitirecek mi|işsiz kal|gelecek(te)? ne/i,
+    zero: /hiç ?bir şey bilmiyorum|hiçbir şey bilmiyorum|sıfırdan|hiç bilmiyorum|yeni başlıyorum|nereden başla/i,
     hello: /^(merhaba|selam|hey|naber|nasılsın|günaydın|iyi akşamlar)\b/i,
     thanks: /teşekkür|sağ ol|eyvallah|tamamdır/i,
   };
@@ -203,6 +208,11 @@
     const newSkills = info.skills.filter(s => typeof state === "undefined" || !state.skills.includes(s));
     const saveAct = newSkills.length ? [{ type: "save_skills", label: `${newSkills.slice(0, 3).join(", ")}${newSkills.length > 3 ? "…" : ""} profilime ekle`, skills: newSkills }] : [];
 
+    if (INTENT.zero.test(t) && !lastInfo.typed.length && !lastInfo.fields.length) {
+      chat.focus = null;
+      return say("Hiç sorun değil, buradan başlayan çok kişi var. Önce neyi sevdiğini bulalım: bilgisayar başında seni en çok hangisi heyecanlandırır?",
+        ["Görsel arayüz ve web/mobil ürün", "Yapay zekâ ve veri modelleri", "Arka plan sistemleri ve güvenlik", "Oyun veya robotik/donanım"]);
+    }
     if (INTENT.hello.test(t) && !lastInfo.typed.length && !lastInfo.fields.length) {
       return say("Selam! Şu an çevrimdışı moddayım; yanıtlarımı topladığımız gerçek ilanlardan kuruyorum. Bildiğin birkaç beceriyi yazarsan sana en yakın alanı ve önce neyi öğrenmen gerektiğini söyleyebilirim.",
         ["Python ve SQL biliyorum", "Hiçbir şey bilmiyorum", "Türkiye'de staj ilanları"]);
@@ -218,7 +228,9 @@
       return say(`Topladığımız ${all.length} dünya ilanının %${share} kadarında en az bir yapay zekâ becerisi geçiyor; geri kalanında geçmiyor. Yani ilanlar yazılımcıyı bırakmıyor, yanına yapay zekâ araçlarını kullanabilmeyi ekliyor. Ayrıntısı "Yazılım dünyasında neler oluyor?" bölümünde, kaynaklarıyla.`,
         ["Yapay zekâ alanına bakalım", "Hangi beceriyi önce öğrenmeliyim?"], [{ type: "navigate", label: "Gelişmeleri aç", hash: "#v-gundem" }]);
     }
-    if (INTENT.tr.test(t)) {
+    // "Staj için ne öğrenmeliyim?" bir beceri sorusudur: ilan listesi değil, sıradaki adım cevaplanır.
+    const asksNext = f && (INTENT.next.test(t) || /ne istiyor/i.test(t));
+    if (INTENT.tr.test(t) && !(asksNext && !/türkiye|turkiye|istanbul|ankara|izmir/i.test(t))) {
       const trAll = typeof pool === "function" ? pool("tr", f && pool("tr", f).length ? f : undefined) : [];
       const jobs = trAll.slice().sort((a, b) => (b.junior - a.junior) || (b.skills.filter(s => have.has(s)).length - a.skills.filter(s => have.has(s)).length)).slice(0, 4);
       const jr = trAll.filter(p => p.junior).length;
@@ -241,11 +253,13 @@
       return say(`${fname(f)} için bir saatlik deneme: ${FIELDS[f].trial} Sonunda kendine şunu sor: ${FIELDS[f].like}`,
         ["Hangi beceriyi önce öğrenmeliyim?", "Türkiye'deki ilanlara bakalım", "Başka bir alan öner"], [go(f)]);
     }
-    if (f && (INTENT.next.test(t) || /ne istiyor/i.test(t))) {
+    if (asksNext) {
       chat.focus = f;
       const ps = pool("dunya", f), now = Math.round(closeness(ps, have)), g = topGains(f, have, 3);
+      const jrNote = /staj|yeni mezun|junior|intern/i.test(t)
+        ? ` Bu ${ps.length} ilanın ${ps.filter(p => p.junior).length} tanesinin başlığında staj veya yeni mezun geçiyor; Türkiye'de bu alanda ${pool("tr", f).length} ilan var.` : "";
       if (!g.length) return say(`${fname(f)} ilanlarındaki becerilerin hepsini biliyorsun gibi görünüyor. Bildiklerini küçük bir projede göstermek şimdi en iyi adım.`, ["1 saatlik başlangıç projesi öner"], [go(f)]);
-      return say(`${fname(f)} alanındaki ${ps.length} ilana göre${have.size ? ` şu an yakınlığın %${now}.` : ""} Yakınlığını en çok artıranlar sırayla: ${g.map(([s2, v]) => `**${s2}** (+${v.toLocaleString("tr", { maximumFractionDigits: 1 })} puan)`).join(", ")}. Hangisini ne zaman öğreneceğine sen karar verirsin.`,
+      return say(`${fname(f)} alanındaki ${ps.length} ilana göre${have.size ? ` şu an yakınlığın %${now}.` : ""} Yakınlığını en çok artıranlar sırayla: ${g.map(([s2, v]) => `**${s2}** (+${v.toLocaleString("tr", { maximumFractionDigits: 1 })} puan)`).join(", ")}. Hangisini ne zaman öğreneceğine sen karar verirsin.${jrNote}`,
         ["1 saatlik başlangıç projesi öner", "Türkiye'deki ilanlara bakalım", "Başka bir alan öner"], [...saveAct, go(f)].slice(0, 2));
     }
     if (f) {
