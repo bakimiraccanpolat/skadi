@@ -60,20 +60,36 @@ const POPS = {
   yuzde: ["Bu yüzde ne demek?", "<p>O alandaki her ilanın istediği becerilerden kaçını bildiğine bakıp ortalamasını alıyoruz.</p><p>İşe alınma ihtimalin <b>değil</b>. İlanlar çoğu zaman birbirinin yerine geçen becerileri birlikte sayar: “Python, Java veya Go” gibi. Bu yüzden kimseden %100 beklenmez.</p>"],
 };
 
+const voice = k => { if (!SHOW_SPEAKERS) return ""; const v = VOICES[k]; return `<div class="voice"><img src="${commons(PHOTOS[k].file, 500)}" alt="${PHOTOS[k].alt}" loading="lazy"><div><p>${v.gist}</p><p class="by"><b>${v.who}</b>Görüşünün özeti. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p></div></div>`; };
 const worryBody = w => `<p class="said">“${w.say}”</p><h1>${w.ask}</h1><p class="lead">${w.answer}</p>
-    ${(w.voices || []).map(k => { const v = VOICES[k]; return `<div class="voice"><img src="${commons(PHOTOS[k].file, 500)}" alt="${PHOTOS[k].alt}" loading="lazy"><div><p>${v.gist}</p><p class="by"><b>${v.who}</b>Görüşünün özeti. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p></div></div>`; }).join("")}
+    ${(w.voices || []).map(voice).join("")}
     <div class="facts">${w.facts.map(fact).join("")}</div>`;
-const others = (title, items, now) => `<section class="extra"><h2>${title}</h2><ul class="more">${items.filter(x => x[1] !== now).map(([l, v]) => `<li><a href="#${v}">${l}</a></li>`).join("")}</ul></section>`;
+
+// Sorulardaki sayılar her açılışta toplanan ilanlardan hesaplanır.
+const share = (ps, s) => pct(ps.filter(p => p.skills.includes(s)).length, ps.length);
+const meter = (name, n) => `<li><span>${name}</span><i><u style="width:${n}%"></u></i><b>%${n}</b></li>`;
+const DATA_BLOCKS = {
+  alan: () => `<div class="fields">${["web", "guvenlik", "ai", "veri", "devops"].map(f => { const ps = pool("dunya", f); return `<div><h3>${FIELDS[f].name}</h3><p>En çok istenenler: <b>${topSkills(ps).slice(0, 3).map(x => esc(x[0])).join(", ")}</b></p><p class="note">${ps.length} ilan, ${ps.filter(p => p.junior).length} tanesi staj veya yeni mezun</p></div>`; }).join("")}</div>`,
+  ders: () => { const ps = pool("dunya"); return `<p>Derslerde karşına çıkabilecek konular, topladığımız ${ps.length} dünya ilanının ne kadarında geçiyor:</p><ul class="meters">${[["Programlama (Python)", "Python"], ["Veritabanı (SQL)", "SQL"], ["Sürüm kontrolü (Git)", "Git"], ["İşletim sistemi (Linux)", "Linux"]].map(([n, s]) => meter(n, share(ps, s))).join("")}</ul><p class="note">Ders içerikleri üniversiteye göre değişir.</p>`; },
+  teknoloji: () => { const ps = pool("dunya"); return `<p>Topladığımız ${ps.length} dünya ilanında en çok geçenler:</p><ul class="meters">${topSkills(ps).slice(0, 5).map(([s]) => meter(esc(s), share(ps, s))).join("")}</ul><p class="note">En çok geçen, senin için en doğrusu demek değil. Teknoloji şirketleri ağırlıkta.</p>`; },
+  yurtdisi: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior); const firms = [...new Map(j.filter(p => !/government|clearance|federal/i.test(p.title)).map(p => [p.company, p])).values()].slice(0, 5); return `<p>Türkiye dışındaki ${ps.length} ilanın <b>${j.length}</b> tanesinin başlığında staj veya yeni mezun yazıyor. Birkaç örnek:</p><ul class="jobs">${firms.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${esc(p.company)}</span></li>`).join("")}</ul>`; },
+};const others = (title, items, now) => `<section class="extra"><h2>${title}</h2><ul class="more">${items.filter(x => x[1] !== now).map(([l, v]) => `<li><a href="#${v}">${l}</a></li>`).join("")}</ul></section>`;
 
 const views = {
   ana() {
     const scene = (k, n) => { const v = VOICES[k], p = PHOTOS[k];
       return `<article class="slide${n ? "" : " on"}" data-slide="${k}" style="--bg:var(--s${n + 1})"${n ? " inert" : ""}>
-        <figure><blockquote><h1 data-t="${k}-soz">“${v.quote}”</h1></blockquote>
+        <figure><blockquote><h2 data-t="${k}-soz">“${v.quote}”</h2></blockquote>
         <figcaption><b data-t="${k}-ad">${v.who}</b><p data-t="${k}-unvan">${v.role}</p><p data-t="${k}-yer">${v.where}. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p></figcaption></figure>
-        <div class="pic"><img src="${commons(p.file, 1280)}" alt="${p.alt}" style="object-position:${p.at}"><small><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">${p.by}, 2024 Nobel konferansı</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></div></article>`; };
-    return `<section class="slides" aria-roledescription="kayan sahneler" aria-label="Geleceği konuşanlar">${["acemoglu", "hinton"].map(scene).join("")}
+        <div class="pic"><img src="${commons(p.file, 1280)}" alt="${p.alt}" style="object-position:${p.at}" loading="lazy"><small><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">${p.by}, 2024 Nobel konferansı</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></div></article>`; };
+    const slides = `<section class="slides" aria-roledescription="kayan sahneler" aria-label="Geleceği konuşanlar">${["acemoglu", "hinton"].map(scene).join("")}
       <div class="ctrl" data-noedit><button type="button" data-pause aria-label="Geçişi durdur">❚❚</button><button type="button" data-next aria-label="Sonraki sahne">→</button></div></section>`;
+    const panel = (q, i) => `<section class="panel${i % 2 ? " flip" : ""}" id="s-${q.id}" aria-labelledby="h-${q.id}"><div class="ptab"><b>${i + 1}</b><h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2></div>
+      <div class="pbody"><div class="art">${SCENES[q.id]}</div><div class="txt"><p class="punch" data-t="s-${q.id}-vurgu">${q.punch}</p><p data-t="s-${q.id}-metin">${q.text}</p>
+      <details><summary>Devamını gör</summary>${q.data ? DATA_BLOCKS[q.data]() : ""}${q.more || ""}${(q.voices || []).map(voice).join("")}${q.facts ? `<div class="facts">${q.facts.map(fact).join("")}</div>` : ""}</details></div></div></section>`;
+    return `<section class="hero"><div class="htext"><h1 data-t="acilis">${HERO.title}</h1><p data-t="acilis-alt">${HERO.sub}</p></div></section>
+      <nav class="strip" aria-label="Sorular">${QUESTIONS.map(q => `<a href="#s-${q.id}">${q.tab}</a>`).join("")}</nav>
+      ${QUESTIONS.map((q, i) => panel(q, i) + (q.id === "yz" && SHOW_SPEAKERS ? slides : "")).join("")}`;
   },  kaygi() {
     return `${steps(0)}<h1>Seni en çok ne kaygılandırıyor?</h1>
     <p class="lead">Sana en yakın cümleyi seç. Birlikte biraz daha yakından bakalım.</p>
@@ -142,12 +158,11 @@ const views = {
     <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse ve Ashby'nin herkese açık kaynaklarından geliyor.</p>
     <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p>
     <h2>Neyi bilmiyoruz?</h2><ul><li>Bu ilanlar bütün iş piyasasını temsil etmez. Teknoloji şirketleri ağırlıktadır.</li><li>Dünya ilanları Türkiye'deki talebi birebir yansıtmaz.</li><li>Kıdemli ve yönetici ilanlarını dünya setinden çıkardık, çünkü burası öğrenciler için. Türkiye setinde ilan az olduğu için kıdemliler de duruyor.</li><li>Bir yıldan eski ilanları almadık.</li><li>${m.minSkills} beceriden az yazan ilanları çıkardık, dünya setinde şirket başına en çok ${m.cap} ilan aldık.</li><li>Beceriler otomatik bulunur, hata olabilir.</li></ul>
-    <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez.</p><h2>Sözler ve fotoğraflar</h2><p>Her sözün kaynağı yanında yazar. Fotoğraflar 2024 Nobel konferansından. Adı geçen kişilerin bu projeyle bağlantısı yoktur.</p></div><button class="go" data-go="kaygi">Başla</button>`;
+    <h2>Gizlilik</h2><p>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır, bize gönderilmez.</p></div><button class="go" data-go="kaygi">Başla</button>`;
   },
 };
 for (const [k, p] of Object.entries(PAGES)) views[k] = () => `<p class="said">${p.group}</p><h1>${p.h}</h1><div class="prose">${p.body}</div>${p.facts ? `<div class="facts">${p.facts.map(fact).join("")}</div>` : ""}`;
-for (const w of WORRIES) views["soru-" + w.id] = () => worryBody(w) + others("Diğer sorular", MENU[1].items, "soru-" + w.id);
-for (const [k, v] of Object.entries(VOICES)) views["kisi-" + k] = () => `<div class="person"><img src="${commons(PHOTOS[k].file, 1280)}" alt="${PHOTOS[k].alt}" style="object-position:${PHOTOS[k].at}"><div><p class="said">Konuşanlar</p><h1>${v.who}</h1><p class="lead">${v.role}</p></div></div>
+if (SHOW_SPEAKERS) for (const [k, v] of Object.entries(VOICES)) views["kisi-" + k] = () => `<div class="person"><img src="${commons(PHOTOS[k].file, 1280)}" alt="${PHOTOS[k].alt}" style="object-position:${PHOTOS[k].at}"><div><p class="said">Konuşanlar</p><h1>${v.who}</h1><p class="lead">${v.role}</p></div></div>
   <blockquote class="quote">“${v.quote}”</blockquote><p class="by">${v.where}. <a href="${v.url}" target="_blank" rel="noopener">${v.src}</a></p>
   <h2>Görüşünün özeti</h2><p class="prose">${v.gist}</p>
   <p class="note">Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTOS[k].file)}" target="_blank" rel="noopener">${PHOTOS[k].by}, 2024 Nobel konferansı</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Adı geçen kişilerin bu projeyle bağlantısı yoktur.</p>${others("Diğer konuşanlar", MENU[2].items, "kisi-" + k)}`;
@@ -210,11 +225,41 @@ const slider = (() => {
   return { next, start: on => { busy = false; hover = false; icon(); on ? plan() : clearTimeout(timer); }, toggle: () => { stopped = !stopped; icon(); plan(); } };
 })();
 
+/* ---------- üst satırlar: aşağı inerken kaybolur, yukarı çıkınca döner ---------- */
+const bars = (() => {
+  let y0 = scrollY, lock = 0;
+  const set = off => document.body.classList.toggle("bars-off", off);
+  addEventListener("scroll", () => {
+    const y = scrollY, d = y - y0;
+    if (y < 60) { set(false); y0 = y; return; }
+    if (Math.abs(d) < 6) return;
+    y0 = y;
+    if (Date.now() < lock) set(true);
+    else if (!document.querySelector("#menu.show, .m.open")) set(d > 0);
+  }, { passive: true });
+  // Bir soruya atlarken yukarı doğru gidilse bile satırlar çizimin üstüne binmesin.
+  return { jump: () => { lock = Date.now() + 1200; } };
+})();
+
+/* ---------- aşağı indikçe açılan sorular ---------- */
+function startPanels() {
+  const panels = [...document.querySelectorAll(".panel")], strip = $(".strip");
+  // Yaklaşınca açılır; ekrandan çıkınca çizim durur, böylece bilgisayar yorulmaz.
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("open"); e.target.classList.toggle("live", e.isIntersecting); }), { rootMargin: "0px 0px -22% 0px" });
+  const here = new IntersectionObserver(es => es.forEach(e => {
+    const a = strip.querySelector(`[href="#${e.target.id}"]`);
+    if (!e.isIntersecting) { a.removeAttribute("aria-current"); return; }
+    a.setAttribute("aria-current", "true"); strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+  }), { rootMargin: "-45% 0px -54% 0px" });
+  panels.forEach(p => { io.observe(p); here.observe(p); });
+}
+
 /* ---------- yönlendirme ---------- */
 function render(focus) {
   const app = $("#app");
   if (!DATA) { app.innerHTML = `<h1>İlan verisi henüz toplanmadı</h1><p class="lead">Proje klasöründe <code>python collector/run.py</code> komutunu çalıştırıp sayfayı yenile.</p>`; return; }
   let v = location.hash.slice(1);
+  const jump = v.startsWith("s-") ? v : "";
   if (!Object.hasOwn(views, v)) v = "ana";
   if (["bakis", "dene", "beceri", "sonuc", "adim"].includes(v) && !(state.worry && state.before)) v = "kaygi";
   if (pop.open) pop.close();
@@ -223,9 +268,11 @@ function render(focus) {
   document.title = v === "ana" ? "Skadi" : `${$("#app h1").textContent} | Skadi`;
   slider.start(v === "ana"); menu.mark(v);
   document.dispatchEvent(new Event("skadi:render"));
+  if (v === "ana") startPanels();
+  if (jump && document.getElementById(jump)) { bars.jump(); document.getElementById(jump).scrollIntoView({ behavior: "instant" }); return; }
   if (focus) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
-addEventListener("hashchange", () => render(true));
+addEventListener("hashchange", () => { if (location.hash.startsWith("#s-")) bars.jump(); if (location.hash.startsWith("#s-") && document.getElementById(location.hash.slice(1))) return; render(true); });
 $("#app").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;

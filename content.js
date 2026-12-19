@@ -15,6 +15,8 @@ const PHOTOS = {
   acemoglu: { file: "Daron Acemoglu at 2024 Nobel Prize Conference 4.jpg", at: "50% 30%", alt: "Daron Acemoğlu, 2024 Nobel Ödülü konferansında", by: "Jennifer 8. Lee" },
   hinton: { file: "Geoffrey Hinton at 2024 Nobel Prize Conference 2.jpg", at: "36% 30%", alt: "Geoffrey Hinton, 2024 Nobel Ödülü konferansında", by: "Jennifer 8. Lee" },
 };
+// Acemoğlu ve Hinton şimdilik gizli. Geri getirmek için true yapın; sayfaları, menüsü ve kayan bölümü birlikte döner.
+const SHOW_SPEAKERS = false;
 // "quote" yalnızca kaynağında tırnak içinde doğrulanmış söz içindir. Özetleri "gist" alanına yazın.
 const VOICES = {
   acemoglu: { quote: "Yapay zekanın geleceği kendi başına doğru olmayacak.", who: "Prof. Daron Acemoğlu", role: "MIT, 2024 Nobel Ekonomi Ödülü", where: "Koç Üniversitesi mezuniyet töreninde gençlere seslenirken, 2026",
@@ -33,7 +35,7 @@ const WORRIES = [
   { id: "geri", say: "Herkes benden ileride.", ask: "Kime göre gerideyim?",
     answer: "Gördüklerin, insanların paylaşmayı seçtikleri. Kimse reddedildiği başvuruyu profiline yazmıyor. Burada seni kimseyle karşılaştırmıyoruz.", facts: ["emin"] },
   { id: "yz", say: "Yapay zekâ işimi elimden alacak.", ask: "Ne değişiyor, bana ne kalıyor?",
-    answer: "Bunu kimse kesin bilmiyor, en çok bilenler bile aynı fikirde değil. Aşağıdaki iki isim hem umudu hem riski birlikte söylüyor.", facts: ["ilo"], voices: ["hinton", "acemoglu"] },
+    answer: "Bunu kimse kesin bilmiyor, en çok bilenler bile aynı fikirde değil.", facts: ["ilo"], voices: ["hinton", "acemoglu"] },
   { id: "nereden", say: "Nereden başlayacağımı bilmiyorum.", ask: "İlk adım ne kadar küçük olabilir?",
     answer: "Düşündüğünden çok daha küçük. Bütün yolu görmen gerekmiyor. Bir saatlik bir deneme, sana bir sonrakini seçtirecek kadar bilgi verir.", facts: ["emin"] },
 ];
@@ -46,19 +48,34 @@ const FIELDS = {
   devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
 };
 
+// Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
+const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı." };
+const QUESTIONS = [
+  { id: "is", tab: "İş bulur muyum?", q: "Mezun olunca iş bulabilecek miyim?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İlk işi bulmak çoğu kişi için aylar sürüyor. Uzun sürmesi, yetersiz olduğun anlamına gelmez.", facts: ["istihdam", "sure"] },
+  { id: "alan", tab: "Hangi alan?", q: "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ortak bir zemini var. Birinde öğrendiğin şeyin çoğu diğerinde de işine yarar.", data: "alan" },
+  { id: "ders", tab: "Derslerim yeter mi?", q: "Üniversitede öğrendiklerim yeterli mi?", punch: "Çantanda sandığından fazlası var.", text: "Dersler temeli verir, tek başına yetmez. Eksik kalan çoğu zaman yeni bir bilgi değil, bildiğinle yapılmış küçük bir projedir.", data: "ders" },
+  { id: "geri", tab: "Geride miyim?", q: "Herkes benden daha mı ileride?", punch: "Aynı yarışta değilsiniz ki.", text: "İnsanlar başardıklarını paylaşır, reddedildikleri başvuruyu paylaşmaz. Gördüğün sıralama gerçek sıralama değil.", facts: ["emin"] },
+  { id: "yz", tab: "Yapay zekâ?", q: "Yapay zekâ mesleğimi elimden alacak mı?", punch: "O pencereleri açıyor. Hangisinin doğru olduğuna kim bakacak?", text: "Bunu kimse kesin bilmiyor. Ama kontrol etmek, seçmek ve sorumluluk almak hâlâ insanın işi.", facts: ["ilo"], voices: ["hinton", "acemoglu"] },
+  { id: "teknoloji", tab: "Neyle başlasam?", q: "Hangi teknolojiyi öğrenmeye başlamalıyım?", punch: "Bütün kutuları taşımana gerek yok. Bir tane al.", text: "Bir dili küçük bir proje bitirecek kadar öğrenmek, beş dile göz atmaktan daha çok işe yarar.", data: "teknoloji" },
+  { id: "sinif", tab: "2. sınıftayım", q: "Şu an ikinci sınıftaysam ne yapmam gerekiyor?", punch: "Bir basamak yeter. Merdivenin tamamı değil.", text: "İkinci sınıf geç değil, denemek için en rahat zaman. Şimdi yanlış seçmenin bedeli çok küçük.",
+    more: `<ol class="road"><li><b>Bu hafta:</b> Merak ettiğin bir konuyu bir saat dene.</li><li><b>Bu dönem:</b> Küçük bir proje bitir ve GitHub'a koy.</li><li><b>Yazın:</b> Staj ara ya da bir topluluğun projesine katıl.</li><li><b>Üçüncü sınıfta:</b> Sevdiğin şeyde biraz derinleş.</li></ol><p class="note">Bu bizim önerimiz, kesin bir kural değil.</p>` },
+  { id: "yurtdisi", tab: "Yurt dışı?", q: "Yurt dışında çalışma şansım var mı?", punch: "Kapı var. Anahtarı herkes için farklı.", text: "Yeni başlayanlara açık ilanlar var. Vize ve dil koşulları ülkeye göre değişiyor, bunları ölçmedik.", data: "yurtdisi" },
+];
+
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"]] },
-  { t: "Gelecek kaygısı", items: WORRIES.map(w => [w.say, "soru-" + w.id]) },
-  { t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) },
+  { t: "Sorular", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
+  ...(SHOW_SPEAKERS ? [{ t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) }] : []),
   { t: "Destek", go: "destek" },
   { t: "Ekip", go: "ekip" },
 ];
 const PAGES = {
   hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısı yaşayan üniversite öğrencileri için hazırlanan bir site.</p>
     <p>Mezuniyet yaklaştıkça aynı sorular dönüp duruyor: İş bulabilecek miyim? Doğru bölümde miyim? Herkes benden ileride mi?</p>
-    <p>Skadi bu soruları küçümsemeden ele alır. Alanı bilenlerin ne dediğini ve güvenilir kaynakların ne gösterdiğini bir araya getirir.</p>
-    <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
+    <p>Skadi bu soruları küçümsemeden ele alır. Güvenilir kaynakların ne gösterdiğini çizimlerle ve sade bir dille anlatır.</p>
+    <p>Skadi bir tedavi veya teşhis aracı değildir.</p>
+    <p class="note">Arka plan görüntüsü: GameplaysForFree (YouTube), “Minecraft Parkour Free To Use Gameplay”. Skadi resmî bir Minecraft ürünü değildir, Mojang veya Microsoft ile bağlantısı yoktur.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
     <p>Bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
   destek: { group: "Destek", h: "Bunu tek başına taşımak zorunda değilsin", body: `<p class="lead">Kaygı uykunu, derslerini veya günlük hayatını etkiliyorsa biriyle konuşmanın zamanı gelmiş olabilir.</p>

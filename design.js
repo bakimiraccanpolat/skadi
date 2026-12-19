@@ -10,8 +10,8 @@
   };
   const FONT_NAMES = { modern: "Modern", klasik: "Klasik", yuvarlak: "Yumuşak", guclu: "Güçlü", elyazisi: "El yazısı" };
   const ROWS = [
-    ["Giriş sahneleri", [["s1", "1. sahne zemini", "color"], ["s2", "2. sahne zemini", "color"], ["wait", "Sahnede kalma", [3, 20, 1, " sn"]], ["slide", "Geçiş süresi", [200, 2000, 100, " ms"]]]],
-    ["Arka plan", [["back", "Arkadaki görüntü", { kar: "Dağlar ve kar", daglar: "Dağlar", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
+    ...(!SHOW_SPEAKERS ? [] : [["Giriş sahneleri", [["s1", "1. sahne zemini", "color"], ["s2", "2. sahne zemini", "color"], ["wait", "Sahnede kalma", [3, 20, 1, " sn"]], ["slide", "Geçiş süresi", [200, 2000, 100, " ms"]]]]]),
+    ["Arka plan", [["back", "Arkadaki görüntü", { video: "Video", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
     ["Renkler", [["hero", "Giriş yazısı", "color"], ["paper", "Kart zemini", "color"], ["ink", "Kart yazısı", "color"], ["btn", "Düğmeler", "color"], ["accent", "Vurgu", "color"]]],
     ["Arka plan renkleri", [["c1", "Başlangıç rengi", "color"], ["c2", "Orta renk", "color"], ["c3", "Bitiş rengi", "color"], ["shape", "Geçiş türü", { linear: "Düz", radial: "Dairesel" }], ["angle", "Geçiş açısı", [0, 360, 5, "°"]], ["move", "Yavaşça hareket etsin", "check"]]],
     ["Biçim", [["font", "Başlık yazı tipi", FONT_NAMES], ["radius", "Köşe yuvarlaklığı", [0, 48, 1, "px"]]]],

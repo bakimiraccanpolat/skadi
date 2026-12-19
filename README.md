@@ -19,13 +19,12 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 
 ## Çözüm
 
-1. **Giriş:** Bu alanı yakından bilen iki profesörün, kaynağı belli birer sözü.
-2. **Kaygın:** Öğrenci kendisine en yakın cümleyi seçer ve sonraki adımını ne kadar net gördüğünü 1-10 arasında işaretler.
-3. **Bir bakış:** Kısa bir cevap ve kaynaklı veriler görür.
-4. **Küçük bir adım:** Merak ettiği bir konuyu bir saat dener, sonra aynı soruyu yeniden puanlar.
-5. **Meraklısına:** İsterse bildiklerini gerçek iş ilanlarıyla karşılaştırır.
+1. **Açılış:** Sayfa boyunca arkada akan bir video ve tek bir cümle: "Haritasız başladın. Herkes öyle başladı."
+2. **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, aşağı indikçe açılan sekmelerde.
+3. **Hareketli çizimler:** Her sorunun kodla çizilmiş kendi sahnesi var. Önce çizim, sonra iki cümle.
+4. **Devamını gör:** İsteyen kaynaklı verilere ve gerçek ilan sayılarına bakar.
 
-Kariyer siteleri çoğunlukla ilandan başlar ve öğrenciye eksiklerini gösterir. Skadi kaygıdan başlar, kimseyi başkasıyla karşılaştırmaz ve tek bir küçük adım önerir.
+Kariyer siteleri çoğunlukla ilandan başlar ve uzun yazılarla anlatır. Skadi kaygıdan başlar, çizimle anlatır ve kimseyi başkasıyla karşılaştırmaz.
 
 Skadi bir tedavi veya teşhis aracı değildir.
 
@@ -50,8 +49,10 @@ index.html + app.js   ekranlar ve hesap
 
 | Dosya | Görevi |
 |---|---|
-| `content.js` | Metinler, sözler, kaynaklar |
+| `content.js` | Sorular, metinler, kaynaklar |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
+| `scenes.js` | Hareketli çizimler (SVG) |
+| `world.js` | Arka plan videosu, yüklenmezse kodla çizilen bloklu dünya |
 | `theme.js` | Renk ve biçim ayarları |
 | `design.js` | Yalnızca yerelde görünen tasarım paneli |
 | `collector/skills.py` | Beceri listesi ve tanıma kuralları |
@@ -100,8 +101,6 @@ Geliştirmede yapay zekâ kodlama aracı olarak Claude Code kullanıldı.
 
 ## Kaynaklar ve lisans
 
-Fotoğraflar: Jennifer 8. Lee, 2024 Nobel Ödülü konferansı, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.tr): [Daron Acemoğlu](https://commons.wikimedia.org/wiki/File:Daron_Acemoglu_at_2024_Nobel_Prize_Conference_4.jpg), [Geoffrey Hinton](https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_at_2024_Nobel_Prize_Conference_2.jpg). Ekran görüntülerindeki fotoğraf için de aynı lisans geçerlidir.
+Arka plan videosu: GameplaysForFree (YouTube), "Minecraft Parkour 7 Minutes Free To Use Gameplay". Skadi resmî bir Minecraft ürünü değildir, Mojang veya Microsoft ile bağlantısı yoktur.
 
-Sözler: Acemoğlu, [Gazete Oksijen](https://gazeteoksijen.com/bilim-ve-teknoloji/nobel-odullu-ekonomist-daron-acemoglu-yapay-zeka-verimlilikten-cok-guc-ve-serveti-merkezilestiriyor-280518). Hinton, [VnExpress](https://e.vnexpress.net/news/tech/personalities/godfather-of-ai-geoffrey-hinton-says-computer-science-degree-will-remain-valuable-4991596.html), İngilizceden çeviri.
-
-Adı geçen kişilerin bu projeyle bağlantısı yoktur.
+Çizimler ve bloklu dünya sahnesi proje için kodla hazırlandı.
