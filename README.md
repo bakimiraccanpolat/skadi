@@ -4,6 +4,8 @@ Gelecek kaygısı yaşayan bilişim öğrencileri için açık kaynak bir web uy
 
 CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 
+**Canlı demo:** https://bakimiraccanpolat.github.io/skadi/ · **Yedek demo videosu (37 sn):** [`docs/demo.webm`](docs/demo.webm) · Yerelde çalıştırmak için aşağıdaki [Kurulum](#kurulum) bölümü.
+
 ![Skadi açılış ekranı](docs/giris.jpg)
 
 ## Jüri için 60 saniyelik tur
@@ -69,7 +71,7 @@ Skadi bir tedavi veya teşhis aracı değildir. Kaygı ağırlaştığında nere
 - **Eşleştiricilerden farkı:** Onlar tek bir ilana ya da CV'ye bakar, çoğu hesap veya ücretli üyelik ister ve yöntemini açmaz. Skadi bir alanın bütün ilanlarına bakar, hesap istemez, verisini ve yöntemini açık yayınlar.
 - **Önerinin doğruluğu:** Yakınlık, ilan başına "istenen becerilerin kaçını biliyorsun" oranının ortalamasıdır, dolayısıyla becerilerin katkıları toplanabilir. Bu yüzden katkısı en büyük beceri, **bu ölçüye göre** kesin en iyi seçimdir; ilk *k* beceri de *k* becerilik bütün seçenekler arasında en iyisidir (`app.js` içindeki `gains`). Ölçü becerilerin öğrenme süresini ve işe alınma ihtimalini hesaba katmaz.
 - **Hafiflik:** Çatı, paket, sunucu ya da hesap yok. Site tek bir statik klasördür ve ilk açılıştan sonra internet olmadan da çalışır.
-- **Gizlilik:** Seçimler yalnızca tarayıcıda saklanır, hiçbir yere gönderilmez. Tek istisna: Skadi AI'a kendi OpenRouter anahtarını girersen sohbet mesajların ve seçtiğin beceriler yanıt üretmek için OpenRouter'a gider. Anahtar yalnızca tarayıcında durur.
+- **Gizlilik:** Seçimler yalnızca tarayıcıda saklanır, hiçbir yere gönderilmez. Tek istisna: Skadi AI'a kendi OpenRouter anahtarını girersen sohbet mesajların ve seçtiğin beceriler yanıt üretmek için OpenRouter'a gider. Anahtar yalnızca o sekmede (sessionStorage) durur, sekme kapanınca silinir.
 
 ### Neden şimdi? Etki
 
@@ -203,7 +205,7 @@ Sitedeki elle yazılmış her rakam 19 Aralık 2026'da kaynağından tekrar okun
 
 - İlanlar bütün iş piyasasını temsil etmez, teknoloji şirketleri ağırlıktadır.
 - Türkiye verisi yüzde vermek için çok az (her alanda 30'dan az ilan). Bu yüzden ilanlar liste olarak gösterilir. Türkiye ilanları çoğunlukla İstanbul'daki teknoloji ve oyun şirketlerinden geliyor.
-- Beceriler kurallarla otomatik bulunur. İlk sürümde (6 alanlı sınıflandırma) 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. Bu ölçüm bugünkü 11 alanlı sınıflandırmayı kapsamaz. **Kaçan beceriler ölçülmedi.** Ayrıntı: [`data/kontrol.md`](data/kontrol.md). 40 ilanlık tabakalı doğrulama örneği (`data/dogrulama.csv`) ve P/R/F1/κ hesaplayıcısı (`collector/degerlendir.py`) hazır; etiketleme henüz yapılmadı.
+- Beceriler kurallarla otomatik bulunur. İlk sürümde (6 alanlı sınıflandırma) 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. Bu ölçüm bugünkü 11 alanlı sınıflandırmayı kapsamaz ve kaçan becerileri ölçmedi. Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Güncel 11 alanlı sınıflandırma, 40 ilanlık tabakalı örnekte (`data/dogrulama.csv`, her ilanın tam metni okunarak) ölçüldü: alan %95 (38/40, κ 0,945), beceri kesinliği %96,6, sözlük içi duyarlılık %97,4 (`python collector/degerlendir.py`). Etiketleri bir yapay zekâ (Claude) koydu, tek etiketleyicidir; ayrıntı ve sınırlar `data/kontrol.md`'de.
 - Aynı şirketin ilanları birbirine benzediği için gerçek belirsizlik, Wilson aralıklarının yaklaşık 3–6 katıdır (şirket kümelemesi; örneğin AWS'de SpaceX ilanların %10,6'sı). `istatistik.csv` aralıkları bu yüzden alt sınır kabul edilmelidir.
 - Yakınlık "Python ya da Java ya da Go" gibi alternatif listeleri ayrı beceri sayar; bu yüzden Python birçok alanda ilk öneri çıkar. C dili beceri sözlüğünde yoktur (gömülü alan için eksik).
 - Kıdemli ilanlar arşivin %60'ı, ABD ilanları %55'idir. Öneriler dünya ilanlarından hesaplanır; bunların yaklaşık %10'u staj/yeni mezun ilanıdır.

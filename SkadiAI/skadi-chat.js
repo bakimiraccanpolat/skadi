@@ -5,10 +5,16 @@
   const STORE_KEY = "skadi_chat_v3";
   const KEY_STORE = "skadi_or_key";
 
+  // Anahtar yalnızca bu sekmede (sessionStorage) tutulur, sekme kapanınca silinir. Eski sürümlerin
+  // localStorage'a kalıcı yazdığı anahtar bir kez taşınır ve oradan silinir.
+  try {
+    const old = localStorage.getItem(KEY_STORE);
+    if (old) { sessionStorage.setItem(KEY_STORE, old); localStorage.removeItem(KEY_STORE); }
+  } catch { /* gizli mod */ }
   function getApiKey() {
-    return (window.SKADI_LOCAL_CONFIG && window.SKADI_LOCAL_CONFIG.openRouterKey)
-      || localStorage.getItem(KEY_STORE)
-      || "";
+    let s = "";
+    try { s = sessionStorage.getItem(KEY_STORE) || ""; } catch { /* gizli mod */ }
+    return (window.SKADI_LOCAL_CONFIG && window.SKADI_LOCAL_CONFIG.openRouterKey) || s;
   }
 
   const QUICK = [
@@ -458,7 +464,7 @@
       <p><b>Agentic mod:</b> Önerilen seçenekler tıklanabilir buton olarak çıkar; profiline beceri ekleyebilir ve ilgili Skadi ekranlarını tek tıkla açabilir.</p>
       <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (görmediği şirketlerde %${Math.round(mm.accuracy * 100)} doğru; hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)})` : ""} devreye girer.</p>
       <p class="note">Sohbet geçmişin yalnızca bu sekmede tutulur. <a href="#veri">Açık veri ve yöntem →</a></p>
-      <div class="sai-keybox"><label for="sai-key-in">İsteğe bağlı OpenRouter API anahtarı (${hasKey ? "etkin" : "çevrimdışı mod"})</label>
+      <div class="sai-keybox"><label for="sai-key-in">İsteğe bağlı OpenRouter API anahtarı (${hasKey ? "etkin" : "çevrimdışı mod"}) · yalnızca bu sekmede tutulur, sekmeyi kapatınca silinir</label>
         <div class="sai-keyrow"><input id="sai-key-in" type="password" placeholder="sk-or-v1-..." value=""><button type="button" class="plain" data-sai-savekey>Kaydet</button></div></div>
     `);
   }
@@ -526,7 +532,7 @@
     if (e.target.closest("[data-sai-info]")) { openInfoPopup(); return; }
     if (e.target.closest("[data-sai-savekey]")) {
       const k = (document.getElementById("sai-key-in")?.value || "").trim();
-      try { if (k) localStorage.setItem(KEY_STORE, k); else localStorage.removeItem(KEY_STORE); } catch {}
+      try { if (k) sessionStorage.setItem(KEY_STORE, k); else sessionStorage.removeItem(KEY_STORE); } catch {}
       document.getElementById("pop")?.close();
       return;
     }

@@ -209,6 +209,8 @@ const QUESTIONS = [
 
 // Soruların altındaki "Kendine bak" bölümü ve menüsü. Şimdilik yalnızca "psy: true" olanlar görünür; diğerleri sayfa olarak açık kalır.
 // Beceri tanıma doğruluk kontrolü (ayrıntı: data/kontrol.md). Kurallar düzeltilmeden önceki ölçüm.
+// 40 ilanlık tabakalı doğrulama, güncel 11 alanlı sınıflandırma (data/kontrol.md). Etiketleyen: Claude, tek etiketleyici.
+const CHECK40 = { n: 40, field: 38, p: 96.6, r: 97.4, kappa: "0,945" };
 const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fields: 26,
   by: "Her eşleşme, ilan metninde geçtiği cümleyle birlikte okunarak değerlendirildi." };
 

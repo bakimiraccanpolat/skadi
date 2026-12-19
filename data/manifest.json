@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUtc": "2026-12-19T14:58:01Z",
+  "generatedAtUtc": "2026-12-19T18:32:49Z",
   "python": "3.12.10",
   "run": {
     "boardsTotal": 449,
@@ -48,8 +48,8 @@
       "sha256": "f41755275cbe2d0fb0b4059ea68d9df8035651e1c8237aae273341b84860783a"
     },
     "dogrulama.csv": {
-      "bytes": 6878,
-      "sha256": "49566a5c143f7002a3516069a00b997c6a4a9fe1d10192b68488fcefb8e4d7d5"
+      "bytes": 7235,
+      "sha256": "61de33735a76e3c60738580c0f8840102c7838633aaba53f1afc095c6faa525e"
     },
     "arsiv/2026-12-19.csv.gz": {
       "bytes": 533739,
