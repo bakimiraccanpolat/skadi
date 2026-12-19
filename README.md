@@ -29,7 +29,7 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 
 ## Çözüm
 
-0. **Mesleğini seç.** Açılışta önce bölümünü (bu prototipte bilgisayar mühendisliği ve yakın bölümler), sonra bilgisayar mühendisliğinden açılan altı meslekten birini seçersin: yazılım geliştirici, veri bilimci, yapay zekâ mühendisi, siber güvenlik uzmanı, DevOps/bulut mühendisi, mobil ve oyun geliştirici. Kararsızsan hepsini bir tabloda yan yana görürsün: ABD'de 2025–35 büyümesi ve medyan ücret (BLS), dünya ve Türkiye ilan sayısı, yeni mezun ilanlarının payı, en çok istenen beceriler.
+0. **Mesleğini seç veya Skadi AI ile konuş.** Bilgisayar mühendisliğinden açılan **11 uzmanlık alanını** (Full-Stack, Backend, Frontend, Yapay Zekâ/ML, Veri, Siber Güvenlik, DevOps/SRE, Mobil, Oyun/Grafik, Test Otomasyonu/QA, Gömülü/Robotik) yan yana karşılaştırabilir ya da **Skadi AI** (`#sohbet`) ile doğal Türkçe konuşarak sana uygun yolu keşfedebilirsin.
 1. **Bildiklerini seç.** Derste görüp küçük bir şey yapabildiğin becerileri işaretlersin. Hesap açman gerekmez.
 2. **Gerçek ilanlarla karşılaştır.** Her alanın (web, veri, yapay zekâ, siber güvenlik, DevOps, mobil) ilanlarının istediği becerilerin ne kadarını bildiğini görürsün.
 3. **Tek bir adım al.** Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz.
@@ -72,14 +72,18 @@ Skadi bir tedavi veya teşhis aracı değildir.
 ## Mimari
 
 ```
-Lever, Greenhouse, Ashby, Recruitee (şirketlerin kendi herkese açık ilan API'leri)
+Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR (449 doğrulanmış açık ATS panosu)
         |
-collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, becerileri bulur
+collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, 11 alana ve 70 beceriye ayırır
+collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold Bernoulli NB modeli
         |
-data/postings.csv     okunabilir veri
-data/postings.js      sitenin okuduğu veri
+data/postings.*       eşleştirme örneklemi (2.566 ilan)
+data/ozet.js          günlük özet + Wilson %95 GA + kaynak/eksik veri dağılımı
+data/ai_analiz.*      çevrimdışı ML modeli ve beceri grafı (window.SKADI_AI)
+data/istatistik.csv   bölge × alan × beceri Wilson %95 güven aralıkları
+data/manifest.json    tüm veri dosyalarının SHA-256 doğrulama özetleri
         |
-index.html + app.js   ekranlar ve yakınlık hesabı (tamamen tarayıcıda)
+index.html + app.js + SkadiAI/   ekranlar, yakınlık hesabı ve Skadi AI sohbeti
         |
 sw.js                 son kopyayı saklar, internet yokken de açılır
 ```
@@ -119,13 +123,14 @@ python collector/run.py
 
 Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışmıyorsa) dosya yazılmaz. Yine de yazmak için `--zorla` ekleyin.
 
-## Veri
+## Veri ve Akademik Standartlar
 
-19 Aralık 2026 [arşiv özetinde](data/ozet.js) 112 şirketten 5.813 teknik ilan var. [Eşleştirme örnekleminde](data/postings.csv) ise 100 şirketten 1.298 ilan bulunuyor. Bunların 1.255’i dünya, 43’ü Türkiye ilanı. Arşivdeki 48 Türkiye ilanından en az 3 beceri belirlenebilenler eşleştirmeye giriyor.
+19 Aralık 2026 [arşiv özetinde](data/ozet.js) **444 aktif şirketten 10.651 teknik ilan** ve **53 ülke** bulunuyor (5 açık ATS kaynağı: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR). [Eşleştirme örnekleminde](data/postings.csv) **2.566 ilan** (2.496 dünya, 70 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
 
-- Kaynak yalnızca şirketlerin kendi ilan sayfaları (Lever, Greenhouse, Ashby, Recruitee). Kariyer.net, LinkedIn gibi ilan siteleri kullanım şartları ve veritabanı hakları nedeniyle kazınmıyor.
-- Dünya setinde kıdemli ve yönetici ilanları çıkarılır, şirket başına en çok 60 ilan alınır, bir yıldan eski ilanlar alınmaz.
-- Türkiye setinde tarih sınırı yok, çünkü oyun stüdyoları aynı ilanı yıllarca açık tutuyor. Şu an açık olan ilan alınır.
+- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 444 teknoloji şirketinin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
+- **FAIR & Tekrarlanabilirlik:** Makinece okunabilir şema [data/datapackage.json](data/datapackage.json), dosya bütünlüğü [data/manifest.json](data/manifest.json) (SHA-256), akademik atıf [CITATION.cff](CITATION.cff), otomatik bütünlük testleri [tests/test_pipeline.py](tests/test_pipeline.py) (`python -m unittest discover -s tests -v`) ve insan doğrulama hesaplayıcısı [collector/degerlendir.py](collector/degerlendir.py).
+- **Kaynak etiği:** Kariyer.net, LinkedIn gibi üçüncü parti ilan siteleri kazınmaz; kişisel veri ve ham ilan gövdesi saklanmaz.
+- **Eşleştirme kuralları:** Dünya setinde kıdemli/yönetici ilanları çıkarılır, şirket başına en çok 60 ilan alınır ve 365 günden eski ilanlar dışlanır. Türkiye setinde açık ilanlara yaş ve kota uygulanmaz.
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
 
