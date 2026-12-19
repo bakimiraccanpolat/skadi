@@ -270,17 +270,22 @@ header .brand{margin-right:2vw}
 @media(max-width:900px){.nb-grid{grid-template-columns:minmax(0,1fr)}.nb-feed ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.news-band{padding:18px;border-radius:20px}.nb-news h3{font-size:19px}}
 
-/* Ana sayfa sol sabit özet akış rayı (masaüstü) ve yapışkan üst şerit (mobil) */
-.home-rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:4px;padding:10px 8px;border-radius:16px;background:#0d0a1bd6;border:1px solid #a48ee133;backdrop-filter:blur(10px);box-shadow:0 12px 32px #05040d80}
-.home-rail a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;color:#b8b0d4;text-decoration:none;font:500 12.5px/1.2 inherit;white-space:nowrap;transition:color .18s,background .18s}
-.home-rail a i{width:6px;height:6px;border-radius:50%;background:#ffffff38;flex:none;transition:background .18s,transform .18s}
-.home-rail a:hover{color:#fff;background:#ffffff10}
-.home-rail a[aria-current="true"]{color:#fff;background:#a48ee12b;font-weight:700}
-.home-rail a[aria-current="true"] i{background:#c6a9ff;transform:scale(1.35);box-shadow:0 0 8px #c6a9ff}
+/* Ana sayfa sol ince simgesel akış rayı (üzerine gelince açılır) ve mobil yapışkan şerit */
+.home-rail{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:8px;width:42px;padding:14px 5px;border-radius:999px;background:#0d0a1bd9;border:1px solid #a48ee138;backdrop-filter:blur(10px);box-shadow:0 12px 32px #05040d88;overflow:hidden;transition:width .24s cubic-bezier(.2,.8,.2,1),border-radius .24s,padding .24s}
+.home-rail:is(:hover,:focus-within){width:162px;border-radius:18px;padding:14px 8px}
+.home-rail a{display:flex;align-items:center;gap:10px;padding:8px 7px;border-radius:12px;color:#b8b0d4;text-decoration:none;font:500 13px/1.2 inherit;white-space:nowrap;transition:color .18s,background .18s}
+.home-rail a svg{flex:none;opacity:.75;transition:opacity .18s,color .18s}
+.home-rail a span{opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.home-rail:is(:hover,:focus-within) a span{opacity:1;transform:none}
+.home-rail a:hover{color:#fff;background:#ffffff12}
+.home-rail a:hover svg{opacity:1}
+.home-rail a[aria-current="true"]{color:#fff;background:#a48ee130;font-weight:700}
+.home-rail a[aria-current="true"] svg{opacity:1;color:#c6a9ff;filter:drop-shadow(0 0 6px #c6a9ff88)}
 @media(max-width:1219px){
-  .home-rail{position:sticky;top:64px;left:auto;transform:none;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:8px 12px;border-radius:0;border-left:0;border-right:0;gap:6px;background:#0a0817eb}
+  .home-rail,.home-rail:is(:hover,:focus-within){position:sticky;top:64px;left:auto;transform:none;width:auto;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:8px 12px;border-radius:0;border-left:0;border-right:0;gap:6px;background:#0a0817eb}
   .home-rail::-webkit-scrollbar{display:none}
-  .home-rail a{padding:6px 11px;border-radius:999px;border:1px solid #ffffff1a;font-size:12.5px}
+  .home-rail a{padding:6px 11px;border-radius:999px;border:1px solid #ffffff1a;font-size:12.5px;gap:6px}
+  .home-rail a span{opacity:1;transform:none}
   .home-rail a[aria-current="true"]{border-color:#c6a9ff88}
 }
 body.bars-off .home-rail{top:8px}

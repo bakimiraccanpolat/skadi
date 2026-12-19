@@ -192,11 +192,21 @@ const views = {
     const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="qs-top"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p><a class="skadi-ai-link" href="#sohbet" aria-label="Skadi AI ile konuşarak yönünü bul"><img src="SkadiAI/skadi-ai-mini.svg" width="46" height="46" alt=""><span>Skadi <strong>AI</strong> ile konuş</span></a></div></div>
       <div class="doors">${QUESTIONS.map(door).join("")}</div>
       ${newsBand(icon)}</section>`;
-    const rail = `<nav class="home-rail" aria-label="Ana sayfa akışı">${[
-      ["s-sorular", "Sorular"], ["s-nabiz", "Piyasa nabzı"], ["s-meslekler", "Meslekler"],
-      ["s-sorun", "Türkiye"], ["s-nasil", "Nasıl çalışır"], ["s-araclar", "Kendine bak"], ["s-fark", "Neden Skadi"],
-    ].map(([id, t], i) => `<a href="#${id}"${i === 0 ? ' aria-current="true"' : ""}><i></i><span>${t}</span></a>`).join("")}</nav>`;
+    const railItems = [
+      ["s-sorular", "Sorular", "M12 17h.01M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"],
+      ["s-araclar", "Kendine bak", "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"],
+      ["s-nabiz", "Piyasa nabzı", "M3 12h4l3-7 4 14 3-7h4"],
+      ["s-meslekler", "Meslekler", "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"],
+      ["s-sorun", "Türkiye", "M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"],
+      ["s-nasil", "Nasıl çalışır", "M4 6h16M4 12h16M4 18h10"],
+      ["s-fark", "Neden Skadi", "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3Z"],
+    ];
+    const rail = `<nav class="home-rail" aria-label="Ana sayfa akışı">${railItems.map(([id, t, d], i) =>
+      `<a href="#${id}" title="${t}"${i === 0 ? ' aria-current="true"' : ""}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></a>`).join("")}</nav>`;
     return `${rail}${qs}
+
+      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
+        <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
 
       ${nabiz()}
 
@@ -213,9 +223,6 @@ const views = {
       <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
-
-      <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
-        <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
 
       <section class="sec" id="s-fark" aria-labelledby="h-fark">${head("fark", "Neden Skadi", "Bugün öğrencinin elinde ne var?")}
         <div class="cmp" role="table" aria-label="Alternatiflerle karşılaştırma"><div class="cmp-row cmp-head" role="row"><span role="columnheader"></span>${COMPARE.cols.map(c => `<span role="columnheader">${c}</span>`).join("")}</div>
