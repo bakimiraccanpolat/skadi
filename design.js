@@ -52,7 +52,7 @@
     last = now; put(t);
   }
   function put(t) {
-    theme = t; try { localStorage.setItem("skadi-tema", JSON.stringify(theme)); } catch { /* gizli mod */ }
+    theme = t; try { localStorage.setItem("skadi-tema", JSON.stringify({ ...theme, v: THEME_V })); } catch { /* gizli mod */ }
     sync();
   }
   const undo = () => { if (past.length) { last = 0; put(past.pop()); } };

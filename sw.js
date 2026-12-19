@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: önce ağdan dener, ağ yoksa son kaydedilen kopyayı verir.
 // Böylece veri hep güncel kalır, internet kesilse de site açılır.
-const CACHE = "skadi-v14";
+const CACHE = "skadi-v15";
 const SHELL = ["./", "index.html", "style.css", "uzay.css", "uzay.js", "ufuk.webp", "is.webp", "yol.webp", "gundem.webp", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "icon.svg", "manifest.webmanifest"];
 
 // Açık veri indirmelerini de ilk bağlantıda hazırla. Eksik bir arşiv kurulumun önüne geçmesin.

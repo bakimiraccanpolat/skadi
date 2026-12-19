@@ -69,8 +69,15 @@ function applyTexts() {
   }
 }
 
+// Tasarım panelinde kaydedilen tema yalnızca aynı tema sürümündeyse kullanılır. Eski sürümlerden kalan kayıtlar
+// (açık renkli tema, video ya da harita arka planı) uzay temasını ezmesin diye silinir. Tema değişince sayıyı artırın.
+const THEME_V = 2;
 let theme = { ...THEME };
-try { theme = { ...THEME, ...JSON.parse(localStorage.getItem("skadi-tema") || "{}") }; } catch { /* bozuk kayıt */ }
+try {
+  const saved = JSON.parse(localStorage.getItem("skadi-tema") || "null");
+  if (saved && saved.v === THEME_V) theme = { ...THEME, ...saved };
+  else if (saved) localStorage.removeItem("skadi-tema");
+} catch { /* bozuk kayıt ya da gizli mod */ }
 if (!["uzay", "harita", "isiklar", "bos"].includes(theme.back)) theme.back = "harita"; // eski kayıtlarda video ya da dağlar seçili olabilir
 applyTheme(theme);
 document.addEventListener("DOMContentLoaded", () => {
