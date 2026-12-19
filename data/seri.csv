@@ -1,282 +1,282 @@
 ﻿tarih,bolge,alan,beceri,ilan,toplam
-2026-12-19,*,*,*,10777,10777
-2026-12-19,*,*,.NET,194,10777
-2026-12-19,*,*,A/B testi,928,10777
-2026-12-19,*,*,AWS,2493,10777
-2026-12-19,*,*,Airflow,332,10777
-2026-12-19,*,*,Android,356,10777
-2026-12-19,*,*,Angular,177,10777
-2026-12-19,*,*,Azure,1056,10777
-2026-12-19,*,*,Ağ bilgisi,1520,10777
-2026-12-19,*,*,BI araçları,279,10777
-2026-12-19,*,*,C#,457,10777
-2026-12-19,*,*,C++,1757,10777
-2026-12-19,*,*,CI/CD,2203,10777
-2026-12-19,*,*,Dağıtık sistemler,2271,10777
-2026-12-19,*,*,Derin öğrenme,356,10777
-2026-12-19,*,*,Django/FastAPI,176,10777
-2026-12-19,*,*,Docker,957,10777
-2026-12-19,*,*,Excel,166,10777
-2026-12-19,*,*,Flutter,36,10777
-2026-12-19,*,*,GCP,1443,10777
-2026-12-19,*,*,Git,1259,10777
-2026-12-19,*,*,Go,2200,10777
-2026-12-19,*,*,GraphQL,244,10777
-2026-12-19,*,*,HTML/CSS,193,10777
-2026-12-19,*,*,Java,1835,10777
-2026-12-19,*,*,JavaScript,1042,10777
-2026-12-19,*,*,Kafka,732,10777
-2026-12-19,*,*,Kimlik yönetimi,799,10777
-2026-12-19,*,*,Kotlin,574,10777
-2026-12-19,*,*,Kubernetes,2454,10777
-2026-12-19,*,*,LLM,2138,10777
-2026-12-19,*,*,Linux,1371,10777
-2026-12-19,*,*,Makine öğrenmesi,2063,10777
-2026-12-19,*,*,Mikroservis,575,10777
-2026-12-19,*,*,NLP,152,10777
-2026-12-19,*,*,Next.js,129,10777
-2026-12-19,*,*,NoSQL,594,10777
-2026-12-19,*,*,Node.js,428,10777
-2026-12-19,*,*,OWASP,144,10777
-2026-12-19,*,*,Olay müdahalesi,1127,10777
-2026-12-19,*,*,PHP,64,10777
-2026-12-19,*,*,PyTorch,543,10777
-2026-12-19,*,*,Python,5383,10777
-2026-12-19,*,*,RAG,414,10777
-2026-12-19,*,*,REST API,641,10777
-2026-12-19,*,*,React,1174,10777
-2026-12-19,*,*,React Native,194,10777
-2026-12-19,*,*,Redis,375,10777
-2026-12-19,*,*,Ruby,382,10777
-2026-12-19,*,*,Rust,845,10777
-2026-12-19,*,*,SIEM,346,10777
-2026-12-19,*,*,SQL,2481,10777
-2026-12-19,*,*,Scala,334,10777
-2026-12-19,*,*,Spark,525,10777
-2026-12-19,*,*,Spring,218,10777
-2026-12-19,*,*,Swift,194,10777
-2026-12-19,*,*,Sızma testi,225,10777
-2026-12-19,*,*,Tehdit modelleme,361,10777
-2026-12-19,*,*,TensorFlow,214,10777
-2026-12-19,*,*,Terraform,1227,10777
-2026-12-19,*,*,Test otomasyonu,822,10777
-2026-12-19,*,*,TypeScript,1576,10777
-2026-12-19,*,*,Unity,93,10777
-2026-12-19,*,*,Veri ambarı,652,10777
-2026-12-19,*,*,Vue,118,10777
-2026-12-19,*,*,Yapay zekâ araçları,1621,10777
-2026-12-19,*,*,dbt,242,10777
-2026-12-19,*,*,gRPC,208,10777
-2026-12-19,*,*,iOS,304,10777
-2026-12-19,*,*,İstatistik,733,10777
-2026-12-19,*,*,İzleme araçları,2303,10777
-2026-12-19,*,ai,*,1664,1664
-2026-12-19,*,ai,.NET,9,1664
-2026-12-19,*,ai,A/B testi,311,1664
-2026-12-19,*,ai,AWS,309,1664
-2026-12-19,*,ai,Airflow,67,1664
-2026-12-19,*,ai,Android,7,1664
-2026-12-19,*,ai,Angular,6,1664
-2026-12-19,*,ai,Azure,159,1664
-2026-12-19,*,ai,Ağ bilgisi,111,1664
-2026-12-19,*,ai,BI araçları,25,1664
-2026-12-19,*,ai,C#,19,1664
-2026-12-19,*,ai,C++,230,1664
-2026-12-19,*,ai,CI/CD,217,1664
-2026-12-19,*,ai,Dağıtık sistemler,249,1664
-2026-12-19,*,ai,Derin öğrenme,266,1664
-2026-12-19,*,ai,Django/FastAPI,29,1664
-2026-12-19,*,ai,Docker,118,1664
-2026-12-19,*,ai,Excel,6,1664
-2026-12-19,*,ai,Flutter,3,1664
-2026-12-19,*,ai,GCP,202,1664
-2026-12-19,*,ai,Git,101,1664
-2026-12-19,*,ai,Go,168,1664
-2026-12-19,*,ai,GraphQL,12,1664
-2026-12-19,*,ai,HTML/CSS,7,1664
-2026-12-19,*,ai,Java,158,1664
-2026-12-19,*,ai,JavaScript,109,1664
-2026-12-19,*,ai,Kafka,75,1664
-2026-12-19,*,ai,Kimlik yönetimi,38,1664
-2026-12-19,*,ai,Kotlin,52,1664
-2026-12-19,*,ai,Kubernetes,275,1664
-2026-12-19,*,ai,LLM,828,1664
-2026-12-19,*,ai,Linux,70,1664
-2026-12-19,*,ai,Makine öğrenmesi,895,1664
-2026-12-19,*,ai,Mikroservis,64,1664
-2026-12-19,*,ai,NLP,118,1664
-2026-12-19,*,ai,Next.js,9,1664
-2026-12-19,*,ai,NoSQL,44,1664
-2026-12-19,*,ai,Node.js,32,1664
-2026-12-19,*,ai,OWASP,7,1664
-2026-12-19,*,ai,Olay müdahalesi,70,1664
-2026-12-19,*,ai,PHP,2,1664
-2026-12-19,*,ai,PyTorch,402,1664
-2026-12-19,*,ai,Python,999,1664
-2026-12-19,*,ai,RAG,217,1664
-2026-12-19,*,ai,REST API,67,1664
-2026-12-19,*,ai,React,79,1664
-2026-12-19,*,ai,React Native,13,1664
-2026-12-19,*,ai,Redis,43,1664
-2026-12-19,*,ai,Ruby,20,1664
-2026-12-19,*,ai,Rust,58,1664
-2026-12-19,*,ai,SIEM,3,1664
-2026-12-19,*,ai,SQL,265,1664
-2026-12-19,*,ai,Scala,37,1664
-2026-12-19,*,ai,Spark,138,1664
-2026-12-19,*,ai,Spring,5,1664
-2026-12-19,*,ai,Swift,13,1664
-2026-12-19,*,ai,Sızma testi,10,1664
-2026-12-19,*,ai,Tehdit modelleme,14,1664
-2026-12-19,*,ai,TensorFlow,152,1664
-2026-12-19,*,ai,Terraform,96,1664
-2026-12-19,*,ai,Test otomasyonu,79,1664
-2026-12-19,*,ai,TypeScript,170,1664
-2026-12-19,*,ai,Unity,18,1664
-2026-12-19,*,ai,Veri ambarı,88,1664
-2026-12-19,*,ai,Vue,5,1664
-2026-12-19,*,ai,Yapay zekâ araçları,245,1664
-2026-12-19,*,ai,dbt,12,1664
-2026-12-19,*,ai,gRPC,17,1664
-2026-12-19,*,ai,iOS,8,1664
-2026-12-19,*,ai,İstatistik,191,1664
-2026-12-19,*,ai,İzleme araçları,367,1664
-2026-12-19,*,devops,*,1015,1015
-2026-12-19,*,devops,.NET,9,1015
-2026-12-19,*,devops,A/B testi,25,1015
-2026-12-19,*,devops,AWS,385,1015
-2026-12-19,*,devops,Airflow,20,1015
-2026-12-19,*,devops,Android,18,1015
-2026-12-19,*,devops,Angular,4,1015
-2026-12-19,*,devops,Azure,153,1015
-2026-12-19,*,devops,Ağ bilgisi,451,1015
-2026-12-19,*,devops,BI araçları,21,1015
-2026-12-19,*,devops,C#,38,1015
-2026-12-19,*,devops,C++,155,1015
-2026-12-19,*,devops,CI/CD,345,1015
-2026-12-19,*,devops,Dağıtık sistemler,289,1015
-2026-12-19,*,devops,Derin öğrenme,2,1015
-2026-12-19,*,devops,Django/FastAPI,7,1015
-2026-12-19,*,devops,Docker,148,1015
-2026-12-19,*,devops,Excel,10,1015
-2026-12-19,*,devops,GCP,210,1015
-2026-12-19,*,devops,Git,188,1015
-2026-12-19,*,devops,Go,359,1015
-2026-12-19,*,devops,GraphQL,13,1015
-2026-12-19,*,devops,HTML/CSS,9,1015
-2026-12-19,*,devops,Java,114,1015
-2026-12-19,*,devops,JavaScript,46,1015
-2026-12-19,*,devops,Kafka,64,1015
-2026-12-19,*,devops,Kimlik yönetimi,133,1015
-2026-12-19,*,devops,Kotlin,16,1015
-2026-12-19,*,devops,Kubernetes,509,1015
-2026-12-19,*,devops,LLM,92,1015
-2026-12-19,*,devops,Linux,385,1015
-2026-12-19,*,devops,Makine öğrenmesi,74,1015
-2026-12-19,*,devops,Mikroservis,61,1015
-2026-12-19,*,devops,NLP,1,1015
-2026-12-19,*,devops,Next.js,8,1015
-2026-12-19,*,devops,NoSQL,52,1015
-2026-12-19,*,devops,Node.js,28,1015
-2026-12-19,*,devops,Olay müdahalesi,249,1015
-2026-12-19,*,devops,PHP,3,1015
-2026-12-19,*,devops,PyTorch,5,1015
-2026-12-19,*,devops,Python,602,1015
-2026-12-19,*,devops,RAG,15,1015
-2026-12-19,*,devops,REST API,54,1015
-2026-12-19,*,devops,React,42,1015
-2026-12-19,*,devops,React Native,15,1015
-2026-12-19,*,devops,Redis,41,1015
-2026-12-19,*,devops,Ruby,29,1015
-2026-12-19,*,devops,Rust,102,1015
-2026-12-19,*,devops,SIEM,26,1015
-2026-12-19,*,devops,SQL,181,1015
-2026-12-19,*,devops,Scala,20,1015
-2026-12-19,*,devops,Spark,30,1015
-2026-12-19,*,devops,Spring,5,1015
-2026-12-19,*,devops,Swift,12,1015
-2026-12-19,*,devops,Sızma testi,1,1015
-2026-12-19,*,devops,Tehdit modelleme,6,1015
-2026-12-19,*,devops,TensorFlow,4,1015
-2026-12-19,*,devops,Terraform,416,1015
-2026-12-19,*,devops,Test otomasyonu,53,1015
-2026-12-19,*,devops,TypeScript,112,1015
-2026-12-19,*,devops,Veri ambarı,48,1015
-2026-12-19,*,devops,Vue,1,1015
-2026-12-19,*,devops,Yapay zekâ araçları,144,1015
-2026-12-19,*,devops,dbt,12,1015
-2026-12-19,*,devops,gRPC,14,1015
-2026-12-19,*,devops,iOS,14,1015
-2026-12-19,*,devops,İstatistik,29,1015
-2026-12-19,*,devops,İzleme araçları,449,1015
-2026-12-19,*,guvenlik,*,1153,1153
-2026-12-19,*,guvenlik,.NET,6,1153
-2026-12-19,*,guvenlik,A/B testi,18,1153
-2026-12-19,*,guvenlik,AWS,433,1153
-2026-12-19,*,guvenlik,Airflow,1,1153
-2026-12-19,*,guvenlik,Android,20,1153
-2026-12-19,*,guvenlik,Angular,5,1153
-2026-12-19,*,guvenlik,Azure,189,1153
-2026-12-19,*,guvenlik,Ağ bilgisi,237,1153
-2026-12-19,*,guvenlik,BI araçları,2,1153
-2026-12-19,*,guvenlik,C#,23,1153
-2026-12-19,*,guvenlik,C++,129,1153
-2026-12-19,*,guvenlik,CI/CD,337,1153
-2026-12-19,*,guvenlik,Dağıtık sistemler,171,1153
-2026-12-19,*,guvenlik,Derin öğrenme,4,1153
-2026-12-19,*,guvenlik,Django/FastAPI,9,1153
-2026-12-19,*,guvenlik,Docker,54,1153
-2026-12-19,*,guvenlik,Excel,22,1153
-2026-12-19,*,guvenlik,GCP,267,1153
-2026-12-19,*,guvenlik,Git,132,1153
-2026-12-19,*,guvenlik,Go,381,1153
-2026-12-19,*,guvenlik,GraphQL,12,1153
-2026-12-19,*,guvenlik,HTML/CSS,2,1153
-2026-12-19,*,guvenlik,Java,115,1153
-2026-12-19,*,guvenlik,JavaScript,78,1153
-2026-12-19,*,guvenlik,Kafka,30,1153
-2026-12-19,*,guvenlik,Kimlik yönetimi,306,1153
-2026-12-19,*,guvenlik,Kotlin,25,1153
-2026-12-19,*,guvenlik,Kubernetes,337,1153
-2026-12-19,*,guvenlik,LLM,258,1153
-2026-12-19,*,guvenlik,Linux,189,1153
-2026-12-19,*,guvenlik,Makine öğrenmesi,121,1153
-2026-12-19,*,guvenlik,Mikroservis,37,1153
-2026-12-19,*,guvenlik,Next.js,3,1153
-2026-12-19,*,guvenlik,NoSQL,12,1153
-2026-12-19,*,guvenlik,Node.js,20,1153
-2026-12-19,*,guvenlik,OWASP,116,1153
-2026-12-19,*,guvenlik,Olay müdahalesi,417,1153
-2026-12-19,*,guvenlik,PHP,3,1153
-2026-12-19,*,guvenlik,PyTorch,2,1153
-2026-12-19,*,guvenlik,Python,642,1153
-2026-12-19,*,guvenlik,RAG,20,1153
-2026-12-19,*,guvenlik,REST API,40,1153
-2026-12-19,*,guvenlik,React,53,1153
-2026-12-19,*,guvenlik,React Native,27,1153
-2026-12-19,*,guvenlik,Redis,17,1153
-2026-12-19,*,guvenlik,Ruby,31,1153
-2026-12-19,*,guvenlik,Rust,106,1153
-2026-12-19,*,guvenlik,SIEM,237,1153
-2026-12-19,*,guvenlik,SQL,134,1153
-2026-12-19,*,guvenlik,Scala,7,1153
-2026-12-19,*,guvenlik,Spark,16,1153
-2026-12-19,*,guvenlik,Spring,2,1153
-2026-12-19,*,guvenlik,Swift,4,1153
-2026-12-19,*,guvenlik,Sızma testi,199,1153
-2026-12-19,*,guvenlik,Tehdit modelleme,307,1153
-2026-12-19,*,guvenlik,TensorFlow,2,1153
-2026-12-19,*,guvenlik,Terraform,180,1153
-2026-12-19,*,guvenlik,Test otomasyonu,37,1153
-2026-12-19,*,guvenlik,TypeScript,139,1153
-2026-12-19,*,guvenlik,Unity,1,1153
-2026-12-19,*,guvenlik,Veri ambarı,26,1153
-2026-12-19,*,guvenlik,Vue,5,1153
-2026-12-19,*,guvenlik,Yapay zekâ araçları,217,1153
-2026-12-19,*,guvenlik,gRPC,12,1153
-2026-12-19,*,guvenlik,iOS,19,1153
-2026-12-19,*,guvenlik,İstatistik,9,1153
-2026-12-19,*,guvenlik,İzleme araçları,98,1153
+2026-12-19,*,*,*,10673,10673
+2026-12-19,*,*,.NET,194,10673
+2026-12-19,*,*,A/B testi,926,10673
+2026-12-19,*,*,AWS,2491,10673
+2026-12-19,*,*,Airflow,332,10673
+2026-12-19,*,*,Android,356,10673
+2026-12-19,*,*,Angular,177,10673
+2026-12-19,*,*,Azure,1056,10673
+2026-12-19,*,*,Ağ bilgisi,1517,10673
+2026-12-19,*,*,BI araçları,279,10673
+2026-12-19,*,*,C#,457,10673
+2026-12-19,*,*,C++,1757,10673
+2026-12-19,*,*,CI/CD,2203,10673
+2026-12-19,*,*,Dağıtık sistemler,2270,10673
+2026-12-19,*,*,Derin öğrenme,354,10673
+2026-12-19,*,*,Django/FastAPI,176,10673
+2026-12-19,*,*,Docker,956,10673
+2026-12-19,*,*,Excel,149,10673
+2026-12-19,*,*,Flutter,36,10673
+2026-12-19,*,*,GCP,1441,10673
+2026-12-19,*,*,Git,1258,10673
+2026-12-19,*,*,Go,2200,10673
+2026-12-19,*,*,GraphQL,244,10673
+2026-12-19,*,*,HTML/CSS,193,10673
+2026-12-19,*,*,Java,1835,10673
+2026-12-19,*,*,JavaScript,1042,10673
+2026-12-19,*,*,Kafka,732,10673
+2026-12-19,*,*,Kimlik yönetimi,796,10673
+2026-12-19,*,*,Kotlin,574,10673
+2026-12-19,*,*,Kubernetes,2453,10673
+2026-12-19,*,*,LLM,2135,10673
+2026-12-19,*,*,Linux,1370,10673
+2026-12-19,*,*,Makine öğrenmesi,2060,10673
+2026-12-19,*,*,Mikroservis,575,10673
+2026-12-19,*,*,NLP,152,10673
+2026-12-19,*,*,Next.js,129,10673
+2026-12-19,*,*,NoSQL,594,10673
+2026-12-19,*,*,Node.js,428,10673
+2026-12-19,*,*,OWASP,144,10673
+2026-12-19,*,*,Olay müdahalesi,1116,10673
+2026-12-19,*,*,PHP,64,10673
+2026-12-19,*,*,PyTorch,540,10673
+2026-12-19,*,*,Python,5376,10673
+2026-12-19,*,*,RAG,414,10673
+2026-12-19,*,*,REST API,641,10673
+2026-12-19,*,*,React,1174,10673
+2026-12-19,*,*,React Native,194,10673
+2026-12-19,*,*,Redis,375,10673
+2026-12-19,*,*,Ruby,382,10673
+2026-12-19,*,*,Rust,845,10673
+2026-12-19,*,*,SIEM,344,10673
+2026-12-19,*,*,SQL,2475,10673
+2026-12-19,*,*,Scala,334,10673
+2026-12-19,*,*,Spark,525,10673
+2026-12-19,*,*,Spring,218,10673
+2026-12-19,*,*,Swift,194,10673
+2026-12-19,*,*,Sızma testi,220,10673
+2026-12-19,*,*,Tehdit modelleme,361,10673
+2026-12-19,*,*,TensorFlow,214,10673
+2026-12-19,*,*,Terraform,1226,10673
+2026-12-19,*,*,Test otomasyonu,822,10673
+2026-12-19,*,*,TypeScript,1576,10673
+2026-12-19,*,*,Unity,93,10673
+2026-12-19,*,*,Veri ambarı,651,10673
+2026-12-19,*,*,Vue,118,10673
+2026-12-19,*,*,Yapay zekâ araçları,1618,10673
+2026-12-19,*,*,dbt,242,10673
+2026-12-19,*,*,gRPC,208,10673
+2026-12-19,*,*,iOS,304,10673
+2026-12-19,*,*,İstatistik,728,10673
+2026-12-19,*,*,İzleme araçları,2303,10673
+2026-12-19,*,ai,*,1601,1601
+2026-12-19,*,ai,.NET,9,1601
+2026-12-19,*,ai,A/B testi,309,1601
+2026-12-19,*,ai,AWS,301,1601
+2026-12-19,*,ai,Airflow,66,1601
+2026-12-19,*,ai,Android,7,1601
+2026-12-19,*,ai,Angular,6,1601
+2026-12-19,*,ai,Azure,158,1601
+2026-12-19,*,ai,Ağ bilgisi,108,1601
+2026-12-19,*,ai,BI araçları,25,1601
+2026-12-19,*,ai,C#,19,1601
+2026-12-19,*,ai,C++,226,1601
+2026-12-19,*,ai,CI/CD,208,1601
+2026-12-19,*,ai,Dağıtık sistemler,247,1601
+2026-12-19,*,ai,Derin öğrenme,264,1601
+2026-12-19,*,ai,Django/FastAPI,29,1601
+2026-12-19,*,ai,Docker,115,1601
+2026-12-19,*,ai,Excel,2,1601
+2026-12-19,*,ai,Flutter,3,1601
+2026-12-19,*,ai,GCP,198,1601
+2026-12-19,*,ai,Git,94,1601
+2026-12-19,*,ai,Go,164,1601
+2026-12-19,*,ai,GraphQL,12,1601
+2026-12-19,*,ai,HTML/CSS,7,1601
+2026-12-19,*,ai,Java,154,1601
+2026-12-19,*,ai,JavaScript,109,1601
+2026-12-19,*,ai,Kafka,73,1601
+2026-12-19,*,ai,Kimlik yönetimi,35,1601
+2026-12-19,*,ai,Kotlin,51,1601
+2026-12-19,*,ai,Kubernetes,268,1601
+2026-12-19,*,ai,LLM,824,1601
+2026-12-19,*,ai,Linux,63,1601
+2026-12-19,*,ai,Makine öğrenmesi,885,1601
+2026-12-19,*,ai,Mikroservis,62,1601
+2026-12-19,*,ai,NLP,118,1601
+2026-12-19,*,ai,Next.js,9,1601
+2026-12-19,*,ai,NoSQL,42,1601
+2026-12-19,*,ai,Node.js,32,1601
+2026-12-19,*,ai,OWASP,7,1601
+2026-12-19,*,ai,Olay müdahalesi,70,1601
+2026-12-19,*,ai,PHP,2,1601
+2026-12-19,*,ai,PyTorch,398,1601
+2026-12-19,*,ai,Python,984,1601
+2026-12-19,*,ai,RAG,217,1601
+2026-12-19,*,ai,REST API,66,1601
+2026-12-19,*,ai,React,78,1601
+2026-12-19,*,ai,React Native,13,1601
+2026-12-19,*,ai,Redis,42,1601
+2026-12-19,*,ai,Ruby,20,1601
+2026-12-19,*,ai,Rust,57,1601
+2026-12-19,*,ai,SIEM,3,1601
+2026-12-19,*,ai,SQL,260,1601
+2026-12-19,*,ai,Scala,37,1601
+2026-12-19,*,ai,Spark,137,1601
+2026-12-19,*,ai,Spring,4,1601
+2026-12-19,*,ai,Swift,13,1601
+2026-12-19,*,ai,Sızma testi,10,1601
+2026-12-19,*,ai,Tehdit modelleme,14,1601
+2026-12-19,*,ai,TensorFlow,152,1601
+2026-12-19,*,ai,Terraform,89,1601
+2026-12-19,*,ai,Test otomasyonu,75,1601
+2026-12-19,*,ai,TypeScript,170,1601
+2026-12-19,*,ai,Unity,18,1601
+2026-12-19,*,ai,Veri ambarı,87,1601
+2026-12-19,*,ai,Vue,5,1601
+2026-12-19,*,ai,Yapay zekâ araçları,243,1601
+2026-12-19,*,ai,dbt,12,1601
+2026-12-19,*,ai,gRPC,17,1601
+2026-12-19,*,ai,iOS,8,1601
+2026-12-19,*,ai,İstatistik,186,1601
+2026-12-19,*,ai,İzleme araçları,358,1601
+2026-12-19,*,devops,*,1017,1017
+2026-12-19,*,devops,.NET,9,1017
+2026-12-19,*,devops,A/B testi,25,1017
+2026-12-19,*,devops,AWS,388,1017
+2026-12-19,*,devops,Airflow,20,1017
+2026-12-19,*,devops,Android,18,1017
+2026-12-19,*,devops,Angular,4,1017
+2026-12-19,*,devops,Azure,153,1017
+2026-12-19,*,devops,Ağ bilgisi,451,1017
+2026-12-19,*,devops,BI araçları,21,1017
+2026-12-19,*,devops,C#,38,1017
+2026-12-19,*,devops,C++,158,1017
+2026-12-19,*,devops,CI/CD,348,1017
+2026-12-19,*,devops,Dağıtık sistemler,289,1017
+2026-12-19,*,devops,Derin öğrenme,2,1017
+2026-12-19,*,devops,Django/FastAPI,7,1017
+2026-12-19,*,devops,Docker,148,1017
+2026-12-19,*,devops,Excel,10,1017
+2026-12-19,*,devops,GCP,209,1017
+2026-12-19,*,devops,Git,191,1017
+2026-12-19,*,devops,Go,362,1017
+2026-12-19,*,devops,GraphQL,13,1017
+2026-12-19,*,devops,HTML/CSS,9,1017
+2026-12-19,*,devops,Java,117,1017
+2026-12-19,*,devops,JavaScript,46,1017
+2026-12-19,*,devops,Kafka,64,1017
+2026-12-19,*,devops,Kimlik yönetimi,133,1017
+2026-12-19,*,devops,Kotlin,16,1017
+2026-12-19,*,devops,Kubernetes,512,1017
+2026-12-19,*,devops,LLM,92,1017
+2026-12-19,*,devops,Linux,388,1017
+2026-12-19,*,devops,Makine öğrenmesi,77,1017
+2026-12-19,*,devops,Mikroservis,61,1017
+2026-12-19,*,devops,NLP,1,1017
+2026-12-19,*,devops,Next.js,8,1017
+2026-12-19,*,devops,NoSQL,52,1017
+2026-12-19,*,devops,Node.js,28,1017
+2026-12-19,*,devops,Olay müdahalesi,249,1017
+2026-12-19,*,devops,PHP,3,1017
+2026-12-19,*,devops,PyTorch,5,1017
+2026-12-19,*,devops,Python,605,1017
+2026-12-19,*,devops,RAG,15,1017
+2026-12-19,*,devops,REST API,54,1017
+2026-12-19,*,devops,React,42,1017
+2026-12-19,*,devops,React Native,15,1017
+2026-12-19,*,devops,Redis,41,1017
+2026-12-19,*,devops,Ruby,29,1017
+2026-12-19,*,devops,Rust,102,1017
+2026-12-19,*,devops,SIEM,26,1017
+2026-12-19,*,devops,SQL,180,1017
+2026-12-19,*,devops,Scala,20,1017
+2026-12-19,*,devops,Spark,30,1017
+2026-12-19,*,devops,Spring,5,1017
+2026-12-19,*,devops,Swift,12,1017
+2026-12-19,*,devops,Sızma testi,1,1017
+2026-12-19,*,devops,Tehdit modelleme,6,1017
+2026-12-19,*,devops,TensorFlow,4,1017
+2026-12-19,*,devops,Terraform,419,1017
+2026-12-19,*,devops,Test otomasyonu,53,1017
+2026-12-19,*,devops,TypeScript,112,1017
+2026-12-19,*,devops,Veri ambarı,48,1017
+2026-12-19,*,devops,Vue,1,1017
+2026-12-19,*,devops,Yapay zekâ araçları,144,1017
+2026-12-19,*,devops,dbt,12,1017
+2026-12-19,*,devops,gRPC,14,1017
+2026-12-19,*,devops,iOS,14,1017
+2026-12-19,*,devops,İstatistik,29,1017
+2026-12-19,*,devops,İzleme araçları,452,1017
+2026-12-19,*,guvenlik,*,1113,1113
+2026-12-19,*,guvenlik,.NET,6,1113
+2026-12-19,*,guvenlik,A/B testi,18,1113
+2026-12-19,*,guvenlik,AWS,432,1113
+2026-12-19,*,guvenlik,Airflow,1,1113
+2026-12-19,*,guvenlik,Android,20,1113
+2026-12-19,*,guvenlik,Angular,5,1113
+2026-12-19,*,guvenlik,Azure,189,1113
+2026-12-19,*,guvenlik,Ağ bilgisi,236,1113
+2026-12-19,*,guvenlik,BI araçları,2,1113
+2026-12-19,*,guvenlik,C#,23,1113
+2026-12-19,*,guvenlik,C++,129,1113
+2026-12-19,*,guvenlik,CI/CD,337,1113
+2026-12-19,*,guvenlik,Dağıtık sistemler,170,1113
+2026-12-19,*,guvenlik,Derin öğrenme,4,1113
+2026-12-19,*,guvenlik,Django/FastAPI,9,1113
+2026-12-19,*,guvenlik,Docker,54,1113
+2026-12-19,*,guvenlik,Excel,10,1113
+2026-12-19,*,guvenlik,GCP,267,1113
+2026-12-19,*,guvenlik,Git,132,1113
+2026-12-19,*,guvenlik,Go,381,1113
+2026-12-19,*,guvenlik,GraphQL,12,1113
+2026-12-19,*,guvenlik,HTML/CSS,2,1113
+2026-12-19,*,guvenlik,Java,115,1113
+2026-12-19,*,guvenlik,JavaScript,78,1113
+2026-12-19,*,guvenlik,Kafka,30,1113
+2026-12-19,*,guvenlik,Kimlik yönetimi,304,1113
+2026-12-19,*,guvenlik,Kotlin,25,1113
+2026-12-19,*,guvenlik,Kubernetes,337,1113
+2026-12-19,*,guvenlik,LLM,257,1113
+2026-12-19,*,guvenlik,Linux,189,1113
+2026-12-19,*,guvenlik,Makine öğrenmesi,121,1113
+2026-12-19,*,guvenlik,Mikroservis,37,1113
+2026-12-19,*,guvenlik,Next.js,3,1113
+2026-12-19,*,guvenlik,NoSQL,12,1113
+2026-12-19,*,guvenlik,Node.js,20,1113
+2026-12-19,*,guvenlik,OWASP,116,1113
+2026-12-19,*,guvenlik,Olay müdahalesi,406,1113
+2026-12-19,*,guvenlik,PHP,3,1113
+2026-12-19,*,guvenlik,PyTorch,2,1113
+2026-12-19,*,guvenlik,Python,641,1113
+2026-12-19,*,guvenlik,RAG,20,1113
+2026-12-19,*,guvenlik,REST API,40,1113
+2026-12-19,*,guvenlik,React,53,1113
+2026-12-19,*,guvenlik,React Native,27,1113
+2026-12-19,*,guvenlik,Redis,17,1113
+2026-12-19,*,guvenlik,Ruby,31,1113
+2026-12-19,*,guvenlik,Rust,106,1113
+2026-12-19,*,guvenlik,SIEM,235,1113
+2026-12-19,*,guvenlik,SQL,133,1113
+2026-12-19,*,guvenlik,Scala,7,1113
+2026-12-19,*,guvenlik,Spark,16,1113
+2026-12-19,*,guvenlik,Spring,2,1113
+2026-12-19,*,guvenlik,Swift,4,1113
+2026-12-19,*,guvenlik,Sızma testi,194,1113
+2026-12-19,*,guvenlik,Tehdit modelleme,307,1113
+2026-12-19,*,guvenlik,TensorFlow,2,1113
+2026-12-19,*,guvenlik,Terraform,180,1113
+2026-12-19,*,guvenlik,Test otomasyonu,37,1113
+2026-12-19,*,guvenlik,TypeScript,139,1113
+2026-12-19,*,guvenlik,Unity,1,1113
+2026-12-19,*,guvenlik,Veri ambarı,26,1113
+2026-12-19,*,guvenlik,Vue,5,1113
+2026-12-19,*,guvenlik,Yapay zekâ araçları,215,1113
+2026-12-19,*,guvenlik,gRPC,12,1113
+2026-12-19,*,guvenlik,iOS,19,1113
+2026-12-19,*,guvenlik,İstatistik,9,1113
+2026-12-19,*,guvenlik,İzleme araçları,98,1113
 2026-12-19,*,mobil,*,266,266
 2026-12-19,*,mobil,A/B testi,30,266
 2026-12-19,*,mobil,AWS,11,266
@@ -398,355 +398,355 @@
 2026-12-19,*,veri,iOS,1,659
 2026-12-19,*,veri,İstatistik,307,659
 2026-12-19,*,veri,İzleme araçları,99,659
-2026-12-19,*,web,*,6020,6020
-2026-12-19,*,web,.NET,170,6020
-2026-12-19,*,web,A/B testi,313,6020
-2026-12-19,*,web,AWS,1245,6020
-2026-12-19,*,web,Airflow,91,6020
-2026-12-19,*,web,Android,138,6020
-2026-12-19,*,web,Angular,158,6020
-2026-12-19,*,web,Azure,528,6020
-2026-12-19,*,web,Ağ bilgisi,692,6020
-2026-12-19,*,web,BI araçları,99,6020
-2026-12-19,*,web,C#,347,6020
-2026-12-19,*,web,C++,1201,6020
-2026-12-19,*,web,CI/CD,1173,6020
-2026-12-19,*,web,Dağıtık sistemler,1510,6020
-2026-12-19,*,web,Derin öğrenme,56,6020
-2026-12-19,*,web,Django/FastAPI,123,6020
-2026-12-19,*,web,Docker,609,6020
-2026-12-19,*,web,Excel,113,6020
-2026-12-19,*,web,Flutter,4,6020
-2026-12-19,*,web,GCP,695,6020
-2026-12-19,*,web,Git,728,6020
-2026-12-19,*,web,Go,1244,6020
-2026-12-19,*,web,GraphQL,197,6020
-2026-12-19,*,web,HTML/CSS,175,6020
-2026-12-19,*,web,Java,1348,6020
-2026-12-19,*,web,JavaScript,783,6020
-2026-12-19,*,web,Kafka,484,6020
-2026-12-19,*,web,Kimlik yönetimi,311,6020
-2026-12-19,*,web,Kotlin,337,6020
-2026-12-19,*,web,Kubernetes,1272,6020
-2026-12-19,*,web,LLM,795,6020
-2026-12-19,*,web,Linux,712,6020
-2026-12-19,*,web,Makine öğrenmesi,679,6020
-2026-12-19,*,web,Mikroservis,401,6020
-2026-12-19,*,web,NLP,15,6020
-2026-12-19,*,web,Next.js,107,6020
-2026-12-19,*,web,NoSQL,464,6020
-2026-12-19,*,web,Node.js,335,6020
-2026-12-19,*,web,OWASP,21,6020
-2026-12-19,*,web,Olay müdahalesi,373,6020
-2026-12-19,*,web,PHP,56,6020
-2026-12-19,*,web,PyTorch,99,6020
-2026-12-19,*,web,Python,2585,6020
-2026-12-19,*,web,RAG,135,6020
-2026-12-19,*,web,REST API,442,6020
-2026-12-19,*,web,React,965,6020
-2026-12-19,*,web,React Native,81,6020
-2026-12-19,*,web,Redis,266,6020
-2026-12-19,*,web,Ruby,297,6020
-2026-12-19,*,web,Rust,550,6020
-2026-12-19,*,web,SIEM,77,6020
-2026-12-19,*,web,SQL,1370,6020
-2026-12-19,*,web,Scala,236,6020
-2026-12-19,*,web,Spark,197,6020
-2026-12-19,*,web,Spring,197,6020
-2026-12-19,*,web,Swift,48,6020
-2026-12-19,*,web,Sızma testi,14,6020
-2026-12-19,*,web,Tehdit modelleme,32,6020
-2026-12-19,*,web,TensorFlow,37,6020
-2026-12-19,*,web,Terraform,499,6020
-2026-12-19,*,web,Test otomasyonu,577,6020
-2026-12-19,*,web,TypeScript,1107,6020
-2026-12-19,*,web,Unity,40,6020
-2026-12-19,*,web,Veri ambarı,246,6020
-2026-12-19,*,web,Vue,103,6020
-2026-12-19,*,web,Yapay zekâ araçları,848,6020
-2026-12-19,*,web,dbt,48,6020
-2026-12-19,*,web,gRPC,162,6020
-2026-12-19,*,web,iOS,118,6020
-2026-12-19,*,web,İstatistik,196,6020
-2026-12-19,*,web,İzleme araçları,1260,6020
-2026-12-19,dunya,*,*,10682,10682
-2026-12-19,dunya,*,.NET,191,10682
-2026-12-19,dunya,*,A/B testi,922,10682
-2026-12-19,dunya,*,AWS,2472,10682
-2026-12-19,dunya,*,Airflow,330,10682
-2026-12-19,dunya,*,Android,352,10682
-2026-12-19,dunya,*,Angular,177,10682
-2026-12-19,dunya,*,Azure,1056,10682
-2026-12-19,dunya,*,Ağ bilgisi,1513,10682
-2026-12-19,dunya,*,BI araçları,274,10682
-2026-12-19,dunya,*,C#,429,10682
-2026-12-19,dunya,*,C++,1751,10682
-2026-12-19,dunya,*,CI/CD,2184,10682
-2026-12-19,dunya,*,Dağıtık sistemler,2259,10682
-2026-12-19,dunya,*,Derin öğrenme,354,10682
-2026-12-19,dunya,*,Django/FastAPI,174,10682
-2026-12-19,dunya,*,Docker,951,10682
-2026-12-19,dunya,*,Excel,163,10682
-2026-12-19,dunya,*,Flutter,35,10682
-2026-12-19,dunya,*,GCP,1441,10682
-2026-12-19,dunya,*,Git,1242,10682
-2026-12-19,dunya,*,Go,2189,10682
-2026-12-19,dunya,*,GraphQL,243,10682
-2026-12-19,dunya,*,HTML/CSS,191,10682
-2026-12-19,dunya,*,Java,1815,10682
-2026-12-19,dunya,*,JavaScript,1039,10682
-2026-12-19,dunya,*,Kafka,727,10682
-2026-12-19,dunya,*,Kimlik yönetimi,794,10682
-2026-12-19,dunya,*,Kotlin,573,10682
-2026-12-19,dunya,*,Kubernetes,2439,10682
-2026-12-19,dunya,*,LLM,2125,10682
-2026-12-19,dunya,*,Linux,1368,10682
-2026-12-19,dunya,*,Makine öğrenmesi,2051,10682
-2026-12-19,dunya,*,Mikroservis,570,10682
-2026-12-19,dunya,*,NLP,151,10682
-2026-12-19,dunya,*,Next.js,128,10682
-2026-12-19,dunya,*,NoSQL,589,10682
-2026-12-19,dunya,*,Node.js,425,10682
-2026-12-19,dunya,*,OWASP,142,10682
-2026-12-19,dunya,*,Olay müdahalesi,1118,10682
-2026-12-19,dunya,*,PHP,63,10682
-2026-12-19,dunya,*,PyTorch,540,10682
-2026-12-19,dunya,*,Python,5351,10682
-2026-12-19,dunya,*,RAG,410,10682
-2026-12-19,dunya,*,REST API,632,10682
-2026-12-19,dunya,*,React,1165,10682
-2026-12-19,dunya,*,React Native,186,10682
-2026-12-19,dunya,*,Redis,367,10682
-2026-12-19,dunya,*,Ruby,381,10682
-2026-12-19,dunya,*,Rust,844,10682
-2026-12-19,dunya,*,SIEM,343,10682
-2026-12-19,dunya,*,SQL,2470,10682
-2026-12-19,dunya,*,Scala,333,10682
-2026-12-19,dunya,*,Spark,523,10682
-2026-12-19,dunya,*,Spring,212,10682
-2026-12-19,dunya,*,Swift,192,10682
-2026-12-19,dunya,*,Sızma testi,223,10682
-2026-12-19,dunya,*,Tehdit modelleme,357,10682
-2026-12-19,dunya,*,TensorFlow,213,10682
-2026-12-19,dunya,*,Terraform,1224,10682
-2026-12-19,dunya,*,Test otomasyonu,816,10682
-2026-12-19,dunya,*,TypeScript,1567,10682
-2026-12-19,dunya,*,Unity,70,10682
-2026-12-19,dunya,*,Veri ambarı,645,10682
-2026-12-19,dunya,*,Vue,118,10682
-2026-12-19,dunya,*,Yapay zekâ araçları,1603,10682
-2026-12-19,dunya,*,dbt,238,10682
-2026-12-19,dunya,*,gRPC,208,10682
-2026-12-19,dunya,*,iOS,299,10682
-2026-12-19,dunya,*,İstatistik,730,10682
-2026-12-19,dunya,*,İzleme araçları,2288,10682
-2026-12-19,dunya,ai,*,1655,1655
-2026-12-19,dunya,ai,.NET,9,1655
-2026-12-19,dunya,ai,A/B testi,310,1655
-2026-12-19,dunya,ai,AWS,309,1655
-2026-12-19,dunya,ai,Airflow,66,1655
-2026-12-19,dunya,ai,Android,7,1655
-2026-12-19,dunya,ai,Angular,6,1655
-2026-12-19,dunya,ai,Azure,159,1655
-2026-12-19,dunya,ai,Ağ bilgisi,110,1655
-2026-12-19,dunya,ai,BI araçları,25,1655
-2026-12-19,dunya,ai,C#,19,1655
-2026-12-19,dunya,ai,C++,230,1655
-2026-12-19,dunya,ai,CI/CD,217,1655
-2026-12-19,dunya,ai,Dağıtık sistemler,248,1655
-2026-12-19,dunya,ai,Derin öğrenme,265,1655
-2026-12-19,dunya,ai,Django/FastAPI,29,1655
-2026-12-19,dunya,ai,Docker,118,1655
-2026-12-19,dunya,ai,Excel,6,1655
-2026-12-19,dunya,ai,Flutter,3,1655
-2026-12-19,dunya,ai,GCP,201,1655
-2026-12-19,dunya,ai,Git,100,1655
-2026-12-19,dunya,ai,Go,168,1655
-2026-12-19,dunya,ai,GraphQL,12,1655
-2026-12-19,dunya,ai,HTML/CSS,7,1655
-2026-12-19,dunya,ai,Java,158,1655
-2026-12-19,dunya,ai,JavaScript,109,1655
-2026-12-19,dunya,ai,Kafka,74,1655
-2026-12-19,dunya,ai,Kimlik yönetimi,38,1655
-2026-12-19,dunya,ai,Kotlin,52,1655
-2026-12-19,dunya,ai,Kubernetes,274,1655
-2026-12-19,dunya,ai,LLM,824,1655
-2026-12-19,dunya,ai,Linux,70,1655
-2026-12-19,dunya,ai,Makine öğrenmesi,891,1655
-2026-12-19,dunya,ai,Mikroservis,64,1655
-2026-12-19,dunya,ai,NLP,118,1655
-2026-12-19,dunya,ai,Next.js,9,1655
-2026-12-19,dunya,ai,NoSQL,44,1655
-2026-12-19,dunya,ai,Node.js,32,1655
-2026-12-19,dunya,ai,OWASP,7,1655
-2026-12-19,dunya,ai,Olay müdahalesi,69,1655
-2026-12-19,dunya,ai,PHP,2,1655
-2026-12-19,dunya,ai,PyTorch,400,1655
-2026-12-19,dunya,ai,Python,993,1655
-2026-12-19,dunya,ai,RAG,215,1655
-2026-12-19,dunya,ai,REST API,67,1655
-2026-12-19,dunya,ai,React,79,1655
-2026-12-19,dunya,ai,React Native,13,1655
-2026-12-19,dunya,ai,Redis,43,1655
-2026-12-19,dunya,ai,Ruby,20,1655
-2026-12-19,dunya,ai,Rust,58,1655
-2026-12-19,dunya,ai,SIEM,3,1655
-2026-12-19,dunya,ai,SQL,264,1655
-2026-12-19,dunya,ai,Scala,37,1655
-2026-12-19,dunya,ai,Spark,138,1655
-2026-12-19,dunya,ai,Spring,5,1655
-2026-12-19,dunya,ai,Swift,13,1655
-2026-12-19,dunya,ai,Sızma testi,10,1655
-2026-12-19,dunya,ai,Tehdit modelleme,14,1655
-2026-12-19,dunya,ai,TensorFlow,151,1655
-2026-12-19,dunya,ai,Terraform,96,1655
-2026-12-19,dunya,ai,Test otomasyonu,79,1655
-2026-12-19,dunya,ai,TypeScript,170,1655
-2026-12-19,dunya,ai,Unity,18,1655
-2026-12-19,dunya,ai,Veri ambarı,87,1655
-2026-12-19,dunya,ai,Vue,5,1655
-2026-12-19,dunya,ai,Yapay zekâ araçları,243,1655
-2026-12-19,dunya,ai,dbt,11,1655
-2026-12-19,dunya,ai,gRPC,17,1655
-2026-12-19,dunya,ai,iOS,8,1655
-2026-12-19,dunya,ai,İstatistik,191,1655
-2026-12-19,dunya,ai,İzleme araçları,367,1655
-2026-12-19,dunya,devops,*,1012,1012
-2026-12-19,dunya,devops,.NET,8,1012
-2026-12-19,dunya,devops,A/B testi,25,1012
-2026-12-19,dunya,devops,AWS,382,1012
-2026-12-19,dunya,devops,Airflow,20,1012
-2026-12-19,dunya,devops,Android,18,1012
-2026-12-19,dunya,devops,Angular,4,1012
-2026-12-19,dunya,devops,Azure,153,1012
-2026-12-19,dunya,devops,Ağ bilgisi,449,1012
-2026-12-19,dunya,devops,BI araçları,21,1012
-2026-12-19,dunya,devops,C#,38,1012
-2026-12-19,dunya,devops,C++,155,1012
-2026-12-19,dunya,devops,CI/CD,343,1012
-2026-12-19,dunya,devops,Dağıtık sistemler,287,1012
-2026-12-19,dunya,devops,Derin öğrenme,2,1012
-2026-12-19,dunya,devops,Django/FastAPI,7,1012
-2026-12-19,dunya,devops,Docker,148,1012
-2026-12-19,dunya,devops,Excel,10,1012
-2026-12-19,dunya,devops,GCP,210,1012
-2026-12-19,dunya,devops,Git,186,1012
-2026-12-19,dunya,devops,Go,357,1012
-2026-12-19,dunya,devops,GraphQL,13,1012
-2026-12-19,dunya,devops,HTML/CSS,9,1012
-2026-12-19,dunya,devops,Java,114,1012
-2026-12-19,dunya,devops,JavaScript,46,1012
-2026-12-19,dunya,devops,Kafka,64,1012
-2026-12-19,dunya,devops,Kimlik yönetimi,132,1012
-2026-12-19,dunya,devops,Kotlin,16,1012
-2026-12-19,dunya,devops,Kubernetes,506,1012
-2026-12-19,dunya,devops,LLM,92,1012
-2026-12-19,dunya,devops,Linux,384,1012
-2026-12-19,dunya,devops,Makine öğrenmesi,74,1012
-2026-12-19,dunya,devops,Mikroservis,60,1012
-2026-12-19,dunya,devops,NLP,1,1012
-2026-12-19,dunya,devops,Next.js,8,1012
-2026-12-19,dunya,devops,NoSQL,52,1012
-2026-12-19,dunya,devops,Node.js,27,1012
-2026-12-19,dunya,devops,Olay müdahalesi,247,1012
-2026-12-19,dunya,devops,PHP,2,1012
-2026-12-19,dunya,devops,PyTorch,5,1012
-2026-12-19,dunya,devops,Python,600,1012
-2026-12-19,dunya,devops,RAG,15,1012
-2026-12-19,dunya,devops,REST API,53,1012
-2026-12-19,dunya,devops,React,41,1012
-2026-12-19,dunya,devops,React Native,14,1012
-2026-12-19,dunya,devops,Redis,41,1012
-2026-12-19,dunya,devops,Ruby,29,1012
-2026-12-19,dunya,devops,Rust,102,1012
-2026-12-19,dunya,devops,SIEM,26,1012
-2026-12-19,dunya,devops,SQL,181,1012
-2026-12-19,dunya,devops,Scala,20,1012
-2026-12-19,dunya,devops,Spark,30,1012
-2026-12-19,dunya,devops,Spring,5,1012
-2026-12-19,dunya,devops,Swift,12,1012
-2026-12-19,dunya,devops,Sızma testi,1,1012
-2026-12-19,dunya,devops,Tehdit modelleme,6,1012
-2026-12-19,dunya,devops,TensorFlow,4,1012
-2026-12-19,dunya,devops,Terraform,415,1012
-2026-12-19,dunya,devops,Test otomasyonu,53,1012
-2026-12-19,dunya,devops,TypeScript,111,1012
-2026-12-19,dunya,devops,Veri ambarı,47,1012
-2026-12-19,dunya,devops,Vue,1,1012
-2026-12-19,dunya,devops,Yapay zekâ araçları,141,1012
-2026-12-19,dunya,devops,dbt,12,1012
-2026-12-19,dunya,devops,gRPC,14,1012
-2026-12-19,dunya,devops,iOS,14,1012
-2026-12-19,dunya,devops,İstatistik,29,1012
-2026-12-19,dunya,devops,İzleme araçları,446,1012
-2026-12-19,dunya,guvenlik,*,1147,1147
-2026-12-19,dunya,guvenlik,.NET,6,1147
-2026-12-19,dunya,guvenlik,A/B testi,18,1147
-2026-12-19,dunya,guvenlik,AWS,428,1147
-2026-12-19,dunya,guvenlik,Airflow,1,1147
-2026-12-19,dunya,guvenlik,Android,20,1147
-2026-12-19,dunya,guvenlik,Angular,5,1147
-2026-12-19,dunya,guvenlik,Azure,189,1147
-2026-12-19,dunya,guvenlik,Ağ bilgisi,236,1147
-2026-12-19,dunya,guvenlik,BI araçları,2,1147
-2026-12-19,dunya,guvenlik,C#,23,1147
-2026-12-19,dunya,guvenlik,C++,129,1147
-2026-12-19,dunya,guvenlik,CI/CD,334,1147
-2026-12-19,dunya,guvenlik,Dağıtık sistemler,171,1147
-2026-12-19,dunya,guvenlik,Derin öğrenme,4,1147
-2026-12-19,dunya,guvenlik,Django/FastAPI,9,1147
-2026-12-19,dunya,guvenlik,Docker,54,1147
-2026-12-19,dunya,guvenlik,Excel,22,1147
-2026-12-19,dunya,guvenlik,GCP,267,1147
-2026-12-19,dunya,guvenlik,Git,129,1147
-2026-12-19,dunya,guvenlik,Go,378,1147
-2026-12-19,dunya,guvenlik,GraphQL,12,1147
-2026-12-19,dunya,guvenlik,HTML/CSS,2,1147
-2026-12-19,dunya,guvenlik,Java,115,1147
-2026-12-19,dunya,guvenlik,JavaScript,78,1147
-2026-12-19,dunya,guvenlik,Kafka,29,1147
-2026-12-19,dunya,guvenlik,Kimlik yönetimi,303,1147
-2026-12-19,dunya,guvenlik,Kotlin,25,1147
-2026-12-19,dunya,guvenlik,Kubernetes,334,1147
-2026-12-19,dunya,guvenlik,LLM,257,1147
-2026-12-19,dunya,guvenlik,Linux,188,1147
-2026-12-19,dunya,guvenlik,Makine öğrenmesi,119,1147
-2026-12-19,dunya,guvenlik,Mikroservis,37,1147
-2026-12-19,dunya,guvenlik,Next.js,3,1147
-2026-12-19,dunya,guvenlik,NoSQL,12,1147
-2026-12-19,dunya,guvenlik,Node.js,20,1147
-2026-12-19,dunya,guvenlik,OWASP,114,1147
-2026-12-19,dunya,guvenlik,Olay müdahalesi,414,1147
-2026-12-19,dunya,guvenlik,PHP,3,1147
-2026-12-19,dunya,guvenlik,PyTorch,2,1147
-2026-12-19,dunya,guvenlik,Python,638,1147
-2026-12-19,dunya,guvenlik,RAG,20,1147
-2026-12-19,dunya,guvenlik,REST API,40,1147
-2026-12-19,dunya,guvenlik,React,50,1147
-2026-12-19,dunya,guvenlik,React Native,24,1147
-2026-12-19,dunya,guvenlik,Redis,17,1147
-2026-12-19,dunya,guvenlik,Ruby,31,1147
-2026-12-19,dunya,guvenlik,Rust,106,1147
-2026-12-19,dunya,guvenlik,SIEM,234,1147
-2026-12-19,dunya,guvenlik,SQL,134,1147
-2026-12-19,dunya,guvenlik,Scala,7,1147
-2026-12-19,dunya,guvenlik,Spark,16,1147
-2026-12-19,dunya,guvenlik,Spring,2,1147
-2026-12-19,dunya,guvenlik,Swift,4,1147
-2026-12-19,dunya,guvenlik,Sızma testi,197,1147
-2026-12-19,dunya,guvenlik,Tehdit modelleme,303,1147
-2026-12-19,dunya,guvenlik,TensorFlow,2,1147
-2026-12-19,dunya,guvenlik,Terraform,179,1147
-2026-12-19,dunya,guvenlik,Test otomasyonu,37,1147
-2026-12-19,dunya,guvenlik,TypeScript,136,1147
-2026-12-19,dunya,guvenlik,Unity,1,1147
-2026-12-19,dunya,guvenlik,Veri ambarı,26,1147
-2026-12-19,dunya,guvenlik,Vue,5,1147
-2026-12-19,dunya,guvenlik,Yapay zekâ araçları,214,1147
-2026-12-19,dunya,guvenlik,gRPC,12,1147
-2026-12-19,dunya,guvenlik,iOS,19,1147
-2026-12-19,dunya,guvenlik,İstatistik,9,1147
-2026-12-19,dunya,guvenlik,İzleme araçları,96,1147
+2026-12-19,*,web,*,6017,6017
+2026-12-19,*,web,.NET,170,6017
+2026-12-19,*,web,A/B testi,313,6017
+2026-12-19,*,web,AWS,1249,6017
+2026-12-19,*,web,Airflow,92,6017
+2026-12-19,*,web,Android,138,6017
+2026-12-19,*,web,Angular,158,6017
+2026-12-19,*,web,Azure,529,6017
+2026-12-19,*,web,Ağ bilgisi,693,6017
+2026-12-19,*,web,BI araçları,99,6017
+2026-12-19,*,web,C#,347,6017
+2026-12-19,*,web,C++,1202,6017
+2026-12-19,*,web,CI/CD,1179,6017
+2026-12-19,*,web,Dağıtık sistemler,1512,6017
+2026-12-19,*,web,Derin öğrenme,56,6017
+2026-12-19,*,web,Django/FastAPI,123,6017
+2026-12-19,*,web,Docker,611,6017
+2026-12-19,*,web,Excel,112,6017
+2026-12-19,*,web,Flutter,4,6017
+2026-12-19,*,web,GCP,698,6017
+2026-12-19,*,web,Git,731,6017
+2026-12-19,*,web,Go,1245,6017
+2026-12-19,*,web,GraphQL,197,6017
+2026-12-19,*,web,HTML/CSS,175,6017
+2026-12-19,*,web,Java,1349,6017
+2026-12-19,*,web,JavaScript,783,6017
+2026-12-19,*,web,Kafka,486,6017
+2026-12-19,*,web,Kimlik yönetimi,313,6017
+2026-12-19,*,web,Kotlin,338,6017
+2026-12-19,*,web,Kubernetes,1275,6017
+2026-12-19,*,web,LLM,797,6017
+2026-12-19,*,web,Linux,715,6017
+2026-12-19,*,web,Makine öğrenmesi,683,6017
+2026-12-19,*,web,Mikroservis,403,6017
+2026-12-19,*,web,NLP,15,6017
+2026-12-19,*,web,Next.js,107,6017
+2026-12-19,*,web,NoSQL,466,6017
+2026-12-19,*,web,Node.js,335,6017
+2026-12-19,*,web,OWASP,21,6017
+2026-12-19,*,web,Olay müdahalesi,373,6017
+2026-12-19,*,web,PHP,56,6017
+2026-12-19,*,web,PyTorch,100,6017
+2026-12-19,*,web,Python,2591,6017
+2026-12-19,*,web,RAG,135,6017
+2026-12-19,*,web,REST API,443,6017
+2026-12-19,*,web,React,966,6017
+2026-12-19,*,web,React Native,81,6017
+2026-12-19,*,web,Redis,267,6017
+2026-12-19,*,web,Ruby,297,6017
+2026-12-19,*,web,Rust,551,6017
+2026-12-19,*,web,SIEM,77,6017
+2026-12-19,*,web,SQL,1371,6017
+2026-12-19,*,web,Scala,236,6017
+2026-12-19,*,web,Spark,198,6017
+2026-12-19,*,web,Spring,198,6017
+2026-12-19,*,web,Swift,48,6017
+2026-12-19,*,web,Sızma testi,14,6017
+2026-12-19,*,web,Tehdit modelleme,32,6017
+2026-12-19,*,web,TensorFlow,37,6017
+2026-12-19,*,web,Terraform,502,6017
+2026-12-19,*,web,Test otomasyonu,581,6017
+2026-12-19,*,web,TypeScript,1107,6017
+2026-12-19,*,web,Unity,40,6017
+2026-12-19,*,web,Veri ambarı,246,6017
+2026-12-19,*,web,Vue,103,6017
+2026-12-19,*,web,Yapay zekâ araçları,849,6017
+2026-12-19,*,web,dbt,48,6017
+2026-12-19,*,web,gRPC,162,6017
+2026-12-19,*,web,iOS,118,6017
+2026-12-19,*,web,İstatistik,196,6017
+2026-12-19,*,web,İzleme araçları,1266,6017
+2026-12-19,dunya,*,*,10579,10579
+2026-12-19,dunya,*,.NET,191,10579
+2026-12-19,dunya,*,A/B testi,920,10579
+2026-12-19,dunya,*,AWS,2470,10579
+2026-12-19,dunya,*,Airflow,330,10579
+2026-12-19,dunya,*,Android,352,10579
+2026-12-19,dunya,*,Angular,177,10579
+2026-12-19,dunya,*,Azure,1056,10579
+2026-12-19,dunya,*,Ağ bilgisi,1510,10579
+2026-12-19,dunya,*,BI araçları,274,10579
+2026-12-19,dunya,*,C#,429,10579
+2026-12-19,dunya,*,C++,1751,10579
+2026-12-19,dunya,*,CI/CD,2184,10579
+2026-12-19,dunya,*,Dağıtık sistemler,2258,10579
+2026-12-19,dunya,*,Derin öğrenme,352,10579
+2026-12-19,dunya,*,Django/FastAPI,174,10579
+2026-12-19,dunya,*,Docker,950,10579
+2026-12-19,dunya,*,Excel,146,10579
+2026-12-19,dunya,*,Flutter,35,10579
+2026-12-19,dunya,*,GCP,1439,10579
+2026-12-19,dunya,*,Git,1241,10579
+2026-12-19,dunya,*,Go,2189,10579
+2026-12-19,dunya,*,GraphQL,243,10579
+2026-12-19,dunya,*,HTML/CSS,191,10579
+2026-12-19,dunya,*,Java,1815,10579
+2026-12-19,dunya,*,JavaScript,1039,10579
+2026-12-19,dunya,*,Kafka,727,10579
+2026-12-19,dunya,*,Kimlik yönetimi,791,10579
+2026-12-19,dunya,*,Kotlin,573,10579
+2026-12-19,dunya,*,Kubernetes,2438,10579
+2026-12-19,dunya,*,LLM,2122,10579
+2026-12-19,dunya,*,Linux,1367,10579
+2026-12-19,dunya,*,Makine öğrenmesi,2048,10579
+2026-12-19,dunya,*,Mikroservis,570,10579
+2026-12-19,dunya,*,NLP,151,10579
+2026-12-19,dunya,*,Next.js,128,10579
+2026-12-19,dunya,*,NoSQL,589,10579
+2026-12-19,dunya,*,Node.js,425,10579
+2026-12-19,dunya,*,OWASP,142,10579
+2026-12-19,dunya,*,Olay müdahalesi,1107,10579
+2026-12-19,dunya,*,PHP,63,10579
+2026-12-19,dunya,*,PyTorch,537,10579
+2026-12-19,dunya,*,Python,5344,10579
+2026-12-19,dunya,*,RAG,410,10579
+2026-12-19,dunya,*,REST API,632,10579
+2026-12-19,dunya,*,React,1165,10579
+2026-12-19,dunya,*,React Native,186,10579
+2026-12-19,dunya,*,Redis,367,10579
+2026-12-19,dunya,*,Ruby,381,10579
+2026-12-19,dunya,*,Rust,844,10579
+2026-12-19,dunya,*,SIEM,341,10579
+2026-12-19,dunya,*,SQL,2464,10579
+2026-12-19,dunya,*,Scala,333,10579
+2026-12-19,dunya,*,Spark,523,10579
+2026-12-19,dunya,*,Spring,212,10579
+2026-12-19,dunya,*,Swift,192,10579
+2026-12-19,dunya,*,Sızma testi,218,10579
+2026-12-19,dunya,*,Tehdit modelleme,357,10579
+2026-12-19,dunya,*,TensorFlow,213,10579
+2026-12-19,dunya,*,Terraform,1223,10579
+2026-12-19,dunya,*,Test otomasyonu,816,10579
+2026-12-19,dunya,*,TypeScript,1567,10579
+2026-12-19,dunya,*,Unity,70,10579
+2026-12-19,dunya,*,Veri ambarı,644,10579
+2026-12-19,dunya,*,Vue,118,10579
+2026-12-19,dunya,*,Yapay zekâ araçları,1600,10579
+2026-12-19,dunya,*,dbt,238,10579
+2026-12-19,dunya,*,gRPC,208,10579
+2026-12-19,dunya,*,iOS,299,10579
+2026-12-19,dunya,*,İstatistik,725,10579
+2026-12-19,dunya,*,İzleme araçları,2288,10579
+2026-12-19,dunya,ai,*,1592,1592
+2026-12-19,dunya,ai,.NET,9,1592
+2026-12-19,dunya,ai,A/B testi,308,1592
+2026-12-19,dunya,ai,AWS,301,1592
+2026-12-19,dunya,ai,Airflow,65,1592
+2026-12-19,dunya,ai,Android,7,1592
+2026-12-19,dunya,ai,Angular,6,1592
+2026-12-19,dunya,ai,Azure,158,1592
+2026-12-19,dunya,ai,Ağ bilgisi,107,1592
+2026-12-19,dunya,ai,BI araçları,25,1592
+2026-12-19,dunya,ai,C#,19,1592
+2026-12-19,dunya,ai,C++,226,1592
+2026-12-19,dunya,ai,CI/CD,208,1592
+2026-12-19,dunya,ai,Dağıtık sistemler,246,1592
+2026-12-19,dunya,ai,Derin öğrenme,263,1592
+2026-12-19,dunya,ai,Django/FastAPI,29,1592
+2026-12-19,dunya,ai,Docker,115,1592
+2026-12-19,dunya,ai,Excel,2,1592
+2026-12-19,dunya,ai,Flutter,3,1592
+2026-12-19,dunya,ai,GCP,197,1592
+2026-12-19,dunya,ai,Git,93,1592
+2026-12-19,dunya,ai,Go,164,1592
+2026-12-19,dunya,ai,GraphQL,12,1592
+2026-12-19,dunya,ai,HTML/CSS,7,1592
+2026-12-19,dunya,ai,Java,154,1592
+2026-12-19,dunya,ai,JavaScript,109,1592
+2026-12-19,dunya,ai,Kafka,72,1592
+2026-12-19,dunya,ai,Kimlik yönetimi,35,1592
+2026-12-19,dunya,ai,Kotlin,51,1592
+2026-12-19,dunya,ai,Kubernetes,267,1592
+2026-12-19,dunya,ai,LLM,820,1592
+2026-12-19,dunya,ai,Linux,63,1592
+2026-12-19,dunya,ai,Makine öğrenmesi,881,1592
+2026-12-19,dunya,ai,Mikroservis,62,1592
+2026-12-19,dunya,ai,NLP,118,1592
+2026-12-19,dunya,ai,Next.js,9,1592
+2026-12-19,dunya,ai,NoSQL,42,1592
+2026-12-19,dunya,ai,Node.js,32,1592
+2026-12-19,dunya,ai,OWASP,7,1592
+2026-12-19,dunya,ai,Olay müdahalesi,69,1592
+2026-12-19,dunya,ai,PHP,2,1592
+2026-12-19,dunya,ai,PyTorch,396,1592
+2026-12-19,dunya,ai,Python,978,1592
+2026-12-19,dunya,ai,RAG,215,1592
+2026-12-19,dunya,ai,REST API,66,1592
+2026-12-19,dunya,ai,React,78,1592
+2026-12-19,dunya,ai,React Native,13,1592
+2026-12-19,dunya,ai,Redis,42,1592
+2026-12-19,dunya,ai,Ruby,20,1592
+2026-12-19,dunya,ai,Rust,57,1592
+2026-12-19,dunya,ai,SIEM,3,1592
+2026-12-19,dunya,ai,SQL,259,1592
+2026-12-19,dunya,ai,Scala,37,1592
+2026-12-19,dunya,ai,Spark,137,1592
+2026-12-19,dunya,ai,Spring,4,1592
+2026-12-19,dunya,ai,Swift,13,1592
+2026-12-19,dunya,ai,Sızma testi,10,1592
+2026-12-19,dunya,ai,Tehdit modelleme,14,1592
+2026-12-19,dunya,ai,TensorFlow,151,1592
+2026-12-19,dunya,ai,Terraform,89,1592
+2026-12-19,dunya,ai,Test otomasyonu,75,1592
+2026-12-19,dunya,ai,TypeScript,170,1592
+2026-12-19,dunya,ai,Unity,18,1592
+2026-12-19,dunya,ai,Veri ambarı,86,1592
+2026-12-19,dunya,ai,Vue,5,1592
+2026-12-19,dunya,ai,Yapay zekâ araçları,241,1592
+2026-12-19,dunya,ai,dbt,11,1592
+2026-12-19,dunya,ai,gRPC,17,1592
+2026-12-19,dunya,ai,iOS,8,1592
+2026-12-19,dunya,ai,İstatistik,186,1592
+2026-12-19,dunya,ai,İzleme araçları,358,1592
+2026-12-19,dunya,devops,*,1014,1014
+2026-12-19,dunya,devops,.NET,8,1014
+2026-12-19,dunya,devops,A/B testi,25,1014
+2026-12-19,dunya,devops,AWS,385,1014
+2026-12-19,dunya,devops,Airflow,20,1014
+2026-12-19,dunya,devops,Android,18,1014
+2026-12-19,dunya,devops,Angular,4,1014
+2026-12-19,dunya,devops,Azure,153,1014
+2026-12-19,dunya,devops,Ağ bilgisi,449,1014
+2026-12-19,dunya,devops,BI araçları,21,1014
+2026-12-19,dunya,devops,C#,38,1014
+2026-12-19,dunya,devops,C++,158,1014
+2026-12-19,dunya,devops,CI/CD,346,1014
+2026-12-19,dunya,devops,Dağıtık sistemler,287,1014
+2026-12-19,dunya,devops,Derin öğrenme,2,1014
+2026-12-19,dunya,devops,Django/FastAPI,7,1014
+2026-12-19,dunya,devops,Docker,148,1014
+2026-12-19,dunya,devops,Excel,10,1014
+2026-12-19,dunya,devops,GCP,209,1014
+2026-12-19,dunya,devops,Git,189,1014
+2026-12-19,dunya,devops,Go,360,1014
+2026-12-19,dunya,devops,GraphQL,13,1014
+2026-12-19,dunya,devops,HTML/CSS,9,1014
+2026-12-19,dunya,devops,Java,117,1014
+2026-12-19,dunya,devops,JavaScript,46,1014
+2026-12-19,dunya,devops,Kafka,64,1014
+2026-12-19,dunya,devops,Kimlik yönetimi,132,1014
+2026-12-19,dunya,devops,Kotlin,16,1014
+2026-12-19,dunya,devops,Kubernetes,509,1014
+2026-12-19,dunya,devops,LLM,92,1014
+2026-12-19,dunya,devops,Linux,387,1014
+2026-12-19,dunya,devops,Makine öğrenmesi,77,1014
+2026-12-19,dunya,devops,Mikroservis,60,1014
+2026-12-19,dunya,devops,NLP,1,1014
+2026-12-19,dunya,devops,Next.js,8,1014
+2026-12-19,dunya,devops,NoSQL,52,1014
+2026-12-19,dunya,devops,Node.js,27,1014
+2026-12-19,dunya,devops,Olay müdahalesi,247,1014
+2026-12-19,dunya,devops,PHP,2,1014
+2026-12-19,dunya,devops,PyTorch,5,1014
+2026-12-19,dunya,devops,Python,603,1014
+2026-12-19,dunya,devops,RAG,15,1014
+2026-12-19,dunya,devops,REST API,53,1014
+2026-12-19,dunya,devops,React,41,1014
+2026-12-19,dunya,devops,React Native,14,1014
+2026-12-19,dunya,devops,Redis,41,1014
+2026-12-19,dunya,devops,Ruby,29,1014
+2026-12-19,dunya,devops,Rust,102,1014
+2026-12-19,dunya,devops,SIEM,26,1014
+2026-12-19,dunya,devops,SQL,180,1014
+2026-12-19,dunya,devops,Scala,20,1014
+2026-12-19,dunya,devops,Spark,30,1014
+2026-12-19,dunya,devops,Spring,5,1014
+2026-12-19,dunya,devops,Swift,12,1014
+2026-12-19,dunya,devops,Sızma testi,1,1014
+2026-12-19,dunya,devops,Tehdit modelleme,6,1014
+2026-12-19,dunya,devops,TensorFlow,4,1014
+2026-12-19,dunya,devops,Terraform,418,1014
+2026-12-19,dunya,devops,Test otomasyonu,53,1014
+2026-12-19,dunya,devops,TypeScript,111,1014
+2026-12-19,dunya,devops,Veri ambarı,47,1014
+2026-12-19,dunya,devops,Vue,1,1014
+2026-12-19,dunya,devops,Yapay zekâ araçları,141,1014
+2026-12-19,dunya,devops,dbt,12,1014
+2026-12-19,dunya,devops,gRPC,14,1014
+2026-12-19,dunya,devops,iOS,14,1014
+2026-12-19,dunya,devops,İstatistik,29,1014
+2026-12-19,dunya,devops,İzleme araçları,449,1014
+2026-12-19,dunya,guvenlik,*,1108,1108
+2026-12-19,dunya,guvenlik,.NET,6,1108
+2026-12-19,dunya,guvenlik,A/B testi,18,1108
+2026-12-19,dunya,guvenlik,AWS,427,1108
+2026-12-19,dunya,guvenlik,Airflow,1,1108
+2026-12-19,dunya,guvenlik,Android,20,1108
+2026-12-19,dunya,guvenlik,Angular,5,1108
+2026-12-19,dunya,guvenlik,Azure,189,1108
+2026-12-19,dunya,guvenlik,Ağ bilgisi,235,1108
+2026-12-19,dunya,guvenlik,BI araçları,2,1108
+2026-12-19,dunya,guvenlik,C#,23,1108
+2026-12-19,dunya,guvenlik,C++,129,1108
+2026-12-19,dunya,guvenlik,CI/CD,334,1108
+2026-12-19,dunya,guvenlik,Dağıtık sistemler,170,1108
+2026-12-19,dunya,guvenlik,Derin öğrenme,4,1108
+2026-12-19,dunya,guvenlik,Django/FastAPI,9,1108
+2026-12-19,dunya,guvenlik,Docker,54,1108
+2026-12-19,dunya,guvenlik,Excel,10,1108
+2026-12-19,dunya,guvenlik,GCP,267,1108
+2026-12-19,dunya,guvenlik,Git,129,1108
+2026-12-19,dunya,guvenlik,Go,378,1108
+2026-12-19,dunya,guvenlik,GraphQL,12,1108
+2026-12-19,dunya,guvenlik,HTML/CSS,2,1108
+2026-12-19,dunya,guvenlik,Java,115,1108
+2026-12-19,dunya,guvenlik,JavaScript,78,1108
+2026-12-19,dunya,guvenlik,Kafka,29,1108
+2026-12-19,dunya,guvenlik,Kimlik yönetimi,301,1108
+2026-12-19,dunya,guvenlik,Kotlin,25,1108
+2026-12-19,dunya,guvenlik,Kubernetes,334,1108
+2026-12-19,dunya,guvenlik,LLM,256,1108
+2026-12-19,dunya,guvenlik,Linux,188,1108
+2026-12-19,dunya,guvenlik,Makine öğrenmesi,119,1108
+2026-12-19,dunya,guvenlik,Mikroservis,37,1108
+2026-12-19,dunya,guvenlik,Next.js,3,1108
+2026-12-19,dunya,guvenlik,NoSQL,12,1108
+2026-12-19,dunya,guvenlik,Node.js,20,1108
+2026-12-19,dunya,guvenlik,OWASP,114,1108
+2026-12-19,dunya,guvenlik,Olay müdahalesi,403,1108
+2026-12-19,dunya,guvenlik,PHP,3,1108
+2026-12-19,dunya,guvenlik,PyTorch,2,1108
+2026-12-19,dunya,guvenlik,Python,637,1108
+2026-12-19,dunya,guvenlik,RAG,20,1108
+2026-12-19,dunya,guvenlik,REST API,40,1108
+2026-12-19,dunya,guvenlik,React,50,1108
+2026-12-19,dunya,guvenlik,React Native,24,1108
+2026-12-19,dunya,guvenlik,Redis,17,1108
+2026-12-19,dunya,guvenlik,Ruby,31,1108
+2026-12-19,dunya,guvenlik,Rust,106,1108
+2026-12-19,dunya,guvenlik,SIEM,232,1108
+2026-12-19,dunya,guvenlik,SQL,133,1108
+2026-12-19,dunya,guvenlik,Scala,7,1108
+2026-12-19,dunya,guvenlik,Spark,16,1108
+2026-12-19,dunya,guvenlik,Spring,2,1108
+2026-12-19,dunya,guvenlik,Swift,4,1108
+2026-12-19,dunya,guvenlik,Sızma testi,192,1108
+2026-12-19,dunya,guvenlik,Tehdit modelleme,303,1108
+2026-12-19,dunya,guvenlik,TensorFlow,2,1108
+2026-12-19,dunya,guvenlik,Terraform,179,1108
+2026-12-19,dunya,guvenlik,Test otomasyonu,37,1108
+2026-12-19,dunya,guvenlik,TypeScript,136,1108
+2026-12-19,dunya,guvenlik,Unity,1,1108
+2026-12-19,dunya,guvenlik,Veri ambarı,26,1108
+2026-12-19,dunya,guvenlik,Vue,5,1108
+2026-12-19,dunya,guvenlik,Yapay zekâ araçları,212,1108
+2026-12-19,dunya,guvenlik,gRPC,12,1108
+2026-12-19,dunya,guvenlik,iOS,19,1108
+2026-12-19,dunya,guvenlik,İstatistik,9,1108
+2026-12-19,dunya,guvenlik,İzleme araçları,96,1108
 2026-12-19,dunya,mobil,*,249,249
 2026-12-19,dunya,mobil,A/B testi,30,249
 2026-12-19,dunya,mobil,AWS,11,249
@@ -868,144 +868,144 @@
 2026-12-19,dunya,veri,iOS,1,650
 2026-12-19,dunya,veri,İstatistik,304,650
 2026-12-19,dunya,veri,İzleme araçları,97,650
-2026-12-19,dunya,web,*,5969,5969
-2026-12-19,dunya,web,.NET,168,5969
-2026-12-19,dunya,web,A/B testi,311,5969
-2026-12-19,dunya,web,AWS,1234,5969
-2026-12-19,dunya,web,Airflow,91,5969
-2026-12-19,dunya,web,Android,136,5969
-2026-12-19,dunya,web,Angular,158,5969
-2026-12-19,dunya,web,Azure,528,5969
-2026-12-19,dunya,web,Ağ bilgisi,692,5969
-2026-12-19,dunya,web,BI araçları,95,5969
-2026-12-19,dunya,web,C#,333,5969
-2026-12-19,dunya,web,C++,1197,5969
-2026-12-19,dunya,web,CI/CD,1163,5969
-2026-12-19,dunya,web,Dağıtık sistemler,1503,5969
-2026-12-19,dunya,web,Derin öğrenme,56,5969
-2026-12-19,dunya,web,Django/FastAPI,121,5969
-2026-12-19,dunya,web,Docker,605,5969
-2026-12-19,dunya,web,Excel,110,5969
-2026-12-19,dunya,web,Flutter,4,5969
-2026-12-19,dunya,web,GCP,694,5969
-2026-12-19,dunya,web,Git,721,5969
-2026-12-19,dunya,web,Go,1239,5969
-2026-12-19,dunya,web,GraphQL,196,5969
-2026-12-19,dunya,web,HTML/CSS,173,5969
-2026-12-19,dunya,web,Java,1333,5969
-2026-12-19,dunya,web,JavaScript,780,5969
-2026-12-19,dunya,web,Kafka,482,5969
-2026-12-19,dunya,web,Kimlik yönetimi,310,5969
-2026-12-19,dunya,web,Kotlin,337,5969
-2026-12-19,dunya,web,Kubernetes,1267,5969
-2026-12-19,dunya,web,LLM,791,5969
-2026-12-19,dunya,web,Linux,711,5969
-2026-12-19,dunya,web,Makine öğrenmesi,678,5969
-2026-12-19,dunya,web,Mikroservis,397,5969
-2026-12-19,dunya,web,NLP,15,5969
-2026-12-19,dunya,web,Next.js,106,5969
-2026-12-19,dunya,web,NoSQL,459,5969
-2026-12-19,dunya,web,Node.js,333,5969
-2026-12-19,dunya,web,OWASP,21,5969
-2026-12-19,dunya,web,Olay müdahalesi,370,5969
-2026-12-19,dunya,web,PHP,56,5969
-2026-12-19,dunya,web,PyTorch,99,5969
-2026-12-19,dunya,web,Python,2572,5969
-2026-12-19,dunya,web,RAG,134,5969
-2026-12-19,dunya,web,REST API,435,5969
-2026-12-19,dunya,web,React,960,5969
-2026-12-19,dunya,web,React Native,77,5969
-2026-12-19,dunya,web,Redis,259,5969
-2026-12-19,dunya,web,Ruby,296,5969
-2026-12-19,dunya,web,Rust,549,5969
-2026-12-19,dunya,web,SIEM,77,5969
-2026-12-19,dunya,web,SQL,1365,5969
-2026-12-19,dunya,web,Scala,236,5969
-2026-12-19,dunya,web,Spark,197,5969
-2026-12-19,dunya,web,Spring,191,5969
-2026-12-19,dunya,web,Swift,48,5969
-2026-12-19,dunya,web,Sızma testi,14,5969
-2026-12-19,dunya,web,Tehdit modelleme,32,5969
-2026-12-19,dunya,web,TensorFlow,37,5969
-2026-12-19,dunya,web,Terraform,498,5969
-2026-12-19,dunya,web,Test otomasyonu,575,5969
-2026-12-19,dunya,web,TypeScript,1102,5969
-2026-12-19,dunya,web,Unity,31,5969
-2026-12-19,dunya,web,Veri ambarı,246,5969
-2026-12-19,dunya,web,Vue,103,5969
-2026-12-19,dunya,web,Yapay zekâ araçları,842,5969
-2026-12-19,dunya,web,dbt,48,5969
-2026-12-19,dunya,web,gRPC,162,5969
-2026-12-19,dunya,web,iOS,116,5969
-2026-12-19,dunya,web,İstatistik,196,5969
-2026-12-19,dunya,web,İzleme araçları,1253,5969
-2026-12-19,tr,*,*,95,95
-2026-12-19,tr,*,.NET,3,95
-2026-12-19,tr,*,A/B testi,6,95
-2026-12-19,tr,*,AWS,21,95
-2026-12-19,tr,*,Airflow,2,95
-2026-12-19,tr,*,Android,4,95
-2026-12-19,tr,*,Ağ bilgisi,7,95
-2026-12-19,tr,*,BI araçları,5,95
-2026-12-19,tr,*,C#,28,95
-2026-12-19,tr,*,C++,6,95
-2026-12-19,tr,*,CI/CD,19,95
-2026-12-19,tr,*,Dağıtık sistemler,12,95
-2026-12-19,tr,*,Derin öğrenme,2,95
-2026-12-19,tr,*,Django/FastAPI,2,95
-2026-12-19,tr,*,Docker,6,95
-2026-12-19,tr,*,Excel,3,95
-2026-12-19,tr,*,Flutter,1,95
-2026-12-19,tr,*,GCP,2,95
-2026-12-19,tr,*,Git,17,95
-2026-12-19,tr,*,Go,11,95
-2026-12-19,tr,*,GraphQL,1,95
-2026-12-19,tr,*,HTML/CSS,2,95
-2026-12-19,tr,*,Java,20,95
-2026-12-19,tr,*,JavaScript,3,95
-2026-12-19,tr,*,Kafka,5,95
-2026-12-19,tr,*,Kimlik yönetimi,5,95
-2026-12-19,tr,*,Kotlin,1,95
-2026-12-19,tr,*,Kubernetes,15,95
-2026-12-19,tr,*,LLM,13,95
-2026-12-19,tr,*,Linux,3,95
-2026-12-19,tr,*,Makine öğrenmesi,12,95
-2026-12-19,tr,*,Mikroservis,5,95
-2026-12-19,tr,*,NLP,1,95
-2026-12-19,tr,*,Next.js,1,95
-2026-12-19,tr,*,NoSQL,5,95
-2026-12-19,tr,*,Node.js,3,95
-2026-12-19,tr,*,OWASP,2,95
-2026-12-19,tr,*,Olay müdahalesi,9,95
-2026-12-19,tr,*,PHP,1,95
-2026-12-19,tr,*,PyTorch,3,95
-2026-12-19,tr,*,Python,32,95
-2026-12-19,tr,*,RAG,4,95
-2026-12-19,tr,*,REST API,9,95
-2026-12-19,tr,*,React,9,95
-2026-12-19,tr,*,React Native,8,95
-2026-12-19,tr,*,Redis,8,95
-2026-12-19,tr,*,Ruby,1,95
-2026-12-19,tr,*,Rust,1,95
-2026-12-19,tr,*,SIEM,3,95
-2026-12-19,tr,*,SQL,11,95
-2026-12-19,tr,*,Scala,1,95
-2026-12-19,tr,*,Spark,2,95
-2026-12-19,tr,*,Spring,6,95
-2026-12-19,tr,*,Swift,2,95
-2026-12-19,tr,*,Sızma testi,2,95
-2026-12-19,tr,*,Tehdit modelleme,4,95
-2026-12-19,tr,*,TensorFlow,1,95
-2026-12-19,tr,*,Terraform,3,95
-2026-12-19,tr,*,Test otomasyonu,6,95
-2026-12-19,tr,*,TypeScript,9,95
-2026-12-19,tr,*,Unity,23,95
-2026-12-19,tr,*,Veri ambarı,7,95
-2026-12-19,tr,*,Yapay zekâ araçları,18,95
-2026-12-19,tr,*,dbt,4,95
-2026-12-19,tr,*,iOS,5,95
-2026-12-19,tr,*,İstatistik,3,95
-2026-12-19,tr,*,İzleme araçları,15,95
+2026-12-19,dunya,web,*,5966,5966
+2026-12-19,dunya,web,.NET,168,5966
+2026-12-19,dunya,web,A/B testi,311,5966
+2026-12-19,dunya,web,AWS,1238,5966
+2026-12-19,dunya,web,Airflow,92,5966
+2026-12-19,dunya,web,Android,136,5966
+2026-12-19,dunya,web,Angular,158,5966
+2026-12-19,dunya,web,Azure,529,5966
+2026-12-19,dunya,web,Ağ bilgisi,693,5966
+2026-12-19,dunya,web,BI araçları,95,5966
+2026-12-19,dunya,web,C#,333,5966
+2026-12-19,dunya,web,C++,1198,5966
+2026-12-19,dunya,web,CI/CD,1169,5966
+2026-12-19,dunya,web,Dağıtık sistemler,1505,5966
+2026-12-19,dunya,web,Derin öğrenme,56,5966
+2026-12-19,dunya,web,Django/FastAPI,121,5966
+2026-12-19,dunya,web,Docker,607,5966
+2026-12-19,dunya,web,Excel,109,5966
+2026-12-19,dunya,web,Flutter,4,5966
+2026-12-19,dunya,web,GCP,697,5966
+2026-12-19,dunya,web,Git,724,5966
+2026-12-19,dunya,web,Go,1240,5966
+2026-12-19,dunya,web,GraphQL,196,5966
+2026-12-19,dunya,web,HTML/CSS,173,5966
+2026-12-19,dunya,web,Java,1334,5966
+2026-12-19,dunya,web,JavaScript,780,5966
+2026-12-19,dunya,web,Kafka,484,5966
+2026-12-19,dunya,web,Kimlik yönetimi,312,5966
+2026-12-19,dunya,web,Kotlin,338,5966
+2026-12-19,dunya,web,Kubernetes,1270,5966
+2026-12-19,dunya,web,LLM,793,5966
+2026-12-19,dunya,web,Linux,714,5966
+2026-12-19,dunya,web,Makine öğrenmesi,682,5966
+2026-12-19,dunya,web,Mikroservis,399,5966
+2026-12-19,dunya,web,NLP,15,5966
+2026-12-19,dunya,web,Next.js,106,5966
+2026-12-19,dunya,web,NoSQL,461,5966
+2026-12-19,dunya,web,Node.js,333,5966
+2026-12-19,dunya,web,OWASP,21,5966
+2026-12-19,dunya,web,Olay müdahalesi,370,5966
+2026-12-19,dunya,web,PHP,56,5966
+2026-12-19,dunya,web,PyTorch,100,5966
+2026-12-19,dunya,web,Python,2578,5966
+2026-12-19,dunya,web,RAG,134,5966
+2026-12-19,dunya,web,REST API,436,5966
+2026-12-19,dunya,web,React,961,5966
+2026-12-19,dunya,web,React Native,77,5966
+2026-12-19,dunya,web,Redis,260,5966
+2026-12-19,dunya,web,Ruby,296,5966
+2026-12-19,dunya,web,Rust,550,5966
+2026-12-19,dunya,web,SIEM,77,5966
+2026-12-19,dunya,web,SQL,1366,5966
+2026-12-19,dunya,web,Scala,236,5966
+2026-12-19,dunya,web,Spark,198,5966
+2026-12-19,dunya,web,Spring,192,5966
+2026-12-19,dunya,web,Swift,48,5966
+2026-12-19,dunya,web,Sızma testi,14,5966
+2026-12-19,dunya,web,Tehdit modelleme,32,5966
+2026-12-19,dunya,web,TensorFlow,37,5966
+2026-12-19,dunya,web,Terraform,501,5966
+2026-12-19,dunya,web,Test otomasyonu,579,5966
+2026-12-19,dunya,web,TypeScript,1102,5966
+2026-12-19,dunya,web,Unity,31,5966
+2026-12-19,dunya,web,Veri ambarı,246,5966
+2026-12-19,dunya,web,Vue,103,5966
+2026-12-19,dunya,web,Yapay zekâ araçları,843,5966
+2026-12-19,dunya,web,dbt,48,5966
+2026-12-19,dunya,web,gRPC,162,5966
+2026-12-19,dunya,web,iOS,116,5966
+2026-12-19,dunya,web,İstatistik,196,5966
+2026-12-19,dunya,web,İzleme araçları,1259,5966
+2026-12-19,tr,*,*,94,94
+2026-12-19,tr,*,.NET,3,94
+2026-12-19,tr,*,A/B testi,6,94
+2026-12-19,tr,*,AWS,21,94
+2026-12-19,tr,*,Airflow,2,94
+2026-12-19,tr,*,Android,4,94
+2026-12-19,tr,*,Ağ bilgisi,7,94
+2026-12-19,tr,*,BI araçları,5,94
+2026-12-19,tr,*,C#,28,94
+2026-12-19,tr,*,C++,6,94
+2026-12-19,tr,*,CI/CD,19,94
+2026-12-19,tr,*,Dağıtık sistemler,12,94
+2026-12-19,tr,*,Derin öğrenme,2,94
+2026-12-19,tr,*,Django/FastAPI,2,94
+2026-12-19,tr,*,Docker,6,94
+2026-12-19,tr,*,Excel,3,94
+2026-12-19,tr,*,Flutter,1,94
+2026-12-19,tr,*,GCP,2,94
+2026-12-19,tr,*,Git,17,94
+2026-12-19,tr,*,Go,11,94
+2026-12-19,tr,*,GraphQL,1,94
+2026-12-19,tr,*,HTML/CSS,2,94
+2026-12-19,tr,*,Java,20,94
+2026-12-19,tr,*,JavaScript,3,94
+2026-12-19,tr,*,Kafka,5,94
+2026-12-19,tr,*,Kimlik yönetimi,5,94
+2026-12-19,tr,*,Kotlin,1,94
+2026-12-19,tr,*,Kubernetes,15,94
+2026-12-19,tr,*,LLM,13,94
+2026-12-19,tr,*,Linux,3,94
+2026-12-19,tr,*,Makine öğrenmesi,12,94
+2026-12-19,tr,*,Mikroservis,5,94
+2026-12-19,tr,*,NLP,1,94
+2026-12-19,tr,*,Next.js,1,94
+2026-12-19,tr,*,NoSQL,5,94
+2026-12-19,tr,*,Node.js,3,94
+2026-12-19,tr,*,OWASP,2,94
+2026-12-19,tr,*,Olay müdahalesi,9,94
+2026-12-19,tr,*,PHP,1,94
+2026-12-19,tr,*,PyTorch,3,94
+2026-12-19,tr,*,Python,32,94
+2026-12-19,tr,*,RAG,4,94
+2026-12-19,tr,*,REST API,9,94
+2026-12-19,tr,*,React,9,94
+2026-12-19,tr,*,React Native,8,94
+2026-12-19,tr,*,Redis,8,94
+2026-12-19,tr,*,Ruby,1,94
+2026-12-19,tr,*,Rust,1,94
+2026-12-19,tr,*,SIEM,3,94
+2026-12-19,tr,*,SQL,11,94
+2026-12-19,tr,*,Scala,1,94
+2026-12-19,tr,*,Spark,2,94
+2026-12-19,tr,*,Spring,6,94
+2026-12-19,tr,*,Swift,2,94
+2026-12-19,tr,*,Sızma testi,2,94
+2026-12-19,tr,*,Tehdit modelleme,4,94
+2026-12-19,tr,*,TensorFlow,1,94
+2026-12-19,tr,*,Terraform,3,94
+2026-12-19,tr,*,Test otomasyonu,6,94
+2026-12-19,tr,*,TypeScript,9,94
+2026-12-19,tr,*,Unity,23,94
+2026-12-19,tr,*,Veri ambarı,7,94
+2026-12-19,tr,*,Yapay zekâ araçları,18,94
+2026-12-19,tr,*,dbt,4,94
+2026-12-19,tr,*,iOS,5,94
+2026-12-19,tr,*,İstatistik,3,94
+2026-12-19,tr,*,İzleme araçları,15,94
 2026-12-19,tr,ai,*,9,9
 2026-12-19,tr,ai,A/B testi,1,9
 2026-12-19,tr,ai,Airflow,1,9
@@ -1051,30 +1051,30 @@
 2026-12-19,tr,devops,Veri ambarı,1,3
 2026-12-19,tr,devops,Yapay zekâ araçları,3,3
 2026-12-19,tr,devops,İzleme araçları,3,3
-2026-12-19,tr,guvenlik,*,6,6
-2026-12-19,tr,guvenlik,AWS,5,6
-2026-12-19,tr,guvenlik,Ağ bilgisi,1,6
-2026-12-19,tr,guvenlik,CI/CD,3,6
-2026-12-19,tr,guvenlik,Git,3,6
-2026-12-19,tr,guvenlik,Go,3,6
-2026-12-19,tr,guvenlik,Kafka,1,6
-2026-12-19,tr,guvenlik,Kimlik yönetimi,3,6
-2026-12-19,tr,guvenlik,Kubernetes,3,6
-2026-12-19,tr,guvenlik,LLM,1,6
-2026-12-19,tr,guvenlik,Linux,1,6
-2026-12-19,tr,guvenlik,Makine öğrenmesi,2,6
-2026-12-19,tr,guvenlik,OWASP,2,6
-2026-12-19,tr,guvenlik,Olay müdahalesi,3,6
-2026-12-19,tr,guvenlik,Python,4,6
-2026-12-19,tr,guvenlik,React,3,6
-2026-12-19,tr,guvenlik,React Native,3,6
-2026-12-19,tr,guvenlik,SIEM,3,6
-2026-12-19,tr,guvenlik,Sızma testi,2,6
-2026-12-19,tr,guvenlik,Tehdit modelleme,4,6
-2026-12-19,tr,guvenlik,Terraform,1,6
-2026-12-19,tr,guvenlik,TypeScript,3,6
-2026-12-19,tr,guvenlik,Yapay zekâ araçları,3,6
-2026-12-19,tr,guvenlik,İzleme araçları,2,6
+2026-12-19,tr,guvenlik,*,5,5
+2026-12-19,tr,guvenlik,AWS,5,5
+2026-12-19,tr,guvenlik,Ağ bilgisi,1,5
+2026-12-19,tr,guvenlik,CI/CD,3,5
+2026-12-19,tr,guvenlik,Git,3,5
+2026-12-19,tr,guvenlik,Go,3,5
+2026-12-19,tr,guvenlik,Kafka,1,5
+2026-12-19,tr,guvenlik,Kimlik yönetimi,3,5
+2026-12-19,tr,guvenlik,Kubernetes,3,5
+2026-12-19,tr,guvenlik,LLM,1,5
+2026-12-19,tr,guvenlik,Linux,1,5
+2026-12-19,tr,guvenlik,Makine öğrenmesi,2,5
+2026-12-19,tr,guvenlik,OWASP,2,5
+2026-12-19,tr,guvenlik,Olay müdahalesi,3,5
+2026-12-19,tr,guvenlik,Python,4,5
+2026-12-19,tr,guvenlik,React,3,5
+2026-12-19,tr,guvenlik,React Native,3,5
+2026-12-19,tr,guvenlik,SIEM,3,5
+2026-12-19,tr,guvenlik,Sızma testi,2,5
+2026-12-19,tr,guvenlik,Tehdit modelleme,4,5
+2026-12-19,tr,guvenlik,Terraform,1,5
+2026-12-19,tr,guvenlik,TypeScript,3,5
+2026-12-19,tr,guvenlik,Yapay zekâ araçları,3,5
+2026-12-19,tr,guvenlik,İzleme araçları,2,5
 2026-12-19,tr,mobil,*,17,17
 2026-12-19,tr,mobil,Android,2,17
 2026-12-19,tr,mobil,Ağ bilgisi,3,17
