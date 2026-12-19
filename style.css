@@ -570,3 +570,5 @@ a.golink{display:inline-block;text-decoration:none;padding:10px 18px;min-height:
 .feed li:first-child{border-top:0;padding-top:0}
 .feed small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
 .in .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+/* Netlik ölçeği (başta ve sonda 1–5) */
+.clar{margin:20px 0 24px;max-width:520px}.clar-q{margin:0 0 10px;font-weight:600}.clar .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.clar .seg button{font-size:17px;font-weight:700}.clar-ends{display:flex;justify-content:space-between;margin:6px 0 0;font-size:13px;color:var(--soft)}

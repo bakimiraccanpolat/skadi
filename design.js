@@ -1,6 +1,6 @@
-// Tasarım paneli: yalnızca bu bilgisayarda ya da adrese ?tasarim eklenince görünür.
+// Tasarım paneli: yalnızca adrese ?tasarim eklenince görünür (yerel demoda jüri görmesin).
 (() => {
-  if (!["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("tasarim")) return;
+  if (!new URLSearchParams(location.search).has("tasarim")) return;
   const PRESETS = {
     "Uzay": { back: "uzay" },
     "Harita": { back: "harita", s1: "#e6ecf5", s2: "#f7e6dc", c1: "#f5f1e9", c2: "#f1ece2", c3: "#f6efe5", hero: "#1c2740", ink: "#1c2740", btn: "#22345a", accent: "#e9774a" },

@@ -2,9 +2,12 @@
 const DUNYA = "https://www.dunya.com/egitim/universite-mezununda-yeni-tablo-istihdam-dustu-ise-giris-suresi-uzadi-haberi-833425";
 const EKO = "https://www.ekonomist.com.tr/egitim/tuik-verileri-aciklandi-en-hizli-is-bulan-ve-en-cok-kazandiran-bolumler-belli-oldu-77098";
 const ALO = "https://www.alomaliye.com/2026/07/23/yuksekogretim-istihdam-gostergeleri-2025/";
+// Günlük akışta finans/yatırım içerikli haber gösterme (öğrenci sitesinde yatırım tavsiyesi izlenimi vermesin).
+const FEED_NOISE = /yükseliş potansiyeli|hedef fiyat|hisse|borsa|kripto|coin\b|price target|stock pick|yatırım tavsiye/i;
+const feedOK = x => x && !FEED_NOISE.test(`${x.t} ${x.s}`) && !/investing\.com|vietnam\.vn/i.test(`${x.s} ${x.u}`);
 const FACTS = {
   istihdam: { n: "%73,9", t: "lisans mezunlarının kayıtlı istihdam oranı", s: "TÜİK 2025", u: ALO },
-  sure: { n: "14,2 ay", t: "lisans mezunlarının ilk işini bulma süresi, ortalama", s: "TÜİK 2025", u: DUNYA },
+  sure: { n: "14,2 ay", t: "lisans mezunlarının ilk işini bulma süresi, ortalama", s: "TÜİK 2025, Alomaliye", u: ALO },
   uyum: { n: "%56,7", t: "ücretli çalışan lisans mezunlarından alanına uygun işte olanlar", s: "TÜİK 2025", u: ALO },
   emin: { n: "%46,6", t: "6 ayda iş bulacağından emin olmadığını söyleyen öğrenciler", s: "Youthall anketi", u: "https://www.birgun.net/haber/kriz-pahalilik-guvencesizlik-ulke-kaygi-cenneti-655296" },
   // Bilişim ve iletişim teknolojileri (BİT) alanı, lisans. TÜİK'in resmî bülteni okunamadı; rakamlar bülteni aktaran haberden.
@@ -133,14 +136,14 @@ const ROLES = {
   frontend: { t: "Frontend ve arayüz geliştirici", e: "React, TypeScript, web performansı", d: "Tarayıcıda çalışan etkileşimli arayüzleri, tasarım sistemlerini ve erişilebilir kullanıcı deneyimini kodlar.",
     detail: "Tasarımı hızlı, erişilebilir ve hatasız etkileşime dönüştürürsün. Modern frontend sadece renk/kutu yerleştirmek değildir: durum yönetimi, tarayıcı performansı, TypeScript tip güvenliği, bileşen mimarisi ve gerçek zamanlı veri akışı mühendisliğidir.",
     story: { who: "Ece · 2. yıl Frontend Geliştirici", path: "Kendi portföy sitesini yaparken CSS ve JavaScript'te kayboldu; açık kaynak bir bileşen kütüphanesine 3 küçük düzeltme gönderip ilk işini aldı.", day: "Tasarımcıyla etkileşim detaylarını konuşuyor, TypeScript ve React ile karmaşık bir veri tablosunun açılış hızını 2 saniyeden 200 milisaniyeye düşürüyor." },
-    bls: { n: "Web geliştiriciler ve dijital tasarımcılar", g: 8, pay: 95380, u: BLS + "computer-and-information-technology/web-developers.htm" } },
+    bls: { n: "Web geliştiriciler ve dijital tasarımcılar", g: 5, pay: 99520, u: BLS + "computer-and-information-technology/web-developers.htm" } },
   veri: { t: "Veri bilimci, veri mühendisi", e: "Analiz, veri hatları, istatistik", d: "Verinin içindeki cevabı bulur ya da o veriyi taşıyan sistemleri kurar.",
     detail: "İki ana kolu vardır: Veri mühendisleri ham veriyi temizleyip güvenilir boru hatlarıyla (SQL, Spark, Airflow, dbt) taşır; veri bilimciler ise bu veriden istatistik, A/B testi ve tahmin modelleriyle karar üretir. Olasılık, istatistik ve SQL bu alanın belkemiğidir.",
     story: { who: "Kerem · 3. yıl Veri Mühendisi", path: "İstatistik dersinde açık spor verilerini Python ve SQL ile analiz edip blog yazdı; ilk işinde veri ambarı ekibine girdi.", day: "Sabah gece çalışan Airflow veri akışlarının sağlığını kontrol ediyor, ardından ürün ekibinin A/B testi için temiz ve güvenilir metrik tabloları kuruyor." },
     bls: { n: "Veri bilimciler", g: 35, pay: 120230, u: BLS + "math/data-scientists.htm" } },
   ai: { t: "Yapay zekâ, makine öğrenmesi mühendisi", e: "Model eğitimi, LLM, bilgisayarlı görü", d: "Modelleri eğitir, değerlendirir ve ürünlere yerleştirir.",
     detail: "Yalnızca hazır API çağırmak değil; veri kalitesi, model eğitimi/ince ayarı (PyTorch), değerlendirme metrikleri (evals), RAG mimarileri ve modelin düşük gecikmeyle canlıda çalışmasıyla uğraşırsın. Doğrusal cebir, olasılık ve güçlü yazılım mühendisliği birlikte gerekir.",
-    story: { who: "Deniz · 3. yıl ML Mühendisi", path: "Bitirme projesinde Türkçe metin sınıflandırma modeli eğitti; sonuçları açık veriyle kıyaslayıp GitHub'da paylaştıktan sonra AI ekibine katıldı.", day: "Bir modelin neden belirli Türkçe sorularda halüsinasyon ürettiğini ölçmek için değerlendirme seti kuruyor, ardından veri setini temizleyip yeni deneyi GPU kümesinde başlatıyor." },
+    story: { who: "Selin · 3. yıl ML Mühendisi", path: "Bitirme projesinde Türkçe metin sınıflandırma modeli eğitti; sonuçları açık veriyle kıyaslayıp GitHub'da paylaştıktan sonra AI ekibine katıldı.", day: "Bir modelin neden belirli Türkçe sorularda halüsinasyon ürettiğini ölçmek için değerlendirme seti kuruyor, ardından veri setini temizleyip yeni deneyi GPU kümesinde başlatıyor." },
     bls: { n: "Bilgisayar ve bilişim araştırmacıları", g: 22, pay: 140300, u: BLS + "computer-and-information-technology/computer-and-information-research-scientists.htm",
       near: "BLS'de ayrı bir meslek değil; en yakını bu. Giriş için genellikle yüksek lisans isteniyor." } },
   guvenlik: { t: "Siber güvenlik uzmanı", e: "Savunma, sızma testi, olay müdahalesi", d: "Sistemleri saldırılara karşı korur, açıkları saldırganlardan önce bulur.",
@@ -163,18 +166,18 @@ const ROLES = {
   qa: { t: "Test otomasyonu ve QA mühendisi", e: "SDET, otomatik test, yazılım kalitesi", d: "Yazılımın her sürümde hatasız çalışmasını sağlayan otomatik test altyapılarını yazar ve kaliteyi güvenceye alır.",
     detail: "Elle tıklamak değil, yazılımı test eden yazılımlar yazmaktır. Playwright, Cypress, Selenium, API ve yük testlerini CI/CD hattına bağlayarak her kod değişikliğinde olası kırılmaları saniyeler içinde yakalarsın; sektöre sağlam bir giriş kapısıdır.",
     story: { who: "Elif · 2. yıl Test Otomasyonu Mühendisi (SDET)", path: "Python ile web otomasyon betikleri yazarak başladı; ilk işinde manuel 2 gün süren regresyon testlerini 12 dakikalık otomatik pakete indirdi.", day: "Yeni ödeme akışının uçtan uca Playwright testlerini yazıyor ve geliştiricilerle birlikte kenar durum hatalarını canlıya çıkmadan yakalıyor." },
-    bls: { n: "Yazılım kalite güvence analistleri", g: 10, pay: 102610, u: BLS + "computer-and-information-technology/software-developers.htm" } },
+    bls: { n: "Yazılım kalite güvence analistleri ve test uzmanları", g: 6, pay: 104300, u: BLS + "computer-and-information-technology/software-developers.htm", near: "BLS bu grubu yazılım geliştiricilerle aynı sayfada, ayrı satırda veriyor." } },
   gomulu: { t: "Gömülü sistemler ve robotik mühendisi", e: "Firmware, C/C++, otonomi, donanım yazılımı", d: "Mikrodenetleyiciler, robotlar, otonom araçlar ve uydu/havacılık sistemleri için düşük seviyeli yazılım geliştirir.",
     detail: "Kodunun fiziksel dünyada bir motoru, sensörü ya da robot kolunu milisaniye hassasiyetle yönettiği alandır. C, C++, Rust, gerçek zamanlı işletim sistemleri (RTOS), haberleşme protokolleri ve donanım-yazılım arayüzü merkezdedir.",
     story: { who: "Emre · 4. yıl Gömülü Yazılım Mühendisi", path: "Üniversitenin roket/İHA takımında STM32 uçuş kartının C++ yazılımını yazarak gerçek donanım tecrübesi kazandı.", day: "Masasında osiloskop ve sensör kartıyla bir haberleşme gecikmesini ayıklıyor, ardından RTOS görev zamanlamasını optimize edip saha testine hazırlıyor." },
-    bls: { n: "Bilgisayar donanım mühendisleri", g: 7, pay: 155020, u: BLS + "architecture-and-engineering/computer-hardware-engineers.htm", near: "BLS'de gömülü yazılım ayrı değil; en yakın kategori donanım mühendisliği." } },
+    bls: { n: "Bilgisayar donanım mühendisleri", g: 9, pay: 161740, u: BLS + "architecture-and-engineering/computer-hardware-engineers.htm", near: "BLS'de gömülü yazılım ayrı değil; en yakın kategori donanım mühendisliği." } },
 };
 const WEF = { u: "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/",
   t: "Dünya Ekonomik Forumu'nun 2025 raporunda yüzde olarak en hızlı büyüyen meslekler büyük veri uzmanları, fintek mühendisleri ve yapay zekâ ve makine öğrenmesi uzmanları." };
 
 // Açılıştan sonraki "sorun" bölümü. Rakamlar FACTS'ten gelir, kaynaksız rakam eklemeyin.
 const PROBLEM = { h: "İş var, yol belirsiz", facts: ["emin", "bitIs", "bitSure", "bitUyum"],
-  text: "Bilişim mezunları diğer alanlardan daha çabuk iş buluyor. Yine de her on mezundan dördü alanıyla uyumlu bir işte değil ve öğrencilerin yarısına yakını geleceğinden emin değil. Eksik olan iş değil, yön." };
+  text: "Bilişim mezunları ilk işi lisans ortalamasından (14,2 ay) daha çabuk, 11,4 ayda buluyor. Yine de her on mezundan dördü alanıyla uyumlu bir işte değil ve öğrencilerin yarısına yakını geleceğinden emin değil. Eksik olan iş değil, yön." };
 
 // Nasıl çalışır: üç adım.
 const HOW = [
@@ -187,8 +190,9 @@ const HOW = [
 const COMPARE = {
   cols: ["Gerçek ilan verisi", "Sana özel", "Ne öğreneceğini söyler", "Kaynağını gösterir"],
   rows: [
-    { n: "İlan siteleri", e: "Kariyer.net, LinkedIn", v: [1, 0, 0, 1], note: "İlanları tek tek gösterir, bir alanın bütününü özetlemez." },
-    { n: "Yol haritaları", e: "roadmap.sh gibi", v: [0, 0, 1, 1], note: "Herkese aynı sabit listeyi verir, piyasadaki talebe göre değişmez." },
+    { n: "İlan siteleri", e: "Kariyer.net, LinkedIn ilan listesi", v: [1, 0, 0, 1], note: "İlanları tek tek gösterir, bir alanın bütününü özetlemez." },
+    { n: "CV ve ilan eşleştiriciler", e: "LinkedIn Skills Match, Youthall AI CV analizi", v: [1, 1, 1, 0], note: "Tek bir ilana ya da CV'ye bakar; çoğu hesap ya da ücretli üyelik ister, yöntemini açmaz. Skadi bir alanın bütün ilanlarına bakar, hesap istemez." },
+    { n: "Yol haritaları", e: "roadmap.sh gibi", v: [0, 0, 1, 1], note: "Temel liste herkese aynıdır, piyasadaki talebe göre değişmez." },
     { n: "Sohbet botuna sormak", e: "Genel amaçlı yapay zekâ", v: [0, 1, 1, 0], note: "Cevap her seferinde değişebilir, hangi veriye dayandığı belli değildir." },
     { n: "Kariyer merkezi, danışman", e: "Üniversite birimleri", v: [0, 1, 1, 0], note: "Değerli ama randevu ister, herkese yetişemez." },
     { n: "Skadi", e: "Bu proje", v: [1, 1, 1, 1], note: "Açık ilanlardan hesaplar, sana özel tek bir adım önerir, yöntemini ve sınırlarını açıkça yazar.", us: true },
@@ -229,13 +233,13 @@ const STUDIES = [
   { era: "Geçmiş → Bugün", y: "2019 → 2026", org: "SignalFire State of Talent", scope: "Büyük teknoloji ve girişimler", find: "Büyük teknoloji şirketlerinde yeni mezun alımı 2019'a göre %65, erken aşama girişimlerde %76 azaldı.", u: "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026" },
   { era: "Geçmiş → Bugün", y: "2022 → 2026", org: "Burning Glass Institute", scope: "ABD yazılım ilanları", find: "En çok 2 yıl deneyim isteyen ilanların payı %19,3'ten %14,1'e indi; 10+ yıl isteyenler %10,7'den %15,9'a çıktı.", u: "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/" },
   { era: "Geçmiş → Bugün", y: "2022 → 2025", org: "TÜİK Yükseköğretim İstihdam", scope: "Türkiye lisans mezunları", find: "Lisans kayıtlı istihdamı %75,1'den %73,9'a geriledi; bilişimde %76,7 ve ilk iş süresi 11,4 ay.", u: ALO },
-  { era: "Geçmiş → Bugün", y: "2024 → 2025", org: "Youthall Gençlik Raporu", scope: "3.600 genç, 197 üniversite", find: "Mezun olunca iş bulabileceğini düşünen öğrenciler %61,5'ten %41,8'e düştü; %46,6'sı 6 ayda bulacağından emin değil.", u: "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda" },
+  { era: "Geçmiş → Bugün", y: "2025", org: "Youthall Gençlik Raporu", scope: "3.600 genç, 197 üniversite", find: "Mezuniyetten sonra 6 ay içinde iş bulabileceğine inanan öğrenciler %41,8'de kaldı ve geçen yıla göre düştü; %46,6'sı emin değil.", u: "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda" },
   { era: "Bugün", y: "2025", org: "OECD Education at a Glance", scope: "OECD ülkeleri, 18–24 yaş", find: "Türkiye'de ne eğitimde ne istihdamda olan gençler %31,3 (OECD ortalaması %14,1). Üniversite mezunu istihdamı %75,4.", u: "https://bianet.org/haber/turkeys-neet-rate-more-than-twice-oecd-average-report-reveals-311542" },
   { era: "Bugün", y: "2025", org: "TÜBİSAD BİT Raporu", scope: "Türkiye bilişim sektörü", find: "Sektör 2,13 trilyon TL'ye, istihdam %17 artışla 289 bine ulaştı; yazılım %124 büyüdü.", u: "https://www.haberturk.com/turkiyenin-teknoloji-sektoru-2-1-trilyon-tlye-ulasti-tubisad-bit-2025-raporunu-yayinladi-3890416-teknoloji" },
   { era: "Bugün", y: "2026", org: "ManpowerGroup Yetenek Açığı", scope: "39.063 işveren, 41 ülke", find: "İşverenlerin %72'si aradığı yeteneği bulamıyor. En zor bulunan ilk beceri yapay zekâ.", u: "https://investor.manpowergroup.com/node/68796" },
   { era: "Bugün", y: "2026", org: "Deloitte Gen Z Anketi", scope: "22.500+ genç, 44 ülke", find: "Z kuşağının %72'si kariyer tavsiyesini yapay zekâdan alıyor; %20'si kurumunda giriş rollerinin azaldığını söylüyor.", u: "https://www.deloitte.com/global/en/about/press-room/deloitte-2026-gen-z-and-millennial-survey.html" },
   { era: "Bugün", y: "2026", org: "Stanford (Brynjolfsson)", scope: "ABD istihdam verisi, 22–25 yaş", find: "Yapay zekâdan en çok etkilenen mesleklerde 22–25 yaş istihdamı, az etkilenenlerin %19 gerisinde.", u: "https://aiweekly.co/alerts/stanfords-brynjolfsson-study-entry-level-employment-in-ai-exposed-jobs-now-19" },
-  { era: "Gelecek", y: "2025 → 2030", org: "WEF Future of Jobs", scope: "Küresel işveren anketi", find: "İşverenlerin %63'ü en büyük engelin beceri açığı olduğunu söylüyor. 170 milyon yeni rol, net +78 milyon istihdam bekleniyor.", u: "https://digital-skills-jobs.europa.eu/en/latest/news/great-skills-reset-wefs-future-jobs-report-2025-catch-22-future-work" },
+  { era: "Gelecek", y: "2025 → 2030", org: "WEF Future of Jobs", scope: "Küresel işveren anketi", find: "İşverenlerin %63'ü en büyük engelin beceri açığı olduğunu söylüyor. 2030'a kadar 170 milyon yeni rol bekleniyor.", u: "https://digital-skills-jobs.europa.eu/en/latest/news/great-skills-reset-wefs-future-jobs-report-2025-catch-22-future-work" },
   { era: "Gelecek", y: "2025 → 2035", org: "ABD BLS Meslek Görünümü", scope: "ABD resmî projeksiyonu", find: "Veri bilimi +%35, bilgi güvenliği +%21, yazılım +%10 büyüyor (bütün meslekler ortalaması +%3).", u: "https://www.bls.gov/ooh/" },
 ];
 // X'in kendi logosu, yalnızca bir paylaşımın X'ten geldiğini belirtmek için (dış dosya yüklenmez).
@@ -265,7 +269,7 @@ const MENU = [
   { t: "Açık veri", go: "veri" },
   { t: "Raporlar", go: "v-gundem" },
   { t: "Kendine bak", items: TOOLS.filter(x => x.psy).map(x => [x.t, x.go]) }, // şimdilik yalnızca psikolojik araçlar; diğerleri TOOLS içinde duruyor
-  { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Destek", "destek"], ["Ekip", "ekip"]] },
+  { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Kaygın ağırlaştıysa", "yardim"], ["Projeye destek", "destek"], ["Ekip", "ekip"]] },
 ];
 const PAGES = {
   hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısı yaşayan üniversite öğrencileri için hazırlanan bir site.</p>
@@ -275,6 +279,10 @@ const PAGES = {
     <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
     <p>Bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
+  yardim: { group: "Kendine bak", h: "Kaygın ağırlaştıysa", body: `<p class="lead">Gelecek kaygısı çok yaygın ve çoğu zaman küçük adımlarla hafifler. Ama uykunu, derslerini ya da günlük hayatını uzun süredir etkiliyorsa bunu tek başına taşımak zorunda değilsin.</p>
+    <h2>Hemen yardım gerekiyorsa</h2><p>Kendine zarar verme düşüncesi ya da hayati bir tehlike varsa <b>112</b>'yi ara. Güvendiğin birine şimdi haber ver.</p>
+    <h2>Üniversitende</h2><p>Hemen her üniversitede ücretsiz bir <b>psikolojik danışma ve rehberlik birimi</b> (PDR, PDRM ya da Sağlık-Kültür-Spor Daire Başkanlığı altında) bulunur. Öğrenci işleri ya da üniversitenin web sitesinden randevu alabilirsin. Kariyer merkezleri de ilk iş ve staj konusunda birebir görüşme yapar.</p>
+    <p class="note">Skadi bir tedavi veya teşhis aracı değildir; yalnızca kariyerle ilgili bir sonraki adımı bulmana yardım eder.</p>` },
   destek: { group: "Proje desteği", h: "Skadi'ye nasıl destek olabilirsin?", body: `<p class="lead">Skadi reklamsız, ücretsiz ve tamamen açık kaynak bir öğrenci projesidir. Gelişmesine şu yollarla doğrudan katkı verebilirsin:</p>
     <h2>1. Yeni şirket ve açık ilan panosu öner</h2><p>Türkiye'den veya dünyadan herkese açık Greenhouse, Lever, Ashby, Recruitee ya da SmartRecruiters kariyer sayfası kullanan şirketleri <a href="https://github.com/bakimiraccanpolat/skadi/issues" target="_blank" rel="noopener">GitHub Issues</a> üzerinden önerebilirsin.</p>
     <h2>2. Veri doğrulamasına ve koda katıl</h2><p><code>data/dogrulama.csv</code> dosyasındaki 40 tabakalı ilandan birkaçını inceleyip beceri/alan doğruluğunu etiketleyerek ya da arayüz/veri hattı için Pull Request açarak akademik doğruluğu büyütebilirsin.</p>

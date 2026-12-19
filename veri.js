@@ -107,13 +107,15 @@ function veriView() {
     const mm = SKADI_AI.modelMeta, miss = OZ.missingness || {};
     const rows = [
       ["Doğruluk (5-katlı GroupKFold)", Math.round((mm.accuracy || 0) * 100)],
+      ["Taban çizgisi: hep en kalabalık alan", Math.round((mm.baselineAccuracy || 0) * 100)],
+      ["İlk iki tahminde doğru alan", Math.round((mm.top2Accuracy || 0) * 100)],
       ["Macro-F1 (" + Object.keys(FIELDS).length + " alan)", Math.round((mm.macroF1 || 0) * 100)],
       ["Konum doluluğu", Math.round((1 - (miss.ulke || 0)) * 100)],
       ["Deneyim yılı doluluğu", Math.round((1 - (miss.deneyim_yil || 0)) * 100)],
     ];
     return vcard("Çevrimdışı ML modeli ve veri doluluğu",
-      `Bernoulli Naive Bayes (${nf(mm.n)} ilan, ${mm.companies} şirket · Brier ${String(mm.brier ?? "–").replace(".", ",")})`,
-      vbars(rows, 100, "puan") + `<p class="note">Model sıfır dış bağımlılıkla, şirket bazlı GroupKFold çapraz doğrulamayla eğitilir; 70 becerilik NPMI birliktelik ağıyla tarayıcıda çevrimdışı çalışır.</p>`);
+      `Bernoulli Naive Bayes (${nf(mm.n)} ilan, ${mm.companies} şirket · Brier ${String(mm.brier ?? "–").replace(".", ",")}, yalnız alan payıyla ${String(mm.brierBaseline ?? "–").replace(".", ",")}; düşük daha iyi)`,
+      vbars(rows, 100, "puan") + `<p class="note">Model sıfır dış bağımlılıkla, şirket bazlı GroupKFold çapraz doğrulamayla eğitilir ve tarayıcıda çevrimdışı çalışır. Etiketler ilan başlığından kurallarla çıkarıldığı için doğruluk, bu kural etiketleriyle uyumu ölçer; gerçek mesleği değil.</p>`);
   })() : "";
   const wilsonCard = Array.isArray(OZ.wilson95) && OZ.wilson95.length ? vcard(
     "Wilson %95 güven aralıkları (ilk 12 beceri)",

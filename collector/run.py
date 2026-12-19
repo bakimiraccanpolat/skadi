@@ -33,7 +33,8 @@ DATA = ROOT / "data"
 UA = "skadi-student-research/0.1"
 MIN_SKILLS = 3        # daha az beceri sayan ilan eşleştirmede yanıltıcı olur
 CAP = 60              # dünya setinde tek şirket sonucu belirlemesin
-MAX_AGE = 365         # günden eski ilanlar alınmaz
+MAX_AGE = 365         # günden eski ilanlar alınmaz (dünya)
+MAX_AGE_TR = 730      # Türkiye'de stüdyolar ilanı uzun süre açık tutar; yine de 2 yıldan eski ilan "açık" sayılmaz
 MAX_FAIL_RATIO = 0.35 # şirketlerin bu oranından fazlası hata verirse yazma
 WORKERS = {"greenhouse": 14, "ashby": 14, "lever": 8, "recruitee": 4, "smartrecruiters_tr": 2}
 URLS = {
@@ -43,6 +44,9 @@ URLS = {
     "recruitee": "https://{}.recruitee.com/api/offers/",
     "smartrecruiters_tr": "https://api.smartrecruiters.com/v1/companies/{}/postings?country=tr&limit=100",
 }
+
+
+_SENT = re.compile(r"(?<=[.!?])\s+")
 
 
 def plain(s):
@@ -147,25 +151,36 @@ def collect(source, companies, hq=None, today=None):
         # Her ilanın başlık alanını ve yalnızca gereken metinleri bir kez çözümle.
         fields = [field_of(r[0]) for r in rows]
         cache = {}
+        # Şirketin ilanlarının ≥%80'inde birebir tekrarlanan cümleler tanıtım metnidir ("AI ile çalışıyoruz").
+        # Beceriyi değil CÜMLEYİ sileriz: tek odaklı şirketlerde (ör. her ilanında Python isteyen bir ML şirketi)
+        # gerçek şart silinmesin. Büyük şirketlerde en çok 60 ilan örneklenir.
+        step = max(1, len(rows) // 60)
+        sample_idx = list(range(0, len(rows), step))[:60]
+        plains = {i: plain(rows[i][4]) for i in sample_idx}
+        shared = set()
+        if len(sample_idx) >= 8:
+            sent = Counter(s for i in sample_idx for s in set(_SENT.split(plains[i])) if len(s) > 40)
+            shared = {s for s, n in sent.items() if n >= .8 * len(sample_idx)}
         def _body_skills(idx):
             val = cache.get(idx)
             if val is None:
-                b = plain(rows[idx][4])
-                val = (b, extract(b))
+                b = plains[idx] if idx in plains else plain(rows[idx][4])
+                if shared:
+                    b = " ".join(s for s in _SENT.split(b) if s not in shared)
+                # Başlık da sayılır: "React Developer" ilanında React şarttır.
+                val = (b, extract(rows[idx][0] + ". " + b))
                 cache[idx] = val
             return val
         # Şirketin teknik olmayan ilanlarının yarısından çoğunda geçen beceri,
         # ilanın şartı değil tanıtım metnidir; o şirket için sayılmaz.
+        # Teknik olmayan ilanların yarısından çoğunda geçen CÜMLE de tanıtım metnidir (beceri değil cümle silinir).
         other_idx = [i for i, f in enumerate(fields) if not f][:30]
-        seen = Counter(s for i in other_idx for s in _body_skills(i)[1])
-        boiler = {s for s, n in seen.items() if len(other_idx) >= 5 and n > len(other_idx) / 2}
-        # Şirketin bütün ilanlarının başında aynı tanıtım paragrafı varsa ("AI & ML teknolojileriyle çalışıyoruz"),
-        # neredeyse her ilanda geçen beceri o şirket için sayılmaz. Büyük şirketlerde en çok 60 ilan örneklenir.
-        step = max(1, len(rows) // 60)
-        sample_idx = list(range(0, len(rows), step))[:60]
-        everywhere = Counter(s for i in sample_idx for s in _body_skills(i)[1])
-        boiler |= {s for s, n in everywhere.items() if len(sample_idx) >= 8 and n >= .8 * len(sample_idx)}
+        if len(other_idx) >= 5:
+            o_sent = Counter(x for i in other_idx for x in set(_SENT.split(plain(rows[i][4]))) if len(x) > 40)
+            shared |= {x for x, n in o_sent.items() if n > len(other_idx) / 2}
+            cache.clear()
         oldest = (ref_day - dt.timedelta(days=MAX_AGE)).isoformat()
+        oldest_tr = (ref_day - dt.timedelta(days=MAX_AGE_TR)).isoformat()
         for idx, (title, loc, day, url, text) in enumerate(rows):
             if company in hq and (not loc.strip(", ") or same(loc, company) or loc.strip().lower() in ("full-time", "part-time")):
                 loc = hq[company]
@@ -174,15 +189,16 @@ def collect(source, companies, hq=None, today=None):
             field = fields[idx]
             # API yalnızca şu an açık ilanları verir. Türkiye'de stüdyolar aynı ilanı yıllarca açık tuttuğu için
             # yaş sınırı yalnızca dünya setine uygulanır; tarihi boş olan ilanlar yaş filtresine takılmaz.
-            if not field or (region == "dunya" and day and day < oldest):
+            if not field or (day and day < (oldest if region == "dunya" else oldest_tr)):
                 continue
             kept += 1
             body, sk = _body_skills(idx)
             src_label = "smartrecruiters" if source == "smartrecruiters_tr" else source
+            url = re.sub(r"^http://", "https://", url or "")  # birkaç pano http veriyor; site yalnızca https bağlantı açar
             out.append({"source": src_label, "company": company, "title": title.strip(), "location": loc.strip(", "),
                         "date": day, "url": url, "region": region, "field": field,
                         "junior": is_junior(title), "senior": is_senior(title),
-                        "skills": [s for s in sk if s not in boiler],
+                        "skills": sk,
                         **enrich(title, loc, body)})
         log.append((source, company, len(rows), tr, kept))
         time.sleep(0.1)
@@ -214,7 +230,7 @@ def _stratified_sample(items, k, rng):
 
 def _atomic_text(path, text, encoding="utf-8"):
     tmp = path.with_name(f".{path.name}.tmp")
-    tmp.write_text(text, encoding=encoding)
+    tmp.write_text(text, encoding=encoding, newline="")  # her işletim sisteminde LF: SHA-256 manifesti git ile aynı kalsın
     os.replace(tmp, path)
 
 
@@ -248,7 +264,7 @@ def main():
     items = [p for p in usable if p["region"] == "tr"]
     world = {}
     for p in usable:
-        if p["region"] == "dunya" and not p["senior"]:  # hedef kitle öğrenci
+        if p["region"] == "dunya" and (not p["senior"] or p["junior"]):  # hedef kitle öğrenci ("Staff ... New Grad" gibi)
             world.setdefault(p["company"], []).append(p)
     for group in world.values():
         group.sort(key=lambda p: p["url"])
@@ -268,7 +284,7 @@ def main():
     DATA.mkdir(exist_ok=True)
     cols = ["source", "company", "title", "location", "date", "url", "region", "field", "junior", "senior", "skills"]
     csv_buf = io.StringIO()
-    w = csv.DictWriter(csv_buf, cols, extrasaction="ignore")
+    w = csv.DictWriter(csv_buf, cols, extrasaction="ignore", lineterminator="\n")
     w.writeheader()
     w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
     _atomic_text(DATA / "postings.csv", csv_buf.getvalue(), encoding="utf-8-sig")
@@ -284,7 +300,7 @@ def main():
             )
     if not labelled:  # elle doldurulmuş etiketlerin üstüne yazma
         vbuf = io.StringIO()
-        vw = csv.writer(vbuf)
+        vw = csv.writer(vbuf, lineterminator="\n")
         vw.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
         vw.writerows([p["url"], p["title"], p["field"], "; ".join(p["skills"]), "", "", ""] for p in sample)
         _atomic_text(vpath, vbuf.getvalue(), encoding="utf-8-sig")

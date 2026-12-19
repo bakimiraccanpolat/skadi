@@ -34,7 +34,7 @@
     "spring": "Spring", ".net": ".NET", "django": "Django/FastAPI", "fastapi": "Django/FastAPI",
     "flask": "Django/FastAPI", "rest": "REST API", "graphql": "GraphQL", "grpc": "gRPC",
     "android": "Android", "ios": "iOS", "react native": "React Native", "flutter": "Flutter",
-    "unity": "Unity", "git": "Git", "github": "Git", "docker": "Docker",
+    "unity": "Unity", "github": "Git", "gitlab": "Git", "git ile": "Git", "sürüm kontrol": "Git", "docker": "Docker",
     "kubernetes": "Kubernetes", "k8s": "Kubernetes", "aws": "AWS", "gcp": "GCP",
     "azure": "Azure", "terraform": "Terraform", "ci/cd": "CI/CD", "linux": "Linux",
     "sızma testi": "Sızma testi", "pentest": "Sızma testi", "owasp": "OWASP",
@@ -42,9 +42,9 @@
   };
 
   const FIELD_HINTS = {
-    ai: /yapay zek|makine öğren|llm|model|derin öğren|pytorch|nlp|\bai\b|\bml\b/i,
-    veri: /veri bilim|veri mühendis|analiz|istatistik|sql|spark|tablo/i,
-    backend: /backend|arka uç|api|sunucu|mikroservis|veritabanı|dağıtık/i,
+    ai: /yapay zek|makine öğren|\bllm|(?<!rol )\bmodel(?:ler|leri)?\b|derin öğren|pytorch|\bnlp\b|\bai\b|\bml\b/i,
+    veri: /veri bilim|veri mühendis|veri analiz|\banalist|istatistik|\bsql\b|\bspark\b/i,
+    backend: /backend|arka uç|\bapi\b|sunucu|mikroservis|veritabanı|dağıtık/i,
     frontend: /frontend|ön yüz|arayüz|tasarım|react|vue|css|web site/i,
     web: /full.?stack|yazılım geliştir|web uygulama/i,
     guvenlik: /siber|güvenlik|hacker|sızma|pentest|owasp|açık bul/i,
@@ -55,7 +55,7 @@
     gomulu: /gömülü|embedded|robot|firmware|donanım|arduino|sensör|otonom/i,
   };
 
-  let chat = { msgs: [], busy: false, mood: "default", detectedSkills: [], open: false };
+  let chat = { msgs: [], busy: false, mood: "default", detectedSkills: [], open: false, focus: null };
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
     if (saved && Array.isArray(saved.msgs)) chat.msgs = saved.msgs.slice(-24);
@@ -66,18 +66,21 @@
   }
 
   function extractFromText(text) {
+    // Türkçe küçük harf: "İstatistik" -> "istatistik" (/i bayrağı İ'yi katlamaz).
     const low = " " + text.toLocaleLowerCase("tr") + " ";
-    const found = new Set(typeof state !== "undefined" ? state.skills : []);
+    const typed = new Set();
     for (const [alias, skill] of Object.entries(SKILL_ALIASES)) {
-      const rx = new RegExp(`(?:^|[\\s,.;:!?()/])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s,.;:!?()/])`, "i");
-      if (rx.test(low)) found.add(skill);
+      const rx = new RegExp(`(?:^|[\\s,.;:!?()/'’])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s,.;:!?()/'’])`, "i");
+      if (rx.test(low)) typed.add(skill);
     }
+    const known = typeof state !== "undefined" ? state.skills : [];
     const fields = [];
     for (const [f, rx] of Object.entries(FIELD_HINTS)) {
-      if (rx.test(text)) fields.push(f);
+      if (rx.test(low)) fields.push(f);
     }
-    const wantsTR = /türkiye|turkiye|istanbul|ankara|izmir|\btr\b/i.test(text);
-    return { skills: [...found], fields, wantsTR };
+    const wantsTR = /türkiye|turkiye|istanbul|ankara|izmir|\btr\b/i.test(low);
+    // typed: yalnızca bu metinde yazılanlar; skills: profildekilerle birlikte
+    return { skills: [...new Set([...known, ...typed])], typed: [...typed], fields, wantsTR };
   }
 
   function buildGroundedContext(allUserText) {
@@ -133,7 +136,7 @@
       "- Rakam uydurma; yalnızca aşağıdaki gerçek veriye dayan.",
       "",
       `GERÇEK SKADİ VERİSİ (${OZ ? OZ.updated : "2026-12-19"}):`,
-      OZ ? `Arşiv: ${OZ.n} teknik ilan, ${OZ.companies} şirket, ${OZ.countryCount || 53} ülke, Türkiye: ${OZ.regions?.tr || 0} ilan.` : "",
+      OZ ? `Arşiv: ${OZ.n} teknik ilan, ${OZ.companies} şirket, ${OZ.countryCount || 52} ülke, Türkiye: ${OZ.regions?.tr || 0} ilan.` : "",
       OZ && OZ.wilson95 ? `En sık beceriler: ${OZ.wilson95.slice(0, 8).map(x => `${x[0]} %${x[2]}`).join(", ")}.` : "",
       fieldCounts ? `11 Alan: ${fieldCounts}` : "",
       info.skills.length ? `Kullanıcının becerileri: ${info.skills.join(", ")}` : "Kullanıcı henüz beceri belirtmedi.",
@@ -149,7 +152,7 @@
     try {
       const obj = JSON.parse(clean);
       if (obj && typeof obj.reply === "string") {
-        const validHashes = new Set(["#endeks", "#turkiye", "#veri", "#v-gundem", "#sonuc", "#s-meslekler",
+        const validHashes = new Set(["#endeks", "#turkiye", "#veri", "#v-gundem", "#sonuc", "#s-meslekler", "#yardim",
           ...Object.keys(FIELDS).map(k => "#m-" + k)]);
         const choices = Array.isArray(obj.choices)
           ? obj.choices.filter(x => typeof x === "string" && x.trim()).slice(0, 4)
@@ -158,7 +161,7 @@
           ? obj.actions.filter(a => a && typeof a.label === "string" && (
               (a.type === "navigate" && validHashes.has(a.hash)) ||
               (a.type === "save_skills" && Array.isArray(a.skills) && a.skills.length) ||
-              (a.type === "filter_tr" && FIELDS[a.field])
+              (a.type === "filter_tr" && Object.hasOwn(FIELDS, a.field || ""))
             )).slice(0, 3)
           : [];
         return { text: obj.reply.trim(), choices, actions };
@@ -167,29 +170,90 @@
     return { text: clean || "Şu an yanıt üretemedim, tekrar dener misin?", choices: [], actions: [] };
   }
 
-  function offlineFallbackReply(ctx) {
-    const { info, focusField, sampleJobs } = ctx;
-    const actions = [];
-    if (info.skills.length) {
-      actions.push({ type: "save_skills", label: `${info.skills.slice(0, 3).join(", ")} profilime ekle`, skills: info.skills });
+  // Çevrimdışı (anahtarsız) mod: son mesajın niyetine göre veriden yanıt kurar. Aynı cümleyi tekrarlamaz.
+  const INTENT = {
+    trial: /1 saat|bir saat|başlangıç proje|küçük proje|deneyebil|ne yapabilirim/i,
+    tr: /türkiye|turkiye|istanbul|ankara|izmir|staj|yeni mezun|junior/i,
+    alt: /alternatif|başka (bir )?alan|başka ne|diğer alan/i,
+    next: /hangi beceri|önce ne|ne öğren|sıradaki|ilk adım|neyi öğren|öğrenmeliyim|adım ne/i,
+    ai: /yapay zek.*(bitir|yok|alacak|elinden)|bitirecek mi|işsiz kal|gelecek(te)? ne/i,
+    hello: /^(merhaba|selam|hey|naber|nasılsın|günaydın|iyi akşamlar)\b/i,
+    thanks: /teşekkür|sağ ol|eyvallah|tamamdır/i,
+  };
+  const fname = f => (FIELDS[f] && FIELDS[f].name) || f;
+  const topGains = (f, have, k = 3) => (typeof gains === "function" && typeof pool === "function")
+    ? gains(pool("dunya", f), have).slice(0, k) : [];
+
+  function offlineFallbackReply(ctx, lastText) {
+    const { info, sampleJobs } = ctx;
+    const t = (lastText || "").trim();
+    const have = new Set(info.skills);
+    const lastInfo = extractFromText(t);
+    const ml = info.skills.length && typeof predictFieldAI === "function" ? (predictFieldAI(have) || []) : [];
+    // Odak: önce bu mesajda anılan alan, sonra sohbetin önceki odağı, sonra ML tahmini.
+    let f = lastInfo.fields.find(x => FIELDS[x]) || chat.focus || ctx.focusField || (ml[0] && ml[0].f) || null;
+    const say = (text, choices, actions = [], jobs = []) => ({ text, choices, actions, jobs, offline: true });
+    const go = x => ({ type: "navigate", label: `${fname(x)} sayfasını aç`, hash: `#m-${x}` });
+    const newSkills = info.skills.filter(s => typeof state === "undefined" || !state.skills.includes(s));
+    const saveAct = newSkills.length ? [{ type: "save_skills", label: `${newSkills.slice(0, 3).join(", ")}${newSkills.length > 3 ? "…" : ""} profilime ekle`, skills: newSkills }] : [];
+
+    if (INTENT.hello.test(t) && !lastInfo.typed.length && !lastInfo.fields.length) {
+      return say("Selam! Şu an çevrimdışı moddayım; yanıtlarımı topladığımız gerçek ilanlardan kuruyorum. Bildiğin birkaç beceriyi yazarsan sana en yakın alanı ve önce neyi öğrenmen gerektiğini söyleyebilirim.",
+        ["Python ve SQL biliyorum", "Hiçbir şey bilmiyorum", "Türkiye'de staj ilanları"]);
     }
-    if (focusField && FIELDS[focusField]) {
-      const F = FIELDS[focusField];
-      const path = window.SKADI_AI?.learningPaths?.[focusField]?.filter(x => !info.skills.includes(x.s)).slice(0, 3) || [];
-      actions.push({ type: "navigate", label: `${F.name} sayfasını aç`, hash: `#m-${focusField}` });
-      return {
-        text: `Verilerimize göre sana en yakın yön **${F.name}**. ${path.length ? `Önce **${path.map(x => x.s).join(", ")}** odaklı ilerlemen yakınlığını en hızlı artırır.` : ""}`,
-        choices: ["1 saatlik başlangıç projesi öner", "Türkiye'deki ilanlara bakalım", "Alternatif başka bir alan öner"],
-        actions,
-        jobs: sampleJobs,
-      };
+    if (INTENT.thanks.test(t)) {
+      return say("Rica ederim. İstersen bir saatlik küçük bir denemeyle başla; sonunda hoşuna gidip gitmediğine bak, gerisini birlikte düşünürüz.",
+        f ? ["1 saatlik başlangıç projesi öner", "Başka bir alan öner"] : ["Alanımı birlikte bulalım"], f ? [go(f)] : []);
     }
-    return {
-      text: "Sıfırdan birlikte bulalım — seni bilgisayar başında en çok hangisi heyecanlandırır?",
-      choices: ["Görsel arayüz ve web/mobil ürün", "Yapay zekâ ve veri modelleri", "Arka plan sistemleri ve güvenlik", "Oyun veya robotik/donanım"],
-      actions: [],
-      jobs: [],
-    };
+    if (INTENT.ai.test(t)) {
+      const all = typeof pool === "function" ? pool("dunya") : [];
+      const aiN = all.filter(p => p.skills.some(s => window.PUSULA_DATA && PUSULA_DATA.skills[s] === "Yapay zekâ")).length;
+      const share = all.length ? Math.round(100 * aiN / all.length) : 0;
+      return say(`Topladığımız ${all.length} dünya ilanının %${share} kadarında en az bir yapay zekâ becerisi geçiyor; geri kalanında geçmiyor. Yani ilanlar yazılımcıyı bırakmıyor, yanına yapay zekâ araçlarını kullanabilmeyi ekliyor. Ayrıntısı "Yazılım dünyasında neler oluyor?" bölümünde, kaynaklarıyla.`,
+        ["Yapay zekâ alanına bakalım", "Hangi beceriyi önce öğrenmeliyim?"], [{ type: "navigate", label: "Gelişmeleri aç", hash: "#v-gundem" }]);
+    }
+    if (INTENT.tr.test(t)) {
+      const trAll = typeof pool === "function" ? pool("tr", f && pool("tr", f).length ? f : undefined) : [];
+      const jobs = trAll.slice().sort((a, b) => (b.junior - a.junior) || (b.skills.filter(s => have.has(s)).length - a.skills.filter(s => have.has(s)).length)).slice(0, 4);
+      const jr = trAll.filter(p => p.junior).length;
+      const scope = f && pool("tr", f).length ? fname(f) : "bütün alanlarda";
+      return say(`Türkiye'de ${scope} en az üç beceri tanıyabildiğimiz ${trAll.length} açık ilan var; ${jr} tanesinin başlığında staj veya yeni mezun geçiyor. Aşağıda en uygunlarını açtım. Sayı az olduğu için yüzde vermiyorum.`,
+        ["Bu ilanlar ne istiyor?", "Hangi beceriyi önce öğrenmeliyim?", "Başka bir alan öner"],
+        [{ type: "filter_tr", label: "Türkiye ilanlarının hepsini aç", field: f && pool("tr", f).length ? f : "web" }], jobs);
+    }
+    if (INTENT.alt.test(t)) {
+      const cand = (ml.length ? ml.map(x => x.f) : (typeof rank === "function" ? rank(have).map(x => x.f) : Object.keys(FIELDS)))
+        .filter(x => x !== f && x !== chat.focus);
+      const alt = cand[0] || Object.keys(FIELDS).find(x => x !== f);
+      chat.focus = alt;
+      const g = topGains(alt, have, 2).map(x => x[0]);
+      return say(`Bir de **${fname(alt)}** yönüne bak. ${FIELDS[alt].wonder} seviyorsan iyi bir aday. ${g.length ? `Bu alanda yakınlığını en çok **${g.join("** ve **")}** artırıyor.` : ""}`,
+        ["1 saatlik başlangıç projesi öner", "Türkiye'deki ilanlara bakalım", "Başka bir alan öner"], [go(alt)]);
+    }
+    if (f && INTENT.trial.test(t)) {
+      chat.focus = f;
+      return say(`${fname(f)} için bir saatlik deneme: ${FIELDS[f].trial} Sonunda kendine şunu sor: ${FIELDS[f].like}`,
+        ["Hangi beceriyi önce öğrenmeliyim?", "Türkiye'deki ilanlara bakalım", "Başka bir alan öner"], [go(f)]);
+    }
+    if (f && (INTENT.next.test(t) || /ne istiyor/i.test(t))) {
+      chat.focus = f;
+      const ps = pool("dunya", f), now = Math.round(closeness(ps, have)), g = topGains(f, have, 3);
+      if (!g.length) return say(`${fname(f)} ilanlarındaki becerilerin hepsini biliyorsun gibi görünüyor. Bildiklerini küçük bir projede göstermek şimdi en iyi adım.`, ["1 saatlik başlangıç projesi öner"], [go(f)]);
+      return say(`${fname(f)} alanındaki ${ps.length} ilana göre${have.size ? ` şu an yakınlığın %${now}.` : ""} Yakınlığını en çok artıranlar sırayla: ${g.map(([s2, v]) => `**${s2}** (+${v.toLocaleString("tr", { maximumFractionDigits: 1 })} puan)`).join(", ")}. Hangisini ne zaman öğreneceğine sen karar verirsin.`,
+        ["1 saatlik başlangıç projesi öner", "Türkiye'deki ilanlara bakalım", "Başka bir alan öner"], [...saveAct, go(f)].slice(0, 2));
+    }
+    if (f) {
+      const isNew = chat.focus !== f;
+      chat.focus = f;
+      const path = window.SKADI_AI?.learningPaths?.[f]?.filter(x => !have.has(x.s)).slice(0, 3) || [];
+      const mlTxt = ml.length && ml[0].f === f ? ` Seçtiğin beceriler de istatistiksel olarak en çok bu alana benziyor (%${ml[0].p}).` : "";
+      return say(isNew
+        ? `Verilerimize göre sana yakın bir yön: **${fname(f)}**.${mlTxt} ${path.length ? `Önce **${path.map(x => x.s).join(", ")}** odaklı ilerlemen yakınlığını en hızlı artırır.` : ""}`
+        : `Hâlâ **${fname(f)}** üzerindeyiz. Bir saatlik deneme mi, Türkiye'deki ilanlar mı, yoksa başka bir alan mı bakalım?`,
+        ["1 saatlik başlangıç projesi öner", "Türkiye'deki ilanlara bakalım", "Başka bir alan öner"], [...saveAct, go(f)].slice(0, 2), isNew ? sampleJobs : []);
+    }
+    return say("Sıfırdan birlikte bulalım. Bilgisayar başında seni en çok hangisi heyecanlandırır?",
+      ["Görsel arayüz ve web/mobil ürün", "Yapay zekâ ve veri modelleri", "Arka plan sistemleri ve güvenlik", "Oyun veya robotik/donanım"]);
   }
 
   function formatMd(text) {
@@ -228,6 +292,11 @@
     saveChat();
     paintChat();
 
+    // Kriz ifadesi: modele gönderme, kariyer önerisi verme; doğrudan yardıma yönlendir.
+    if (/intihar|kendimi öldür|canıma kıy|yaşamak istemiyorum|ölmek istiyorum|kendime zarar/i.test(text)) {
+      chat.msgs.push({ role: "assistant", text: "Bunu yazman önemli ve yalnız değilsin. Hayati bir tehlike varsa hemen **112**'yi ara. Güvendiğin biriyle şimdi konuşmayı ve üniversitenin psikolojik danışma birimine başvurmayı dene. Skadi bir kariyer aracıdır; bu konuda yardımcı olabilecek doğru kişiler onlardır.", choices: [], actions: [{ type: "navigate", label: "Yardım sayfasını aç", hash: "#yardim" }], jobs: [] });
+      chat.busy = false; chat.mood = "default"; saveChat(); paintChat(); return;
+    }
     const allUserText = chat.msgs.filter(m => m.role === "user").map(m => m.text).join("\n");
     const ctx = buildGroundedContext(allUserText);
     chat.detectedSkills = ctx.info.skills;
@@ -238,9 +307,13 @@
       ...chat.msgs.slice(-10).map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.text })),
     ];
 
+    // Salon Wi-Fi'ı yavaşsa sohbet "düşünüyor"da kilitlenmesin: 15 sn sonra çevrimdışı yanıta düş.
+    const ac = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ac ? setTimeout(() => ac.abort(), 15000) : null;
     try {
       if (!apiKey) throw new Error("Anahtar yok");
       const resp = await fetch(OR_URL, {
+        signal: ac ? ac.signal : undefined,
         method: "POST",
         headers: {
           "Authorization": "Bearer " + apiKey,
@@ -270,13 +343,16 @@
         jobs: ctx.focusField ? ctx.sampleJobs : [],
       });
     } catch {
-      const fb = offlineFallbackReply(ctx);
-      chat.msgs.push({ role: "assistant", text: fb.text, choices: fb.choices, actions: fb.actions, jobs: fb.jobs });
+      const fb = offlineFallbackReply(ctx, text);
+      chat.msgs.push({ role: "assistant", text: fb.text, choices: fb.choices, actions: fb.actions, jobs: fb.jobs, offline: true });
     } finally {
+      if (timer) clearTimeout(timer);
       chat.busy = false;
       chat.mood = "happy";
       saveChat();
       paintChat();
+      // Yanıttan sonra odak yazma kutusuna dönsün (gönderirken kutu kapanıyordu, odak gövdeye düşüyordu).
+      document.querySelector("#sai-float.open [data-sai-in], #sai-in")?.focus({ preventScroll: true });
     }
   }
 
@@ -309,7 +385,7 @@
       return `<div class="sai-msg bot">
         <img class="sai-av" src="SkadiAI/skadi-ai-mini.svg" width="34" height="34" alt="">
         <div class="sai-col">
-          <div class="sai-bubble">${formatMd(m.text)}${actionsHtml}${jobsHtml}</div>
+          <div class="sai-bubble">${formatMd(m.text)}${actionsHtml}${jobsHtml}${m.offline ? `<p class="sai-off">Çevrimdışı mod · yanıt gerçek ilan verisinden kurallarla üretildi</p>` : ""}</div>
           ${choicesHtml}
         </div>
       </div>`;
@@ -366,15 +442,21 @@
     }
   }
   document.addEventListener("skadi:render", ensureWidget);
+  // Escape açık sohbet kutusunu kapatır ve odağı aç düğmesine verir.
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !chat.open || document.getElementById("pop")?.open) return;
+    if (!e.target.closest || !e.target.closest("#sai-float")) return;
+    chat.open = false; ensureWidget(); document.querySelector("#sai-float [data-sai-toggle]")?.focus();
+  });
 
   function openInfoPopup() {
     const OZ = window.SKADI_OZET || null;
     const mm = window.SKADI_AI && SKADI_AI.modelMeta;
     const hasKey = Boolean(getApiKey());
     popup("Skadi AI hakkında", `
-      <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.651"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 444} şirket, ${OZ ? (OZ.countryCount || 53) : 53} ülke, 11 uzmanlık alanı) dayandırır.</p>
+      <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.651"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 444} şirket, ${OZ && OZ.countryCount ? OZ.countryCount : 52} ülke, 11 uzmanlık alanı) dayandırır.</p>
       <p><b>Agentic mod:</b> Önerilen seçenekler tıklanabilir buton olarak çıkar; profiline beceri ekleyebilir ve ilgili Skadi ekranlarını tek tıkla açabilir.</p>
-      <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (%${Math.round(mm.accuracy * 100)} 5-katlı GroupKFold doğruluk)` : ""} devreye girer.</p>
+      <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (görmediği şirketlerde %${Math.round(mm.accuracy * 100)} doğru; hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)})` : ""} devreye girer.</p>
       <p class="note">Sohbet geçmişin yalnızca bu sekmede tutulur. <a href="#veri">Açık veri ve yöntem →</a></p>
       <div class="sai-keybox"><label for="sai-key-in">İsteğe bağlı OpenRouter API anahtarı (${hasKey ? "etkin" : "çevrimdışı mod"})</label>
         <div class="sai-keyrow"><input id="sai-key-in" type="password" placeholder="sk-or-v1-..." value=""><button type="button" class="plain" data-sai-savekey>Kaydet</button></div></div>
@@ -415,7 +497,7 @@
   });
 
   document.addEventListener("click", e => {
-    if (e.target.closest("[data-sai-toggle]")) { chat.open = !chat.open; ensureWidget(); return; }
+    if (e.target.closest("[data-sai-toggle]")) { chat.open = !chat.open; ensureWidget(); if (chat.open) document.querySelector("#sai-float [data-sai-in]")?.focus(); return; }
     if (e.target.closest("[data-sai-close]")) { chat.open = false; ensureWidget(); return; }
     const q = e.target.closest("[data-sai-q]");
     if (q) { sendMessage(q.dataset.saiQ); return; }
@@ -425,7 +507,7 @@
       const act = m && m.actions && m.actions[Number(actBtn.dataset.saiA)];
       if (!act) return;
       if (act.type === "save_skills" && typeof state !== "undefined") {
-        const valid = (act.skills || []).filter(s => window.PUSULA_DATA && PUSULA_DATA.skills[s]);
+        const valid = (act.skills || []).filter(s => typeof s === "string" && window.PUSULA_DATA && Object.hasOwn(PUSULA_DATA.skills, s));
         if (valid.length) {
           state.skills = [...new Set([...state.skills, ...valid])];
           if (typeof save === "function") save();
@@ -452,6 +534,7 @@
       chat.msgs = [];
       chat.mood = "default";
       chat.detectedSkills = [];
+      chat.focus = null;
       saveChat();
       if (document.body.dataset.view === "sohbet") render(); else ensureWidget();
     }

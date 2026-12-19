@@ -278,7 +278,60 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertEqual(ai_data["updated"], oz["updated"])
         self.assertEqual(ai_data["n"], oz["n"])
         self.assertIn("nbModel", ai_data)
-        self.assertGreater(ai_data["modelMeta"]["accuracy"], 0.5)
+        # Mutlak eşik yerine taban çizgisine göre: model "hep en kalabalık alan"dan anlamlı ölçüde iyi olmalı.
+        mm = ai_data["modelMeta"]
+        self.assertGreater(mm["accuracy"], mm["baselineAccuracy"] + 0.05)
+        self.assertLess(mm["brier"], mm["brierBaseline"])
+        # Site yalnızca https ilan bağlantısı açar
+        self.assertTrue(all(p["url"].startswith(("https://", "http://")) for p in items))
+
+
+class TestReproducibility(unittest.TestCase):
+    """Denetimde bulunan hatalara karşı regresyon testleri."""
+
+    def test_csv_writers_emit_lf_only(self):
+        # CRLF yazılırsa git (eol=lf) dosyayı değiştirir ve manifest SHA-256'sı depoda hiç tutmaz.
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            arsiv.write([_posting(f"https://e/{i}") for i in range(5)], data, today="2026-12-19")
+            arsiv.write_manifest(data)
+            for name in ("kayit.csv", "seri.csv", "istatistik.csv", "ozet.js", "manifest.json"):
+                self.assertNotIn(b"\r", (data / name).read_bytes(), name)
+            raw = gzip.decompress((data / "arsiv" / "2026-12-19.csv.gz").read_bytes())
+            self.assertNotIn(b"\r", raw)
+
+    def test_run_and_ai_writers_emit_lf_only(self):
+        import run
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "x.csv"
+            run._atomic_text(p, "a,b\n1,2\n")
+            self.assertEqual(p.read_bytes(), b"a,b\n1,2\n")
+            q = Path(td) / "y.js"
+            ai_engine._atomic_text(q, "x\n")
+            self.assertEqual(q.read_bytes(), b"x\n")
+
+    def test_ai_engine_output_is_byte_identical_across_runs(self):
+        import subprocess
+        code = ("import sys;sys.path.insert(0,%r);import ai_engine,tempfile,pathlib,hashlib;"
+                "rows=[{'company':f'c{i%%7}','region':'dunya','field':['web','ai','devops'][i%%3],'senior':False,'url':f'u{i}',"
+                "'skills':[['Python','React','SQL','Git'],['Python','PyTorch','LLM','SQL'],['Docker','AWS','Terraform','Linux']][i%%3]} for i in range(60)];"
+                "d=pathlib.Path(tempfile.mkdtemp());ai_engine.generate(rows,d,day='2026-12-19');"
+                "print(hashlib.sha256((d/'ai_analiz.json').read_bytes()).hexdigest())") % str(ROOT / "collector")
+        outs = set()
+        for seed in ("1", "2", "3"):
+            env = {**__import__("os").environ, "PYTHONHASHSEED": seed}
+            outs.add(subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env, check=True).stdout.strip())
+        self.assertEqual(len(outs), 1, "ai_analiz.json PYTHONHASHSEED'e göre değişiyor")
+
+    def test_model_meta_reports_baselines(self):
+        rows = [_posting(f"https://e/{f}{i}", company=f"c{i%6}", field=f, sk=sk)
+                for f, sk in (("web", ["React", "TypeScript", "SQL"]), ("ai", ["PyTorch", "LLM", "Python"]), ("devops", ["Docker", "AWS", "Terraform"]))
+                for i in range(12)]
+        _, m = ai_engine.train_and_evaluate_nb(rows)
+        for k in ("baselineAccuracy", "top2Accuracy", "brierBaseline"):
+            self.assertIn(k, m)
+        self.assertGreaterEqual(m["top2Accuracy"], m["accuracy"])
+        self.assertTrue(0 <= m["brier"] <= 2)
 
 
 if __name__ == "__main__":

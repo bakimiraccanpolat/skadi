@@ -22,7 +22,7 @@ from pathlib import Path
 
 COLS = ["id", "tarih", "kaynak", "sirket", "baslik", "konum", "ulke", "bolge", "alan", "seviye", "calisma",
         "deneyim_yil", "derece", "dengi_kabul", "ucret_min", "ucret_max", "para", "ilan_tarihi", "beceriler", "url"]
-KAYIT = ["id", "sirket", "kaynak", "baslik", "bolge", "alan", "ilk_gorulme", "son_gorulme"]
+KAYIT = ["id", "sirket", "kaynak", "baslik", "bolge", "alan", "ilk_gorulme", "son_gorulme", "kapanis"]
 SERI = ["tarih", "bolge", "alan", "beceri", "ilan", "toplam"]
 ISTATISTIK = ["tarih", "bolge", "alan", "beceri", "ilan", "toplam", "oran", "ci95_alt", "ci95_ust"]
 
@@ -71,7 +71,7 @@ def _atomic_text(path, text, encoding="utf-8"):
 
 def _write(path, cols, rows):
     buf = io.StringIO()
-    w = csv.DictWriter(buf, cols)
+    w = csv.DictWriter(buf, cols, lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
     _atomic_text(path, buf.getvalue(), encoding="utf-8-sig")
@@ -89,7 +89,7 @@ def write(found, data, today=None, failed_companies=None):
 
     # 1) günlük anlık görüntü (atomik yazma)
     buf = io.StringIO()
-    w = csv.DictWriter(buf, COLS)
+    w = csv.DictWriter(buf, COLS, lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
     gz_buf = io.BytesIO()
@@ -103,7 +103,16 @@ def write(found, data, today=None, failed_companies=None):
         old = reg.get(r["id"])
         reg[r["id"]] = {"id": r["id"], "sirket": r["sirket"], "kaynak": r["kaynak"], "baslik": r["baslik"],
                         "bolge": r["bolge"], "alan": r["alan"],
-                        "ilk_gorulme": old["ilk_gorulme"] if old else today, "son_gorulme": today}
+                        "ilk_gorulme": old["ilk_gorulme"] if old else today, "son_gorulme": today, "kapanis": ""}
+    # Kapanış: şirketin panosu bugün çalıştıysa ve ilan bugün yoksa ilan kapanmıştır. Panosu hata veren
+    # şirketin ilanları bekletilir; pano düzelince (kaç gün sonra olursa olsun) kapanış o gün yazılır.
+    today_ids = {r["id"] for r in rows}
+    for r in reg.values():
+        r.setdefault("kapanis", "")
+        if r["id"] in today_ids:
+            r["kapanis"] = ""
+        elif not r["kapanis"] and r["sirket"] not in failed:
+            r["kapanis"] = today
     _write(data / "kayit.csv", KAYIT, sorted(reg.values(), key=lambda r: (r["ilk_gorulme"], r["id"])))
 
     # 3) beceri serisi: bölge ve alan için ayrıca "*" (hepsi) satırları
@@ -206,7 +215,7 @@ def summary(found, reg, seri, today, failed_companies=None):
     daily = [{"d": d, "n": daily_map[d]} for d in days]
     prev = days[-2] if len(days) > 1 else None
     # Bugün erişilemeyen şirketlerin dünkü ilanları yanlışlıkla kapanan sayılmasın.
-    closed = sum(1 for r in reg.values() if r["son_gorulme"] == prev and r["sirket"] not in failed) if prev else 0
+    closed = sum(1 for r in reg.values() if r.get("kapanis") == today) if prev else 0
     fresh = sum(1 for r in reg.values() if r["ilk_gorulme"] == today and len(days) > 1)
     skills = Counter(s for p in found for s in p["skills"])
 

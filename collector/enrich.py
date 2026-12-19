@@ -5,7 +5,7 @@ Hepsi ilanda açıkça yazanı okur, tahmin etmez. Yazmıyorsa alan boş kalır 
 """
 import re
 
-REMOTE = re.compile(r"\bremote\b|\buzaktan\b|\bwork from home\b|\bwfh\b|\bwork from anywhere\b|\bdistributed team\b", re.I)
+REMOTE = re.compile(r"\bremote\b(?!\s+sensing)|\buzaktan\b|\bwork from home\b|\bwfh\b|\bwork from anywhere\b|\bdistributed team\b", re.I)
 HYBRID = re.compile(r"\bhybrid\b|\bhibrit\b|\bdays? (?:a|per) week in (?:the )?office\b", re.I)
 REMOTE_TEXT = re.compile(r"\b(?:fully|100%) remote\b|\bremote[- ]first\b|\bremote[- ]friendly\b|\bthis (?:role|position) is remote\b|\btamamen uzaktan\b", re.I)
 
@@ -19,13 +19,16 @@ YEARS = re.compile(
     r"(?:\s+of)?[^.;]{0,40}?(?:experience|exp\b|deneyim|tecrübe)", re.I)
 
 PHD = re.compile(r"\bph\.?\s?d\b|\bdoctora(?:te|l)\b|\bdoktora\b", re.I)
-MASTER = re.compile(r"\bmaster'?s\b|\bm\.?sc?\.?\b(?=\s|,)|\bms degree\b|\byüksek lisans\b", re.I)
-BACHELOR = re.compile(r"\bbachelor'?s\b|\bb\.?sc?\.?\b(?=\s|,)|\bbs degree\b|\bundergraduate degree\b|\blisans (?:derecesi|mezunu)\b|\büniversitelerin\b.*\bmezun", re.I)
+MASTER = re.compile(r"\bmaster'?s\b|\bmaster of (?:science|engineering|arts)\b|\bm\.?sc?\.?\b(?=\s|,)(?!\s*(?:office|excel|word|teams|project|azure|sql|365))|\bms degree\b|\byüksek lisans\b", re.I)
+BACHELOR = re.compile(r"\bbachelor'?s\b|\bbachelor of (?:science|engineering|arts)\b|\bb\.?sc?\.?\b(?=\s|,)|\bbs degree\b|\bundergraduate degree\b|\blisans (?:derecesi|mezunu)\b|\büniversitelerin\b.*\bmezun", re.I)
 EQUIV = re.compile(r"or equivalent (?:practical |work |professional )?experience|or equivalent\b|veya dengi", re.I)
 
-_NUM = r"(\d{2,3}(?:[,.]\d{3})+|\d{2,3}(?:\.\d)?\s?[kK])"
+_NUM = r"(\d{2,3}(?:[,.]\d{3})+(?:\.\d{2})?|\d{2,3}(?:\.\d)?\s?[kK])"  # "$120,000.00" Greenhouse biçimi
+_PERIOD = re.compile(r"^.{0,25}?(?:/\s?(?:hr|hour|month|mo)\b|per (?:hour|month)|hourly|monthly|aylık|saatlik)", re.I)
 SALARY = re.compile(r"([$€£])\s?" + _NUM + r"(?:\s?(?:USD|EUR|GBP))?\s*(?:-|–|—|to)\s*[$€£]?\s?" + _NUM, re.I)
-CUR = {"$": "USD", "€": "EUR", "£": "GBP"}
+CUR = {"$": "USD", "€": "EUR", "£": "GBP", "USD": "USD", "EUR": "EUR", "GBP": "GBP"}
+# "USD 120,000 - 160,000" ve "120,000 – 160,000 USD" biçimleri
+SALARY_ISO = re.compile(r"\b(USD|EUR|GBP)\s?" + _NUM + r"\s*(?:-|–|—|to)\s*" + _NUM + r"|" + _NUM + r"\s*(?:-|–|—|to)\s*" + _NUM + r"\s?(USD|EUR|GBP)\b")
 LOCAL_DOLLAR = {"CA": "CAD", "AU": "AUD", "SG": "SGD"}
 
 TR_RE = re.compile(
@@ -102,6 +105,7 @@ def _money(s):
     s = s.replace(" ", "")
     if s[-1] in "kK":
         return int(float(s[:-1]) * 1000)
+    s = re.sub(r"\.\d{2}$", "", s) if re.search(r"[,.]\d{3}\.\d{2}$", s) else s
     return int(re.sub(r"[,.]", "", s))
 
 
@@ -147,18 +151,42 @@ def degree(text):
 def salary(text):
     """Yıllık ücret aralığı. Saatlik ya da aylık görünenleri (yıllıkta mantıksız küçük) almaz."""
     for m in SALARY.finditer(text):
+        if _PERIOD.search(text[m.end():m.end() + 40]):
+            continue  # aylık/saatlik aralık yıllık sanılmasın
         lo, hi = _money(m.group(2)), _money(m.group(3))
         if lo > hi:
             lo, hi = hi, lo
         if 15000 <= lo <= 1_000_000 and hi <= 3 * lo + 1:
             return lo, hi, CUR[m.group(1)]
+    for m in SALARY_ISO.finditer(text):
+        if _PERIOD.search(text[m.end():m.end() + 40]):
+            continue
+        cur, a, b = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(6), m.group(4), m.group(5))
+        lo, hi = sorted((_money(a), _money(b)))
+        if 15000 <= lo <= 1_000_000 and hi <= 3 * lo + 1:
+            return lo, hi, CUR[cur]
     return None
 
 
+# IN (Hindistan) ve DE (Almanya) ülke koduyla çakıştığı için listede yok: "Bengaluru, IN", "Berlin, DE".
+_US_STATE = re.compile(r",\s*(?:AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b(?!\s*,\s*(?!US|USA|United States)\w)")
+_PRE = [("CA", re.compile(r"\b(?:ontario|british columbia|alberta|nova scotia|manitoba)\b", re.I)),
+        ("AU", re.compile(r"\b(?:new south wales|victoria, australia|queensland)\b", re.I)),
+        ("GE", re.compile(r"\btbilisi\b", re.I))]
+
+
 def country(location):
-    for code, rx in COUNTRY:
-        if rx.search(location):
-            return code
+    # Çok konumlu ilanda ilk konum belirleyicidir ("San Francisco, CA; London, UK" -> US).
+    first = re.split(r"\s*[;|]\s*|\s+/\s+", location or "")[0]
+    for loc in ([first, location] if first != location else [location]):
+        if _US_STATE.search(loc):  # "Paris, TX", "Valencia, CA": ABD eyalet kodu şehir adından önce gelir
+            return "US"
+        for code, rx in _PRE:      # "London, Ontario", "New South Wales"
+            if rx.search(loc):
+                return code
+        for code, rx in COUNTRY:
+            if rx.search(loc):
+                return code
     return ""
 
 

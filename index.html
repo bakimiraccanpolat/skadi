@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Skadi</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=50">
-<link rel="stylesheet" href="uzay.css?v=50">
-<link rel="stylesheet" href="SkadiAI/skadi-ai.css?v=50">
-<script src="theme.js?v=50"></script>
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="uzay.css?v=54">
+<link rel="stylesheet" href="SkadiAI/skadi-ai.css?v=54">
+<script src="theme.js?v=54"></script>
 </head>
 <body>
 <header>
@@ -26,26 +26,28 @@
 <footer id="ekip"><div class="fwrap">
   <div><a class="brand" href="#ana"><img src="icon.svg" alt="" width="26" height="26">Skadi</a><p>Gelecek kaygısını bir sonraki adıma çeviren açık kaynak bir araç. CampusHack 2026 için yapıldı.</p></div>
   <div><h2>Ekip</h2><p class="names"><span data-t="isim-1">Miraç</span> <span class="and" data-t="isim-ve">ve</span> <span data-t="isim-2">Deniz</span></p><p>Bilgisayar mühendisliği öğrencileri</p></div>
-  <div><h2>Bağlantılar</h2><p><a href="#nasil">Veri ve yöntem</a><br><a href="#destek">Destek</a><br><a href="https://github.com/bakimiraccanpolat/skadi" target="_blank" rel="noopener">Kaynak kod</a></p></div>
+  <div><h2>Bağlantılar</h2><p><a href="#nasil">Veri ve yöntem</a><br><a href="#yardim">Kaygın ağırlaştıysa</a><br><a href="#destek">Projeye destek</a><br><a href="https://github.com/bakimiraccanpolat/skadi" target="_blank" rel="noopener">Kaynak kod</a></p></div>
 </div></footer>
 <dialog id="pop" aria-labelledby="pop-t"><button type="button" class="x" aria-label="Pencereyi kapat">✕</button><h2 id="pop-t"></h2><div id="pop-b"></div></dialog>
 <div id="back" aria-hidden="true"></div>
-<script src="data/postings.js?v=50"></script>
-<script src="data/ozet.js?v=50"></script>
-<script src="data/gundem.js?v=50"></script>
-<script src="data/ai_analiz.js?v=50"></script>
-<script src="content.js?v=50"></script>
-<script src="map.js?v=50"></script>
-<script src="scenes.js?v=50"></script>
-<script src="endeks.js?v=50"></script>
-<script src="veri.js?v=50"></script>
-<script src="uzay.js?v=50"></script>
-<script src="SkadiAI/config.local.js"></script>
-<script src="SkadiAI/skadi-chat.js?v=50"></script>
-<script src="app.js?v=50"></script>
-<script src="detail.js?v=50"></script>
-<script src="portal.js?v=50"></script>
+<script src="data/postings.js?v=54"></script>
+<script src="data/ozet.js?v=54"></script>
+<script src="data/gundem.js?v=54"></script>
+<script src="data/ai_analiz.js?v=54"></script>
+<script src="content.js?v=54"></script>
+<script src="map.js?v=54"></script>
+<script src="scenes.js?v=54"></script>
+<script src="endeks.js?v=54"></script>
+<script src="veri.js?v=54"></script>
+<script src="uzay.js?v=54"></script>
+<script>/* İsteğe bağlı yerel anahtar dosyası (gitignore'da). Yalnızca açıkça istenirse aranır, böylece hiçbir klonda 404 üretmez:
+   tarayıcı konsolunda bir kez  localStorage.skadi_local_config = 1  yazın. Anahtar sohbetin "i" penceresinden de girilebilir. */
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && (() => { try { return localStorage.skadi_local_config === "1"; } catch { return false; } })()) { const s = document.createElement("script"); s.src = "SkadiAI/config.local.js"; s.onerror = () => s.remove(); document.head.appendChild(s); }</script>
+<script src="SkadiAI/skadi-chat.js?v=54"></script>
+<script src="app.js?v=54"></script>
+<script src="detail.js?v=54"></script>
+<script src="portal.js?v=54"></script>
 <script>render()</script>
-<script src="design.js?v=50"></script>
+<script src="design.js?v=54"></script>
 </body>
 </html>

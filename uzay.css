@@ -480,3 +480,32 @@ h1.reveal{background:linear-gradient(100deg,#fff 30%,#cbbcff 65%,#9fd0ff);-webki
 .ms-story{display:flex;flex-direction:column;gap:8px;line-height:1.6}
 .ms-story p{margin:0}
 .ms-story .ms-who{color:#d8c6ff;font-size:15px}
+/* Meslek başlığı: sütun yönlü flex'te "flex:1 1 420px" yükseklik olur ve 420 px boşluk açar; başlık da alttaki
+   istatistik kartları ve ızgarayla aynı genişlikte, aynı sol çizgide dursun (kayma olmasın). */
+[data-view="meslek"] .ix-top.ms-head{max-width:none;margin-inline:0;padding-inline:0;align-items:stretch;gap:18px}
+[data-view="meslek"] .ms-head>div{flex:0 0 auto;max-width:760px}
+
+/* Beceri Endeksi süzgeçleri: yapışkan ama tek satır, opak; içeriği örtmesin. Üst menü gizlenince yukarı yapışır. */
+.ix-filters{top:80px;flex-wrap:nowrap;gap:12px;padding:8px 10px;background:color-mix(in srgb,var(--paper) 97%,transparent);box-shadow:0 12px 28px -16px rgba(0,0,0,.85);transition:top .25s ease}
+body.bars-off .ix-filters{top:10px}
+.ix-filters>.seg{flex:0 0 auto;flex-wrap:nowrap}
+.ix-filters>.seg.wrap0{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
+.ix-filters>.seg.wrap0::-webkit-scrollbar{display:none}
+.ix-filters .seg button{white-space:nowrap;min-height:36px}
+.ix-filters>.check{flex:0 0 auto;white-space:nowrap;margin:0}
+@media (max-width:760px){
+  .ix-filters{flex-wrap:wrap;top:64px;gap:8px}
+  .ix-filters>.seg.wrap0{order:3;flex-basis:100%}
+  body.bars-off .ix-filters{top:6px}
+}
+@media (prefers-reduced-motion:reduce){.ix-filters{transition:none}}
+/* Portal (girdap ve içerik) açıkken sohbet balonu içeriği örtmesin, modalın dışında odak kalmasın. */
+body.warp #sai-float,body.inside #sai-float{display:none}
+/* Sabit üst menü klavyeyle gezinirken odaktaki öğeyi örtmesin (WCAG 2.4.11). */
+html{scroll-padding-top:96px}
+/* Etkileşimli denetimlerin kenarları en az 3:1 kontrast (WCAG 1.4.11); kart kenarları sakin kalır. */
+[data-tone=dark] :is(.seg button,.chips button,.plain,.ms-other a,input[type=text],input[type=search],input[type=password],input[type=checkbox],select,textarea,.quiz-o button,.worries button,.trials button){border-color:#686a88}
+[data-tone=dark] :is(.seg,.chips,.ms-other,.quiz-o,.worries,.trials) [aria-pressed=true],[data-tone=dark] .ms-other [aria-current]{border-color:var(--btn)}
+/* Geniş sayfalar (meslek, endeks, açık veri) kendi kartlarını çizer: dış çerçeve iç boşluksuz kalıp yazılara
+   ve kart kenarlarına yapışıyordu. Dış çerçeveyi kaldır. */
+:is([data-view=meslek],[data-view=veri],[data-view=endeks]) #app{border:none;border-radius:0;box-shadow:none}

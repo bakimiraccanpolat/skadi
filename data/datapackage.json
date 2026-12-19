@@ -60,7 +60,8 @@
           {"name": "bolge", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
           {"name": "alan", "type": "string", "constraints": {"enum": ["web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"]}},
           {"name": "ilk_gorulme", "type": "date"},
-          {"name": "son_gorulme", "type": "date"}
+          {"name": "son_gorulme", "type": "date"},
+          {"name": "kapanis", "type": "string", "description": "İlanın kapandığı gün (şirketin panosu çalışıp ilan artık yoksa); açıksa boş"}
         ]
       }
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUtc": "2026-12-19T13:47:07Z",
-  "python": "3.13.2",
+  "generatedAtUtc": "2026-12-19T14:58:01Z",
+  "python": "3.12.10",
   "run": {
     "boardsTotal": 449,
     "boardsFailed": 0,
@@ -12,8 +12,8 @@
   },
   "files": {
     "postings.csv": {
-      "bytes": 626854,
-      "sha256": "b7750693b6692d16a5002b77ac153361b2a0fc2e01710533ada2b5bbb4e99d94"
+      "bytes": 624287,
+      "sha256": "ec373f8e6cf22f120840d94f02bf70a37bd637ec371dbe65500b3fe09b58c5e9"
     },
     "postings.js": {
       "bytes": 741060,
@@ -28,16 +28,16 @@
       "sha256": "6b8912483633a0a4fc4e49468c9f81964b581159bb63c3a3a3e780a4122c9d5f"
     },
     "ai_analiz.js": {
-      "bytes": 64820,
-      "sha256": "1d763f407cb11cbb57ca3d729197a010e18c45a0f106f9724c2f159781d22c1e"
+      "bytes": 65081,
+      "sha256": "8bd8bbcaac596be8142935ab8c168a8ccb244afd6e4de37dd00cd1f0dc63889a"
     },
     "ai_analiz.json": {
-      "bytes": 117099,
-      "sha256": "db4952c492d93540596ec24d4635a50c7ecb0dc94840de5dda3f34f16e58c1ac"
+      "bytes": 117396,
+      "sha256": "d220a0b863c98cb8d86adea1f8b414c812166bdc94e83207e3453a70e631b9bc"
     },
     "kayit.csv": {
-      "bytes": 1114989,
-      "sha256": "605349393891a41c9c14de0c7094ef3a4e40e9491badbe3ad85a01c2b802d35b"
+      "bytes": 1125648,
+      "sha256": "a446edb5a9c16ccf688c2e93d5482cfbb40683f687a79d1247aebe1937c0e1bc"
     },
     "seri.csv": {
       "bytes": 62517,
@@ -48,8 +48,8 @@
       "sha256": "f41755275cbe2d0fb0b4059ea68d9df8035651e1c8237aae273341b84860783a"
     },
     "dogrulama.csv": {
-      "bytes": 6919,
-      "sha256": "333a8ca826ac9f6b7f84117c439be42d111c3d03025ab6309c43501a216a5a55"
+      "bytes": 6878,
+      "sha256": "49566a5c143f7002a3516069a00b997c6a4a9fe1d10192b68488fcefb8e4d7d5"
     },
     "arsiv/2026-12-19.csv.gz": {
       "bytes": 533739,

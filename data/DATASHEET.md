@@ -23,7 +23,7 @@ Makinece okunabilir tam şema `data/datapackage.json`, her üretimin dosya bazl�
 
 ## 3. Toplama, Temizleme ve Çıkarım Metodolojisi
 1. **Tekilleştirme:** İlanlar benzersiz URL üzerinden tekilleştirilir.
-2. **Alan sınıflandırması (`collector/skills.py`):** Başlığa dayalı sıralı düzenli ifadelerle 6 teknik alandan birine (`web`, `veri`, `ai`, `guvenlik`, `devops`, `mobil`) atanır; satış, İK, hukuk, finans, yönetici ve donanım/mekanik mühendislik başlıkları elenir.
+2. **Alan sınıflandırması (`collector/skills.py`):** Başlığa dayalı sıralı düzenli ifadelerle 11 teknik alandan birine (`web`, `backend`, `frontend`, `ai`, `veri`, `guvenlik`, `devops`, `mobil`, `oyun`, `qa`, `gomulu`) atanır; satış, İK, hukuk, finans, yönetici ve donanım/mekanik mühendislik başlıkları elenir.
 3. **Beceri çıkarımı ve tanıtım metni (boilerplate) temizliği:** 70 becerilik kapalı sözlük uygulanır. Bir şirketin teknik olmayan ilanlarının >%50'sinde veya örneklenen tüm ilanlarının ≥%80'inde geçen beceriler şirket tanıtım metni kabul edilerek o şirket için hariç tutulur.
 4. **Olgu çıkarımı (`collector/enrich.py`):** Yalnızca ilanda açıkça yazan ifadeler okunur; tahmin/imputasyon yapılmaz:
    - **Ülke:** 54 ülke için kelime sınırlı (`\b`) şehir/ülke kuralı (tanınmayanlar boş bırakılır; `ozet.js` içinde `countryCount` ve `missingness.ulke` raporlanır).

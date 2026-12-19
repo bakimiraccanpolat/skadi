@@ -37,7 +37,7 @@ JOB_RX = re.compile(
     re.I,
 )
 NOISE_RX = re.compile(
-    r"hisse|borsa|valuation|raises \$|funding|series [a-d]|stock|shares|virüs|malware|ransomware|banker|mba|gifts first|workstation|siri|güncelleme|özellik sunuyor|milyon dolar yatırım",
+    r"hisse|borsa|valuation|raises \$|funding|series [a-d]|stock|shares|virüs|malware|ransomware|banker|mba|gifts first|workstation|siri|güncelleme|özellik sunuyor|milyon dolar yatırım|yükseliş potansiyeli|hedef fiyat|kripto|price target",
     re.I,
 )
 
@@ -157,7 +157,7 @@ def collect(out_path=None, today=None):
     payload = {"updated": today, "items": final}
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(f".{target.name}.tmp")
-    tmp.write_text("window.SKADI_GUNDEM=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    tmp.write_text("window.SKADI_GUNDEM=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8", newline="")
     os.replace(tmp, target)
     print(f"Gündem: {len(final)} kayıt -> {target.name}")
     return final

@@ -23,15 +23,23 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+try:
+    from skills import is_senior
+except ImportError:  # collector dizini yoldaysa skills bulunur; değilse arşivdeki seviye kullanılır
+    is_senior = None
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 FIELDS = ("web", "backend", "frontend", "ai", "veri", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu")
 CAP_PER_COMPANY = 60
+# NB olasılıkları aşırı güvenlidir (ortalama %97 güven, %72 isabet). Sıcaklık ölçekleme sırayı
+# değiştirmez, yalnızca olasılıkları gerçek isabete yaklaştırır (iç içe CV ile seçildi: 2–2,5).
+TEMPERATURE = 2.5
 
 
 def _atomic_text(path, text, encoding="utf-8"):
     tmp = path.with_name(f".{path.name}.tmp")
-    tmp.write_text(text, encoding=encoding)
+    tmp.write_text(text, encoding=encoding, newline="")
     os.replace(tmp, path)
 
 
@@ -56,7 +64,8 @@ def load_archive(data_dir=DATA, day=None):
                 "region": r["bolge"],
                 "field": r["alan"],
                 "seviye": seviye,
-                "senior": seviye == "kıdemli",
+                # run.py ile aynı tanım: kıdem başlıktan okunur, böylece arşivden yeniden üretim birebir aynı çıkar.
+                "senior": is_senior(r.get("baslik") or "") if is_senior else seviye == "kıdemli",
                 "url": r.get("url") or "",
                 "skills": sk,
             })
@@ -211,15 +220,15 @@ def _fit_bernoulli_nb(docs, vocab, alpha=1.0):
         denom = doc_counts[f] + 2.0 * alpha
         present[f] = {}
         absent[f] = {}
-        for s in vocab:
+        for s in sorted(vocab):  # sıralı: çıktı her çalıştırmada bayt bayt aynı olsun (set sırası rastgeledir)
             p = (counts[f][s] + alpha) / denom
             present[f][s] = math.log(p)
             absent[f][s] = math.log(1.0 - p)
     return priors, present, absent
 
 
-def predict_nb(model, user_skills):
-    """Verilen beceri kümesi için 6 alanın olasılık dağılımını döndürür (Bernoulli NB + softmax)."""
+def predict_nb(model, user_skills, temperature=None):
+    """Verilen beceri kümesi için 11 alanın olasılık dağılımını döndürür (Bernoulli NB + softmax)."""
     priors = model["priors"]
     present = model["present"]
     absent = model["absent"]
@@ -234,7 +243,8 @@ def predict_nb(model, user_skills):
             sc += pf[s] if s in have else af[s]
         scores[f] = sc
     mx = max(scores.values())
-    exps = {f: math.exp(v - mx) for f, v in scores.items()}
+    t = temperature or model.get("temperature") or 1.0
+    exps = {f: math.exp((v - mx) / t) for f, v in scores.items()}
     z = sum(exps.values()) or 1.0
     return {f: round(exps[f] / z, 4) for f in FIELDS}
 
@@ -276,7 +286,10 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
     fp = Counter()
     fn = Counter()
     correct = 0
+    top2 = 0
     brier_sum = 0.0
+    brier_prior_sum = 0.0
+    majority_hits = 0
 
     for i in range(k_folds):
         test_set = set(folds[i])
@@ -287,11 +300,20 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
         # Veri sızıntısını önlemek için sözlük yalnızca eğitim katından çıkarılır
         fold_vocab = sorted({s for _, sk in train_docs for s in sk})
         priors, present, absent = _fit_bernoulli_nb(train_docs, set(fold_vocab))
-        tmp_model = {"vocab": fold_vocab, "priors": priors, "present": present, "absent": absent}
+        tmp_model = {"vocab": fold_vocab, "priors": priors, "present": present, "absent": absent, "temperature": TEMPERATURE}
+        # Taban çizgileri yalnızca eğitim katından: hep en kalabalık alanı söyle / alan paylarını olasılık say.
+        train_counts = Counter(f for f, _ in train_docs)
+        majority_f = train_counts.most_common(1)[0][0]
+        prior_p = {f: train_counts[f] / len(train_docs) for f in FIELDS}
         for true_f, sk in test_docs:
             probs = predict_nb(tmp_model, sk)
-            pred_f = max(probs.items(), key=lambda x: x[1])[0]
-            brier_sum += sum((probs[f] - (1.0 if f == true_f else 0.0)) ** 2 for f in FIELDS) / len(FIELDS)
+            ranked_f = sorted(probs, key=lambda f: -probs[f])
+            pred_f = ranked_f[0]
+            top2 += true_f in ranked_f[:2]
+            majority_hits += majority_f == true_f
+            # Standart çok sınıflı Brier: sınıflar üzerinden TOPLAM (0 = kusursuz, 2 = en kötü).
+            brier_sum += sum((probs[f] - (1.0 if f == true_f else 0.0)) ** 2 for f in FIELDS)
+            brier_prior_sum += sum((prior_p[f] - (1.0 if f == true_f else 0.0)) ** 2 for f in FIELDS)
             if pred_f == true_f:
                 correct += 1
                 tp[true_f] += 1
@@ -313,6 +335,7 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
     priors, present, absent = _fit_bernoulli_nb(full_docs, set(vocab))
     model = {
         "type": "bernoulli-naive-bayes",
+        "temperature": TEMPERATURE,
         "vocab": vocab,
         "priors": {f: round(v, 4) for f, v in priors.items()},
         "present": {f: {s: round(v, 4) for s, v in present[f].items()} for f in FIELDS},
@@ -325,8 +348,13 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
         "cvMode": cv_mode,
         "kFolds": k_folds,
         "accuracy": round(correct / len(docs_with_comp), 4),
+        "top2Accuracy": round(top2 / len(docs_with_comp), 4),
+        "baselineAccuracy": round(majority_hits / len(docs_with_comp), 4),
         "macroF1": round(sum(f1s) / len(f1s), 4),
         "brier": round(brier_sum / len(docs_with_comp), 4),
+        "brierBaseline": round(brier_prior_sum / len(docs_with_comp), 4),
+        "brierDefinition": "çok sınıflı, sınıflar üzerinden toplam (0 en iyi, 2 en kötü)",
+        "labelSource": "başlıktan kural tabanlı alan etiketi (doğruluk = kural etiketiyle uyum)",
         "perField": per_field,
     }
     return model, metrics

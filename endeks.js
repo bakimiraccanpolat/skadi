@@ -68,7 +68,7 @@ function endeksView() {
   const seg = (attr, cur, items) => items.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${cur === v}">${t}</button>`).join("");
   return `<div class="ix">
     <div class="ix-top"><div><p class="eyebrow">Beceri Endeksi</p><h1 class="reveal">Piyasa hangi becerileri istiyor?</h1>
-      <p class="lead">${m.companies} şirketin bugün açık olan ${pool("dunya").length + pool("tr").length} teknik ilanından hesaplandı. Her gün otomatik yenilenir. Bir beceriye dokununca örnek ilanları görürsün.</p></div>
+      <p class="lead">${m.companies} şirketin bugün açık olan ${pool("dunya").length + pool("tr").length} ilanlık eşleştirme örnekleminden hesaplandı (arşivdeki ${(window.SKADI_OZET?.n || m.found).toLocaleString("tr")} teknik ilandan en az ${m.minSkills} beceri yazanlar, dünya setinde şirket başına en çok ${m.cap}). Her gün otomatik yenilenir. Bir beceriye dokununca örnek ilanları görürsün.</p></div>
       <ul class="ix-meta"><li>Güncelleme <b>${date}</b></li><li>Kaynak <b>şirketlerin ilan sayfaları</b></li><li><a href="#nasil">Yöntem ve sınırlar</a></li></ul></div>
     <div class="ix-filters" role="group" aria-label="Süzgeçler">
       <div class="seg" role="group" aria-label="Bölge">${seg("ixr", IX.region, [["dunya", `Dünya ${pool("dunya").length}`], ["tr", `Türkiye ${pool("tr").length}`]])}</div>

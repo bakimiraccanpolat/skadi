@@ -80,7 +80,9 @@ const DETAILS = {
       + fig("Gerçek ilanlardan örnekler", `<ul class="jobs">${firms.map(p => `<li>${out(esc(p.title), p.url)} <span>${esc(p.company)}</span></li>`).join("")}</ul>`)); },
 
   yol: () => { const ps = pool("dunya"), j = ps.filter(p => p.junior), top = topSkills(ps), one = top[0][0], w = ps.filter(p => p.skills.includes(one)), least = Math.min(...CORE.map(f => share(pool("dunya", f), "Python")));
-    const fieldsPie = list => donut(Object.keys(FIELDS).map(f => [FIELDS[f].name, list.filter(p => p.field === f).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), "ilan");
+    // 6 renk var: ilk 5 alan ayrı, kalanı "Diğer" dilimi (11 alan 6 renkle çizilince dilimler karışıyordu).
+    const fieldsPie = list => { const r = Object.keys(FIELDS).map(f => [FIELDS[f].name, list.filter(p => p.field === f).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+      const rest = r.slice(5).reduce((t, x) => t + x[1], 0); return donut(rest ? [...r.slice(0, 5), [`Diğer (${r.length - 5} alan)`, rest]] : r, "ilan"); };
     const langs = Object.keys(DATA.skills).filter(s => DATA.skills[s] === "Diller").map(s => [s, ps.filter(p => p.skills.includes(s)).length]).sort((a, b) => b[1] - a[1]);
     const langPie = donut([...langs.slice(0, 5), ["Diğer diller", langs.slice(5).reduce((t, x) => t + x[1], 0)]].filter(x => x[1]), "anılma");
     // Her alanda en az bu kadar istenen beceriler: alan seçmeden öğrenilebilecek ortak temel.
@@ -91,7 +93,7 @@ const DETAILS = {
     + part("alan", "Yazılım mı, siber güvenlik mi, yapay zekâ mı?", `<p>Önce ortak noktaya bak: Python, beş alanın hepsinde ilanların en az <b>%${least}</b> kadarında geçiyor. Onunla başlarsan hiçbir kapıyı kapatmış olmazsın.</p><p>Sonra alanına göre ayrışıyor: Güvenlikte bulut ve olay müdahalesi, veride SQL ve istatistik, altyapıda Kubernetes öne çıkıyor.</p><p>Pasta grafik, ilanların hangi alanlarda yoğunlaştığını gösteriyor. Büyük dilim daha çok ilan demek, daha kolay iş demek değil; o alanda rekabet de daha fazla olabilir.</p>`,
       fig("Topladığımız ilanlar hangi alanlarda?", fieldsPie(ps), own())
       + fig("Hangi beceri hangi alanda ne kadar isteniyor?", matrix(["Python", "SQL", "Go", "Java", "TypeScript", "AWS", "Kubernetes", "Makine öğrenmesi", "LLM", "Linux"].filter(s => s in DATA.skills), CORE), `<p class="src">Renk açıldıkça daha çok isteniyor.</p>` + own())
-      + fig("Bir alan seç, içine bak", fieldPick("web"), `<p class="src">Siber güvenlik, veri ve altyapıda ilan sayısı az, oranlar kaba bir fikir verir.</p>`))
+      + fig("Bir alan seç, içine bak", fieldPick("web"), `<p class="src">30'dan az ilanı olan alanlarda (${Object.keys(FIELDS).filter(f => pool("dunya", f).length < 30).map(f => FIELDS[f].name).join(", ") || "yok"}) oranlar kaba bir fikir verir.</p>`))
     + part("ders", "Üniversitede öğrendiklerim yeterli mi?", `<p>Derslerde gördüğün programlama ve veritabanı, ilanlarda gerçekten karşına çıkıyor. Temel boşa gitmiyor.</p><p>Eksik kalan kısım çoğunlukla derste az görülenler: bulut, konteyner, sürekli teslim. Hepsini bilmen beklenmiyor, bir projende birini denemen yeter.</p><p>Alanında ileri gelen isimler de benzer şeyi söylüyor: Diploma kod yazmaktan fazlasını öğretiyor, ama derste kalmayıp araçlarla da çalışmak gerekiyor. Özetleri yanda, asılları bağlantılarda.</p>`,
       fig("Bütün ilanlar ile staj ve yeni mezun ilanları", pairs(["Python", "Java", "SQL", "C++", "Git", "Linux", "AWS", "Kubernetes", "Docker", "CI/CD"].filter(s => s in DATA.skills).map(s => [s, share(ps, s), share(j, s)]), ["Bütün ilanlar", "Staj ve yeni mezun"]), own())
       + (voices.length ? fig("Alanında ileri gelenler ne diyor?", `<div class="posts one">${voices.map(postCard).join("")}</div>`) : ""))
@@ -115,7 +117,7 @@ const DETAILS = {
     return tiles([
       [STUDIES.length, "bir araya getirilen araştırma (2019–2035)"],
       [POSTS.length, "ileri gelenin röportaj ve X paylaşımı"],
-      [liveN || NEWS.length, liveN ? "son 14 günde otomatik toplanan gündem" : "öne çıkan gelişme"],
+      [liveN || NEWS.length, liveN ? "otomatik toplanan gündem kaydı" : "öne çıkan gelişme"],
       [upd, "son güncelleme"],
     ])
     + `<p class="src">Geçmiş veriler ve araştırmalar kaynağından doğrulandı; günlük akış her sabah otomatik yenilenir. Türkçe özetler bize ait, aslı bağlantılarda.</p>`
@@ -133,7 +135,6 @@ const DETAILS = {
        <p>Aşağıda <b>${STUDIES.length} farklı araştırmayı</b> geçmişten geleceğe yan yana getirdik. Her satırın yanında kapsamı ve doğrudan kaynağı duruyor.</p>`,
       fig("Geçmişten bugüne: daralan giriş ve artan belirsizlik",
         pairs([
-          ["İş bulacağına inanan öğrenci (TR, 2024 → 2025)", 61.5, 41.8],
           ["En çok 2 yıl deneyim isteyen yazılım ilanı (ABD, 2022 → 2026)", 19.3, 14.1],
           ["Lisans kayıtlı istihdamı (TR, 2023 → 2025)", 75.6, 73.9],
         ], ["Önceki dönem", "Son dönem"], P, 80)
@@ -179,8 +180,8 @@ const FEED_TAG = { lider: "Lider sesi", tr: "Türkiye", dunya: "Haber", hn: "Hac
 function renderFeed(f) {
   const G = window.SKADI_GUNDEM;
   if (!G || !G.items || !G.items.length) return `<p class="src">Günlük akış henüz toplanmadı. <code>python collector/gundem.py</code> ile güncellenir.</p>`;
-  const list = G.items.filter(x => f === "all" || x.cat === f).slice(0, 12);
-  return list.length ? `<ul class="feed">${list.map(x => `<li><span class="ptag ${x.cat}">${FEED_TAG[x.cat] || x.cat}</span><div>${out(esc(x.t), x.u)}<small>${esc(x.s)} · ${when(x.d)}${x.pts ? ` · ${x.pts} puan` : ""}</small></div></li>`).join("")}</ul>` : `<p class="src">Bu kategoride son 14 günde kayıt yok.</p>`;
+  const list = G.items.filter(feedOK).filter(x => f === "all" || x.cat === f).slice(0, 12);
+  return list.length ? `<ul class="feed">${list.map(x => `<li><span class="ptag ${esc(x.cat)}">${esc(FEED_TAG[x.cat] || x.cat)}</span><div>${out(esc(x.t), x.u)}<small>${esc(x.s)} · ${when(x.d)}${x.pts ? ` · ${x.pts} puan` : ""}</small></div></li>`).join("")}</ul>` : `<p class="src">Bu kategoride son 14 günde kayıt yok.</p>`;
 }
 function liveFeedBox(G) {
   const sub = G && G.updated ? `Otomatik günlük akış · son tarama ${when(G.updated)}` : "Otomatik günlük akış";
