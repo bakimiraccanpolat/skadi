@@ -2,7 +2,7 @@
 
 Gelecek kaygısı yaşayan bilişim öğrencileri için açık kaynak bir web uygulaması. Bildiğin becerileri şirketlerin bugün açık olan gerçek iş ilanlarıyla karşılaştırır. Hangi alana ne kadar yakın olduğunu ve bu hafta öğrenmen gereken tek beceriyi söyler.
 
-CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
+CampusHack 2026 için Celal Bayar Üniversitesi Bilgisayar Mühendisliği öğrencileri Miraç ve Deniz tarafından geliştirildi.
 
 **Demo videosu (37 sn):** [`docs/demo.webm`](docs/demo.webm) · Siteyi yerelde açmak için aşağıdaki [Kurulum](#kurulum) bölümü (tek komut, kurulum gerektirmez).
 
@@ -245,6 +245,8 @@ Ek olgular (`collector/enrich.py`) kural tabanlıdır ve yalnızca ilanda açık
 Arşiv 19 Aralık 2026'da başladı. O gün açık olan ilanların gerçek açılış günü bilinmez; zaman serisi ve ilan ömrü ikinci günden itibaren anlam kazanır.
 
 ## Ekip
+
+Celal Bayar Üniversitesi Bilgisayar Mühendisliği öğrencileri.
 
 | Kişi | Katkı |
 |---|---|

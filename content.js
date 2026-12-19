@@ -281,7 +281,7 @@ const PAGES = {
     <p>Sonra kaygıyı somut bir soruya çevirir: Bildiklerin, şirketlerin bugün aradığı becerilere ne kadar yakın? Bunu şirketlerin kendi sitelerinde yayınladığı açık iş ilanlarından hesaplar ve sana öğrenmen gereken tek bir sonraki beceriyi söyler.</p>
     <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
-    <p>Bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
+    <p>Celal Bayar Üniversitesi'nde bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
   yardim: { group: "Kendine bak", h: "Kaygın ağırlaştıysa", body: `<p class="lead">Gelecek kaygısı çok yaygın ve çoğu zaman küçük adımlarla hafifler. Ama uykunu, derslerini ya da günlük hayatını uzun süredir etkiliyorsa bunu tek başına taşımak zorunda değilsin.</p>
     <h2>Hemen yardım gerekiyorsa</h2><p>Kendine zarar verme düşüncesi ya da hayati bir tehlike varsa <b>112</b>'yi ara. Güvendiğin birine şimdi haber ver.</p>
     <h2>Üniversitende</h2><p>Hemen her üniversitede ücretsiz bir <b>psikolojik danışma ve rehberlik birimi</b> (PDR, PDRM ya da Sağlık-Kültür-Spor Daire Başkanlığı altında) bulunur. Öğrenci işleri ya da üniversitenin web sitesinden randevu alabilirsin. Kariyer merkezleri de ilk iş ve staj konusunda birebir görüşme yapar.</p>
