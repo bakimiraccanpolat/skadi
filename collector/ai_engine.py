@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-FIELDS = ("web", "veri", "ai", "guvenlik", "devops", "mobil")
+FIELDS = ("web", "backend", "frontend", "ai", "veri", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu")
 CAP_PER_COMPANY = 60
 
 

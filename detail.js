@@ -172,7 +172,7 @@ function postCard(p) {
   const x = p.kind === "x", tag = x ? "X paylaşımı" : (STANCE[p.stance] || "Röportaj");
   return `<article class="post${x ? " is-x" : ""}"><div class="phead"><span class="pav" aria-hidden="true">${initials(p.who)}</span><div><b>${p.who}</b><span>${p.role}</span></div>${x ? `<a class="pnet" href="${link(p.u)}" target="_blank" rel="noopener" aria-label="Paylaşımı X'te aç">${X_ICON}</a>` : ""}</div>
     <p class="pgist">${p.gist}</p>
-    <div class="pfoot"><span class="ptag ${x ? "x" : p.stance}">${tag}</span><time datetime="${p.d}">${when(p.d)}</time><span>${p.where} · ${out(p.src || "Kaynağı aç", p.u)}</span><small>Türkçe özet bizim, aslı bağlantıda.</small></div></article>`;
+    <div class="pfoot"><span class="ptag ${x ? "xpost" : p.stance}">${tag}</span><time datetime="${p.d}">${when(p.d)}</time><span>${p.where} · ${out(p.src || "Kaynağı aç", p.u)}</span><small>Türkçe özet bizim, aslı bağlantıda.</small></div></article>`;
 }
 const FEED_FILTERS = [["all", "Hepsi"], ["lider", "Lider açıklamaları"], ["tr", "Türkiye"], ["dunya", "Dünya haberleri"], ["hn", "Geliştirici tartışmaları"]];
 const FEED_TAG = { lider: "Lider sesi", tr: "Türkiye", dunya: "Haber", hn: "Hacker News" };

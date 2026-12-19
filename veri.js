@@ -107,7 +107,7 @@ function veriView() {
     const mm = SKADI_AI.modelMeta, miss = OZ.missingness || {};
     const rows = [
       ["Doğruluk (5-katlı GroupKFold)", Math.round((mm.accuracy || 0) * 100)],
-      ["Macro-F1 (6 alan)", Math.round((mm.macroF1 || 0) * 100)],
+      ["Macro-F1 (" + Object.keys(FIELDS).length + " alan)", Math.round((mm.macroF1 || 0) * 100)],
       ["Konum doluluğu", Math.round((1 - (miss.ulke || 0)) * 100)],
       ["Deneyim yılı doluluğu", Math.round((1 - (miss.deneyim_yil || 0)) * 100)],
     ];
@@ -115,6 +115,32 @@ function veriView() {
       `Bernoulli Naive Bayes (${nf(mm.n)} ilan, ${mm.companies} şirket · Brier ${String(mm.brier ?? "–").replace(".", ",")})`,
       vbars(rows, 100, "puan") + `<p class="note">Model sıfır dış bağımlılıkla, şirket bazlı GroupKFold çapraz doğrulamayla eğitilir; 70 becerilik NPMI birliktelik ağıyla tarayıcıda çevrimdışı çalışır.</p>`);
   })() : "";
+  const wilsonCard = Array.isArray(OZ.wilson95) && OZ.wilson95.length ? vcard(
+    "Wilson %95 güven aralıkları (ilk 12 beceri)",
+    `Tüm ${nf(OZ.n)} teknik ilanda nokta tahmini ve istatistiksel güven bandı`,
+    `<div class="lb-wrap"><table class="lb vt"><thead><tr><th scope="col">Beceri</th><th scope="col" class="num">İlan</th><th scope="col" class="num">Pay</th><th scope="col" class="num">%95 GA</th></tr></thead><tbody>`
+    + OZ.wilson95.slice(0, 12).map(([s, n, r, lo, hi]) =>
+      `<tr><th scope="row">${esc(s)}</th><td class="num">${nf(n)}</td><td class="num">%${String(r).replace(".", ",")}</td><td class="num">[%${String(lo).replace(".", ",")} – %${String(hi).replace(".", ",")}]</td></tr>`).join("")
+    + `</tbody></table></div>`
+  ) : "";
+  const srcCard = OZ.sourceMix ? vcard(
+    "ATS kaynak dağılımı",
+    "Örnekleme çerçevesi: şirket panosu kaynağına göre",
+    `<div class="lb-wrap"><table class="lb vt"><thead><tr><th scope="col">Kaynak</th><th scope="col" class="num">Şirket</th><th scope="col" class="num">Teknik ilan</th><th scope="col" class="num">Pay</th></tr></thead><tbody>`
+    + Object.entries(OZ.sourceMix).sort((a, b) => b[1].ilan - a[1].ilan).map(([k, v]) =>
+      `<tr><th scope="row">${esc(k)}</th><td class="num">${nf(v.sirket)}</td><td class="num">${nf(v.ilan)}</td><td class="num">%${pct(v.ilan, OZ.n)}</td></tr>`).join("")
+    + `</tbody></table></div>`
+  ) : "";
+  const sigCard = window.SKADI_AI && SKADI_AI.fieldSignatures ? vcard(
+    "Alanlara göre imza becerileri (Log-Odds)",
+    "Her uzmanlık alanını diğer alanlardan istatistiksel olarak en çok ayıran ilk 4 beceri",
+    `<div class="lb-wrap"><table class="lb vt"><thead><tr><th scope="col">Alan</th><th scope="col">Ayırt edici beceriler (alanda geçme payı)</th></tr></thead><tbody>`
+    + F.map(([f]) => {
+      const sigs = (SKADI_AI.fieldSignatures[f] || []).slice(0, 4).map(x => `${esc(x.s)} (%${String(x.share).replace(".", ",")})`).join(", ");
+      return `<tr><th scope="row">${fname(f)}</th><td>${sigs || "–"}</td></tr>`;
+    }).join("")
+    + `</tbody></table></div>`, "wide"
+  ) : "";
   const files = [
     ["data/seri.csv", "Gün × bölge × alan × beceri sayıları. Zaman serisi analizi için.", "tarih, bolge, alan, beceri, ilan, toplam"],
     ["data/istatistik.csv", "Bölge × alan × beceri payları ve binom Wilson %95 güven aralıkları.", "tarih, bolge, alan, beceri, ilan, toplam, oran, ci95_alt, ci95_ust"],
@@ -131,8 +157,8 @@ function veriView() {
     <div class="ix-stats">${vstat("Arşivdeki gün", OZ.days.length, `${day(OZ.days[0])}'den beri`)}${vstat("Bugün açık ilan", nf(OZ.n), `${OZ.companies} şirket`)}${vstat("Kayıttaki farklı ilan", nf(OZ.ever), "her gün büyür")}${vstat("Dün kapanan / bugün yeni", OZ.days.length > 1 ? `${nf(OZ.closed)} / ${nf(OZ.new)}` : "–", OZ.days.length > 1 ? "kayıttan" : "ikinci günden itibaren")}</div>
     <div class="ix-grid">${vcard("İlanların seviyesi", "Başlıkta yazana göre", lv)}${vcard("Çalışma biçimi", "Konumda ya da metinde açıkça yazana göre", md)}
       ${vcard("İstenen deneyim", `Yıl yazan ${nf(A.deneyim.n)} ilanda anılan en düşük yıl`, yrs)}${vcard("Anılan en düşük derece", `${nf(withDeg)} ilan derece anıyor; bunların %${pct(A.dengi, withDeg)} kadarı “veya dengi deneyim” de kabul ediyor`, dg)}
-      ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}${aiCard}
-      ${vcard("Alanlara göre özet", "Bütün sütunlar bugünkü ilanlardan", table, "wide")}</div>
+      ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}${aiCard}${srcCard}${wilsonCard}
+      ${vcard("Alanlara göre özet", "Bütün sütunlar bugünkü ilanlardan", table, "wide")}${sigCard}</div>
     <h2>Dosyalar</h2><p>Hepsi UTF-8 CSV. Doğrudan indirilebilir ya da repodan geçmişiyle birlikte alınabilir.</p>
     <div class="lb-wrap"><table class="lb vt files"><thead><tr><th scope="col">Dosya</th><th scope="col">İçerik</th><th scope="col">Sütunlar</th></tr></thead><tbody>
       ${files.map(([f, d, c]) => `<tr><th scope="row"><a href="${f}" download>${f}</a></th><td>${d}</td><td><code>${c}</code></td></tr>`).join("")}</tbody></table></div>

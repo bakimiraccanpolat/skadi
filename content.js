@@ -45,12 +45,17 @@ const WORRIES = [
     answer: "Düşündüğünden çok daha küçük. Bütün yolu görmen gerekmiyor. Bir saatlik bir deneme, sana bir sonrakini seçtirecek kadar bilgi verir.", facts: ["emin"] },
 ];
 const FIELDS = {
-  web: { name: "Web ve yazılım", wonder: "Bir fikri çalışan bir şeye dönüştürmeyi", trial: "Beğendiğin bir API'den veri çekip tek sayfada listele. Bir saatte ne kadar ilerlersen yeterli.", like: "Bir şeyi çalışır hale getirmek seni bilgisayar başında tuttu mu?" },
-  veri: { name: "Veri", wonder: "Bir sorunun cevabını verinin içinde aramayı", trial: "İlgini çeken bir açık veri setini indir. Ona tek bir soru sor ve cevabı bir grafikle göster.", like: "Cevabı bulunca yeni bir soru sormak istedin mi?" },
-  ai: { name: "Yapay zekâ", wonder: "Bir makinenin neden yanıldığını anlamayı", trial: "Hazır bir modele aynı soruyu beş farklı biçimde sor. Nerede yanıldığını not al ve nedenini tahmin et.", like: "Modelin neden yanıldığını merak ettin mi?" },
+  web: { name: "Full-Stack ve yazılım", wonder: "Bir fikri baştan sona çalışan bir ürüne dönüştürmeyi", trial: "Beğendiğin bir API'den veri çekip tek sayfada listele. Bir saatte ne kadar ilerlersen yeterli.", like: "Bir şeyi çalışır hale getirmek seni bilgisayar başında tuttu mu?" },
+  backend: { name: "Backend ve sistemler", wonder: "Yüksek trafikli servislerin ve veritabanlarının mimarisini kurmayı", trial: "Python FastAPI ya da Go ile tek bir REST uç noktası yaz ve yerel veritabanına kayıt ekle.", like: "Arka plandaki veri akışını ve hızı tasarlamak hoşuna gitti mi?" },
+  frontend: { name: "Frontend ve arayüz", wonder: "Kullanıcının doğrudan dokunduğu hızlı ve temiz arayüzler kurmayı", trial: "HTML, CSS ve küçük bir JavaScript ile etkileşimli bir filtreleme kartı yap.", like: "Görsel ayrıntıları ve etkileşimi düzeltmek seni sardı mı?" },
+  veri: { name: "Veri bilimi ve mühendisliği", wonder: "Bir sorunun cevabını verinin içinde aramayı", trial: "İlgini çeken bir açık veri setini indir. Ona tek bir soru sor ve cevabı bir grafikle göster.", like: "Cevabı bulunca yeni bir soru sormak istedin mi?" },
+  ai: { name: "Yapay zekâ ve ML", wonder: "Bir makinenin neden yanıldığını anlamayı", trial: "Hazır bir modele aynı soruyu beş farklı biçimde sor. Nerede yanıldığını not al ve nedenini tahmin et.", like: "Modelin neden yanıldığını merak ettin mi?" },
   guvenlik: { name: "Siber güvenlik", wonder: "Bir sistemin nasıl korunduğunu çözmeyi", trial: "OWASP Juice Shop gibi eğitim için yapılmış bir uygulamada tek bir açığı bulmaya çalış. Yalnızca izinli ortamda dene.", like: "Bir sistemin nasıl kırılabileceğini düşünmek hoşuna gitti mi?" },
-  mobil: { name: "Oyun ve mobil", wonder: "Bilgisayarda oynanan bir oyun yapmayı", trial: "Godot ya da Unity ile tek ekranlı basit bir 2D oyun kur ve bilgisayarında çalıştır: hareket eden bir karakter ve bir engel yeter.", like: "Oyunun küçük bir parçasını çalışır hale getirmek seni heyecanlandırdı mı?" },
-  devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
+  devops: { name: "DevOps, SRE ve bulut", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
+  mobil: { name: "Mobil uygulama", wonder: "Cebinde çalışan hızlı ve akıcı telefon uygulamaları geliştirmeyi", trial: "Flutter veya React Native ile iki ekranlı basit bir not uygulaması açıp simülatörde çalıştır.", like: "Kendi telefonunda çalışan bir arayüz görmek seni heyecanlandırdı mı?" },
+  oyun: { name: "Oyun ve grafik", wonder: "Bilgisayarda oynanan bir oyun ve 3B dünya kurmayı", trial: "Godot ya da Unity ile tek ekranlı basit bir 2D oyun kur ve çalıştır: hareket eden bir karakter ve bir engel yeter.", like: "Oyunun küçük bir parçasını çalışır hale getirmek seni heyecanlandırdı mı?" },
+  qa: { name: "Test otomasyonu ve QA", wonder: "Hataları kullanıcıdan önce yakalayan otomatik test sistemleri kurmayı", trial: "Playwright ile bir web sayfasını açıp başlığını ve bir düğmenin çalıştığını doğrulayan 10 satırlık test yaz.", like: "Bozulabilecek kenar durumları önceden yakalamak hoşuna gitti mi?" },
+  gomulu: { name: "Gömülü sistemler ve robotik", wonder: "Donanıma doğrudan konuşan, gerçek dünyada hareket eden yazılımlar yazmayı", trial: "Wokwi gibi ücretsiz bir tarayıcı simülatöründe C/C++ ile bir sensör okuyup LED yak.", like: "Kodun fiziksel ya da donanıma yakın bir karşılığını görmek ilgini çekti mi?" },
 };
 
 // "Nelere ilgin var?" testi. Bilgi değil merak sorulur; her seçenek bir ya da iki ilan alanına puan verir.
@@ -116,20 +121,30 @@ const DEPT_INFO = {};
 const BLS_ALL = 3; // bütün mesleklerin ortalama büyümesi, 2025-35
 const BLS = "https://www.bls.gov/ooh/";
 const ROLES = {
-  web: { t: "Yazılım geliştirici", e: "Web, backend, full-stack", d: "İnsanların her gün kullandığı uygulamaların arkasındaki kodu yazar. Bilgisayar mühendisliği mezunlarının en sık girdiği yol.",
+  web: { t: "Full-Stack ve yazılım geliştirici", e: "Genel yazılım mühendisliği, ürün geliştirme", d: "İnsanların her gün kullandığı uygulamaların hem ön hem arka tarafını kurar. Bilgisayar mühendisliği mezunlarının en sık girdiği yol.",
     bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm" } },
+  backend: { t: "Backend ve sistem mühendisi", e: "API, mikroservis, dağıtık sistemler", d: "Veritabanı, iş mantığı ve yüksek trafikli sunucu servislerini tasarlar; ölçeklenebilirlik ve hızdan sorumludur.",
+    bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm", near: "BLS'de ayrı değil; yazılım geliştiricilerle birlikte sayılıyor." } },
+  frontend: { t: "Frontend ve arayüz geliştirici", e: "React, TypeScript, web performansı", d: "Tarayıcıda çalışan etkileşimli arayüzleri, tasarım sistemlerini ve erişilebilir kullanıcı deneyimini kodlar.",
+    bls: { n: "Web geliştiriciler ve dijital tasarımcılar", g: 8, pay: 95380, u: BLS + "computer-and-information-technology/web-developers.htm" } },
   veri: { t: "Veri bilimci, veri mühendisi", e: "Analiz, veri hatları, istatistik", d: "Verinin içindeki cevabı bulur ya da o veriyi taşıyan sistemleri kurar.",
     bls: { n: "Veri bilimciler", g: 35, pay: 120230, u: BLS + "math/data-scientists.htm" } },
-  ai: { t: "Yapay zekâ, makine öğrenmesi mühendisi", e: "Model eğitimi, LLM uygulamaları", d: "Modelleri eğitir, değerlendirir ve ürünlere yerleştirir.",
+  ai: { t: "Yapay zekâ, makine öğrenmesi mühendisi", e: "Model eğitimi, LLM, bilgisayarlı görü", d: "Modelleri eğitir, değerlendirir ve ürünlere yerleştirir.",
     bls: { n: "Bilgisayar ve bilişim araştırmacıları", g: 22, pay: 140300, u: BLS + "computer-and-information-technology/computer-and-information-research-scientists.htm",
       near: "BLS'de ayrı bir meslek değil; en yakını bu. Giriş için genellikle yüksek lisans isteniyor." } },
   guvenlik: { t: "Siber güvenlik uzmanı", e: "Savunma, sızma testi, olay müdahalesi", d: "Sistemleri saldırılara karşı korur, açıkları saldırganlardan önce bulur.",
     bls: { n: "Bilgi güvenliği analistleri", g: 21, pay: 129180, u: BLS + "computer-and-information-technology/information-security-analysts.htm" } },
-  devops: { t: "DevOps, bulut mühendisi", e: "Altyapı, otomasyon, güvenilirlik", d: "Yazılımın kesintisiz çalışmasını, kurulmasını ve ölçeklenmesini sağlar.",
+  devops: { t: "DevOps, SRE ve bulut mühendisi", e: "Altyapı, otomasyon, güvenilirlik", d: "Yazılımın kesintisiz çalışmasını, kurulmasını ve ölçeklenmesini sağlar.",
     bls: { n: "Bilgisayar ağı mimarları", g: 8, pay: 134050, u: BLS + "computer-and-information-technology/computer-network-architects.htm",
       near: "BLS'de ayrı bir meslek değil; en yakını bu. Klasik ağ ve sistem yöneticiliği ise aynı dönemde %4 küçülüyor." } },
-  mobil: { t: "Oyun ve mobil geliştirici", e: "Oyun motorları, bilgisayar ve konsol oyunları, mobil", d: "Oyunların motorunu, grafiğini ve oynanışını kodlar. Bilgisayar ve konsol oyunlarında genellikle C++ (Unreal Engine) ya da C# (Unity) kullanılır; telefon uygulamaları da bu alana girer. Türkiye'de oyun stüdyoları güçlü.",
+  mobil: { t: "Mobil uygulama geliştirici", e: "iOS, Android, Flutter, React Native", d: "Telefon ve tabletler için yerel ya da çapraz platform uygulamalar geliştirir.",
     bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm", near: "BLS'de ayrı değil; yazılım geliştiricilerle birlikte sayılıyor." } },
+  oyun: { t: "Oyun ve grafik geliştirici", e: "Unity, Unreal Engine, C++, 3B grafik", d: "Oyunların motorunu, fiziğini, grafiğini ve oynanışını kodlar. Türkiye'de mobil ve PC oyun stüdyoları güçlüdür.",
+    bls: { n: "Yazılım geliştiriciler", g: 10, pay: 135980, u: BLS + "computer-and-information-technology/software-developers.htm", near: "BLS'de ayrı değil; yazılım geliştiricilerle birlikte sayılıyor." } },
+  qa: { t: "Test otomasyonu ve QA mühendisi", e: "SDET, otomatik test, yazılım kalitesi", d: "Yazılımın her sürümde hatasız çalışmasını sağlayan otomatik test altyapılarını yazar ve kaliteyi güvenceye alır.",
+    bls: { n: "Yazılım kalite güvence analistleri", g: 10, pay: 102610, u: BLS + "computer-and-information-technology/software-developers.htm" } },
+  gomulu: { t: "Gömülü sistemler ve robotik mühendisi", e: "Firmware, C/C++, otonomi, donanım yazılımı", d: "Mikrodenetleyiciler, robotlar, otonom araçlar ve uydu/havacılık sistemleri için düşük seviyeli yazılım geliştirir.",
+    bls: { n: "Bilgisayar donanım mühendisleri", g: 7, pay: 155020, u: BLS + "architecture-and-engineering/computer-hardware-engineers.htm", near: "BLS'de gömülü yazılım ayrı değil; en yakın kategori donanım mühendisliği." } },
 };
 const WEF = { u: "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/",
   t: "Dünya Ekonomik Forumu'nun 2025 raporunda yüzde olarak en hızlı büyüyen meslekler büyük veri uzmanları, fintek mühendisleri ve yapay zekâ ve makine öğrenmesi uzmanları." };
@@ -140,7 +155,7 @@ const PROBLEM = { h: "İş var, yol belirsiz", facts: ["emin", "bitIs", "bitSure
 
 // Nasıl çalışır: üç adım.
 const HOW = [
-  { t: "Mesleğini seç", d: "Bilgisayar mühendisliğinden açılan altı meslekten birini seç. Kararsızsan hepsini yan yana karşılaştır." },
+  { t: "Mesleğini seç", d: "Bilgisayar mühendisliğinden açılan on bir uzmanlık alanından birini seç. Kararsızsan hepsini yan yana karşılaştır." },
   { t: "Bildiklerini işaretle", d: "Derste görüp küçük bir şey yapabildiğin becerileri seç. Hesap yok, seçimlerin cihazından çıkmaz." },
   { t: "Tek bir adım al", d: "O mesleğe yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz." },
 ];
@@ -221,9 +236,10 @@ const POSTS = [
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
   { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id]), ["Piyasa nabzı", "s-nabiz"]] },
-  { t: "Meslekler", items: [["Bütün meslekleri karşılaştır", "s-meslekler"], ...Object.entries(ROLES).map(([k, r]) => [r.t, "m-" + k])] },
+  { t: "Meslekler", go: "s-meslekler" },
   { t: "Beceri Endeksi", go: "endeks" },
   { t: "Açık veri", go: "veri" },
+  { t: "Raporlar", go: "v-gundem" },
   { t: "Kendine bak", items: TOOLS.filter(x => x.psy).map(x => [x.t, x.go]) }, // şimdilik yalnızca psikolojik araçlar; diğerleri TOOLS içinde duruyor
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Destek", "destek"], ["Ekip", "ekip"]] },
 ];

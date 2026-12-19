@@ -80,12 +80,17 @@ _COMPILED = {k: re.compile(v[1], re.I) for k, v in SKILLS.items()}
 # Sıra önemli: ilk eşleşen alan kazanır.
 _TITLE = [(f, re.compile(p, re.I)) for f, p in [
     (None, r"\b(sales|account|recruit\w*|marketing|counsel|legal|finance|accountant|customer success|partner\w*|career days|content producer|designer|artist|illustrator|animator|talent|payroll|buyer|solutions? (?:engineer|architect|consultant)|support engineer|adoption|electrical|mechanical|hardware|acoustics?|aerodynamics?|propulsion|propellant|manufacturing|avionics|structures|thermal|materials|chemical|civil|welding|machinist|technician|composites?|optical|photonics|solar|battery|antenna|rf|gnc|launch|tutor|process engineer|production engineer|supply chain|facilities|customer engineer|evangelist|advocate|manager|director|vice president|vp|head of|physical security|security guard|security officer|compliance officer|mlro|operations associate|process operator|environmental engineer|bdr|sdr|ad creative)\b"),
-    ("guvenlik", r"\b(security|siber|cyber|penetration|soc analyst|threat|vulnerability|detection)\b"),
-    ("veri", r"\b(data (?:engineer|scientist|analyst|science)|analytics engineer|veri)\b|\bdata platform\b"),
-    ("ai", r"\b(machine learning|ml|ai|deep learning|llm|nlp|research engineer|applied scientist|computer vision)\b|\byapay zek"),
-    ("mobil", r"\b(android|ios|mobile|mobil|flutter|game developer|unity)\b"),
-    ("devops", r"\b(devops|sre|site reliability|platform engineer|infrastructure|cloud engineer|systems? engineer|production engineer|network engineer)\b"),
-    ("web", r"\b(software|backend|back-end|front-?end|full-?stack|web|yazılım|developer|engineer(?:ing)?|qa|test)\b"),
+    ("guvenlik", r"\b(security|siber|cyber|penetration|soc analyst|threat|vulnerability|detection|appsec|infosec|cryptograph\w*)\b"),
+    ("ai", r"\b(machine learning|ml|ai|deep learning|llm|nlp|research engineer|applied scientist|computer vision|generative)\b|\byapay zek"),
+    ("veri", r"\b(data (?:engineer|scientist|analyst|science|architect)|analytics engineer|veri|bi engineer|business intelligence)\b|\bdata platform\b"),
+    ("oyun", r"\b(game|gameplay|unity|unreal|graphics|rendering|shader|engine programmer|3d graphics)\b"),
+    ("mobil", r"\b(android|ios|mobile|mobil|flutter|react native)\b"),
+    ("gomulu", r"\b(embedded|firmware|robotics?|autonomy|autonomous|flight software|kernel|rtos|fpga|driver engineer|perception)\b"),
+    ("qa", r"\b(qa|quality assurance|quality engineer|sdet|test engineer|test automation|verification engineer)\b"),
+    ("devops", r"\b(devops|sre|site reliability|platform engineer|infrastructure|cloud engineer|systems? engineer|network engineer|release engineer)\b"),
+    ("frontend", r"\b(front-?end|ui engineer|web developer|react|angular|vue)\b"),
+    ("backend", r"\b(back-?end|api engineer|server engineer|distributed systems|microservices)\b"),
+    ("web", r"\b(software|full-?stack|web|yazılım|developer|engineer(?:ing)?)\b"),
 ]]
 _JUNIOR = re.compile(r"\b(intern(?:ship)?|junior|jr|new ?grad\w*|graduate|entry[- ]level|early career|apprentice|stajyer|yeni mezun|university)\b", re.I)
 
@@ -98,8 +103,8 @@ def extract(text):
 
 
 # Başlıkta açıkça teknik bir rol varsa, "Performance Marketing" gibi bir ekip adı ilanı elemez.
-_ROLE = re.compile(r"\b(software|backend|front-?end|full-?stack|developer|geliştirici|yazılım|data (?:engineer|analyst|scientist)"
-                   r"|(?:ai|ml|machine learning|security|devops|platform|qa|test) engineer)\b", re.I)
+_ROLE = re.compile(r"\b(software|backend|back-end|front-?end|full-?stack|developer|geliştirici|yazılım|data (?:engineer|analyst|scientist)"
+                   r"|(?:ai|ml|machine learning|security|devops|platform|qa|test|embedded|firmware|robotics|game) engineer)\b", re.I)
 _BOSS = re.compile(r"\b(manager|director|head of|vice president|vp|recruit\w*|sales|career days|support|adoption)\b", re.I)
 
 

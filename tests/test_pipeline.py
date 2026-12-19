@@ -66,9 +66,14 @@ class TestEnrichAndSkills(unittest.TestCase):
         self.assertEqual(enrich.work_mode("Engineer", "Istanbul", "Great team"), "")
 
     def test_skills_and_fields_contract(self):
-        self.assertEqual(skills.field_of("Backend Software Engineer"), "web")
+        self.assertEqual(skills.field_of("Backend Software Engineer"), "backend")
+        self.assertEqual(skills.field_of("Frontend Engineer"), "frontend")
+        self.assertEqual(skills.field_of("Full-Stack Software Engineer"), "web")
         self.assertEqual(skills.field_of("Machine Learning Engineer"), "ai")
         self.assertEqual(skills.field_of("Security Engineer"), "guvenlik")
+        self.assertEqual(skills.field_of("QA Automation Engineer"), "qa")
+        self.assertEqual(skills.field_of("Embedded Firmware Engineer"), "gomulu")
+        self.assertEqual(skills.field_of("Unity Game Developer"), "oyun")
         self.assertIsNone(skills.field_of("Account Executive"))
         self.assertIsNone(skills.field_of("Engineering Manager"))
         # Regresyon: Air / MLRO / Physical Security / BDR yanlış alana düşmemeli
@@ -239,7 +244,7 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertEqual(len(csv_rows), len(items))
         self.assertEqual(len({p["url"] for p in items}), len(items))
 
-        valid_fields = {"web", "veri", "ai", "guvenlik", "devops", "mobil"}
+        valid_fields = {"web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"}
         world_counts = Counter()
         for p in items:
             self.assertIn(p["region"], {"tr", "dunya"})

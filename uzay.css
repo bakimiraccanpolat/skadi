@@ -282,7 +282,7 @@ header .brand{margin-right:2vw}
 .is-x .pgist{border-left-color:#ffffffa6}
 .pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--soft)}
 .pfoot small{width:100%;font-size:12px;opacity:.8}
-.ptag.x{background:#000;color:#fff;border:1px solid #ffffff40}
+.ptag.xpost{background:#000;color:#fff;border:1px solid #ffffff40}
 [data-tone=dark] #portal .post{background:#14152bed}
 .posts .post{min-width:0}
 .door#s-gundem .pbody{border-color:color-mix(in srgb,#ffab79 45%,var(--line))}

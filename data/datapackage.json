@@ -36,7 +36,7 @@
           {"name": "date", "type": "string", "description": "ISO 8601 YYYY-MM-DD (ilan yayın tarihi; boş olabilir)"},
           {"name": "url", "type": "string", "format": "uri"},
           {"name": "region", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
-          {"name": "field", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "field", "type": "string", "constraints": {"enum": ["web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"]}},
           {"name": "junior", "type": "boolean"},
           {"name": "senior", "type": "boolean"},
           {"name": "skills", "type": "string", "description": "'; ' ile ayrılmış kapalı beceri listesi"}
@@ -58,7 +58,7 @@
           {"name": "kaynak", "type": "string"},
           {"name": "baslik", "type": "string"},
           {"name": "bolge", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
-          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"]}},
           {"name": "ilk_gorulme", "type": "date"},
           {"name": "son_gorulme", "type": "date"}
         ]
@@ -75,7 +75,7 @@
         "fields": [
           {"name": "tarih", "type": "date"},
           {"name": "bolge", "type": "string", "constraints": {"enum": ["*", "tr", "dunya"]}},
-          {"name": "alan", "type": "string", "constraints": {"enum": ["*", "web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["*", "web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"]}},
           {"name": "beceri", "type": "string"},
           {"name": "ilan", "type": "integer"},
           {"name": "toplam", "type": "integer"}
@@ -93,7 +93,7 @@
         "fields": [
           {"name": "tarih", "type": "date"},
           {"name": "bolge", "type": "string", "constraints": {"enum": ["*", "tr", "dunya"]}},
-          {"name": "alan", "type": "string", "constraints": {"enum": ["*", "web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["*", "web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"]}},
           {"name": "beceri", "type": "string"},
           {"name": "ilan", "type": "integer"},
           {"name": "toplam", "type": "integer"},
@@ -141,7 +141,7 @@
           {"name": "konum", "type": "string"},
           {"name": "ulke", "type": "string"},
           {"name": "bolge", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
-          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "backend", "frontend", "veri", "ai", "guvenlik", "devops", "mobil", "oyun", "qa", "gomulu"]}},
           {"name": "seviye", "type": "string"},
           {"name": "calisma", "type": "string"},
           {"name": "deneyim_yil", "type": "integer"},
