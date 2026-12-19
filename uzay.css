@@ -328,3 +328,8 @@ header .brand{margin-right:2vw}
 .sk-info p{margin:0 0 6px}
 .sk-info .note{margin:0;font-size:13.5px}
 @media(max-width:760px){.sk-list{grid-template-columns:minmax(0,1fr)}.sk-row{grid-template-columns:minmax(84px,120px) minmax(30px,1fr) 42px 16px;gap:8px}}
+@media(max-width:620px){
+  .qs{padding-top:92px}
+  .nb-news li:nth-child(3),.nb-posts .post:nth-child(2),.nb-feed li:nth-child(n+3){display:none}
+  .nb-all{width:100%;justify-content:center}
+}
