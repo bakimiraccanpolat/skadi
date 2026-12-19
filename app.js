@@ -133,7 +133,6 @@ function meslekView() {
 
 const views = {
   ana() {
-    const m = DATA.meta, nW = pool("dunya").length, nT = pool("tr").length, date = (OZ?.updated || m.updated).split("-").reverse().join(".");
     const head = (id, eye, h, lead = "") => `<div class="sechead"><p class="eyebrow">${eye}</p><h2 id="h-${id}">${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
     const dept = DEPTS.find(d => d.id === state.dept) || DEPTS[0];
     const roleTile = ([k, r]) => { const s = roleStats(k); return `<a class="role" href="#m-${k}"><span class="rt">${r.t}</span><span class="re">${r.e}</span>
@@ -147,31 +146,13 @@ const views = {
       <ul class="parts">${q.parts.slice(0, 3).map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>
       <a class="enter" href="#v-${q.id}" data-enter="${q.id}">Tümünü keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
     </section>`;
-    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Keşfet", "Aklında hangi soru var?")}
+    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p></div>
       <div class="doors">${QUESTIONS.map(door).join("")}</div>
       <aside class="bulletin" aria-label="Son gelişmeler">
         <a href="#v-gundem" data-enter="gundem" data-at="haber">Gelişmeler ${icon("M4 12h16m-7-7 7 7-7 7")}</a>
         <ol>${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol>
       </aside></section>`;
-    return `<section class="hero solo">
-      <div class="horizon" aria-hidden="true"></div>
-      <div class="hwrap"><div class="htext">
-        <p class="eyebrow">${HERO.eyebrow}</p>
-        <h1 data-t="acilis">${HERO.title} <span data-t="acilis-alt">${HERO.sub}</span></h1>
-        <p class="pitch">${HERO.pitch}</p>
-        <p class="cta"><a class="go" href="#s-meslekler">Meslekleri keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a>
-        <a class="ghost demo" href="#sonuc?b=Python|Git|SQL">${icon("M8 5v14l11-7z")} Örnekle dene</a></p>
-      </div></div>
-      <ul class="live" aria-label="İlan arşivi">
-        <li><a href="#veri"><b>${OZ ? nf(OZ.n) : nW + nT}</b> Açık teknik ilan</a></li>
-        <li><a href="#veri"><b>${OZ ? OZ.companies : m.companies}</b> Şirket</a></li>
-        <li><a href="#turkiye"><b>${OZ ? OZ.regions.tr || 0 : nT}</b> Türkiye ilanı</a></li>
-        <li><a href="#s-nabiz"><b>${date}</b> Son güncelleme</a></li>
-      </ul>
-      <a class="down" href="#s-sorular" aria-label="Soruları keşfet">${icon("M5 9l7 7 7-7")}</a>
-    </section>
-
-      ${qs}
+    return `${qs}
 
       ${nabiz()}
 

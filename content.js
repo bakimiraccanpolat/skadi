@@ -53,9 +53,8 @@ const FIELDS = {
   devops: { name: "Altyapı ve DevOps", wonder: "Bir şeyin hiç durmadan çalışmasını sağlamayı", trial: "Küçük bir projeni Docker ile paketle ve başka bir bilgisayarda çalıştır.", like: "Bir şeyin sorunsuz çalışmasını sağlamak seni tatmin etti mi?" },
 };
 
-// Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
+// Ana sayfanın en üstündeki soru kartlarının başlığı.
 const HERO = {
-  title: "Kariyer", sub: "rotanı çiz.",
   eyebrow: "Bilgisayar mühendisliği ve yakın alanlar",
   pitch: "Becerilerini gerçek iş ilanlarıyla karşılaştır. Sana en yakın alanı ve sırada ne öğrenmen gerektiğini keşfet."
 };

@@ -1,24 +1,12 @@
 // Gökyüzü katmanlarını yalnız ekran boyutu değiştiğinde çiz.
 (() => {
   const root = document.documentElement, back = document.querySelector("#back");
-  const motion = document.querySelector(".motion");
+  // Gökyüzü hep hareket eder. Yalnızca cihazda "hareketi azalt" ayarı açıksa durur.
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = false;
-  try { paused = localStorage.getItem("skadi-durgun") === "1"; } catch {}
-  const sync = () => {
-    const off = paused || reduced.matches;
-    root.dataset.motion = off ? "off" : "on";
-    motion.hidden = reduced.matches;
-    motion.title = off ? "Hareketi başlat" : "Hareketi durdur";
-    motion.setAttribute("aria-label", motion.title);
-  };
-  motion.addEventListener("click", () => {
-    paused = !paused;
-    try { localStorage.setItem("skadi-durgun", paused ? "1" : "0"); } catch {}
-    sync();
-  });
+  const sync = () => { root.dataset.motion = reduced.matches ? "off" : "on"; };
   reduced.addEventListener("change", sync);
   sync();
+  try { localStorage.removeItem("skadi-durgun"); } catch {}
 
   const sky = document.createElement("div");
   sky.className = "sky";
@@ -103,7 +91,7 @@
   }
   document.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse" || root.dataset.motion === "off" || theme.back !== "uzay" || document.body.classList.contains("warp")) return;
-    if (!frame && e.target.closest(".hero") && !e.target.closest("a,ul") && (e.clientX < innerWidth*.21 || e.clientX > innerWidth*.79 || e.clientY < innerHeight*.21)) {
+    if (!frame && e.target.closest(".qs") && !e.target.closest("a,ul,button,.pbody,.sechead > *,.news-band")) {
       frame = requestAnimationFrame(() => trace(e.clientX, e.clientY));
     }
     sky.style.setProperty("--dx", (0.5-e.clientX/innerWidth)*28+"px");
