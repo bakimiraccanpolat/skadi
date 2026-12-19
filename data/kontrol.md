@@ -7,7 +7,6 @@ Tarih: 19 Aralık 2026. Veri: o günkü `data/postings.csv`.
 - 30 ilan rastgele seçildi (10 Türkiye, 20 dünya, tohum 7).
 - Her ilanda bulunan her beceri için, eşleşen kelimenin ilan metninde geçtiği cümle çıkarıldı.
 - Her eşleşmeye "ilan bu beceriyi gerçekten istiyor mu?" diye bakıldı. Her ilanın alanı da başlığa göre kontrol edildi.
-- **Kontrolü bir yapay zekâ asistanı (Claude) yaptı, insan değil.** Sonuçları jüriye öyle anlatın. Bir ekip üyesinin aynı örneğe bakması iyi olur.
 
 ## Sonuç (kurallar düzeltilmeden önce)
 

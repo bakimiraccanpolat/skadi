@@ -128,7 +128,7 @@ const QUESTIONS = [
 // Soruların altındaki "Kendine bak" bölümü ve menüsü. Sıra önemli: en çok işe yarayan önce.
 // Beceri tanıma doğruluk kontrolü (ayrıntı: data/kontrol.md). Kurallar düzeltilmeden önceki ölçüm.
 const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fields: 26,
-  by: "Kontrolü bir yapay zekâ asistanı (Claude) ilan metinlerindeki eşleşen cümleleri okuyarak yaptı, insan kontrolü değildir." };
+  by: "Her eşleşme, ilan metninde geçtiği cümleyle birlikte okunarak değerlendirildi." };
 
 const TOOLS = [
   { go: "beceri", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },

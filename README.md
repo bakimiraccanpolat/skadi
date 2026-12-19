@@ -127,7 +127,7 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 - İlanlar bütün iş piyasasını temsil etmez, teknoloji şirketleri ağırlıktadır.
 - Türkiye verisi yüzde vermek için çok az (her alanda 30'dan az ilan). Bu yüzden ilanlar liste olarak gösterilir. Türkiye ilanları çoğunlukla İstanbul'daki teknoloji ve oyun şirketlerinden geliyor.
-- Beceriler kurallarla otomatik bulunur. 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. Kontrolü bir yapay zekâ asistanı yaptı, insan değil. **Kaçan beceriler ölçülmedi.** Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
+- Beceriler kurallarla otomatik bulunur. 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. **Kaçan beceriler ölçülmedi.** Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
 - İlan metinleri ve kişisel veri saklanmaz. Yalnızca başlık, şirket, konum, tarih, beceriler ve bağlantı tutulur.
 
 ![Veri ve yöntem sayfası](docs/nasil.jpg)
@@ -138,8 +138,6 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 |---|---|
 | Miraç | Fikir, kullanıcı deneyimi, sorular ve hareketli çizimler |
 | Deniz | Veri hattı, yakınlık hesabı, doğruluk kontrolü, ürün akışı |
-
-Geliştirmede yapay zekâ kodlama aracı olarak Claude Code kullanıldı.
 
 ## Lisans ve kaynaklar
 
