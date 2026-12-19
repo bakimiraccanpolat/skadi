@@ -265,7 +265,7 @@ const POSTS = [
 ];
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
-  { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id]), ["Piyasa nabzı", "s-nabiz"]] },
+  { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id])] },
   { t: "Kendine bak", go: "s-araclar" },
   { t: "Skadi AI", go: "sohbet" },
   { t: "Meslekler", go: "s-meslekler" },

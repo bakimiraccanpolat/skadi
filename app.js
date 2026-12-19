@@ -225,7 +225,6 @@ const views = {
       ["s-meslekler", "Meslekler", "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"],
       ["s-nasil", "Nasıl çalışır", "M4 6h16M4 12h16M4 18h10"],
       ["s-araclar", "Kendine bak", "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"],
-      ["s-nabiz", "Piyasa nabzı", "M3 12h4l3-7 4 14 3-7h4"],
       ["s-sorun", "İstihdam", "M4 19h16M7 16v-5M12 16V8M17 16v-8"],
       ["s-fark", "Neden Skadi", "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3Z"],
     ];
@@ -248,7 +247,6 @@ const views = {
       <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Biraz da kendine bak")}
         <div class="tgrid">${TOOLS.filter(x => x.psy).map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
 
-      ${nabiz()}
 
       <section class="sec band emp" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "İstihdam · Türkiye'de durum", PROBLEM.h, PROBLEM.text)}
         <div class="emp-grid">
