@@ -54,9 +54,11 @@ const FIELDS = {
 };
 
 // Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
-const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı.",
-  eyebrow: "Bilgisayar mühendisliği ve yakın bölümler için",
-  pitch: "Ne yapacağını bilmiyorsan doğru yerdesin. Aklındaki soruyla bir kapıdan gir; cevabı şirketlerin bugün açık olan ilanlarında ve resmî istatistiklerde birlikte bulalım. Sonunda bu hafta atacağın tek adımı söyleyelim." };
+const HERO = {
+  title: "Kariyer", sub: "rotanı çiz.",
+  eyebrow: "Bilgisayar mühendisliği ve yakın alanlar",
+  pitch: "Becerilerini gerçek iş ilanlarıyla karşılaştır. Sana en yakın alanı ve sırada ne öğrenmen gerektiğini keşfet."
+};
 
 // Meslek seçimi. Bu prototip bilgisayar mühendisliği ve yakın bölümler içindir; diğer bölümler sonra eklenecek.
 // "live: true" olan bölümler aynı teknik ilanları kullanır.
@@ -174,15 +176,12 @@ const POSTS = [
 ];
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
+  { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id]), ["Piyasa nabzı", "s-nabiz"]] },
   { t: "Meslekler", items: [["Bütün meslekleri karşılaştır", "s-meslekler"], ...Object.entries(ROLES).map(([k, r]) => [r.t, "m-" + k])] },
-  { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"]] },
-  { t: "Merak ettiklerin", items: QUESTIONS.map(q => [q.q, "s-" + q.id]) },
-  { t: "Kendine bak", items: TOOLS.map(x => [x.t, x.go]) },
-  ...(SHOW_SPEAKERS ? [{ t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) }] : []),
   { t: "Beceri Endeksi", go: "endeks" },
   { t: "Açık veri", go: "veri" },
-  { t: "Destek", go: "destek" },
-  { t: "Ekip", go: "ekip" },
+  { t: "Kendine bak", items: TOOLS.filter(x => !["endeks", "nasil"].includes(x.go)).map(x => [x.t, x.go]) },
+  { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Destek", "destek"], ["Ekip", "ekip"]] },
 ];
 const PAGES = {
   hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısı yaşayan üniversite öğrencileri için hazırlanan bir site.</p>

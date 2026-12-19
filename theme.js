@@ -1,10 +1,10 @@
 // Sitenin görünümü. Tasarım panelindeki "Ayarları kopyala" çıktısını buraya yapıştırınca kalıcı olur.
 const THEME = {
-  s1: "#e6ecf5", s2: "#f7e6dc",
-  c1: "#f5f1e9", c2: "#f1ece2", c3: "#f6efe5", angle: 160, shape: "linear", move: false,
-  hero: "#1c2740", paper: "#fffdf9", ink: "#1c2740", btn: "#22345a", accent: "#e9774a",
-  radius: 18, font: "modern", popup: "center", dim: 40, speed: 240, slide: 900, wait: 7, portal: 1900,
-  back: "harita", glass: 8, // arkadaki görüntü ve üstteki yüzeylerin saydamlığı (%)
+  s1: "#14102e", s2: "#384175",
+  c1: "#050611", c2: "#09091a", c3: "#070714", angle: 160, shape: "linear", move: false,
+  hero: "#faf9ff", paper: "#111224", ink: "#f6f5ff", btn: "#c5b4ff", accent: "#8ce1ff",
+  radius: 18, font: "modern", popup: "center", dim: 40, speed: 240, slide: 900, wait: 7, portal: 1350,
+  back: "uzay", glass: 8, // arkadaki görüntü ve üstteki yüzeylerin saydamlığı (%)
   texts: {}, // tek tek taşınan ya da biçimlendirilen yazılar
 };
 
@@ -26,6 +26,7 @@ function applyTheme(t) {
   set("--on-btn", textOn(t.btn)); set("--on-accent", textOn(t.accent));
   set("--radius", t.radius + "px"); set("--head", FONTS[t.font]); set("--dim", t.dim + "%"); set("--speed", t.speed + "ms"); set("--slide", t.slide + "ms");
   set("--solid", 100 - t.glass + "%"); r.dataset.back = t.back;
+  r.dataset.tone = lum(t.paper) < .3 ? "dark" : "light";
   r.dataset.popup = t.popup; r.dataset.move = t.move ? "on" : "off";
 }
 
@@ -70,13 +71,17 @@ function applyTexts() {
 
 let theme = { ...THEME };
 try { theme = { ...THEME, ...JSON.parse(localStorage.getItem("skadi-tema") || "{}") }; } catch { /* bozuk kayıt */ }
-if (!["harita", "isiklar", "bos"].includes(theme.back)) theme.back = "harita"; // eski kayıtlarda video ya da dağlar seçili olabilir
+if (!["uzay", "harita", "isiklar", "bos"].includes(theme.back)) theme.back = "harita"; // eski kayıtlarda video ya da dağlar seçili olabilir
 applyTheme(theme);
-// Arka plan katmanı bütün sayfalarda sabit durur: harita çizgileri ya da ışıklar. Hangisinin görüneceğini theme.back belirler.
 document.addEventListener("DOMContentLoaded", () => {
-  const back = document.getElementById("back"); if (!back) return;
-  back.insertAdjacentHTML("afterbegin", `<div class="lights"><i></i><i></i><i></i></div><div class="map"></div>`);
-  startMap(back.querySelector(".map"));
+  const back = document.getElementById("back");
+  back.insertAdjacentHTML("afterbegin", '<div class="lights"><i></i><i></i><i></i></div><div class="map"></div>');
+  const map = back.querySelector(".map");
+  const check = () => {
+    if (theme.back === "harita" && !map.firstChild) startMap(map);
+  };
+  new MutationObserver(check).observe(document.documentElement, { attributes: true, attributeFilter: ["data-back"] });
+  check();
 });
 document.addEventListener("skadi:render", applyTexts);
 addEventListener("resize", applyTexts);

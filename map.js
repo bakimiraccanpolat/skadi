@@ -58,7 +58,7 @@ function startMap(box) {
   // Saniyede birkaç kare yeterli: çizgiler çok yavaş akar, bilgisayarı yormaz.
   function loop(now) {
     raf = 0; if (!cv.isConnected) return;
-    if (!document.hidden && now - last > 90) { t += (now - last) / 1000 * .018; last = now; draw(); }
+    if (theme.back === "harita" && document.documentElement.dataset.motion !== "off" && !document.hidden && now - last > 90) { t += (now - last) / 1000 * .018; last = now; draw(); }
     raf = requestAnimationFrame(loop);
   }
   size(); draw();

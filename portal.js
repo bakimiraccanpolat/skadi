@@ -1,7 +1,7 @@
 // Portal: bir soruya girince arka plan girdap gibi içeri çekilir, yalnızca o sorunun verileri kalır.
 // Adres #v-<soru> olur; bu yüzden tarayıcının geri tuşu da portaldan çıkarır.
 const portal = (() => {
-  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const calm = () => document.documentElement.dataset.motion === "off";
   const root = document.documentElement, body = document.body;
   const box = Object.assign(document.createElement("section"), { id: "portal", hidden: true });
   box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "portal-t");
@@ -10,7 +10,7 @@ const portal = (() => {
   /* ---------- girdap (WebGL) ---------- */
   const FRAG = `precision highp float;
   uniform sampler2D tex; uniform vec2 res, c; uniform float p, go, time, vid, tasp; uniform vec3 c1, c2, glow;
-  const vec3 NAVY = vec3(.05, .075, .17);
+  const vec3 NAVY = vec3(.028, .028, .085);
   vec2 cover(vec2 q) { float a = res.x / res.y; return (q - .5) * (a > tasp ? vec2(1., tasp / a) : vec2(a / tasp, 1.)) + .5; }
   vec3 img(vec2 q) { q = abs(mod(q + 1., 2.) - 1.); return vid > .5 ? texture2D(tex, q).rgb : mix(c1, c2, .5 + .5 * sin(q.x * 5. + q.y * 7.)); }
   void main() {
@@ -38,7 +38,7 @@ const portal = (() => {
     gl_FragColor = vec4(col, 1.);
   }`;
   const gfx = (() => {
-    if (calm) return null;
+    if (calm()) return null;
     const cv = Object.assign(document.createElement("canvas"), { className: "vortex" });
     const gl = cv.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
@@ -90,7 +90,7 @@ const portal = (() => {
     const keep = (v, m) => Math.min(m * .85, Math.max(m * .15, v));
     const x = keep(r.left + r.width / 2, W), y = keep(r.top + r.height / 2, H);
     from = [x / W, 1 - y / H];
-    if (!calm) blocks().forEach(el => { // ekrandaki her şey dönerek deliğe çekilir
+    if (!calm()) blocks().forEach(el => { // ekrandaki her şey dönerek deliğe çekilir
       const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > H || !b.width) return;
       const dx = x - b.left - b.width / 2, dy = y - b.top - b.height / 2, mine = el.id === "s-" + q, t = mine ? .12 : 0;
       held(el, [{ transform: "none", opacity: 1, offset: 0 }, { transform: "none", opacity: 1, offset: t, easing: "cubic-bezier(.6,0,.9,.5)" },
@@ -99,7 +99,7 @@ const portal = (() => {
     });
     if (gfx) held($(".in", box), [{ opacity: 0, transform: "scale(.12) rotate(-14deg)", offset: 0 }, { opacity: 0, transform: "scale(.12) rotate(-14deg)", offset: .64, easing: "cubic-bezier(.15,.8,.3,1)" }, { opacity: 1, transform: "none", offset: 1 }]);
     else held(box, [{ opacity: 0 }, { opacity: 1 }]);
-    held($(".out", box), [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .8 }, { opacity: 1, offset: 1 }]);
+    held($(".portal-bar", box), [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .8 }, { opacity: 1, offset: 1 }]);
   }
   function settle() {
     cancelAnimationFrame(raf); raf = 0; const inside = dir > 0; dir = 0; p = inside ? 1 : 0; seek();
@@ -115,13 +115,13 @@ const portal = (() => {
     }
   }
   function tick(now) {
-    raf = 0; const ms = calm || !gfx ? 260 : theme.portal * (dir < 0 ? .6 : 1), dt = Math.min(400, Math.max(0, now - last)); last = now;
+    raf = 0; const ms = calm() || !gfx ? 260 : theme.portal * (dir < 0 ? .6 : 1), dt = Math.min(400, Math.max(0, now - last)); last = now;
     p = Math.min(1, Math.max(0, p + dir * dt / ms));
     go += dir * dt / 1000 * (.25 + 2.1 * Math.sin(Math.PI * Math.min(1, p)) ** 2);
     if (dir > 0 ? p >= 1 : p <= 0) settle(); else { seek(); raf = requestAnimationFrame(tick); }
   }
   function run(d) {
-    dir = d; if (document.hidden) { p = d > 0 ? 1 : 0; settle(); return; }
+    dir = d; if (calm() || document.hidden) { p = d > 0 ? 1 : 0; settle(); return; }
     last = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
   }
   // Sekme arkaya atılırsa tarayıcı kareleri durdurur; yarım kalmasın.
@@ -133,7 +133,7 @@ const portal = (() => {
     if (id !== q) {
       if (id) { dir = -1; settle(); body.classList.remove("inside"); }
       id = q; const Q = QUESTIONS.find(x => x.id === q);
-      box.innerHTML = `<button type="button" class="out">← Geri çık</button><div class="in"><h1 id="portal-t" tabindex="-1">${Q.q}</h1><p class="sum">${Q.punch}</p><nav class="toc" aria-label="Bu sayfada">${Q.parts.map(([at, t]) => `<button type="button" data-to="${at}">${t}</button>`).join("")}</nav>${DETAILS[q]()}</div>`;
+      box.innerHTML = `<div class="portal-bar"><button type="button" class="out">← Geri</button><span>${Q.tab}</span></div><div class="in"><h1 id="portal-t" tabindex="-1">${Q.q}</h1><p class="sum">${Q.punch}</p><nav class="toc" aria-label="Bu sayfada">${Q.parts.map(([at, t]) => `<button type="button" data-to="${at}">${t}</button>`).join("")}</nav>${DETAILS[q]()}</div>`;
       box.classList.remove("here"); box.classList.toggle("flat", !gfx); box.hidden = false; box.scrollTop = 0;
       if (gfx && !gfx.cv.isConnected) $("#back").append(gfx.cv);
       start = performance.now(); go = 0; y0 = scrollY; arrange(q);
@@ -143,10 +143,11 @@ const portal = (() => {
     }
     if (instant) { dir = 1; settle(); } else run(1);
   }
-  function close() {
+  function close(instant = false) {
     if (!id || dir < 0) return;
     body.classList.remove("inside"); box.classList.remove("here"); box.scrollTop = 0; $("#back video")?.play().catch(() => {});
-    stay(); run(-1);
+    stay();
+    if (instant) { dir = -1; settle(); } else run(-1);
   }
   // İçeriden gelindiyse geçmişte bir adım geri gider; doğrudan adresle gelindiyse sorunun yerine döner.
   const leave = () => { if (!id || dir < 0) return; if (inner) { inner = false; history.back(); } else location.hash = "s-" + id; };

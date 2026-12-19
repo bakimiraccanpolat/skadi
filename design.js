@@ -2,7 +2,8 @@
 (() => {
   if (!["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("tasarim")) return;
   const PRESETS = {
-    "Harita": {},
+    "Uzay": { back: "uzay" },
+    "Harita": { back: "harita", s1: "#e6ecf5", s2: "#f7e6dc", c1: "#f5f1e9", c2: "#f1ece2", c3: "#f6efe5", hero: "#1c2740", ink: "#1c2740", btn: "#22345a", accent: "#e9774a" },
     "Nane": { s1: "#d9efe5", s2: "#f4f0d3", c1: "#d9efe5", c2: "#eaf3dc", c3: "#f4f0d3", hero: "#1f3b36", ink: "#1f3b36", btn: "#37705f", accent: "#f0c987" },
     "Lavanta": { s1: "#e6dff7", s2: "#d9e9f7", c1: "#e6dff7", c2: "#e3e4f8", c3: "#d9e9f7", hero: "#332a52", ink: "#332a52", btn: "#65529c", accent: "#f3b6c8" },
     "Şeftali": { s1: "#fde2d6", s2: "#fbf0cf", c1: "#fde2d6", c2: "#fceadb", c3: "#fbf0cf", hero: "#4a2c2a", ink: "#4a2c2a", btn: "#a04c43", accent: "#f7c873" },
@@ -11,7 +12,7 @@
   const FONT_NAMES = { modern: "Modern", klasik: "Klasik", yuvarlak: "Yumuşak", guclu: "Güçlü", elyazisi: "El yazısı" };
   const ROWS = [
     ...(!SHOW_SPEAKERS ? [] : [["Giriş sahneleri", [["s1", "1. sahne zemini", "color"], ["s2", "2. sahne zemini", "color"], ["wait", "Sahnede kalma", [3, 20, 1, " sn"]], ["slide", "Geçiş süresi", [200, 2000, 100, " ms"]]]]]),
-    ["Arka plan", [["back", "Arkadaki görüntü", { harita: "Harita çizgileri", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
+    ["Arka plan", [["back", "Arkadaki görüntü", { uzay: "Yıldızlar", harita: "Harita çizgileri", isiklar: "Yumuşak ışıklar", bos: "Yalnızca renk" }], ["glass", "Saydamlık", [0, 90, 5, "%"]]]],
     ["Renkler", [["hero", "Giriş yazısı", "color"], ["paper", "Kart zemini", "color"], ["ink", "Kart yazısı", "color"], ["btn", "Düğmeler", "color"], ["accent", "Vurgu", "color"]]],
     ["Arka plan renkleri", [["c1", "Başlangıç rengi", "color"], ["c2", "Orta renk", "color"], ["c3", "Bitiş rengi", "color"], ["shape", "Geçiş türü", { linear: "Düz", radial: "Dairesel" }], ["angle", "Geçiş açısı", [0, 360, 5, "°"]], ["move", "Yavaşça hareket etsin", "check"]]],
     ["Biçim", [["font", "Başlık yazı tipi", FONT_NAMES], ["radius", "Köşe yuvarlaklığı", [0, 48, 1, "px"]]]],
@@ -27,7 +28,9 @@
   };
   const rows = (a, list) => list.map(([k, l, t]) => `<label><span>${l}</span>${input(a, k, t)}</label>`).join("");
   const open = document.createElement("button");
-  open.type = "button"; open.className = "d-open"; open.textContent = "Tasarımı düzenle";
+  open.type = "button"; open.className = "d-open"; open.title = "Tasarımı düzenle";
+  open.setAttribute("aria-label", open.title);
+  open.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>';
   const box = document.createElement("aside");
   box.className = "d-box"; box.hidden = true; box.setAttribute("aria-label", "Tasarım paneli");
   box.innerHTML = `<div class="d-head"><b>Tasarım</b><span><button type="button" data-undo disabled>Geri al</button> <button type="button" data-close>Kapat</button></span></div>
@@ -130,7 +133,7 @@
   });
   box.addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.preset) { const { font, radius, popup: p, dim, speed, slide, wait, texts, angle, shape, move, back, glass, portal: w, ...colors } = { ...THEME, ...PRESETS[d.preset] }; change({ ...theme, ...colors }, true); }
+    if (d.preset) { const { font, radius, popup: p, dim, speed, slide, wait, texts, angle, shape, move, back, glass, portal: w, ...colors } = { ...THEME, ...(d.preset === "Uzay" ? {} : { paper: "#fffdf9", back: "harita" }), ...PRESETS[d.preset] }; change({ ...theme, ...colors, back }, true); }
     if ("edit" in d) setEditing(!editing);
     if ("undo" in d) undo();
     if ("close" in d) toggle(false);

@@ -173,5 +173,5 @@ function detailClick(e) {
   if (b.dataset.f) { const g = b.closest(".fig"); g.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); g.querySelector(".fview").innerHTML = fieldView(b.dataset.f); }
   if (b.dataset.pf) { const g = b.closest(".pick"); g.querySelectorAll("[data-pf]").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("post-list").innerHTML = renderPosts(b.dataset.pf); }
   if (b.dataset.ff) { const g = b.closest(".pick"); g.querySelectorAll("[data-ff]").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("feed-list").innerHTML = renderFeed(b.dataset.ff); }
-  if (b.dataset.to) document.getElementById("d-" + b.dataset.to).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  if (b.dataset.to) document.getElementById("d-" + b.dataset.to).scrollIntoView({ behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth" });
 }

@@ -133,28 +133,43 @@ function meslekView() {
 
 const views = {
   ana() {
-    const m = DATA.meta, nW = pool("dunya").length, nT = pool("tr").length, date = m.updated.split("-").reverse().join(".");
+    const m = DATA.meta, nW = pool("dunya").length, nT = pool("tr").length, date = (OZ?.updated || m.updated).split("-").reverse().join(".");
     const head = (id, eye, h, lead = "") => `<div class="sechead"><p class="eyebrow">${eye}</p><h2 id="h-${id}">${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
     const dept = DEPTS.find(d => d.id === state.dept) || DEPTS[0];
     const roleTile = ([k, r]) => { const s = roleStats(k); return `<a class="role" href="#m-${k}"><span class="rt">${r.t}</span><span class="re">${r.e}</span>
       <span class="rm"><span><b>${s.n}</b> ilan</span><span>${s.n < SMALL ? "az veri" : `<b>%${s.jr}</b> yeni mezun`}</span><span>ABD <b>+%${r.bls.g}</b></span></span></a>`; };
     const facts = PROBLEM.facts.map(k => { const f = FACTS[k]; return `<li><b>${f.n}</b><span>${f.t}</span><a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`; }).join("");
     const tick = v => v ? `<span class="yes" aria-label="var">✓</span>` : `<span class="no" aria-label="yok">–</span>`;
-    const list = q => `<ul class="parts">${q.parts.map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>`;
-    const go = q => `<a class="enter" href="#v-${q.id}" data-enter="${q.id}">İçeri gir</a>`;
-    const [is, yol, gundem] = QUESTIONS;
-    const door = q => `<section class="panel door" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}"><div class="pbody"><div class="art">${SCENES[q.scene]}</div>
-      <h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2><p data-t="s-${q.id}-metin">${q.text}</p>${list(q)}${go(q)}</div></section>`;
-    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Nereden başlasam?", "Üç kapı. Hangisi seni dürtüyorsa ondan gir.", "Her kapının içinde, sorduğun soruya cevap veren kaynaklı grafikler var. Veri sen içeri girdikçe açılır.")}
-        <div class="doors">${door(is)}${door(yol)}
-        <section class="panel door gwide" id="s-gundem" data-enter="gundem" aria-labelledby="h-gundem"><div class="pbody"><div class="bhead"><div><h2 id="h-gundem" data-t="s-gundem-soru">${gundem.q}</h2><p data-t="s-gundem-metin">${gundem.punch}</p>${go(gundem)}</div>
-        <ol class="heads">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol></div>${list(gundem)}</div></section></div></section>`;
-    return `<section class="hero solo"><div class="hwrap"><div class="htext">
-        <p class="eyebrow">${HERO.eyebrow}</p><h1 data-t="acilis">${HERO.title}</h1><p class="hsub" data-t="acilis-alt">${HERO.sub}</p>
+    const icon = path => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
+    const door = q => `<section class="panel door" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}">
+      <div class="pbody"><div class="art"><img src="${q.id}.webp" width="880" height="400" loading="lazy" alt=""></div>
+      <h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2><p data-t="s-${q.id}-metin">${q.text || q.punch}</p>
+      <ul class="parts">${q.parts.slice(0, 3).map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>
+      <a class="enter" href="#v-${q.id}" data-enter="${q.id}">Tümünü keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
+    </section>`;
+    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Keşfet", "Aklında hangi soru var?")}
+      <div class="doors">${QUESTIONS.map(door).join("")}</div>
+      <aside class="bulletin" aria-label="Son gelişmeler">
+        <a href="#v-gundem" data-enter="gundem" data-at="haber">Gelişmeler ${icon("M4 12h16m-7-7 7 7-7 7")}</a>
+        <ol>${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol>
+      </aside></section>`;
+    return `<section class="hero solo">
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="hwrap"><div class="htext">
+        <p class="eyebrow">${HERO.eyebrow}</p>
+        <h1 data-t="acilis">${HERO.title} <span data-t="acilis-alt">${HERO.sub}</span></h1>
         <p class="pitch">${HERO.pitch}</p>
-        <p class="cta"><a class="go" href="#s-sorular">Bir kapıdan gir ↓</a><a class="ghost" href="#s-meslekler">Mesleğimi seçeyim</a><a class="ghost demo" href="#sonuc?b=Python|Git|SQL">Örnek öğrenciyle dene →</a></p>
-        <ul class="live" aria-label="Veri"><li><b>${OZ ? nf(OZ.n) : nW + nT}</b> açık teknik ilan</li><li><b>${OZ ? OZ.companies : m.companies}</b> şirket</li><li><b>${OZ ? OZ.regions.tr || 0 : nT}</b> Türkiye ilanı</li><li>Güncelleme <b>${date}</b></li></ul>
-      </div></div></section>
+        <p class="cta"><a class="go" href="#s-meslekler">Meslekleri keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a>
+        <a class="ghost demo" href="#sonuc?b=Python|Git|SQL">${icon("M8 5v14l11-7z")} Örnekle dene</a></p>
+      </div></div>
+      <ul class="live" aria-label="İlan arşivi">
+        <li><a href="#veri"><b>${OZ ? nf(OZ.n) : nW + nT}</b> Açık teknik ilan</a></li>
+        <li><a href="#veri"><b>${OZ ? OZ.companies : m.companies}</b> Şirket</a></li>
+        <li><a href="#turkiye"><b>${OZ ? OZ.regions.tr || 0 : nT}</b> Türkiye ilanı</a></li>
+        <li><a href="#s-nabiz"><b>${date}</b> Son güncelleme</a></li>
+      </ul>
+      <a class="down" href="#s-sorular" aria-label="Soruları keşfet">${icon("M5 9l7 7 7-7")}</a>
+    </section>
 
       ${qs}
 
@@ -250,7 +265,7 @@ const views = {
     const fs = Object.keys(FIELDS).filter(k => all.some(p => p.field === k));
     const name = firm;
     return `<p class="said">Kendine bak</p><h1>Türkiye'deki açık ilanlar</h1>
-    <p class="lead">${all.length} teknik ilan, ${new Set(all.map(p => p.company)).size} şirketten. Sayı az olduğu için yüzde vermiyoruz, ilanların kendisini gösteriyoruz.</p>
+    <p class="lead">${OZ && OZ.updated === DATA.meta.updated ? `<a href="#veri">Arşivdeki ${OZ.regions.tr || 0} Türkiye ilanı</a> arasından en az` : "En az"} ${DATA.meta.minSkills} beceri belirleyebildiğimiz ${all.length} ilanı burada görebilirsin. Bu ilanlar ${new Set(all.map(p => p.company)).size} şirketten geliyor.</p>
     <div class="seg wrap" role="group" aria-label="Alan"><button type="button" data-trf="" aria-pressed="${!f}">Hepsi ${all.length}</button>${fs.map(k => `<button type="button" data-trf="${k}" aria-pressed="${f === k}">${FIELDS[k].name} ${all.filter(p => p.field === k).length}</button>`).join("")}</div>
     <p><label class="check"><input type="checkbox" data-trj ${jr ? "checked" : ""}> Yalnızca staj ve yeni mezun ilanları (${all.filter(p => p.junior).length})</label></p>
     ${have.size ? `<p class="note">Seçtiğin ${have.size} beceri ✓ ile işaretli.</p>` : `<p class="note">Bildiklerini <a href="#beceri">seçersen</a> ilanlarda işaretlenir.</p>`}
@@ -282,7 +297,7 @@ if (SHOW_SPEAKERS) for (const [k, v] of Object.entries(VOICES)) views["kisi-" + 
 
 /* ---------- üst menü ---------- */
 const menu = (() => {
-  const nav = $("#menu"), burger = $(".burger"), wide = matchMedia("(min-width:901px)");
+  const nav = $("#menu"), burger = $(".burger"), wide = matchMedia("(min-width:1081px)");
   nav.innerHTML = MENU.map((m, i) => m.items
     ? `<div class="m"><button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button><div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
     : `<div class="m"><a href="#${m.go}" data-t="menu-${i}">${m.t}</a></div>`).join("");
@@ -298,13 +313,14 @@ const menu = (() => {
   burger.addEventListener("click", () => drawer(!nav.classList.contains("show")));
   nav.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
-    if (a.hash === "#ekip") { e.preventDefault(); $("#ekip").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+    if (a.hash.startsWith("#v-") && document.body.dataset.view === "ana") { e.preventDefault(); portal.enter(a.hash.slice(3)); }
+    if (a.hash === "#ekip") { e.preventDefault(); $("#ekip").scrollIntoView({ behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth" }); }
     close();
   });
   document.addEventListener("click", e => { if (!e.target.closest("header")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { const b = $(".m.open button"); close(); if (b && b.parentNode.contains(document.activeElement)) b.focus(); } });
   nav.addEventListener("focusout", e => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && wide.matches) open(null); });
-  return { mark: v => nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + v; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); a.closest(".m").classList.toggle("here", !!a.closest(".m").querySelector("[aria-current]")); }) };
+  return { mark: v => nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + (v === "meslek" ? "m-" + ROLE : v); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); a.closest(".m").classList.toggle("here", !!a.closest(".m").querySelector("[aria-current]")); }) };
 })();
 
 function delta() {
@@ -356,10 +372,11 @@ const bars = (() => {
 })();
 
 /* ---------- aşağı indikçe açılan sorular ---------- */
+let panelObserver;
 function startPanels() {
   const panels = [...document.querySelectorAll(".panel")], strip = $(".strip");
   // Yaklaşınca açılır; ekrandan çıkınca çizim durur, böylece bilgisayar yorulmaz.
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("open"); e.target.classList.toggle("live", e.isIntersecting); }), { rootMargin: "0px 0px -22% 0px" });
+  const io = panelObserver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("open"); e.target.classList.toggle("live", e.isIntersecting); }), { rootMargin: "0px 0px -22% 0px" });
   if (!strip) { panels.forEach(p => io.observe(p)); return; }
   const here = new IntersectionObserver(es => es.forEach(e => {
     const a = strip.querySelector(`[href="#${e.target.id}"]`);
@@ -384,18 +401,23 @@ function render(focus) {
   if (v === "bakis" && !(state.worry && state.before)) v = "kaygi";
   if (pop.open) pop.close();
   document.body.dataset.view = v;
+  panelObserver?.disconnect();
   app.innerHTML = views[v]();
   document.title = v === "ana" ? "Skadi" : `${$("#app h1").textContent} | Skadi`;
   slider.start(v === "ana"); menu.mark(v);
   document.dispatchEvent(new Event("skadi:render"));
   if (v === "ana") startPanels();
   if (jump && document.getElementById(jump)) { bars.jump(); document.getElementById(jump).scrollIntoView({ behavior: "instant" }); if (deep) portal.open(deep, true); return; }
-  if (focus) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
+  if (focus) { scrollTo({top: 0, behavior: "instant"}); app.focus({ preventScroll: true }); }
 }
 addEventListener("hashchange", () => {
   const h = location.hash.slice(1), home = document.body.dataset.view === "ana";
   if (home && h.startsWith("v-") && $(`#s-${CSS.escape(h.slice(2))}`)) { portal.open(h.slice(2)); return; }
-  if (portal.id) { portal.close(); if (!h || h === "ana" || h.startsWith("s-")) return; }
+  if (portal.id) {
+    const homeTarget = !h || h === "ana" || h.startsWith("s-");
+    portal.close(!homeTarget);
+    if (homeTarget) return;
+  }
   if (location.hash.startsWith("#s-")) bars.jump(); if (location.hash.startsWith("#s-") && document.getElementById(location.hash.slice(1))) return; render(true); });
 $("#app").addEventListener("change", e => { if ("trj" in e.target.dataset) { trView.junior = e.target.checked; render(); $("[data-trj]")?.focus({ preventScroll: true }); } });
 $("#app").addEventListener("click", e => {
