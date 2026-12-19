@@ -194,6 +194,12 @@ def main():
         print(region, dict(Counter(p["field"] for p in items if p["region"] == region)),
               "giriş seviyesi:", sum(p["junior"] for p in items if p["region"] == region))
 
+    try:
+        import gundem
+        gundem.collect()
+    except Exception as e:
+        print(f"Gündem atlandı: {e}")
+
 
 if __name__ == "__main__":
     main()
