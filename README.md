@@ -8,11 +8,11 @@ CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 
 ## Jüri için 60 saniyelik tur
 
-1. Açılışta **"Örnek öğrenciyle dene"** bağlantısına dokunun. Python, Git ve SQL bilen bir 2. sınıf öğrencisinin altı alana ne kadar yakın olduğu 694 gerçek ilandan hesaplanır.
-2. **"Adımımı göster"**: Yakınlığı en çok artıran tek beceri ve onu bir saatte denemenin yolu.
-3. **"Bu sonucu paylaş"**: Aynı sonucu açan bağlantı. Seçimler bağlantının `#` kısmında durur, sunucuya gitmez.
-4. Ana sayfada bir meslek satırına dokunun: ABD büyüme ve ücret verisi, ilanların en çok istediği 15 beceri, Türkiye'deki açık ilanlar.
-5. **"Merak ettiklerin"** bölümündeki kapılardan birine girin: TÜİK istihdam rakamları, alan–beceri ısı haritası, giriş seviyesi ilanlardaki değişim. Her grafiğin altında kaynağı yazar.
+1. Açılışta **Örnekle dene** bağlantısına dokunun. Python, Git ve SQL bilen bir öğrencinin altı alana yakınlığını karşılaştırın.
+2. **Bu sonucu paylaş** ile aynı sonucu açan bağlantıyı alın. Seçimler bağlantının `#` kısmında kalır.
+3. **Adımımı göster** ile yakınlığı en çok artıran beceriyi ve bir saatlik denemeyi görün.
+4. Skadi simgesiyle ana sayfaya dönüp **Meslekleri keşfet** düğmesine dokunun. Bir meslek seçerek ABD büyüme ve ücret verisini, en çok istenen becerileri ve Türkiye ilanlarını inceleyin.
+5. **Keşfet** menüsünden bir soru seçin. İstihdam verileri, alanlara göre beceriler ve sektördeki gelişmeler ilgili grafiklerin altında kaynaklarıyla yer alır.
 
 ## Problem
 
@@ -33,12 +33,12 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 1. **Bildiklerini seç.** Derste görüp küçük bir şey yapabildiğin becerileri işaretlersin. Hesap açman gerekmez.
 2. **Gerçek ilanlarla karşılaştır.** Her alanın (web, veri, yapay zekâ, siber güvenlik, DevOps, mobil) ilanlarının istediği becerilerin ne kadarını bildiğini görürsün.
 3. **Tek bir adım al.** Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz.
-4. **Merak ettiklerin.** Ana sayfadaki üç kapı ("Mezun olunca beni ne bekliyor?", "Nereden başlamalıyım?", "Yazılım dünyasında neler oluyor?") girdap geçişiyle o konunun kaynaklı grafiklerine açılır: TÜİK istihdam rakamları, alan–beceri ısı haritası, giriş seviyesi ilanlardaki değişim, GitHub ve Stack Overflow verileri.
+4. **Keşfet.** Ana sayfadaki üç kapı ("Mezun olunca beni ne bekliyor?", "Nereden başlamalıyım?", "Yazılım dünyasında neler oluyor?") girdap geçişiyle o konunun kaynaklı grafiklerine açılır: TÜİK istihdam rakamları, alan–beceri ısı haritası, giriş seviyesi ilanlardaki değişim, GitHub ve Stack Overflow verileri.
 
 Bunların yanında:
 
 - **Meslek sayfası:** Her meslek için istatistik kutuları, en çok istenen 15 beceri, bildiklerinle yakınlığın, bir saatlik deneme, Türkiye'deki açık ilanlar ve kaynaklar.
-- **Sekiz soru ve portal:** Öğrencilerin en çok sorduğu sorular ana sayfada kartlar hâlinde durur. Birine dokununca sayfa girdap gibi içeri çekilir ve o sorunun kaynaklı verileri açılır (Miraç'ın portal geçişi).
+- Üst menüdeki duraklatma düğmesi gökyüzü hareketini durdurur ve portal geçişini atlar. Cihazın hareket azaltma ayarı açıksa site bunu otomatik uygular.
 
 - **Beceri Endeksi:** Piyasanın genel resmi. En çok istenen 25 beceri, alanlara göre ilan sayıları, beceri grupları, Dünya–Türkiye karşılaştırması ve sıralanabilir, aranabilir bir tablo. Bölge, alan ve "yalnızca yeni mezun" süzgeçleri bütün grafikleri birlikte değiştirir. Seçtiğin beceriler grafiklerde ✓ ile işaretlenir. 30 ilanın altındaki seçimlerde yüzde yerine ilan sayısı gösterilir.
 - **Türkiye'deki açık ilanlar:** Alana ve yeni mezuna açık olup olmamasına göre süzülebilir. Bildiğin beceriler ilanlarda işaretlenir.
@@ -63,7 +63,7 @@ Skadi bir tedavi veya teşhis aracı değildir.
 
 ## Teknoloji
 
-- **Site:** HTML, CSS ve JavaScript. Çatı veya paket kullanılmıyor. Arka plandaki harita çizgileri kodla çiziliyor.
+- **Site:** HTML, CSS ve JavaScript. Çatı veya paket kullanılmıyor. Yıldızlar tarayıcıda çiziliyor. Gezegenler ve ufuk yerel WebP dosyalarından yükleniyor.
 - **Çevrimdışı:** Service worker ve web uygulama bildirimi (manifest). Telefona uygulama gibi eklenebilir.
 - **Veri toplayıcı:** Python 3.12, yalnızca standart kütüphane.
 - **Otomasyon:** GitHub Actions ilan verisini her gün yeniler (`.github/workflows/veri.yml`).
@@ -92,7 +92,8 @@ sw.js                 son kopyayı saklar, internet yokken de açılır
 | `scenes.js` | Hareketli çizimler (SVG) |
 | `endeks.js` | Beceri Endeksi: grafikler, süzgeçler, tablo |
 | `portal.js` | Sorunun içine giriş geçişi (WebGL girdap) |
-| `map.js` | Arka plandaki eş yükselti çizgileri |
+| `uzay.js`, `uzay.css` | Yıldızlar, takımyıldız etkileşimi, hareket ayarı ve ekran düzeni |
+| `map.js` | İsteğe bağlı harita arka planı |
 | `theme.js` | Renk ve biçim ayarları |
 | `design.js` | Yalnızca yerelde görünen tasarım paneli |
 | `sw.js`, `manifest.webmanifest` | Çevrimdışı çalışma, uygulama gibi ekleme |
@@ -120,7 +121,7 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 ## Veri
 
-19 Aralık 2026 tarihli veride 53 şirketten 694 ilan var: 651 dünya, 43 Türkiye. Taranan 2291 teknik ilandan en az 3 beceri isteyenler alındı.
+19 Aralık 2026 [arşiv özetinde](data/ozet.js) 112 şirketten 5.813 teknik ilan var. [Eşleştirme örnekleminde](data/postings.csv) ise 100 şirketten 1.298 ilan bulunuyor. Bunların 1.255’i dünya, 43’ü Türkiye ilanı. Arşivdeki 48 Türkiye ilanından en az 3 beceri belirlenebilenler eşleştirmeye giriyor.
 
 - Kaynak yalnızca şirketlerin kendi ilan sayfaları (Lever, Greenhouse, Ashby, Recruitee). Kariyer.net, LinkedIn gibi ilan siteleri kullanım şartları ve veritabanı hakları nedeniyle kazınmıyor.
 - Dünya setinde kıdemli ve yönetici ilanları çıkarılır, şirket başına en çok 60 ilan alınır, bir yıldan eski ilanlar alınmaz.
