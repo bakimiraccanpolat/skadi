@@ -141,7 +141,7 @@
       '- "choices": Kullanıcının tek tıkla cevap verebileceği 2 ila 4 kısa, net seçenek (her biri en fazla 6 kelime). Eğer konuşma net bir sonuca ulaştıysa boş [] olabilir veya devam sorusu sunabilir.',
       '- "actions": Sitenin doğrudan çalıştırabileceği en fazla 2 eylem (isteğe bağlı, yoksa []):',
       '   * {"type":"save_skills","label":"Python ve SQL\'i profilime ekle","skills":["Python","SQL"]} (yalnızca geçerli beceri adlarıyla)',
-      '   * {"type":"navigate","label":"Yapay zekâ sayfasını aç","hash":"#m-ai"} (geçerli hashler: #m-web, #m-backend, #m-frontend, #m-ai, #m-veri, #m-guvenlik, #m-devops, #m-mobil, #m-oyun, #m-qa, #m-gomulu, #endeks, #turkiye, #veri, #v-gundem, #sonuc)',
+      '   * {"type":"navigate","label":"Yapay zekâ sayfasını aç","hash":"#m-ai"} (geçerli hashler: #m-web, #m-backend, #m-frontend, #m-ai, #m-veri, #m-guvenlik, #m-devops, #m-mobil, #m-oyun, #m-qa, #m-gomulu, #endeks, #turkiye, #veri, #v-gundem, #sonuc, #arastirma, #akademik, #kanit)',
       '   * {"type":"filter_tr","label":"Türkiye Web ilanlarını aç","field":"web"}',
       "- Rakam uydurma; yalnızca aşağıdaki gerçek veriye dayan.",
       "",
@@ -152,6 +152,10 @@
       info.skills.length ? `Kullanıcının becerileri: ${info.skills.join(", ")}` : "Kullanıcı henüz beceri belirtmedi.",
       mlSummary,
       pathSummary,
+      "DIŞ ARAŞTIRMA (Skadi ilan sayısıyla birleştirme; her kaynak bölge, dönem ve yöntemiyle ayrı yorumlanır, gerçekleşmiş işe alım veya kişisel olasılık değildir):",
+      ...(window.SKADI_RESEARCH?.reports || []).map(r => r.org + " " + r.date + " | " + r.region + " | " + r.scope + " | " + r.metrics.map(m => m.label + ": " + m.value + " " + m.unit + " (" + m.base + ")").join("; ") + " | " + r.limit + " | " + r.url),
+      window.SKADI_EXTENDED ? `AYRI GENİŞLETİLMİŞ PİLOT: ${window.SKADI_EXTENDED.meta.archive} teknik ilan, ${window.SKADI_EXTENDED.meta.boards} pano, ${window.SKADI_EXTENDED.meta.skillCount} taranan beceri. Ana örneklemle birleştirilmez. #kanit sayfasında bölge, alan ve ilan grubu seçilir.` : "",
+      "İlan becerisi tavsiyesinde #akademik ile CS2023 ve O*NET referansını, işgücü araştırmasında #arastirma ile kaynak arayüzünü sun.",
     ].filter(Boolean).join("\n");
 
     return { systemPrompt, info, focusField, sampleJobs };
@@ -162,7 +166,7 @@
     try {
       const obj = JSON.parse(clean);
       if (obj && typeof obj.reply === "string") {
-        const validHashes = new Set(["#endeks", "#turkiye", "#veri", "#v-gundem", "#sonuc", "#s-meslekler", "#yardim",
+        const validHashes = new Set(["#endeks", "#turkiye", "#veri", "#v-gundem", "#sonuc", "#s-meslekler", "#yardim", "#arastirma", "#akademik", "#kanit",
           ...Object.keys(FIELDS).map(k => "#m-" + k)]);
         const choices = Array.isArray(obj.choices)
           ? obj.choices.filter(x => typeof x === "string" && x.trim()).slice(0, 4)
@@ -221,12 +225,26 @@
       return say("Rica ederim. İstersen bir saatlik küçük bir denemeyle başla; sonunda hoşuna gidip gitmediğine bak, gerisini birlikte düşünürüz.",
         f ? ["1 saatlik başlangıç projesi öner", "Başka bir alan öner"] : ["Alanımı birlikte bulalım"], f ? [go(f)] : []);
     }
+    if (/genişletilmiş|genisletilmis|534 pano|111 beceri|pilot ilan/i.test(t) && window.SKADI_EXTENDED) {
+      const m = window.SKADI_EXTENDED.meta;
+      return say(`19 Aralık genişletilmiş pilotunda ${m.archive.toLocaleString("tr")} teknik ilan, ${m.boards} pano ve ${m.skillCount} beceri var. Bu ayrı kesitte alan, Türkiye ve giriş seviyesi süzgeçleri ile şirket ağırlıklı oranlar görülebiliyor.`, ["Akademik becerilere bakalım", "Araştırmaları aç"], [{type:"navigate",label:"Genişletilmiş ilan kanıtı",hash:"#kanit"}]);
+    }
+    if (/IMF|700 milyon|WEF|2032|Burning Glass|araştırma|arastirma|rapor|milyon.*ilan/i.test(t)) {
+      const ids = /WEF|2032/i.test(t) ? ["wef27"] : /Burning Glass|kod inceleme/i.test(t) ? ["bgi-gap", "bgi26"] : /türkiye|turkiye/i.test(t) ? ["tuik-ict"] : ["imf220", "wef27"];
+      const reports = ids.map(id => window.SKADI_RESEARCH?.reports.find(r => r.id === id)).filter(Boolean);
+      if (reports.length) {
+        return say(reports.map(r => r.org + ": " + r.scope + ". " + r.metrics.slice(0,1).map(m => m.label + " " + m.value.toLocaleString("tr") + " " + m.unit + ".").join(" ")).join(" ") + " Dış çalışmaların kapsamı ve sınırları ayrı gösteriliyor.", ["Akademik becerilere bakalım", "Hangi beceriyi öğrenmeliyim?"], [{type:"navigate",label:"Kaynaklı araştırmaları aç",hash:"#arastirma"}]);
+      }
+    }
+    if (/akademik|müfredat|mufredat|CS2023|O\*NET|onet|temel yetkinlik/i.test(t)) {
+      return say("CS2023 bilgi alanları, uygulama görevleri ve O*NET meslek puanlarını ayrı bir kütüphanede topladık. Bunlarla ilan sayıları dışında hangi temelleri çalışabileceğini inceleyebilirsin.", ["Hangi beceriyi önce öğrenmeliyim?"], [{type:"navigate",label:"Akademik beceri kütüphanesi",hash:"#akademik"}]);
+    }
     if (INTENT.ai.test(t)) {
       const all = typeof pool === "function" ? pool("dunya") : [];
       const aiN = all.filter(p => p.skills.some(s => window.PUSULA_DATA && PUSULA_DATA.skills[s] === "Yapay zekâ")).length;
       const share = all.length ? Math.round(100 * aiN / all.length) : 0;
-      return say(`Topladığımız ${all.length} dünya ilanının %${share} kadarında en az bir yapay zekâ becerisi geçiyor; geri kalanında geçmiyor. Yani ilanlar yazılımcıyı bırakmıyor, yanına yapay zekâ araçlarını kullanabilmeyi ekliyor. Ayrıntısı "Yazılım dünyasında neler oluyor?" bölümünde, kaynaklarıyla.`,
-        ["Yapay zekâ alanına bakalım", "Hangi beceriyi önce öğrenmeliyim?"], [{ type: "navigate", label: "Gelişmeleri aç", hash: "#v-gundem" }]);
+      return say(`Topladığımız ${all.length} dünya ilanının %${share} kadarında en az bir yapay zekâ becerisi geçiyor. Bu örneklem tüm piyasayı kapsamaz. IMF\'nin 700 milyonun üzerindeki ilan araştırması ve WEF 2027 raporu, talep ve değişen beceriler konusunda daha geniş bir bağlam sağlıyor.`,
+        ["Yapay zekâ alanına bakalım", "Hangi beceriyi önce öğrenmeliyim?"], [{ type: "navigate", label: "Dış araştırmaları aç", hash: "#arastirma" }]);
     }
     // "Staj için ne öğrenmeliyim?" bir beceri sorusudur: ilan listesi değil, sıradaki adım cevaplanır.
     const asksNext = f && (INTENT.next.test(t) || /ne istiyor/i.test(t));
@@ -405,7 +423,7 @@
       return `<div class="sai-msg bot">
         <img class="sai-av" src="SkadiAI/skadi-ai-mini.svg" width="34" height="34" alt="">
         <div class="sai-col">
-          <div class="sai-bubble">${formatMd(m.text)}${actionsHtml}${jobsHtml}${m.offline ? `<p class="sai-off">Çevrimdışı mod · yanıt gerçek ilan verisinden kurallarla üretildi</p>` : ""}</div>
+          <div class="sai-bubble">${formatMd(m.text)}${actionsHtml}${jobsHtml}${m.offline ? `<p class="sai-off">Çevrimdışı mod · Skadi ilanları ve kaynaklı araştırmalardan kurallarla üretildi</p>` : ""}</div>
           ${choicesHtml}
         </div>
       </div>`;
@@ -478,7 +496,7 @@
       <p><b>Agentic mod:</b> Önerilen seçenekler tıklanabilir buton olarak çıkar; profiline beceri ekleyebilir ve ilgili Skadi ekranlarını tek tıkla açabilir.</p>
       <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (görmediği şirketlerde %${Math.round(mm.accuracy * 100)} doğru; hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)})` : ""} devreye girer.</p>
       <p class="note">Sohbet geçmişin yalnızca bu sekmede tutulur. <a href="#veri">Açık veri ve yöntem →</a></p>
-      <div class="sai-keybox"><label for="sai-key-in">İsteğe bağlı OpenRouter API anahtarı (${hasKey ? "etkin" : "çevrimdışı mod"}) · yalnızca bu sekmede tutulur, sekmeyi kapatınca silinir</label>
+      <p class="note">Dış araştırma kayıtları ayrıca <a href="#arastirma">Raporlar</a> ve <a href="#akademik">Akademik beceriler</a> sayfalarında kapsam, yöntem ve kaynaklarıyla gösterilir.</p><div class="sai-keybox"><label for="sai-key-in">CampusHack Skadi için geçici demo anahtarı / kendi OpenRouter anahtarınız (${hasKey ? "etkin" : "çevrimdışı mod"}) · yalnızca bu sekmede tutulur, sekmeyi kapatınca silinir</label>
         <div class="sai-keyrow"><input id="sai-key-in" type="password" placeholder="sk-or-v1-..." value=""><button type="button" class="plain" data-sai-savekey>Kaydet</button></div></div>
     `);
   }

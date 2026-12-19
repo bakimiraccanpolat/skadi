@@ -95,8 +95,8 @@ function skillPopup(s) {
         `<button type="button" class="chip-i" data-info="${esc(e.s)}">${esc(e.s)} <small>%${Math.round(e.cond * 100)}</small></button>`).join("")}</div>`
     : "";
   popup(s, `${SKILL_INFO[s] ? `<p class="sk-what">${SKILL_INFO[s]}</p>` : ""}${DATA.skills[s] ? `<p class="note">Grup: ${esc(DATA.skills[s])}</p>` : ""}
-    ${whereHtml}
-    <h3>${FIELDS[f].name} ilanlarında</h3><p>${ps.length} ilanın <b>${hit.length}</b> tanesinde (%${pct(hit.length, ps.length)}) geçiyor.</p>
+    ${academicSkillMarkup(s)}${extraSkillEvidence(s)}${whereHtml}
+    <h3>${FIELDS[f].name} ilanlarında</h3><p>${ps.length} ilanın <b>${hit.length}</b> tanesinde${ps.length >= SMALL ? ` (%${pct(hit.length, ps.length)})` : " (küçük örneklem)"} geçiyor.</p>
     <p>${have.has(s) ? "Bunu zaten biliyorsun." : `Öğrenirsen bu alana yakınlığın yaklaşık <b>${gain.toLocaleString("tr", { maximumFractionDigits: 1 })} puan</b> artar.`}</p>
     ${relHtml}
     <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${[...new Map(hit.slice().sort((a, b) => b.junior - a.junior).map(p => [p.title, p])).values()].slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`);
@@ -147,7 +147,7 @@ function meslekView() {
   const card = (id, t, sub, body, cls = "") => `<section class="ix-card${cls}" aria-labelledby="ms-${id}"><div class="ix-head"><div><h2 id="ms-${id}">${t}</h2><p>${sub}</p></div>${id === "top" ? tag : ""}</div>${body}</section>`;
   const bars = `<ol class="ix-bars">${top.map(([s, c]) => `<li class="${have.has(s) ? "have" : ""}"><span class="ix-l"><button type="button" class="ix-skill" data-info="${esc(s)}">${esc(s)}${have.has(s) ? " ✓" : ""}</button></span><span class="ix-b" tabindex="0" data-tip="${esc(`${s}: ${ps.length} ilanın ${c} tanesinde (%${pct(c, ps.length)})${have.has(s) ? ". Biliyorsun." : ""}`)}"><u style="width:${100 * c / max}%"></u></span><b>${ps.length < SMALL ? c + " ilan" : "%" + pct(c, ps.length)}</b></li>`).join("")}</ol>`;
   const g = gains(ps, have), now = closeness(ps, have);
-  const you = have.size ? `<p class="ms-big"><b>%${Math.round(now)}</b> bu meslekteki ilanların istediği becerilerin ortalama bu kadarını biliyorsun.</p>
+  const you = ps.length < SMALL ? `<p class="note">Bu alanda yalnızca ${ps.length} dünya ilanı var. Yüzde göstermiyoruz. <a href="#akademik" data-academic-field="${k}">Akademik yetkinlikleri incele.</a></p>` : have.size ? `<p class="ms-big"><b>%${Math.round(now)}</b> bu meslekteki ilanların istediği becerilerin ortalama bu kadarını biliyorsun.</p>
       ${g.length ? `<div class="pv-next"><p class="eyebrow">En çok etkisi olan</p><p class="pv-skill">${esc(g[0][0])}</p><p>Öğrenirsen yakınlığın <b>%${Math.round(now + g[0][1])}</b> olur.</p></div>` : ""}
       <p class="ms-acts"><a class="go" href="#adim">Adımımı göster</a> <a class="ghost" href="#beceri">Becerilerimi değiştir</a></p>`
     : `<div class="ix-empty"><p>Bildiğin becerileri seçersen bu mesleğe ne kadar yakın olduğunu ve önce neyi öğrenmen gerektiğini görürsün.</p><a class="go" href="#beceri">Bildiklerimi seç →</a></div>`;
@@ -169,6 +169,7 @@ function meslekView() {
       ${card("top", "En çok istenen 15 beceri", ps.length < SMALL ? `Yalnızca ${ps.length} dünya ilanı var; yüzde yanıltıcı olacağı için ilan sayısı gösteriliyor` : "Bu meslekteki ilanların yüzde kaçında geçtiği", bars, " tall")}
       ${detailCard}
       ${storyCard}
+      ${card("onet", "Bağımsız meslek ölçümleri", "O*NET 31.1 ve akademik temel", onetReference(k))}
       ${card("you", "Bildiklerinle yakınlığın", have.size ? `Seçtiğin ${have.size} beceriyle` : "Kişisel", you)}
       ${card("try", "Bir saatte dene", "Karar vermeden önce", `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>`)}
       ${card("tr", "Türkiye'de açık ilanlar", `${tr.length} ilan`, trList)}
@@ -348,7 +349,7 @@ const views = {
          <ul class="jobs">${ps.map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}, istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun</span></li>`).join("")}</ul>`
       : `<p>${ps.length} ilanın istediği becerilerin ortalama <b>%${Math.round(closeness(ps, have))}</b> kadarını biliyorsun. ${ps.filter(p => p.junior).length} tanesinin başlığında staj veya yeni mezun yazıyor.</p>
          <h3>En çok istenenler</h3><p class="note">Ayrıntısını görmek için bir beceriye dokun.</p><ul class="bars">${tops.map(([s, n]) => `<li class="${have.has(s) ? "have" : ""}"><button type="button" data-info="${esc(s)}"><span>${esc(s)}${have.has(s) ? " ✓" : ""}</span><i><u style="width:${pct(n, ps.length)}%"></u></i><b>%${pct(n, ps.length)}</b></button></li>`).join("")}</ul>`}
-    </section><p><button class="go" data-go="adim">Adımımı göster</button> <a class="ghost" href="#endeks">Piyasanın genel resmi →</a> <button type="button" class="plain" data-share>Bu sonucu paylaş</button></p><p class="note" id="shared" aria-live="polite"></p>`;
+    </section><p><button class="go" data-go="adim">Adımımı göster</button> <a class="ghost" href="#endeks">Piyasanın genel resmi →</a> <button type="button" class="plain" data-share>Bu sonucu paylaş</button></p><p class="note" id="shared" aria-live="polite"></p>${contextResearchLinks(field)}`;
   },
   adim() {
     const have = new Set(state.skills);
@@ -357,16 +358,21 @@ const views = {
     const first = g.length ? g[0][0] : null;
     const trial = !state.skills.length;
     // Zaman planı yok: yalnızca yön gösteririz. Programını kişi kendisi kurar.
-    const learn = first ? `<p>${esc(first)}, ${F.name.toLocaleLowerCase("tr")} ilanlarının %${pct(ps.filter(p => p.skills.includes(first)).length, ps.length)} kadarında isteniyor. Öğrenirsen bu alana yakınlığın %${r(now)} yerine <b>%${r(now + g[0][1])}</b> olur.</p>` : "<p>Bu alanda listemizdeki becerilerin hepsini biliyorsun. Bildiklerini gösteren bir proje iyi bir sonraki adım olabilir.</p>";
+    const learn = ps.length < SMALL ? `<p>Bu alanda yalnızca ${ps.length} dünya ilanı var. Yüzde yerine meslek referanslarına ve ilan bağlantılarına bak.</p>` : first ? `<p>${esc(first)}, ${F.name.toLocaleLowerCase("tr")} ilanlarının %${pct(ps.filter(p => p.skills.includes(first)).length, ps.length)} kadarında isteniyor. Öğrenirsen bu alana yakınlığın %${r(now)} yerine <b>%${r(now + g[0][1])}</b> olur.</p>` : "<p>Bu alanda listemizdeki becerilerin hepsini biliyorsun. Bildiklerini gösteren bir proje iyi bir sonraki adım olabilir.</p>";
     return `<p class="said">Meraklısına</p><h1>${trial ? `${F.name}: bir saatlik deneme` : first ? `Yakınlığını en çok artıran beceri: ${esc(first)}` : "Bildiklerini bir projede göster"}</h1>
-    <section class="card">${trial ? `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>` : `${learn}<p>Denemek istersen: ${F.trial}</p>`}</section>
-    ${!trial && g.length > 2 ? `<p class="note">Etkisi büyük diğer beceriler: ${g.slice(1, 4).map(x => `<button type="button" class="link" data-info="${esc(x[0])}">${esc(x[0])}</button>`).join(", ")}. Hangisini ne zaman öğreneceğine sen karar verirsin.</p>` : ""}
+    <section class="card">${trial ? `<p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p>` : `${learn}<p>Denemek istersen: ${F.trial}</p>`}</section>${first ? academicSkillMarkup(first) : ""}
+    ${!trial && ps.length >= SMALL && g.length > 2 ? `<p class="note">Etkisi büyük diğer beceriler: ${g.slice(1, 4).map(x => `<button type="button" class="link" data-info="${esc(x[0])}">${esc(x[0])}</button>`).join(", ")}. Hangisini ne zaman öğreneceğine sen karar verirsin.</p>` : ""}
     <p class="note">Öneri bu alandaki ${ps.length} dünya ilanından hesaplandı; bunların %${pct(ps.filter(p => p.junior).length, ps.length)} kadarının başlığında staj veya yeni mezun geçiyor. Türkiye'de bu alanda ${pool("tr", field).length} ilan var: <a href="#turkiye" data-trgo="${field}">listeye bak</a>.</p>
+    ${contextResearchLinks(field)}
+    ${academicRolePlan(field)}
     ${clarityScale("b", "Peki şimdi, bu hafta ne öğreneceğin konusunda ne kadar netsin?")}
     ${state.clarity && state.clarity.a && state.clarity.b ? `<p class="fact"><b>${state.clarity.a} → ${state.clarity.b}</b> Başta ve şimdi ne kadar net hissettiğin (5 üzerinden). Bu yalnızca bu cihazda tutulur.</p>` : ""}
     <p class="note">Kaygın uykunu, derslerini veya günlük hayatını etkiliyorsa bunu tek başına taşımak zorunda değilsin. Üniversitenin psikolojik danışma birimine başvurabilirsin. <a href="#yardim">Nereye başvurabilirim?</a></p>
     <p><button class="plain" data-go="sonuc">Başka bir yola bak</button> <button class="plain" data-reset>Baştan başla</button></p>`;
   },
+  arastirma: () => researchView(),
+  kanit: () => extendedView(),
+  akademik: () => academicView(),
   endeks: () => endeksView(),
   veri: () => veriView(),
   meslek: () => meslekView(),

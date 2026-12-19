@@ -1,0 +1,70 @@
+{
+  "format": "skadi-external-evidence-1",
+  "verified": "2026-12-19",
+  "files": {
+    "research.json": {
+      "bytes": 37547,
+      "sha256": "8f15146d59951cc61efd980aa7db93bf569b05ededff8744212627d5e109b3d8"
+    },
+    "research.js": {
+      "bytes": 29369,
+      "sha256": "0b4849991afd828a8a9464154b569b1cbec9ca97fc4ff4f87d357cf768e769e4"
+    },
+    "academic.json": {
+      "bytes": 30738,
+      "sha256": "acbad1971007a282d26b0960345be8bf254bb9af7df8ba4b9a4fdb820547cb0a"
+    },
+    "academic.js": {
+      "bytes": 23966,
+      "sha256": "c380f7c6f9c6d82aae9426b2a0aaa7a4cda43c728e48e14ff1be204c5445ab58"
+    },
+    "onet.js": {
+      "bytes": 344622,
+      "sha256": "18300ea8cdcd60d64d8fce91bfe496a2f543060d7f10e1841cca515ccb533dbe"
+    },
+    "onet-yetkinlik.csv": {
+      "bytes": 152236,
+      "sha256": "26553752a0959ea82500ebb6795c860b7528f89676a51f4241c18e82c127eac1"
+    },
+    "onet-yazilim.csv": {
+      "bytes": 214426,
+      "sha256": "974e7c10636a5a8f5885c86376c1fdc6dd0c1255880fdcb86ae0bbd80e9bb920"
+    },
+    "bls-skills.json": {
+      "bytes": 3256,
+      "sha256": "e8b168f28a6b51e7ab4014800b9dc1c4be9a36ab56f5733c2d5be275f3f3179f"
+    },
+    "extended.js": {
+      "bytes": 375728,
+      "sha256": "b9ee3d963c96f768ee5098d5492c6d5a2bbbf0e82aa7cd7b6b7807656979eda5"
+    },
+    "extended/kanit.csv": {
+      "bytes": 660110,
+      "sha256": "f322073775ab2d2a4c466737e210eb6173d913d9724d3e24792efe2234144506"
+    },
+    "extended/kaynak_durumu.csv": {
+      "bytes": 21823,
+      "sha256": "ab687e5bee5699487fd5e395912f196eb9f76ea24b6b32e74939c115c05ef49d"
+    },
+    "extended/postings.csv": {
+      "bytes": 858108,
+      "sha256": "63e1e78b8a55490f200c8042142a99dee8184128d8d51e8322d7747d22fc6419"
+    },
+    "extended/2026-12-19.csv.gz": {
+      "bytes": 641756,
+      "sha256": "4bede41c52692482b679fd647c4d64f6e329b6072f3ae4387251a680122ba9e5"
+    },
+    "extended/source-manifest.json": {
+      "bytes": 2573,
+      "sha256": "49c5eb66b3feaeea5b2ed3a09342e7600b750c9a77417016968d2a96c37fc2b0"
+    },
+    "extended/source-kanit.js": {
+      "bytes": 180456,
+      "sha256": "a0e3c1ae8c491b2ce9c2e3391c03f914df9deb1b096a9183ad40ea48fe8ed361"
+    },
+    "extended/DATASHEET.md": {
+      "bytes": 9853,
+      "sha256": "8c41a4cf223c0e10f080acb6ab2cfb094d3afe196d06f69c3f8d83e91236d41b"
+    }
+  }
+}

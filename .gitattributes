@@ -4,3 +4,5 @@ data/*.js text eol=lf
 data/*.json text eol=lf
 data/*.md text eol=lf
 data/arsiv/*.csv.gz binary
+data/extended/* -text
+data/extended/postings.csv -diff

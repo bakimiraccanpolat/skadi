@@ -1,0 +1,120 @@
+{
+  "source": "https://www.bls.gov/emp/tables/top-skills-by-detailed-occupation.htm",
+  "method": "https://www.bls.gov/emp/data/skills-data.htm",
+  "period": "2025–2035",
+  "units": "employment2025, employment2035, annualOpenings: bin kişi / pozisyon. medianWage: 2025 USD/yıl. changePct: yüzde.",
+  "rows": [
+    {
+      "code": "15-1252",
+      "title": "Software developers",
+      "employment2025": 1717.8,
+      "employment2035": 1892.6,
+      "changePct": 10.2,
+      "annualOpenings": 95.3,
+      "medianWage": 135980,
+      "skills": [
+        "Computers and information technology",
+        "Critical and analytical thinking",
+        "Adaptability"
+      ]
+    },
+    {
+      "code": "15-1254",
+      "title": "Web developers",
+      "employment2025": 87.4,
+      "employment2035": 90.6,
+      "changePct": 3.8,
+      "annualOpenings": 5.3,
+      "medianWage": 92650,
+      "skills": [
+        "Computers and information technology",
+        "Adaptability",
+        "Detail oriented"
+      ]
+    },
+    {
+      "code": "15-2051",
+      "title": "Data scientists",
+      "employment2025": 275.6,
+      "employment2035": 371,
+      "changePct": 34.6,
+      "annualOpenings": 24.8,
+      "medianWage": 120230,
+      "skills": [
+        "Mathematics",
+        "Computers and information technology",
+        "Writing and reading"
+      ]
+    },
+    {
+      "code": "15-1221",
+      "title": "Computer and information research scientists",
+      "employment2025": 38.6,
+      "employment2035": 47,
+      "changePct": 21.8,
+      "annualOpenings": 2.9,
+      "medianWage": 140300,
+      "skills": [
+        "Computers and information technology",
+        "Critical and analytical thinking",
+        "Problem solving and decision making"
+      ]
+    },
+    {
+      "code": "15-1212",
+      "title": "Information security analysts",
+      "employment2025": 192.9,
+      "employment2035": 233.4,
+      "changePct": 21,
+      "annualOpenings": 14.1,
+      "medianWage": 129180,
+      "skills": [
+        "Computers and information technology",
+        "Adaptability",
+        "Writing and reading"
+      ]
+    },
+    {
+      "code": "15-1244",
+      "title": "Network and computer systems administrators",
+      "employment2025": 323.6,
+      "employment2035": 310.4,
+      "changePct": -4.1,
+      "annualOpenings": 13.4,
+      "medianWage": 99130,
+      "skills": [
+        "Computers and information technology",
+        "Adaptability",
+        "Critical and analytical thinking"
+      ]
+    },
+    {
+      "code": "15-1253",
+      "title": "Software quality assurance analysts and testers",
+      "employment2025": 187.6,
+      "employment2035": 198.2,
+      "changePct": 5.7,
+      "annualOpenings": 10.7,
+      "medianWage": 104300,
+      "skills": [
+        "Computers and information technology",
+        "Adaptability",
+        "Critical and analytical thinking"
+      ]
+    },
+    {
+      "code": "17-2199",
+      "title": "Engineers, all other",
+      "employment2025": 166.7,
+      "employment2035": 173,
+      "changePct": 3.7,
+      "annualOpenings": 8.8,
+      "medianWage": 122930,
+      "skills": [
+        "Adaptability",
+        "Critical and analytical thinking",
+        "Computers and information technology"
+      ]
+    }
+  ]
+}

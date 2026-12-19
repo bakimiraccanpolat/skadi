@@ -17,6 +17,16 @@ CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 5. Sağ alttaki **Skadi AI** kutucuğunu açın. Anahtarsız modda yanıtlar gerçek ilan verisinden kurallarla kurulur ve öyle etiketlenir. "Türkiye'deki ilanlara bakalım" ya da "Başka bir alan öner" deyin.
 6. Ana sayfadaki üç sorudan birine dokunun ("Mezun olunca beni ne bekliyor?" vb.). İstihdam verileri ve sektördeki gelişmeler kaynaklarıyla açılır.
 
+## Araştırma ve akademik beceriler
+
+Üst menüdeki **Raporlar → Araştırma kütüphanesi** (`#arastirma`), güncel işgücü araştırmalarını ayrı kapsam ve paydalarla sunar. IMF WP/26/220, WEF Future of Jobs 2027, Burning Glass Institute, Indeed Hiring Lab, ILO, Eurostat, OECD ve TÜİK dahil 25 ayrıntılı çalışma kaydı ve 11 yeni birincil kaynak görüşü var. IMF'nin 700 milyonun üzerindeki ilan analizi ve WEF'nin 24 milyonun üzerinde çalışanı temsil eden işveren anketi, Skadi'nin kendi veri kümesine eklenmiş ilanlar olarak sayılmaz.
+
+**Genişletilmiş ilan kanıtı** (`#kanit`) 19 Aralık günü daha geniş kaynak ve sözlükle hazırlanmış bağımsız pilot kesiti açar. 534 panodan 11.942 teknik ilan (524 işveren), 3.133 eşleştirme ilanı, 111 beceri ve 7.992 bölge × alan × ilan grubu × beceri gözlemi bulunur. Şirket ağırlığı ve Wilson belirsizlik aralıkları görünür. Arşiv, eşleştirme ve kaynak durumları `data/extended/` içindedir; bu kesit günlük ana veriyle birleştirilmez.
+
+**Akademik beceriler** (`#akademik`), CS2023 (ACM/IEEE-CS/AAAI) 17 bilgi alanına bağlı 120 beceri ve uygulama görevini sunar. O*NET 31.1'in 8 meslek kodunda 1.088 önem/düzey ölçümü ve 1.934 yazılım bağlantısı, BLS meslek projeksiyonları ve beceri sıralamalarıyla birlikte incelenebilir. BLS beceri sıralamaları O*NET temellidir. Rakamlar ABD kapsamındadır. Skadi'nin kendi öğrenme önerisi günlük ilan örnekleminden gelir, akademik temel ve dış kanıtlar ayrıca gösterilir.
+
+Veriler ve yöntem: [`data/RESEARCH.md`](data/RESEARCH.md), [`data/research.json`](data/research.json), [`data/academic.json`](data/academic.json), [`data/bls-skills.json`](data/bls-skills.json) ve [`data/research-manifest.json`](data/research-manifest.json). Üretilen dosyalar ve ölçümler `python collector/research.py` ve `python -m unittest discover -s tests -v` komutları ile kontrol edilebilir.
+
 ## Problem
 
 Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorusunu hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Öğrenciler ne öğrenmeleri gerektiğini sosyal medyadaki başarı hikâyelerinden ve birbirini tutmayan tavsiyelerden çıkarmaya çalışıyor.
@@ -154,6 +164,8 @@ python -m http.server 8787 --bind 127.0.0.1
 Ardından tarayıcıda `http://127.0.0.1:8787` adresini açın.
 
 Skadi AI'ı bir dil modeline bağlamak isterseniz (isteğe bağlı) iki yol var: sohbetteki **i** penceresine OpenRouter anahtarınızı yazın ya da `SkadiAI/config.local.example.js` dosyasını `SkadiAI/config.local.js` adıyla kopyalayıp anahtarı yazın ve tarayıcı konsolunda bir kez `localStorage.skadi_local_config = 1` çalıştırın. Bu dosya `.gitignore`'dadır. Anahtar olmadan da sohbet çevrimdışı modda çalışır.
+
+**CampusHack geçici demo anahtarı:** Jüri gösterimi için yalnızca Skadi'ye ayrılmış, düşük harcama limitli ve sonradan iptal edilebilir OpenRouter anahtarı kullanın. Anahtarı yerel oturumdaki `i` penceresine yazın. Herkese açık JavaScript, README ve Git geçmişinde gerçek anahtar yayınlamayın; statik sitedeki her değer ziyaretçiler tarafından okunabilir. GitHub Actions Secrets yalnız sunucu tarafındaki işler içindir ve tarayıcıya gizli anahtar dağıtmaz. Demo bitince anahtarı OpenRouter üzerinden iptal edin. Örnek yapılandırma boş anahtarla depodadır.
 
 Testler (ağ gerektirmez):
 
