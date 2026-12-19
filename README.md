@@ -6,6 +6,14 @@ CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 
 ![Skadi açılış ekranı](docs/giris.jpg)
 
+## Jüri için 60 saniyelik tur
+
+1. Açılışta **"Örnek öğrenciyle dene"** bağlantısına dokunun. Python, Git ve SQL bilen bir 2. sınıf öğrencisinin altı alana ne kadar yakın olduğu 694 gerçek ilandan hesaplanır.
+2. **"Adımımı göster"**: Yakınlığı en çok artıran tek beceri ve onu bir saatte denemenin yolu.
+3. **"Bu sonucu paylaş"**: Aynı sonucu açan bağlantı. Seçimler bağlantının `#` kısmında durur, sunucuya gitmez.
+4. Ana sayfada bir meslek satırına dokunun: ABD büyüme ve ücret verisi, ilanların en çok istediği 15 beceri, Türkiye'deki açık ilanlar.
+5. **"Merak ettiklerin"** bölümündeki kapılardan birine girin: TÜİK istihdam rakamları, alan–beceri ısı haritası, giriş seviyesi ilanlardaki değişim. Her grafiğin altında kaynağı yazar.
+
 ## Problem
 
 Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorusunu hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Öğrenciler ne öğrenmeleri gerektiğini sosyal medyadaki başarı hikâyelerinden ve birbirini tutmayan tavsiyelerden çıkarmaya çalışıyor.
@@ -123,6 +131,22 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 ![Beceri Endeksi](docs/endeks.jpg)
 
 ![Türkiye'deki açık ilanlar](docs/turkiye.jpg)
+
+### Rakam denetimi
+
+Sitedeki elle yazılmış her rakam 19 Aralık 2026'da kaynağından tekrar okundu.
+
+| Rakam | Kaynak | Durum |
+|---|---|---|
+| Lisans istihdamı %73,9 (2024: %75,0), ilk iş 14,2 ay, alan uyumu %56,7 | Alomaliye ve Cumhuriyet, TÜİK 2025 | Doğrulandı |
+| Lisans istihdamı 2022 %75,1, 2023 %75,6 | Dünya Gazetesi, TÜİK | Doğrulandı |
+| Alanlara göre istihdam ve ilk iş süresi (sağlık, mühendislik, bilişim, eğitim, iş-yönetim-hukuk, hizmetler) | Alomaliye, Dünya | Doğrulandı |
+| Bilgisayar mühendisliği %80,8, 11,2 ay | Tercih Rehberim, TÜİK 2025 bölüm geneli | İkincil kaynak; haberlerde yalnızca alan düzeyi var. Sitede yıldızla işaretli |
+| Yazılım ilanlarında en çok 2 yıl deneyim isteyenler %19,3 → %14,1 | Fortune, Burning Glass Institute | Doğrulandı |
+| GitHub: 17,9 milyar push, ajanla başlatılan PR'lar %17 → %40+ | GitHub Octoverse 2026 | Doğrulandı |
+| Yapay zekâya doğrulayabildiğinde güvenenler %48 | Stack Overflow 2026 | Doğrulandı |
+| %46,6 emin değil (2.763 üniversite öğrencisi) | Youthall, BirGün | Doğrulandı |
+| ABD 2025–35 büyüme ve medyan ücretler | BLS Meslek Görünümü El Kitabı | Doğrulandı |
 
 ### Sınırlar
 
