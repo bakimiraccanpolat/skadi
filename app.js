@@ -1,4 +1,5 @@
 const DATA = window.PUSULA_DATA || null;
+const AI = window.SKADI_AI || null;
 const SMALL = 30;        // bundan az ilanda yüzde göstermiyoruz
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -49,11 +50,34 @@ pop.addEventListener("click", e => {
   const r = pop.getBoundingClientRect(), out = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   if (e.target.closest(".x") || (e.target === pop && out)) pop.close();
 });
+// Çevrimdışı Bernoulli Naive Bayes alan tahmini (window.SKADI_AI.nbModel).
+function predictFieldAI(have) {
+  const m = AI && AI.nbModel;
+  if (!m || !have.size) return null;
+  const fs = Object.keys(m.priors || {}), sc = {};
+  fs.forEach(f => {
+    let s = m.priors[f];
+    const pf = m.present[f], af = m.absent[f];
+    m.vocab.forEach(k => { s += have.has(k) ? pf[k] : af[k]; });
+    sc[f] = s;
+  });
+  const mx = Math.max(...Object.values(sc));
+  const ex = Object.fromEntries(fs.map(f => [f, Math.exp(sc[f] - mx)]));
+  const z = Object.values(ex).reduce((a, b) => a + b, 0) || 1;
+  return fs.map(f => ({ f, p: Math.round(100 * ex[f] / z) })).sort((a, b) => b.p - a.p);
+}
+
 function skillPopup(s) {
   const have = new Set(state.skills), f = state.field || rank(have)[0].f, ps = pool("dunya", f), hit = ps.filter(p => p.skills.includes(s));
   const gain = (gains(ps, have).find(x => x[0] === s) || [0, 0])[1];
+  const rel = (AI && AI.skillGraph && AI.skillGraph[s]) ? AI.skillGraph[s].slice(0, 5) : [];
+  const relHtml = rel.length
+    ? `<h3>İlanlarda birlikte en sık istenenler</h3><div class="chips mini">${rel.map(e =>
+        `<button type="button" class="chip-i" data-info="${esc(e.s)}">${esc(e.s)} <small>%${Math.round(e.cond * 100)}</small></button>`).join("")}</div>`
+    : "";
   popup(s, `<p>${FIELDS[f].name} alanındaki ${ps.length} ilanın <b>${hit.length}</b> tanesinde geçiyor.</p>
     <p>${have.has(s) ? "Bunu zaten biliyorsun." : `Öğrenirsen bu alana yakınlığın yaklaşık <b>${gain.toLocaleString("tr", { maximumFractionDigits: 1 })} puan</b> artar.`}</p>
+    ${relHtml}
     <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${hit.slice().sort((a, b) => b.junior - a.junior).slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`);
 }
 const POPS = {
@@ -259,7 +283,13 @@ const views = {
     const small = ps.length < SMALL, tops = topSkills(ps).slice(0, 8);
     const ai = w && w.id === "yz" ? (() => { const all = pool("dunya"); const n = all.filter(p => p.skills.some(s => DATA.skills[s] === "Yapay zekâ")).length;
       return `<p class="fact"><b>%${pct(n, all.length)}</b> topladığımız ${all.length} dünya ilanından en az bir yapay zekâ becerisi geçenler. Kalan ilanlarda geçmiyor.</p>`; })() : "";
-    return `<p class="said">Meraklısına</p><h1>Bildiklerin nereye yakın?</h1>${ai}    <h2>Bildiklerinle yollara yakınlığın</h2><p class="note">Yüzde, o alandaki ilanların istediği becerilerden ortalama ne kadarını bildiğin. İşe alınma ihtimalin değil. <button type="button" class="link" data-pop="yuzde">Bu yüzde ne demek?</button></p>
+    const mlProbs = predictFieldAI(have);
+    const mlHtml = mlProbs ? (() => {
+      const mm = AI.modelMeta || {};
+      const top3 = mlProbs.slice(0, 3).map(x => `<b>${FIELDS[x.f].name}</b> %${x.p}`).join(" · ");
+      return `<p class="fact"><b>ML alan tahmini (çevrimdışı):</b> Seçtiğin beceriler istatistiksel olarak en çok ${top3} profillerine benziyor. <span class="note">(${mm.companies || ""} şirket üzerinde 5-katlı GroupKFold CV: %${Math.round((mm.accuracy || 0) * 100)} doğruluk, Brier ${String(mm.brier ?? "").replace(".", ",")})</span></p>`;
+    })() : "";
+    return `<p class="said">Meraklısına</p><h1>Bildiklerin nereye yakın?</h1>${ai}${mlHtml}    <h2>Bildiklerinle yollara yakınlığın</h2><p class="note">Yüzde, o alandaki ilanların istediği becerilerden ortalama ne kadarını bildiğin. İşe alınma ihtimalin değil. <button type="button" class="link" data-pop="yuzde">Bu yüzde ne demek?</button></p>
     <div class="paths">${ranked.map(x => `<button type="button" data-field="${x.f}" aria-pressed="${x.f === field}"><span>${FIELDS[x.f].name}</span><i><u style="width:${x.n < SMALL ? 0 : x.r}%"></u></i><b>${x.n < SMALL ? "az veri" : "%" + x.r}</b></button>`).join("")}</div>
     <section class="detail"><div class="row"><h2>${FIELDS[field].name}</h2><div class="seg" role="group" aria-label="İlan seti">
       ${[["dunya", "Dünya"], ["tr", "Türkiye"]].map(([r, t]) => `<button type="button" data-region="${r}" aria-pressed="${state.region === r}">${t}</button>`).join("")}</div></div>
@@ -302,13 +332,13 @@ const views = {
       <p class="trmeta">${name(p.company)} · ${FIELDS[p.field].name}${have.size ? ` · istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun` : ""}</p>
       <div class="chips mini">${p.skills.map(s => `<span class="${have.has(s) ? "have" : ""}">${esc(s)}${have.has(s) ? " ✓" : ""}</span>`).join("")}</div></li>`).join("")}</ul>`
       : `<p>Bu seçimde ilan yok.</p>`}
-    <p class="note">Kaynak: şirketlerin kendi ilan sayfaları (Lever, Ashby, Recruitee). Kariyer.net, LinkedIn gibi sitelerdeki ilanlar burada yok. <a href="#nasil">Yöntem</a></p>`;
+    <p class="note">Kaynak: şirketlerin kendi ilan sayfaları (Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters). Kariyer.net, LinkedIn gibi sitelerdeki ilanlar burada yok. <a href="#nasil">Yöntem</a></p>`;
   },
   nasil() {
     const m = DATA.meta, n = r => pool(r).length;
     return `<h1>Nasıl çalışır?</h1>
     <p class="lead">Skadi bildiklerini şirketlerin açık iş ilanlarıyla karşılaştırır. Burada verinin nereden geldiğini, hesabın nasıl yapıldığını, ne kadar doğru olduğunu ve neyi bilmediğimizi yazıyoruz.</p>
-    <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse, Ashby ve Recruitee'nin şirketlerin kendi ilanlarını yayınladığı herkese açık kaynaklarından geliyor. İlan sitelerini kazımıyoruz.</p>
+    <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse, Ashby, Recruitee ve SmartRecruiters'ın şirketlerin kendi ilanlarını yayınladığı herkese açık kaynaklarından geliyor. İlan sitelerini kazımıyoruz.</p>
     <h2>Resmî istatistikler</h2><p>Meslek büyümesi ve ücret ABD Çalışma İstatistikleri Bürosu'nun (BLS) <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Meslek Görünümü El Kitabı</a>'ndan: 2025-35 projeksiyonu ve Mayıs 2025 medyan yıllık ücret. ABD verisidir; Türkiye'yi göstermez, meslekleri birbiriyle kıyaslamak için kullanıyoruz. DevOps ve yapay zekâ mühendisliğinin BLS'de birebir karşılığı olmadığı için en yakın meslek kullanıldı ve bu her yerde belirtildi.</p>
     <p>Türkiye rakamları TÜİK'in Yükseköğretim İstihdam Göstergeleri 2025 çalışmasından. TÜİK'in veri portalını otomatik okuyamadığımız için rakamları bu bülteni aktaran <a href="${FACTS.bitIs.u}" target="_blank" rel="noopener">habere</a> dayanarak yazdık.</p>
     <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p><p>Her ilanda bir becerinin katkısı, o ilanın istediği beceri sayısına bölünmüş eşit bir paydır. Katkılar birbirinden bağımsız toplandığı için en büyük katkıyı seçmek kesin en iyi seçimdir. İlk üç öneri de, üç becerilik bütün seçenekler arasında en iyisidir.</p>

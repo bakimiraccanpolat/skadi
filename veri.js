@@ -1,8 +1,15 @@
 // Piyasa nabzı (ana sayfa) ve "Açık veri" sayfası. Kaynak: data/ozet.js (collector/arsiv.py yazar).
 // Grafik kuralları Beceri Endeksi ile aynı: tek seri lacivert, değer metin renginde, her çubukta ipucu.
 const OZ = window.SKADI_OZET || null;
-const COUNTRY_TR = { TR: "Türkiye", US: "ABD", GB: "Birleşik Krallık", DE: "Almanya", NL: "Hollanda", IE: "İrlanda", FR: "Fransa", CA: "Kanada",
-  IN: "Hindistan", ES: "İspanya", PL: "Polonya", SG: "Singapur", JP: "Japonya", KR: "Güney Kore", AU: "Avustralya", BR: "Brezilya", "?": "Konumu belirsiz" };
+const COUNTRY_TR = {
+  TR: "Türkiye", US: "ABD", GB: "Birleşik Krallık", DE: "Almanya", NL: "Hollanda", IE: "İrlanda", FR: "Fransa", CA: "Kanada",
+  IN: "Hindistan", ES: "İspanya", PL: "Polonya", SG: "Singapur", JP: "Japonya", KR: "Güney Kore", AU: "Avustralya", BR: "Brezilya",
+  SE: "İsveç", CH: "İsviçre", IL: "İsrail", PT: "Portekiz", IT: "İtalya", BE: "Belçika", AT: "Avusturya", DK: "Danimarka",
+  FI: "Finlandiya", NO: "Norveç", CZ: "Çekya", RO: "Romanya", UA: "Ukrayna", BG: "Bulgaristan", HU: "Macaristan", GR: "Yunanistan",
+  AE: "BAE", TW: "Tayvan", HK: "Hong Kong", MX: "Meksika", AR: "Arjantin", CO: "Kolombiya", CL: "Şili", NZ: "Yeni Zelanda",
+  ZA: "Güney Afrika", EE: "Estonya", LT: "Litvanya", LV: "Letonya", HR: "Hırvatistan", RS: "Sırbistan", CY: "Kıbrıs",
+  LU: "Lüksemburg", CN: "Çin", MY: "Malezya", ID: "Endonezya", VN: "Vietnam", PH: "Filipinler", TH: "Tayland", "?": "Konumu belirsiz",
+};
 const LEVELS = [["staj", "Staj"], ["giriş", "Giriş seviyesi"], ["belirtilmemiş", "Seviye yazmıyor"], ["kıdemli", "Kıdemli ve yönetici"]];
 const MODES = [["uzaktan", "Uzaktan"], ["hibrit", "Hibrit"], ["belirtilmemiş", "Yazmıyor (çoğunlukla ofiste)"]];
 const DEGREES = [["lisans", "Lisans"], ["yüksek lisans", "Yüksek lisans"], ["doktora", "Doktora"], ["belirtilmemiş", "Derece yazmıyor"]];
@@ -96,24 +103,41 @@ function veriView() {
   const table = `<div class="lb-wrap"><table class="lb vt"><thead><tr><th scope="col">Alan</th><th scope="col" class="num">İlan</th><th scope="col" class="num">Staj + giriş</th><th scope="col" class="num">Uzaktan</th><th scope="col" class="num">Deneyim medyanı</th><th scope="col" class="num">Lisans anan</th><th scope="col" class="num">Dengi deneyim kabul</th><th scope="col" class="num">Ücret medyanı (n)</th></tr></thead><tbody>
     ${F.map(([f, p]) => `<tr><th scope="row">${fname(f)}</th><td class="num">${nf(p.n)}</td><td class="num">%${pct((p.seviye["staj"] || 0) + (p.seviye["giriş"] || 0), p.n)}</td><td class="num">%${pct(p.calisma["uzaktan"] || 0, p.n)}</td>
       <td class="num">${p.deneyim.medyan == null ? "–" : String(p.deneyim.medyan).replace(".", ",") + " yıl"}</td><td class="num">%${pct(p.derece["lisans"] || 0, p.n)}</td><td class="num">${p.n - (p.derece["belirtilmemiş"] || 0) ? "%" + pct(p.dengi, p.n - (p.derece["belirtilmemiş"] || 0)) : "–"}</td><td class="num">${p.ucret.n ? `${usdK(p.ucret.medyan)} (${p.ucret.n})` : "–"}</td></tr>`).join("")}</tbody></table></div>`;
+  const aiCard = window.SKADI_AI && SKADI_AI.modelMeta ? (() => {
+    const mm = SKADI_AI.modelMeta, miss = OZ.missingness || {};
+    const rows = [
+      ["Doğruluk (5-katlı GroupKFold)", Math.round((mm.accuracy || 0) * 100)],
+      ["Macro-F1 (6 alan)", Math.round((mm.macroF1 || 0) * 100)],
+      ["Konum doluluğu", Math.round((1 - (miss.ulke || 0)) * 100)],
+      ["Deneyim yılı doluluğu", Math.round((1 - (miss.deneyim_yil || 0)) * 100)],
+    ];
+    return vcard("Çevrimdışı ML modeli ve veri doluluğu",
+      `Bernoulli Naive Bayes (${nf(mm.n)} ilan, ${mm.companies} şirket · Brier ${String(mm.brier ?? "–").replace(".", ",")})`,
+      vbars(rows, 100, "puan") + `<p class="note">Model sıfır dış bağımlılıkla, şirket bazlı GroupKFold çapraz doğrulamayla eğitilir; 70 becerilik NPMI birliktelik ağıyla tarayıcıda çevrimdışı çalışır.</p>`);
+  })() : "";
   const files = [
     ["data/seri.csv", "Gün × bölge × alan × beceri sayıları. Zaman serisi analizi için.", "tarih, bolge, alan, beceri, ilan, toplam"],
+    ["data/istatistik.csv", "Bölge × alan × beceri payları ve binom Wilson %95 güven aralıkları.", "tarih, bolge, alan, beceri, ilan, toplam, oran, ci95_alt, ci95_ust"],
     ["data/kayit.csv", "Görülen her ilanın ilk ve son görüldüğü gün. İlan ömrü ve kapanma analizi için.", "id, sirket, kaynak, baslik, bolge, alan, ilk_gorulme, son_gorulme"],
     [`data/arsiv/${OZ.updated}.csv.gz`, "O gün açık olan bütün teknik ilanlar ve çıkarılan olgular. Her gün için ayrı dosya.", "id, tarih, kaynak, sirket, baslik, konum, ulke, bolge, alan, seviye, calisma, deneyim_yil, derece, dengi_kabul, ucret_min, ucret_max, para, ilan_tarihi, beceriler, url"],
     ["data/postings.csv", "Sitenin eşleştirmede kullandığı örneklem (en az 3 beceri, şirket başına en çok 60).", "source, company, title, location, date, url, region, field, junior, senior, skills"],
+    ["data/ai_analiz.json", "NPMI beceri birliktelik ağı, alan imza becerileri, öğrenme yolları ve Bernoulli NB modeli.", "JSON (skillGraph, fieldSignatures, learningPaths, nbModel, modelMeta)"],
+    ["data/datapackage.json", "Frictionless Data Package standardında makinece okunabilir veri şeması.", "JSON Schema (tabular-data-package)"],
+    ["data/manifest.json", "Tüm veri dosyalarının SHA-256 doğrulama özetleri ve üretim üstverisi.", "JSON (sha256, bytes, generatedAtUtc, run)"],
+    ["data/DATASHEET.md", "Akademik veri kartı (Gebru et al., 2021): kapsam, seçim yanlılığı ve sınırlar.", "Markdown"],
   ];
   return `<p class="said">Araştırmacılar için</p><h1 class="reveal">Açık veri</h1>
     <p class="lead">Skadi her sabah ${OZ.companies} şirketin herkese açık ilan sayfasındaki bütün teknik ilanları toplar, becerilere ve olgulara ayırır, günü arşive ekler. İlan metni saklanmaz; yalnızca ilanda açıkça yazanlardan çıkarılan olgular ve ilanın bağlantısı saklanır.</p>
     <div class="ix-stats">${vstat("Arşivdeki gün", OZ.days.length, `${day(OZ.days[0])}'den beri`)}${vstat("Bugün açık ilan", nf(OZ.n), `${OZ.companies} şirket`)}${vstat("Kayıttaki farklı ilan", nf(OZ.ever), "her gün büyür")}${vstat("Dün kapanan / bugün yeni", OZ.days.length > 1 ? `${nf(OZ.closed)} / ${nf(OZ.new)}` : "–", OZ.days.length > 1 ? "kayıttan" : "ikinci günden itibaren")}</div>
     <div class="ix-grid">${vcard("İlanların seviyesi", "Başlıkta yazana göre", lv)}${vcard("Çalışma biçimi", "Konumda ya da metinde açıkça yazana göre", md)}
       ${vcard("İstenen deneyim", `Yıl yazan ${nf(A.deneyim.n)} ilanda anılan en düşük yıl`, yrs)}${vcard("Anılan en düşük derece", `${nf(withDeg)} ilan derece anıyor; bunların %${pct(A.dengi, withDeg)} kadarı “veya dengi deneyim” de kabul ediyor`, dg)}
-      ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}
+      ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}${aiCard}
       ${vcard("Alanlara göre özet", "Bütün sütunlar bugünkü ilanlardan", table, "wide")}</div>
     <h2>Dosyalar</h2><p>Hepsi UTF-8 CSV. Doğrudan indirilebilir ya da repodan geçmişiyle birlikte alınabilir.</p>
     <div class="lb-wrap"><table class="lb vt files"><thead><tr><th scope="col">Dosya</th><th scope="col">İçerik</th><th scope="col">Sütunlar</th></tr></thead><tbody>
       ${files.map(([f, d, c]) => `<tr><th scope="row"><a href="${f}" download>${f}</a></th><td>${d}</td><td><code>${c}</code></td></tr>`).join("")}</tbody></table></div>
     <h2>Yöntem ve sınırlar</h2>
-    <ul class="limits"><li><b>Kaynak:</b> Lever, Greenhouse, Ashby ve Recruitee'deki şirket panoları. Kazıma yok, ilan sitelerine istek yok.</li>
+    <ul class="limits"><li><b>Kaynak:</b> Lever, Greenhouse, Ashby, Recruitee ve SmartRecruiters'taki şirket panoları. Kazıma yok, ilan sitelerine istek yok.</li>
       <li><b>Çıkarım kural tabanlıdır.</b> Seviye başlıktan, çalışma biçimi konumdan, deneyim yılı “3+ years of experience” gibi kalıplardan, ücret “$120,000 – $160,000” gibi aralıklardan okunur. Yazmıyorsa “belirtilmemiş” kalır, tahmin edilmez.</li>
       <li><b>Kapsam:</b> Teknoloji şirketleri ağırlıkta, ABD şirketleri fazla. Türkiye ilanı ${OZ.regions.tr || 0}. Sonuçlar bütün iş piyasasını değil bu şirketleri temsil eder.</li>
       <li><b>İlan ömrü:</b> Kayıt ${day(OZ.days[0])} günü başladı. O gün açık olan ilanların gerçek açılış günü bilinmiyor; ilk görülme günü arşivin başlangıcıdır.</li>

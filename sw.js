@@ -1,7 +1,7 @@
 // Çevrimdışı çalışma: önce ağdan dener, ağ yoksa son kaydedilen kopyayı verir.
 // Böylece veri hep güncel kalır, internet kesilse de site açılır.
-const CACHE = "skadi-v16";
-const SHELL = ["./", "index.html", "style.css", "uzay.css", "uzay.js", "ufuk.webp", "is.webp", "yol.webp", "gundem.webp", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "icon.svg", "manifest.webmanifest"];
+const CACHE = "skadi-v17";
+const SHELL = ["./", "index.html", "style.css", "uzay.css", "uzay.js", "ufuk.webp", "is.webp", "yol.webp", "gundem.webp", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "data/ai_analiz.js", "icon.svg", "manifest.webmanifest"];
 
 // Açık veri indirmelerini de ilk bağlantıda hazırla. Eksik bir arşiv kurulumun önüne geçmesin.
 async function install() {
@@ -9,7 +9,7 @@ async function install() {
   await cache.addAll(SHELL);
   const summary = await cache.match("data/ozet.js");
   const date = (await summary.text()).match(/"updated"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
-  const files = ["data/seri.csv", "data/kayit.csv", "data/postings.csv"];
+  const files = ["data/seri.csv", "data/kayit.csv", "data/postings.csv", "data/istatistik.csv", "data/ai_analiz.json", "data/datapackage.json", "data/manifest.json", "data/DATASHEET.md"];
   if (date) files.push(`data/arsiv/${date}.csv.gz`);
   await Promise.allSettled(files.map(file => cache.add(file)));
   await self.skipWaiting();

@@ -1,0 +1,6 @@
+# Veri dosyalarının Windows ve Linux (GitHub Actions) arasında SHA-256 uyumluluğu için LF sabitlenir.
+data/*.csv text eol=lf
+data/*.js text eol=lf
+data/*.json text eol=lf
+data/*.md text eol=lf
+data/arsiv/*.csv.gz binary
