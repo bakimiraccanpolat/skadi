@@ -98,4 +98,23 @@ body:has(.skadi-ai-link) .d-open{bottom:100px}
 .sai-keyrow{display:flex;gap:8px}
 .sai-keyrow input{flex:1;padding:6px 10px;border-radius:8px;border:1px solid #ffffff2b;background:#0e0a1f;color:#fff;font:13px inherit}
 
-@media(max-width:640px){.sai-grid{grid-template-columns:1fr}.sai-bubble{max-width:92%}.sai-log{padding:14px;min-height:300px}.sai-topbar{padding:8px 12px}.sai-brand h1{font-size:19px}}
+/* Diğer sekmelerde sağ altta açılabilir Skadi AI yüzer sohbet kutusu */
+.sai-float{position:fixed;right:20px;bottom:20px;z-index:65}
+.sai-fab{width:58px;height:58px;border-radius:50%;border:1px solid #c6a9ff88;background:linear-gradient(135deg,#32205a,#17112e);box-shadow:0 10px 30px #060412aa,0 0 18px #a48ee144;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .2s,border-color .2s}
+.sai-fab:hover{transform:translateY(-3px) scale(1.04);border-color:#e5d8ff}
+.sai-fab img{display:block;width:44px;height:44px}
+.sai-pop{width:min(390px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:20px;background:#100c22f5;border:1px solid #a48ee155;box-shadow:0 18px 50px #04030dcc;backdrop-filter:blur(12px)}
+.sai-pop-h{display:flex;align-items:center;justify-content:space-between;padding:2px 4px}
+.sai-pop-h b{font-size:16px;color:#fff}
+.sai-pop-h strong{color:#c6a9ff}
+.sai-icon.sm{width:30px;height:30px;font-size:13px;text-decoration:none}
+.sai-log.mini{min-height:240px;max-height:52vh;padding:12px;border-radius:14px}
+.sai-log.mini .sai-empty{padding:6px 0;gap:10px}
+.sai-log.mini .sai-empty h2{font-size:18px}
+.sai-log.mini .sai-grid{grid-template-columns:1fr;gap:7px}
+.sai-log.mini .sai-grid button{padding:9px 11px}
+.sai-log.mini .sai-grid button span{display:none}
+.sai-composer.mini{padding:4px 4px 4px 12px}
+.sai-composer.mini input{min-height:36px;font-size:14px}
+.sai-composer.mini button{width:36px;height:36px}
+@media(max-width:640px){.sai-float{right:12px;bottom:12px}.sai-grid{grid-template-columns:1fr}.sai-bubble{max-width:92%}.sai-log{padding:14px;min-height:300px}.sai-topbar{padding:8px 12px}.sai-brand h1{font-size:19px}}

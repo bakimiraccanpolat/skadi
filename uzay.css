@@ -271,9 +271,9 @@ header .brand{margin-right:2vw}
 @media(max-width:620px){.news-band{padding:18px;border-radius:20px}.nb-news h3{font-size:19px}}
 
 /* Ana sayfa sol ince simgesel akış rayı (üzerine gelince açılır) ve mobil yapışkan şerit */
-.home-rail{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:8px;width:42px;padding:14px 5px;border-radius:999px;background:#0d0a1bd9;border:1px solid #a48ee138;backdrop-filter:blur(10px);box-shadow:0 12px 32px #05040d88;overflow:hidden;transition:width .24s cubic-bezier(.2,.8,.2,1),border-radius .24s,padding .24s}
-.home-rail:is(:hover,:focus-within){width:162px;border-radius:18px;padding:14px 8px}
-.home-rail a{display:flex;align-items:center;gap:10px;padding:8px 7px;border-radius:12px;color:#b8b0d4;text-decoration:none;font:500 13px/1.2 inherit;white-space:nowrap;transition:color .18s,background .18s}
+.home-rail{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:10px;width:48px;padding:16px 6px;border-radius:999px;background:#0d0a1bd9;border:1px solid #a48ee138;backdrop-filter:blur(10px);box-shadow:0 12px 32px #05040d88;overflow:hidden;transition:width .24s cubic-bezier(.2,.8,.2,1),border-radius .24s,padding .24s}
+.home-rail:is(:hover,:focus-within){width:178px;border-radius:18px;padding:16px 10px}
+.home-rail a{display:flex;align-items:center;gap:11px;padding:8px 8px;border-radius:12px;color:#b8b0d4;text-decoration:none;font:500 13.5px/1.2 inherit;white-space:nowrap;transition:color .18s,background .18s}
 .home-rail a svg{flex:none;opacity:.75;transition:opacity .18s,color .18s}
 .home-rail a span{opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
 .home-rail:is(:hover,:focus-within) a span{opacity:1;transform:none}

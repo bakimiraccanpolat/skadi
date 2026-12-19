@@ -55,7 +55,7 @@
     gomulu: /gömülü|embedded|robot|firmware|donanım|arduino|sensör|otonom/i,
   };
 
-  let chat = { msgs: [], busy: false, mood: "default", detectedSkills: [] };
+  let chat = { msgs: [], busy: false, mood: "default", detectedSkills: [], open: false };
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
     if (saved && Array.isArray(saved.msgs)) chat.msgs = saved.msgs.slice(-24);
@@ -317,15 +317,55 @@
   }
 
   function paintChat() {
-    const log = document.getElementById("sai-log");
-    const face = document.getElementById("sai-face");
-    const btn = document.getElementById("sai-send");
-    const inp = document.getElementById("sai-in");
-    if (log) { log.innerHTML = renderMsgs(); log.scrollTop = log.scrollHeight; }
-    if (face) face.src = mascotSrc();
-    if (btn) btn.disabled = chat.busy;
-    if (inp) inp.disabled = chat.busy;
+    document.querySelectorAll("[data-sai-log]").forEach(log => {
+      log.innerHTML = renderMsgs();
+      log.scrollTop = log.scrollHeight;
+    });
+    document.querySelectorAll("[data-sai-face]").forEach(face => { face.src = mascotSrc(); });
+    document.querySelectorAll("[data-sai-send]").forEach(btn => { btn.disabled = chat.busy; });
+    document.querySelectorAll("[data-sai-in]").forEach(inp => { inp.disabled = chat.busy; });
   }
+
+  function ensureWidget() {
+    let root = document.getElementById("sai-float");
+    const onChatPage = document.body.dataset.view === "sohbet";
+    if (onChatPage) { if (root) root.hidden = true; return; }
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "sai-float";
+      root.className = "sai-float";
+      document.body.appendChild(root);
+    }
+    root.hidden = false;
+    root.classList.toggle("open", chat.open);
+    if (chat.open) {
+      root.innerHTML = `<section class="sai-pop" role="dialog" aria-label="Skadi AI sohbet">
+        <div class="sai-pop-h">
+          <div class="sai-brand"><img data-sai-face src="${mascotSrc()}" width="34" height="34" alt=""><b>Skadi <strong>AI</strong></b></div>
+          <div class="sai-tools">
+            ${chat.msgs.length ? `<button type="button" class="sai-icon sm" data-sai-reset title="Yeni sohbet" aria-label="Yeni sohbet">↻</button>` : ""}
+            <a class="sai-icon sm" href="#sohbet" data-sai-close title="Tam ekran aç" aria-label="Tam ekran aç">↗</a>
+            <button type="button" class="sai-icon sm" data-sai-info title="Bilgi" aria-label="Bilgi">i</button>
+            <button type="button" class="sai-icon sm" data-sai-close title="Kapat" aria-label="Kapat">✕</button>
+          </div>
+        </div>
+        <div class="sai-log mini" data-sai-log aria-live="polite">${renderMsgs()}</div>
+        <form class="sai-composer mini" data-sai-form>
+          <input data-sai-in type="text" placeholder="Skadi AI'a sor…" autocomplete="off" ${chat.busy ? "disabled" : ""}>
+          <button data-sai-send type="submit" aria-label="Gönder" ${chat.busy ? "disabled" : ""}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+      </section>`;
+      const lg = root.querySelector("[data-sai-log]");
+      if (lg) lg.scrollTop = lg.scrollHeight;
+    } else {
+      root.innerHTML = `<button type="button" class="sai-fab" data-sai-toggle aria-label="Skadi AI sohbetini aç" title="Skadi AI">
+        <img src="SkadiAI/skadi-ai-mini.svg" width="44" height="44" alt="">
+      </button>`;
+    }
+  }
+  document.addEventListener("skadi:render", ensureWidget);
 
   function openInfoPopup() {
     const OZ = window.SKADI_OZET || null;
@@ -345,7 +385,7 @@
     return `<div class="sai-shell">
       <div class="sai-topbar">
         <div class="sai-brand">
-          <img id="sai-face" src="${mascotSrc()}" width="44" height="44" alt="Skadi AI">
+          <img id="sai-face" data-sai-face src="${mascotSrc()}" width="44" height="44" alt="Skadi AI">
           <h1>Skadi <strong>AI</strong></h1>
         </div>
         <div class="sai-tools">
@@ -353,10 +393,10 @@
           <button type="button" class="sai-icon" data-sai-info title="Veri kaynağı ve model bilgisi" aria-label="Veri kaynağı ve model bilgisi">i</button>
         </div>
       </div>
-      <div class="sai-log" id="sai-log" aria-live="polite">${renderMsgs()}</div>
-      <form class="sai-composer" id="sai-form">
-        <input id="sai-in" type="text" placeholder="Bir soru sor veya bildiklerini yaz…" autocomplete="off" ${chat.busy ? "disabled" : ""}>
-        <button id="sai-send" type="submit" aria-label="Gönder" ${chat.busy ? "disabled" : ""}>
+      <div class="sai-log" id="sai-log" data-sai-log aria-live="polite">${renderMsgs()}</div>
+      <form class="sai-composer" id="sai-form" data-sai-form>
+        <input id="sai-in" data-sai-in type="text" placeholder="Bir soru sor veya bildiklerini yaz…" autocomplete="off" ${chat.busy ? "disabled" : ""}>
+        <button id="sai-send" data-sai-send type="submit" aria-label="Gönder" ${chat.busy ? "disabled" : ""}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
       </form>
@@ -364,9 +404,9 @@
   };
 
   document.addEventListener("submit", e => {
-    if (e.target && e.target.id === "sai-form") {
+    if (e.target && (e.target.id === "sai-form" || e.target.hasAttribute("data-sai-form"))) {
       e.preventDefault();
-      const inp = document.getElementById("sai-in");
+      const inp = e.target.querySelector("[data-sai-in]") || document.getElementById("sai-in");
       if (!inp) return;
       const val = inp.value;
       inp.value = "";
@@ -375,6 +415,8 @@
   });
 
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-sai-toggle]")) { chat.open = !chat.open; ensureWidget(); return; }
+    if (e.target.closest("[data-sai-close]")) { chat.open = false; ensureWidget(); return; }
     const q = e.target.closest("[data-sai-q]");
     if (q) { sendMessage(q.dataset.saiQ); return; }
     const actBtn = e.target.closest("[data-sai-a]");
@@ -411,7 +453,7 @@
       chat.mood = "default";
       chat.detectedSkills = [];
       saveChat();
-      render();
+      if (document.body.dataset.view === "sohbet") render(); else ensureWidget();
     }
   });
 })();
