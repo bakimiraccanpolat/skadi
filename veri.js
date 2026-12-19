@@ -2,7 +2,7 @@
 // Grafik kuralları Beceri Endeksi ile aynı: tek seri lacivert, değer metin renginde, her çubukta ipucu.
 const OZ = window.SKADI_OZET || null;
 const COUNTRY_TR = { TR: "Türkiye", US: "ABD", GB: "Birleşik Krallık", DE: "Almanya", NL: "Hollanda", IE: "İrlanda", FR: "Fransa", CA: "Kanada",
-  IN: "Hindistan", ES: "İspanya", PL: "Polonya", SG: "Singapur", JP: "Japonya", AU: "Avustralya", BR: "Brezilya", "?": "Konumu belirsiz" };
+  IN: "Hindistan", ES: "İspanya", PL: "Polonya", SG: "Singapur", JP: "Japonya", KR: "Güney Kore", AU: "Avustralya", BR: "Brezilya", "?": "Konumu belirsiz" };
 const LEVELS = [["staj", "Staj"], ["giriş", "Giriş seviyesi"], ["belirtilmemiş", "Seviye yazmıyor"], ["kıdemli", "Kıdemli ve yönetici"]];
 const MODES = [["uzaktan", "Uzaktan"], ["hibrit", "Hibrit"], ["belirtilmemiş", "Yazmıyor (çoğunlukla ofiste)"]];
 const DEGREES = [["lisans", "Lisans"], ["yüksek lisans", "Yüksek lisans"], ["doktora", "Doktora"], ["belirtilmemiş", "Derece yazmıyor"]];
@@ -68,9 +68,11 @@ document.addEventListener("click", e => {
 function nabiz() {
   if (!OZ) return "";
   const A = OZ.all, entry = (A.seviye["staj"] || 0) + (A.seviye["giriş"] || 0), remote = A.calisma["uzaktan"] || 0;
-  // Ülke sayısı gösterilmiyor: özet yalnızca en sık görülen konumları taşıyor, toplam ülke sayısı yok.
+  // Toplam ülke sayısı yalnızca özet dosyası "countryCount" taşıyorsa gösterilir. "countries" en sık konumların listesidir,
+  // uzunluğu toplamı vermez.
+  const ulke = Number.isFinite(OZ.countryCount) ? `, ${nf(OZ.countryCount)} ülke` : "";
   return `<section class="sec" id="s-nabiz" aria-labelledby="h-nabiz"><div class="sechead"><p class="eyebrow">Piyasa nabzı · ${day(OZ.updated)}</p><h2 id="h-nabiz">Bugün ilanlarda ne var?</h2>
-      <p class="lead">${nf(OZ.n)} teknik ilan, ${OZ.companies} şirket. Her sabah şirketlerin kendi ilan sayfalarından yeniden toplanıyor.</p></div>
+      <p class="lead">${nf(OZ.n)} teknik ilan, ${OZ.companies} şirket${ulke}. Her sabah şirketlerin kendi ilan sayfalarından yeniden toplanıyor.</p></div>
     <div class="ix-stats nb-stats">${vstat("Açık teknik ilan", nf(OZ.n), `${OZ.regions.tr || 0} tanesi Türkiye'de`)}${vstat("Staj ve giriş seviyesi", "%" + pct(entry, OZ.n), "başlığında yazanlar")}
       ${vstat("Uzaktan çalışma", "%" + pct(remote, OZ.n), "konumunda ya da metninde yazanlar")}${vstat("İstenen deneyim, medyan", A.deneyim.medyan == null ? "–" : `${String(A.deneyim.medyan).replace(".", ",")} yıl`, `yıl yazan ${nf(A.deneyim.n)} ilanda`)}</div>
     <div class="ix-grid">${vcard("En çok istenen beceriler", `Bugünkü ${nf(OZ.n)} ilanın yüzde kaçında geçiyor. Bir beceriye dokun, nerede ve ne için kullanıldığını gör.`,
