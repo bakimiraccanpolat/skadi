@@ -10,7 +10,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PATH = ROOT / "data" / "dogrulama.csv"
 
@@ -62,16 +61,17 @@ def evaluate(path=DEFAULT_PATH):
 
     for r in labelled:
         sys_f = (r.get("sistemin_alani") or "").strip()
-        true_f = (r.get("dogru_alan") or "").strip() or sys_f
-        field_pairs.append((sys_f, true_f))
+        true_f = (r.get("dogru_alan") or "").strip()
+        if true_f:
+            field_pairs.append((sys_f, true_f))
 
         pred = _split_skills(r.get("sistemin_becerileri"))
-        fp_set = _split_skills(r.get("yanlis_beceriler"))
-        fn_set = _split_skills(r.get("eksik_beceriler"))
+        fp_set = _split_skills(r.get("yanlis_beceriler")) & pred
+        fn_set = _split_skills(r.get("eksik_beceriler")) - pred
 
         fp = len(fp_set)
         fn = len(fn_set)
-        tp = max(0, len(pred) - fp)
+        tp = len(pred) - fp
         tp_sum += tp
         fp_sum += fp
         fn_sum += fn
@@ -84,7 +84,7 @@ def evaluate(path=DEFAULT_PATH):
         macro_f1.append(f1)
 
     f_ok = sum(1 for a, b in field_pairs if a == b)
-    f_acc = f_ok / len(field_pairs)
+    f_acc = f_ok / len(field_pairs) if field_pairs else 0.0
     f_lo, f_hi = wilson95(f_ok, len(field_pairs))
     kappa = cohens_kappa(field_pairs)
 
@@ -119,6 +119,8 @@ def evaluate(path=DEFAULT_PATH):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PATH
     res = evaluate(path)
     if not res["labelled"]:

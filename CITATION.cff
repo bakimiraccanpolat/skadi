@@ -8,6 +8,7 @@ authors:
   - family-names: "Canpolat"
     given-names: "Baki Miraç"
 repository-code: "https://github.com/bakimiraccanpolat/skadi"
+version: "1.0.0"
 date-released: "2026-12-19"
 keywords:
   - labor-market-analytics

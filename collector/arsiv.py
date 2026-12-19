@@ -82,7 +82,7 @@ def _share(n, t):
 
 
 def write(found, data, today=None, failed_companies=None):
-    today = today or dt.date.today().isoformat()
+    today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
     failed = set(failed_companies or ())
     (data / "arsiv").mkdir(parents=True, exist_ok=True)
     rows = [_row(p, today) for p in found]
@@ -149,6 +149,7 @@ def write_manifest(data, meta=None):
     files = {}
     targets = [
         "postings.csv", "postings.js", "ozet.js", "gundem.js",
+        "ai_analiz.js", "ai_analiz.json",
         "kayit.csv", "seri.csv", "istatistik.csv", "dogrulama.csv",
     ]
     arsiv_dir = data / "arsiv"
@@ -196,9 +197,13 @@ def _profile(ps):
 
 def summary(found, reg, seri, today, failed_companies=None):
     failed = set(failed_companies or ())
-    days = sorted({r["tarih"] for r in seri})
-    daily = [{"d": d, "n": int(r["ilan"])} for d in days for r in seri
-             if r["tarih"] == d and r["bolge"] == "*" and r["alan"] == "*" and r["beceri"] == "*"]
+    daily_map = {
+        r["tarih"]: int(r["ilan"])
+        for r in seri
+        if r["bolge"] == "*" and r["alan"] == "*" and r["beceri"] == "*"
+    }
+    days = sorted(daily_map.keys())
+    daily = [{"d": d, "n": daily_map[d]} for d in days]
     prev = days[-2] if len(days) > 1 else None
     # Bugün erişilemeyen şirketlerin dünkü ilanları yanlışlıkla kapanan sayılmasın.
     closed = sum(1 for r in reg.values() if r["son_gorulme"] == prev and r["sirket"] not in failed) if prev else 0

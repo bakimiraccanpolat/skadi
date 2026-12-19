@@ -124,8 +124,9 @@ def dedup(items):
     return out
 
 
-def collect(out_path=None):
+def collect(out_path=None, today=None):
     target = Path(out_path) if out_path else OUT
+    today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
     items = []
     sources = [
         ("lider", lambda: gnews(f"({LEADERS}) (jobs OR \"entry-level\" OR junior OR graduates OR career) when:90d", "en-US", "US", "US:en", "lider", 10)),
@@ -153,7 +154,7 @@ def collect(out_path=None):
     if not final:
         print(f"Gündem: hiç kayıt gelmedi; eski {target.name} korunuyor.")
         return []
-    payload = {"updated": dt.date.today().isoformat(), "items": final}
+    payload = {"updated": today, "items": final}
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(f".{target.name}.tmp")
     tmp.write_text("window.SKADI_GUNDEM=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")

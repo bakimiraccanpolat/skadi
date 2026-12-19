@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
 
+import ai_engine
 import arsiv
 import degerlendir
 import enrich
@@ -188,6 +189,35 @@ class TestGundemGuard(unittest.TestCase):
             self.assertEqual(out.read_text("utf-8"), sentinel)
 
 
+class TestAIEngine(unittest.TestCase):
+    def test_ai_engine_generates_valid_graph_model_and_context(self):
+        rows = [
+            _posting(f"https://e/w{i}", company=f"c{i%6}", field="web", sk=["Python", "React", "TypeScript", "SQL"]) for i in range(18)
+        ] + [
+            _posting(f"https://e/a{i}", company=f"c{i%6}", field="ai", sk=["Python", "PyTorch", "LLM", "Makine öğrenmesi"]) for i in range(18)
+        ] + [
+            _posting(f"https://e/d{i}", company=f"c{i%6}", field="devops", sk=["Docker", "Kubernetes", "AWS", "Terraform"]) for i in range(18)
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            payload = ai_engine.generate(rows, data_dir=data, day="2026-12-19")
+            self.assertTrue((data / "ai_analiz.js").exists())
+            self.assertTrue((data / "ai_analiz.json").exists())
+            self.assertEqual(payload["modelMeta"]["cvMode"], "company-group-kfold")
+            self.assertGreater(payload["modelMeta"]["accuracy"], 0.85)
+            self.assertIsNotNone(payload["modelMeta"]["brier"])
+            # Yinelenen beceriler olasılığı bozmamalı
+            p1 = ai_engine.predict_nb(payload["nbModel"], ["PyTorch", "LLM", "Python"])
+            p2 = ai_engine.predict_nb(payload["nbModel"], ["PyTorch", "PyTorch", "LLM", "Python"])
+            self.assertEqual(p1, p2)
+            self.assertEqual(max(p1, key=p1.get), "ai")
+            self.assertAlmostEqual(sum(p1.values()), 1.0, places=2)
+            ctx = ai_engine.build_prompt_context(["Python", "Python"], "ai", payload)
+            self.assertEqual(ctx["userSkills"], ["Python"])
+            self.assertEqual(ctx["targetField"], "ai")
+            self.assertIn("guardrail", ctx)
+
+
 class TestDataIntegrity(unittest.TestCase):
     def test_current_data_files_are_consistent(self):
         data = ROOT / "data"
@@ -238,6 +268,12 @@ class TestDataIntegrity(unittest.TestCase):
         dp = json.loads((data / "datapackage.json").read_text("utf-8"))
         self.assertEqual(dp["profile"], "tabular-data-package")
         self.assertGreaterEqual(len(dp["resources"]), 5)
+        # AI analiz çıktısı tutarlılığı
+        ai_data = json.loads((data / "ai_analiz.js").read_text("utf-8").split("=", 1)[1].rstrip(";\n"))
+        self.assertEqual(ai_data["updated"], oz["updated"])
+        self.assertEqual(ai_data["n"], oz["n"])
+        self.assertIn("nbModel", ai_data)
+        self.assertGreater(ai_data["modelMeta"]["accuracy"], 0.5)
 
 
 if __name__ == "__main__":
