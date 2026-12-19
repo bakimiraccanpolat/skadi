@@ -192,7 +192,11 @@ const views = {
     const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="qs-top"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p><a class="skadi-ai-link" href="#sohbet" aria-label="Skadi AI ile konuşarak yönünü bul"><img src="SkadiAI/skadi-ai-mini.svg" width="46" height="46" alt=""><span>Skadi <strong>AI</strong> ile konuş</span></a></div></div>
       <div class="doors">${QUESTIONS.map(door).join("")}</div>
       ${newsBand(icon)}</section>`;
-    return `${qs}
+    const rail = `<nav class="home-rail" aria-label="Ana sayfa akışı">${[
+      ["s-sorular", "Sorular"], ["s-nabiz", "Piyasa nabzı"], ["s-meslekler", "Meslekler"],
+      ["s-sorun", "Türkiye"], ["s-nasil", "Nasıl çalışır"], ["s-araclar", "Kendine bak"], ["s-fark", "Neden Skadi"],
+    ].map(([id, t], i) => `<a href="#${id}"${i === 0 ? ' aria-current="true"' : ""}><i></i><span>${t}</span></a>`).join("")}</nav>`;
+    return `${rail}${qs}
 
       ${nabiz()}
 
@@ -424,18 +428,39 @@ const bars = (() => {
 })();
 
 /* ---------- aşağı indikçe açılan sorular ---------- */
-let panelObserver;
+let panelObserver, railObserver, homeScrollY = 0;
 function startPanels() {
-  const panels = [...document.querySelectorAll(".panel")], strip = $(".strip");
+  const panels = [...document.querySelectorAll(".panel")], strip = $(".strip"), rail = $(".home-rail");
   // Yaklaşınca açılır; ekrandan çıkınca çizim durur, böylece bilgisayar yorulmaz.
   const io = panelObserver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("open"); e.target.classList.toggle("live", e.isIntersecting); }), { rootMargin: "0px 0px -22% 0px" });
-  if (!strip) { panels.forEach(p => io.observe(p)); return; }
-  const here = new IntersectionObserver(es => es.forEach(e => {
-    const a = strip.querySelector(`[href="#${e.target.id}"]`);
-    if (!e.isIntersecting) { a.removeAttribute("aria-current"); return; }
-    a.setAttribute("aria-current", "true"); strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
-  }), { rootMargin: "-45% 0px -54% 0px" });
-  panels.forEach(p => { io.observe(p); here.observe(p); });
+  panels.forEach(p => io.observe(p));
+  if (strip) {
+    const here = new IntersectionObserver(es => es.forEach(e => {
+      const a = strip.querySelector(`[href="#${e.target.id}"]`);
+      if (!a) return;
+      if (!e.isIntersecting) { a.removeAttribute("aria-current"); return; }
+      a.setAttribute("aria-current", "true"); strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+    }), { rootMargin: "-45% 0px -54% 0px" });
+    panels.forEach(p => here.observe(p));
+  }
+  railObserver?.disconnect();
+  if (rail) {
+    const links = [...rail.querySelectorAll("a")];
+    const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    railObserver = new IntersectionObserver(es => {
+      const vis = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!vis.length) return;
+      const curId = vis[0].target.id;
+      links.forEach(a => {
+        const on = a.getAttribute("href") === "#" + curId;
+        if (on) {
+          a.setAttribute("aria-current", "true");
+          if (innerWidth < 1220) rail.scrollTo({ left: a.offsetLeft - (rail.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+        } else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    secs.forEach(s => railObserver.observe(s));
+  }
 }
 
 const trView = { field: "", junior: false };
@@ -455,14 +480,19 @@ function render(focus) {
   if (pop.open) pop.close();
   document.body.dataset.view = v;
   panelObserver?.disconnect();
+  railObserver?.disconnect();
   app.innerHTML = views[v]();
   document.title = v === "ana" ? "Skadi" : `${$("#app h1").textContent} | Skadi`;
   slider.start(v === "ana"); menu.mark(v);
   document.dispatchEvent(new Event("skadi:render"));
   if (v === "ana") startPanels();
   if (jump && document.getElementById(jump)) { bars.jump(); document.getElementById(jump).scrollIntoView({ behavior: "instant" }); if (deep) portal.open(deep, true); return; }
+  if (v === "ana" && homeScrollY > 0 && focus) { scrollTo({ top: homeScrollY, behavior: "instant" }); app.focus({ preventScroll: true }); return; }
   if (focus) { scrollTo({top: 0, behavior: "instant"}); app.focus({ preventScroll: true }); }
 }
+document.addEventListener("click", e => {
+  if (e.target.closest("a.brand")) homeScrollY = 0;
+});
 addEventListener("hashchange", () => {
   const h = location.hash.slice(1), home = document.body.dataset.view === "ana";
   if (home && h.startsWith("v-") && $(`#s-${CSS.escape(h.slice(2))}`)) { portal.open(h.slice(2)); return; }
@@ -471,6 +501,7 @@ addEventListener("hashchange", () => {
     portal.close(!homeTarget);
     if (homeTarget) return;
   }
+  if (home && h && h !== "ana" && !h.startsWith("s-")) homeScrollY = scrollY;
   if (location.hash.startsWith("#s-")) bars.jump(); if (location.hash.startsWith("#s-") && document.getElementById(location.hash.slice(1))) return; render(true); });
 $("#app").addEventListener("change", e => { if ("trj" in e.target.dataset) { trView.junior = e.target.checked; render(); $("[data-trj]")?.focus({ preventScroll: true }); } });
 $("#app").addEventListener("click", e => {

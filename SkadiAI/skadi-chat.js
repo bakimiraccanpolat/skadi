@@ -1,8 +1,8 @@
-// Skadi AI: Profesyonel konuşma tabanlı kariyer danışmanı (DeepSeek V4.1 Flash + 10.651 gerçek ilan + çevrimdışı ML yedeği).
+// Skadi AI: Agentic kariyer danışmanı (DeepSeek V4.1 Flash JSON aksiyon protokolü + 10.651 gerçek ilan + çevrimdışı ML yedeği).
 (() => {
   const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
   const OR_MODEL = "deepseek/deepseek-v4.1-flash-1214";
-  const STORE_KEY = "skadi_chat_v2";
+  const STORE_KEY = "skadi_chat_v3";
   const KEY_STORE = "skadi_or_key";
 
   function getApiKey() {
@@ -12,10 +12,10 @@
   }
 
   const QUICK = [
-    { t: "Bana uygun alanı bul", q: "Hiçbir şey bilmiyorum, birkaç kısa soruyla bana en uygun yazılım alanını bulalım." },
-    { t: "Becerilerime göre öner", q: "Python ve SQL biliyorum, 11 alan içinde hangisi bana en yakın ve sıradaki 3 adımım ne olmalı?" },
-    { t: "Türkiye yeni mezun piyasası", q: "Türkiye'de staj ve yeni mezun ilanları en çok hangi becerileri istiyor?" },
-    { t: "Yapay zekâ ve gelecek", q: "Yapay zekâ yazılımcıları bitirecek mi? Güncel ilanlar ve araştırmalar ne gösteriyor?" },
+    { t: "Alanımı birlikte bulalım", q: "Hiçbir şey bilmiyorum, konuşarak bana uygun alanı bulalım." },
+    { t: "Bildiklerime göre öner", q: "Python ve SQL biliyorum, bana en uygun alan ve sıradaki adım ne?" },
+    { t: "Türkiye yeni mezun", q: "Türkiye'de staj ve yeni mezun ilanları ne istiyor?" },
+    { t: "Yapay zekâ ve gelecek", q: "Yapay zekâ yazılımcıları bitirecek mi? Gerçek veriler ne diyor?" },
   ];
 
   const SKILL_ALIASES = {
@@ -88,8 +88,8 @@
 
     const fieldCounts = OZ && OZ.fields
       ? Object.entries(OZ.fields).sort((a, b) => b[1].n - a[1].n)
-          .map(([f, p]) => `${(FIELDS[f] && FIELDS[f].name) || f} (${f}): ${p.n} ilan, medyan deneyim ${p.deneyim?.medyan ?? "–"} yıl, ABD ücret medyanı ${p.ucret?.medyan ? "$" + Math.round(p.ucret.medyan / 1000) + "k" : "–"}`)
-          .join("\n")
+          .map(([f, p]) => `${f} (${(FIELDS[f] && FIELDS[f].name) || f}): ${p.n} ilan, medyan ${p.deneyim?.medyan ?? "–"} yıl`)
+          .join("; ")
       : "";
 
     let mlSummary = "";
@@ -98,24 +98,14 @@
       const probs = predictFieldAI(new Set(info.skills));
       if (probs && probs.length) {
         if (!focusField) focusField = probs[0].f;
-        mlSummary = "Çevrimdışı Bernoulli Naive Bayes tahmini: " +
-          probs.slice(0, 4).map(x => `${FIELDS[x.f]?.name || x.f} %${x.p}`).join(", ");
+        mlSummary = "ML tahmini: " + probs.slice(0, 3).map(x => `${FIELDS[x.f]?.name || x.f} %${x.p}`).join(", ");
       }
     }
 
     let pathSummary = "";
     if (focusField && AI && AI.learningPaths && AI.learningPaths[focusField]) {
-      pathSummary = `${FIELDS[focusField]?.name || focusField} öncelikli öğrenme sırası: ` +
-        AI.learningPaths[focusField].slice(0, 6).map(x => `${x.s} (+${x.gain} puan)`).join(", ");
-    }
-
-    let graphSummary = "";
-    if (info.skills.length && AI && AI.skillGraph) {
-      const pairs = info.skills.slice(0, 3).map(s => {
-        const rel = (AI.skillGraph[s] || []).slice(0, 3).map(e => `${e.s} (%${Math.round(e.cond * 100)})`).join(", ");
-        return rel ? `${s} -> ${rel}` : "";
-      }).filter(Boolean);
-      graphSummary = pairs.join(" | ");
+      pathSummary = `${FIELDS[focusField]?.name || focusField} öncelikli beceriler: ` +
+        AI.learningPaths[focusField].slice(0, 5).map(x => x.s).join(", ");
     }
 
     let sampleJobs = [];
@@ -129,46 +119,77 @@
     }
 
     const systemPrompt = [
-      "Sen Skadi AI'sın: üniversite bilgisayar/yazılım öğrencileri için kıdemli, dürüst ve veri-temelli bir kariyer mentorüsün.",
-      "ÜSLUP VE KALİTE KURALLARI:",
-      "1. Yapay dolgu girişleri ('Harika soru!', 'Tabii ki yardımcı olayım!') KULLANMA; doğrudan öze gir.",
-      "2. Yalnızca aşağıda verilen gerçek Skadi verilerine dayan; kesinlikle rakam veya istatistik uydurma.",
-      "3. Kullanıcı henüz alanını bilmiyorsa tek seferde 2 kısa, keskin ve seçilebilir soru sor (ilgi + çalışma tarzı); 2. veya 3. turda somut olarak en uygun 2 alanı, nedenini ve 1 saatlik somut ilk denemeyi öner.",
-      "4. Kullanıcı beceri veya alan belirttiyse şu temiz yapıyla cevap ver: Kısa tanı (1-2 cümle) → En yüksek getirili 3 beceri (madde madde, gerçek veriye dayalı) → Somut 1 saatlik ilk adım.",
-      "5. Cevabın net, okunaklı, en fazla 150 kelime olsun. Markdown kalın (**...**) ve kısa madde listeleri (- ...) kullan.",
+      "Sen Skadi AI'sın: üniversite öğrencisiyle doğal, samimi, zeki ve hiç robotik olmayan bir arkadaş/mentor gibi konuşan agentic bir asistansın.",
+      "YANITINI MUTLAKA YALNIZCA GEÇERLİ BİR JSON NESNESİ OLARAK VER (başında/sonunda açıklama veya kod bloğu olmadan):",
+      '{"reply":"...", "choices":["...", "..."], "actions":[{"type":"navigate","label":"...","hash":"#m-ai"}]}',
       "",
-      `GERÇEK VERİ BAĞLAMI (${OZ ? OZ.updated : "2026-12-19"}):`,
-      OZ ? `- Arşiv: ${OZ.n} açık teknik ilan, ${OZ.companies} şirket, ${OZ.countryCount || 53} ülke (Türkiye: ${OZ.regions?.tr || 0} ilan).` : "",
-      OZ && OZ.wilson95 ? `- En sık 8 beceri: ${OZ.wilson95.slice(0, 8).map(x => `${x[0]} %${x[2]}`).join(", ")}.` : "",
-      fieldCounts ? `- 11 Uzmanlık Alanı:\n${fieldCounts}` : "",
-      info.skills.length ? `- Kullanıcının becerileri: ${info.skills.join(", ")}` : "- Kullanıcı beceri belirtmedi.",
+      "JSON ALAN KURALLARI:",
+      '- "reply": Çok doğal, insansı, kısa (en fazla 2-3 cümle, 65 kelime) Türkçe yanıt. Asla "Harika soru!", "1) ... 2) ..." gibi yapay şablonlar kullanma. Seçenekleri reply metnine yazma; onları "choices" dizisine koy çünkü site onları gerçek tıklanabilir butonlara çevirecek!',
+      '- "choices": Kullanıcının tek tıkla cevap verebileceği 2 ila 4 kısa, net seçenek (her biri en fazla 6 kelime). Eğer konuşma net bir sonuca ulaştıysa boş [] olabilir veya devam sorusu sunabilir.',
+      '- "actions": Sitenin doğrudan çalıştırabileceği en fazla 2 eylem (isteğe bağlı, yoksa []):',
+      '   * {"type":"save_skills","label":"Python ve SQL\'i profilime ekle","skills":["Python","SQL"]} (yalnızca geçerli beceri adlarıyla)',
+      '   * {"type":"navigate","label":"Yapay zekâ sayfasını aç","hash":"#m-ai"} (geçerli hashler: #m-web, #m-backend, #m-frontend, #m-ai, #m-veri, #m-guvenlik, #m-devops, #m-mobil, #m-oyun, #m-qa, #m-gomulu, #endeks, #turkiye, #veri, #v-gundem, #sonuc)',
+      '   * {"type":"filter_tr","label":"Türkiye Web ilanlarını aç","field":"web"}',
+      "- Rakam uydurma; yalnızca aşağıdaki gerçek veriye dayan.",
+      "",
+      `GERÇEK SKADİ VERİSİ (${OZ ? OZ.updated : "2026-12-19"}):`,
+      OZ ? `Arşiv: ${OZ.n} teknik ilan, ${OZ.companies} şirket, ${OZ.countryCount || 53} ülke, Türkiye: ${OZ.regions?.tr || 0} ilan.` : "",
+      OZ && OZ.wilson95 ? `En sık beceriler: ${OZ.wilson95.slice(0, 8).map(x => `${x[0]} %${x[2]}`).join(", ")}.` : "",
+      fieldCounts ? `11 Alan: ${fieldCounts}` : "",
+      info.skills.length ? `Kullanıcının becerileri: ${info.skills.join(", ")}` : "Kullanıcı henüz beceri belirtmedi.",
       mlSummary,
       pathSummary,
-      graphSummary,
-      sampleJobs.length ? `- İlgili açık ilan örnekleri: ${sampleJobs.map(j => `${j.title} (${j.company})`).join("; ")}` : "",
     ].filter(Boolean).join("\n");
 
     return { systemPrompt, info, focusField, sampleJobs };
   }
 
+  function parseAgenticResponse(raw, ctx) {
+    const clean = (raw || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+    try {
+      const obj = JSON.parse(clean);
+      if (obj && typeof obj.reply === "string") {
+        const validHashes = new Set(["#endeks", "#turkiye", "#veri", "#v-gundem", "#sonuc", "#s-meslekler",
+          ...Object.keys(FIELDS).map(k => "#m-" + k)]);
+        const choices = Array.isArray(obj.choices)
+          ? obj.choices.filter(x => typeof x === "string" && x.trim()).slice(0, 4)
+          : [];
+        const actions = Array.isArray(obj.actions)
+          ? obj.actions.filter(a => a && typeof a.label === "string" && (
+              (a.type === "navigate" && validHashes.has(a.hash)) ||
+              (a.type === "save_skills" && Array.isArray(a.skills) && a.skills.length) ||
+              (a.type === "filter_tr" && FIELDS[a.field])
+            )).slice(0, 3)
+          : [];
+        return { text: obj.reply.trim(), choices, actions };
+      }
+    } catch { /* düz metin gelirse güvenli düşüş */ }
+    return { text: clean || "Şu an yanıt üretemedim, tekrar dener misin?", choices: [], actions: [] };
+  }
+
   function offlineFallbackReply(ctx) {
     const { info, focusField, sampleJobs } = ctx;
-    const lines = [];
-    if (info.skills.length) lines.push(`Mevcut temelin: **${info.skills.join(", ")}**.`);
+    const actions = [];
+    if (info.skills.length) {
+      actions.push({ type: "save_skills", label: `${info.skills.slice(0, 3).join(", ")} profilime ekle`, skills: info.skills });
+    }
     if (focusField && FIELDS[focusField]) {
       const F = FIELDS[focusField];
-      lines.push(`Verilerimize göre en güçlü eşleşme: **${F.name}**.`);
       const path = window.SKADI_AI?.learningPaths?.[focusField]?.filter(x => !info.skills.includes(x.s)).slice(0, 3) || [];
-      if (path.length) {
-        lines.push("**Öncelikli 3 beceri:**\n" + path.map(x => `- **${x.s}** (+${x.gain} puan yakınlık)`).join("\n"));
-      }
-      lines.push(`**1 saatlik ilk adım:** ${F.trial}`);
-    } else {
-      lines.push("Sana en uygun yönü netleştirmek için 2 kısa soru:");
-      lines.push("- **Hangisi seni daha çok çeker?** Ekranda görünen ürün/oyun mu, veri ve yapay zekâ modelleri mi, yoksa arka plan sistemleri/güvenlik/donanım mı?");
-      lines.push("- **Şu an derste ya da kendi başına dokunduğun bir dil/araç var mı?** (Hiç yoksa 'sıfırdan' yazman yeterli.)");
+      actions.push({ type: "navigate", label: `${F.name} sayfasını aç`, hash: `#m-${focusField}` });
+      return {
+        text: `Verilerimize göre sana en yakın yön **${F.name}**. ${path.length ? `Önce **${path.map(x => x.s).join(", ")}** odaklı ilerlemen yakınlığını en hızlı artırır.` : ""}`,
+        choices: ["1 saatlik başlangıç projesi öner", "Türkiye'deki ilanlara bakalım", "Alternatif başka bir alan öner"],
+        actions,
+        jobs: sampleJobs,
+      };
     }
-    return { text: lines.join("\n\n"), jobs: sampleJobs };
+    return {
+      text: "Sıfırdan birlikte bulalım — seni bilgisayar başında en çok hangisi heyecanlandırır?",
+      choices: ["Görsel arayüz ve web/mobil ürün", "Yapay zekâ ve veri modelleri", "Arka plan sistemleri ve güvenlik", "Oyun veya robotik/donanım"],
+      actions: [],
+      jobs: [],
+    };
   }
 
   function formatMd(text) {
@@ -230,19 +251,27 @@
         body: JSON.stringify({
           model: OR_MODEL,
           messages: apiMsgs,
-          max_tokens: 650,
-          temperature: 0.55,
+          max_tokens: 550,
+          temperature: 0.65,
           reasoning: { effort: "none" },
+          response_format: { type: "json_object" },
         }),
       });
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       const data = await resp.json();
-      const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
-      if (!reply) throw new Error("Boş yanıt");
-      chat.msgs.push({ role: "assistant", text: reply, jobs: ctx.sampleJobs, field: ctx.focusField });
+      const raw = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
+      if (!raw) throw new Error("Boş yanıt");
+      const parsed = parseAgenticResponse(raw, ctx);
+      chat.msgs.push({
+        role: "assistant",
+        text: parsed.text,
+        choices: parsed.choices,
+        actions: parsed.actions,
+        jobs: ctx.focusField ? ctx.sampleJobs : [],
+      });
     } catch {
       const fb = offlineFallbackReply(ctx);
-      chat.msgs.push({ role: "assistant", text: fb.text, jobs: fb.jobs, field: ctx.focusField });
+      chat.msgs.push({ role: "assistant", text: fb.text, choices: fb.choices, actions: fb.actions, jobs: fb.jobs });
     } finally {
       chat.busy = false;
       chat.mood = "happy";
@@ -259,20 +288,30 @@
         <div class="sai-grid">${QUICK.map(q => `<button type="button" data-sai-q="${esc(q.q)}"><b>${esc(q.t)}</b><span>${esc(q.q)}</span></button>`).join("")}</div>
       </div>`;
     }
-    return chat.msgs.map(m => {
+    const lastIdx = chat.msgs.length - 1;
+    return chat.msgs.map((m, idx) => {
       if (m.role === "user") {
         return `<div class="sai-msg user"><div class="sai-bubble">${formatMd(m.text)}</div></div>`;
       }
+      const isLast = idx === lastIdx && !chat.busy;
+      const choicesHtml = isLast && m.choices && m.choices.length
+        ? `<div class="sai-choices" role="group" aria-label="Önerilen seçenekler">${m.choices.map(c =>
+            `<button type="button" data-sai-q="${esc(c)}">${esc(c)}</button>`).join("")}</div>`
+        : "";
+      const actionsHtml = m.actions && m.actions.length
+        ? `<div class="sai-actions">${m.actions.map((a, ai) =>
+            `<button type="button" class="sai-act${a.done ? " done" : ""}" data-sai-m="${idx}" data-sai-a="${ai}">${a.done ? "✓ " : "⚡ "}${esc(a.label)}</button>`).join("")}</div>`
+        : "";
       const jobsHtml = m.jobs && m.jobs.length
         ? `<details class="sai-sources"><summary>İlgili açık ilanlar (${m.jobs.length})</summary><ul>${m.jobs.map(j =>
             `<li><a href="${link(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a> <span>${firm(j.company)}</span></li>`).join("")}</ul></details>`
         : "";
-      const fieldLink = m.field && FIELDS[m.field]
-        ? `<a class="sai-pill" href="#m-${m.field}">${FIELDS[m.field].name} →</a>`
-        : "";
       return `<div class="sai-msg bot">
         <img class="sai-av" src="SkadiAI/skadi-ai-mini.svg" width="34" height="34" alt="">
-        <div class="sai-bubble">${formatMd(m.text)}${jobsHtml}${fieldLink ? `<div class="sai-foot">${fieldLink}</div>` : ""}</div>
+        <div class="sai-col">
+          <div class="sai-bubble">${formatMd(m.text)}${actionsHtml}${jobsHtml}</div>
+          ${choicesHtml}
+        </div>
       </div>`;
     }).join("") + (chat.busy ? `<div class="sai-msg bot"><img class="sai-av" src="SkadiAI/skadi-ai-dusunuyor.svg" width="34" height="34" alt=""><div class="sai-bubble sai-dots"><span></span><span></span><span></span></div></div>` : "");
   }
@@ -294,17 +333,15 @@
     const hasKey = Boolean(getApiKey());
     popup("Skadi AI hakkında", `
       <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.651"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 444} şirket, ${OZ ? (OZ.countryCount || 53) : 53} ülke, 11 uzmanlık alanı) dayandırır.</p>
-      <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet kesilirse veya anahtar tanımlı değilse tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (%${Math.round(mm.accuracy * 100)} 5-katlı GroupKFold doğruluk)` : ""} otomatik devreye girer.</p>
-      <p class="note">Sohbet geçmişin yalnızca bu tarayıcı sekmesinde (<code>sessionStorage</code>) tutulur; sunucuya kaydedilmez. <a href="#veri">Açık veri ve yöntem →</a></p>
+      <p><b>Agentic mod:</b> Önerilen seçenekler tıklanabilir buton olarak çıkar; profiline beceri ekleyebilir ve ilgili Skadi ekranlarını tek tıkla açabilir.</p>
+      <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (%${Math.round(mm.accuracy * 100)} 5-katlı GroupKFold doğruluk)` : ""} devreye girer.</p>
+      <p class="note">Sohbet geçmişin yalnızca bu sekmede tutulur. <a href="#veri">Açık veri ve yöntem →</a></p>
       <div class="sai-keybox"><label for="sai-key-in">İsteğe bağlı OpenRouter API anahtarı (${hasKey ? "etkin" : "çevrimdışı mod"})</label>
         <div class="sai-keyrow"><input id="sai-key-in" type="password" placeholder="sk-or-v1-..." value=""><button type="button" class="plain" data-sai-savekey>Kaydet</button></div></div>
     `);
   }
 
   window.sohbetView = () => {
-    const syncBar = chat.detectedSkills.length
-      ? `<div class="sai-sync"><span>Yakalanan beceriler: <b>${chat.detectedSkills.map(esc).join(", ")}</b></span><button type="button" class="link" data-sai-sync>Profilime aktar →</button></div>`
-      : "";
     return `<div class="sai-shell">
       <div class="sai-topbar">
         <div class="sai-brand">
@@ -316,7 +353,6 @@
           <button type="button" class="sai-icon" data-sai-info title="Veri kaynağı ve model bilgisi" aria-label="Veri kaynağı ve model bilgisi">i</button>
         </div>
       </div>
-      ${syncBar}
       <div class="sai-log" id="sai-log" aria-live="polite">${renderMsgs()}</div>
       <form class="sai-composer" id="sai-form">
         <input id="sai-in" type="text" placeholder="Bir soru sor veya bildiklerini yaz…" autocomplete="off" ${chat.busy ? "disabled" : ""}>
@@ -341,6 +377,28 @@
   document.addEventListener("click", e => {
     const q = e.target.closest("[data-sai-q]");
     if (q) { sendMessage(q.dataset.saiQ); return; }
+    const actBtn = e.target.closest("[data-sai-a]");
+    if (actBtn) {
+      const m = chat.msgs[Number(actBtn.dataset.saiM)];
+      const act = m && m.actions && m.actions[Number(actBtn.dataset.saiA)];
+      if (!act) return;
+      if (act.type === "save_skills" && typeof state !== "undefined") {
+        const valid = (act.skills || []).filter(s => window.PUSULA_DATA && PUSULA_DATA.skills[s]);
+        if (valid.length) {
+          state.skills = [...new Set([...state.skills, ...valid])];
+          if (typeof save === "function") save();
+          act.done = true;
+          saveChat();
+          paintChat();
+        }
+      } else if (act.type === "navigate" && act.hash) {
+        location.hash = act.hash;
+      } else if (act.type === "filter_tr" && act.field) {
+        if (typeof trView !== "undefined") trView.field = act.field;
+        location.hash = "#turkiye";
+      }
+      return;
+    }
     if (e.target.closest("[data-sai-info]")) { openInfoPopup(); return; }
     if (e.target.closest("[data-sai-savekey]")) {
       const k = (document.getElementById("sai-key-in")?.value || "").trim();
@@ -354,14 +412,6 @@
       chat.detectedSkills = [];
       saveChat();
       render();
-      return;
-    }
-    if (e.target.closest("[data-sai-sync]")) {
-      if (typeof state !== "undefined" && chat.detectedSkills.length) {
-        state.skills = [...new Set([...state.skills, ...chat.detectedSkills])];
-        if (typeof save === "function") save();
-        location.hash = "#sonuc";
-      }
     }
   });
 })();

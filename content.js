@@ -253,10 +253,11 @@ const PAGES = {
     <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
     <p>Bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },
-  destek: { group: "Destek", h: "Bunu tek başına taşımak zorunda değilsin", body: `<p class="lead">Kaygı uykunu, derslerini veya günlük hayatını etkiliyorsa biriyle konuşmanın zamanı gelmiş olabilir.</p>
-    <h2>Üniversitende</h2><p>Üniversitelerin psikolojik danışma birimleri öğrencilerle görüşür. Nasıl randevu alacağını üniversitenin sitesinden veya öğrenci işlerinden öğrenebilirsin.</p>
-    <h2>Yakınında</h2><p>Güvendiğin bir arkadaşına, ailenden birine veya danışman hocana tek bir cümleyle başlayabilirsin: “Bu aralar geleceği çok düşünüyorum.”</p>
-    <h2>Acil durumda</h2><p>Kendine zarar verme düşüncen varsa bekleme, <a href="tel:112">112</a>'yi ara.</p>` },
+  destek: { group: "Proje desteği", h: "Skadi'ye nasıl destek olabilirsin?", body: `<p class="lead">Skadi reklamsız, ücretsiz ve tamamen açık kaynak bir öğrenci projesidir. Gelişmesine şu yollarla doğrudan katkı verebilirsin:</p>
+    <h2>1. Yeni şirket ve açık ilan panosu öner</h2><p>Türkiye'den veya dünyadan herkese açık Greenhouse, Lever, Ashby, Recruitee ya da SmartRecruiters kariyer sayfası kullanan şirketleri <a href="https://github.com/bakimiraccanpolat/skadi/issues" target="_blank" rel="noopener">GitHub Issues</a> üzerinden önerebilirsin.</p>
+    <h2>2. Veri doğrulamasına ve koda katıl</h2><p><code>data/dogrulama.csv</code> dosyasındaki 40 tabakalı ilandan birkaçını inceleyip beceri/alan doğruluğunu etiketleyerek ya da arayüz/veri hattı için Pull Request açarak akademik doğruluğu büyütebilirsin.</p>
+    <h2>3. Projeyi arkadaşlarınla ve kulübünle paylaş</h2><p>Skadi'yi bölüm gruplarında paylaşmak ve geri bildirim bırakmak bizim için en büyük destek. <a href="https://github.com/bakimiraccanpolat/skadi" target="_blank" rel="noopener">GitHub deposuna yıldız ver →</a></p>
+    <p class="note">Not: Skadi bir tıbbi veya psikolojik destek hizmeti değildir; kişisel kaygı için destek arıyorsan üniversitenin psikolojik danışma birimine başvurabilirsin.</p>` },
 };
 
 // "Bugün ilanlarda ne var?" bölümünde bir beceriye dokununca açılan kısa açıklama: nerede ve ne için kullanılır.

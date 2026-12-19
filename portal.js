@@ -18,7 +18,7 @@ const portal = (() => {
     float r = length(d), a = atan(d.y, d.x);
     float pull = smoothstep(0., .5, p), hole = 2.5 * pow(smoothstep(.06, .72, p), 2.4), still = smoothstep(.74, 1., p);
     // Dışarısı: görüntü merkeze doğru kıvrılır.
-    float a2 = a + pull * 5.5 * exp(-r * 2.3 / (.3 + pull)), r2 = r + pull * .1 / (r + .12);
+    float a2 = a + pull * 1.35 * exp(-r * 2.1 / (.4 + pull)), r2 = r + pull * .04 / (r + .2);
     vec3 col = img(cover(c + vec2(cos(a2), sin(a2)) * r2 / asp));
     float shade = uv.y < .36 ? mix(.78, .4, uv.y / .36) : mix(.4, .08, smoothstep(.36, .66, uv.y));
     col = mix(col, NAVY, shade * vid * (1. - pull * .5));
@@ -34,7 +34,7 @@ const portal = (() => {
     col = mix(col, w, (1. - smoothstep(hole - .05, hole + .01, rr)) * step(.002, hole));
     // Portalın parlayan ağzı
     float edge = abs(rr - hole);
-    col += (exp(-edge * 11.) * glow + exp(-edge * 42.) * vec3(.9)) * smoothstep(.02, .2, p) * (1. - still);
+    col += (exp(-edge * 14.) * glow * .45 + exp(-edge * 48.) * vec3(.35)) * smoothstep(.02, .2, p) * (1. - still);
     gl_FragColor = vec4(col, 1.);
   }`;
   const gfx = (() => {
@@ -90,16 +90,19 @@ const portal = (() => {
     const keep = (v, m) => Math.min(m * .85, Math.max(m * .15, v));
     const x = keep(r.left + r.width / 2, W), y = keep(r.top + r.height / 2, H);
     from = [x / W, 1 - y / H];
-    if (!calm()) blocks().forEach(el => { // ekrandaki her şey dönerek deliğe çekilir
+    if (!calm()) blocks().forEach(el => { // yumuşak derinlik ve sönme geçişi (göz yoran sert dönme yok)
       const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > H || !b.width) return;
-      const dx = x - b.left - b.width / 2, dy = y - b.top - b.height / 2, mine = el.id === "s-" + q, t = mine ? .12 : 0;
-      held(el, [{ transform: "none", opacity: 1, offset: 0 }, { transform: "none", opacity: 1, offset: t, easing: "cubic-bezier(.6,0,.9,.5)" },
-        { transform: `translate(${dx * .72}px,${dy * .72}px) rotate(${mine ? 70 : 110}deg) scale(.3)`, opacity: 1, offset: t + .24, easing: "linear" },
-        { transform: `translate(${dx}px,${dy}px) rotate(${mine ? 170 : 230}deg) scale(.01)`, opacity: 0, offset: t + .33 }, { transform: `translate(${dx}px,${dy}px) scale(0)`, opacity: 0, offset: 1 }]);
+      const mine = el.id === "s-" + q, t = mine ? .08 : 0;
+      held(el, [
+        { transform: "none", opacity: 1, offset: 0 },
+        { transform: "none", opacity: 1, offset: t, easing: "cubic-bezier(.25,.6,.35,1)" },
+        { transform: "scale(.95)", opacity: 0, offset: t + .42 },
+        { transform: "scale(.95)", opacity: 0, offset: 1 }
+      ]);
     });
-    if (gfx) held($(".in", box), [{ opacity: 0, transform: "scale(.12) rotate(-14deg)", offset: 0 }, { opacity: 0, transform: "scale(.12) rotate(-14deg)", offset: .64, easing: "cubic-bezier(.15,.8,.3,1)" }, { opacity: 1, transform: "none", offset: 1 }]);
+    if (gfx) held($(".in", box), [{ opacity: 0, transform: "translateY(14px) scale(.985)", offset: 0 }, { opacity: 0, transform: "translateY(14px) scale(.985)", offset: .48, easing: "cubic-bezier(.2,.8,.25,1)" }, { opacity: 1, transform: "none", offset: 1 }]);
     else held(box, [{ opacity: 0 }, { opacity: 1 }]);
-    held($(".portal-bar", box), [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .8 }, { opacity: 1, offset: 1 }]);
+    held($(".portal-bar", box), [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .65 }, { opacity: 1, offset: 1 }]);
   }
   // Seçilen bölümün başlığı üstteki çubuğun hemen altına gelir; bölüm yoksa sayfa en üstten başlar.
   const place = at => {
