@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUtc": "2026-12-19T11:54:33Z",
+  "generatedAtUtc": "2026-12-19T12:15:07Z",
   "python": "3.13.2",
   "run": {
     "boardsTotal": 449,
@@ -26,6 +26,14 @@
     "gundem.js": {
       "bytes": 13683,
       "sha256": "2540c908084b51605cca542412c2bad9dcacb87e43d46db79de6a70f1d71977a"
+    },
+    "ai_analiz.js": {
+      "bytes": 48022,
+      "sha256": "ade916ddc453df88db8e2c1f7dd6b3eafe08f40efcece134ac9b5f5ac91226c9"
+    },
+    "ai_analiz.json": {
+      "bytes": 93788,
+      "sha256": "5f98d8e42c9ef1ade9d271fb2599adef2a855ce324bd037e9249f958e650af0b"
     },
     "kayit.csv": {
       "bytes": 1136160,

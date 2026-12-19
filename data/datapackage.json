@@ -121,6 +121,48 @@
           {"name": "eksik_beceriler", "type": "string"}
         ]
       }
+    },
+    {
+      "name": "arsiv-gunluk",
+      "path": "arsiv/2026-12-19.csv.gz",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "O gün açık olan bütün teknik ilanlar ve çıkarılan 20 olgu sütunu (her gün yeni YYYY-MM-DD.csv.gz eklenir).",
+      "schema": {
+        "primaryKey": "id",
+        "fields": [
+          {"name": "id", "type": "string"},
+          {"name": "tarih", "type": "date"},
+          {"name": "kaynak", "type": "string"},
+          {"name": "sirket", "type": "string"},
+          {"name": "baslik", "type": "string"},
+          {"name": "konum", "type": "string"},
+          {"name": "ulke", "type": "string"},
+          {"name": "bolge", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "seviye", "type": "string"},
+          {"name": "calisma", "type": "string"},
+          {"name": "deneyim_yil", "type": "integer"},
+          {"name": "derece", "type": "string"},
+          {"name": "dengi_kabul", "type": "integer"},
+          {"name": "ucret_min", "type": "integer"},
+          {"name": "ucret_max", "type": "integer"},
+          {"name": "para", "type": "string"},
+          {"name": "ilan_tarihi", "type": "string"},
+          {"name": "beceriler", "type": "string"},
+          {"name": "url", "type": "string", "format": "uri"}
+        ]
+      }
+    },
+    {
+      "name": "ai-analiz",
+      "path": "ai_analiz.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "Şirket kotası ve GroupKFold CV ile üretilen beceri birliktelik ağı (NPMI/Lift), alan imza becerileri, öğrenci öğrenme yolları ve Bernoulli Naive Bayes sınıflandırıcı ağırlıkları."
     }
   ]
 }
