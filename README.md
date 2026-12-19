@@ -1,14 +1,14 @@
 # Skadi
 
-Gelecek kaygısı yaşayan üniversite öğrencileri için bir web uygulaması. Kaygıyı cevaplanabilir bir soruya, soruyu da bir saatlik küçük bir adıma çevirir.
+Gelecek kaygısı yaşayan bilişim öğrencileri için açık kaynak bir web uygulaması. Bildiğin becerileri şirketlerin bugün açık olan gerçek iş ilanlarıyla karşılaştırır. Hangi alana ne kadar yakın olduğunu ve bu hafta öğrenmen gereken tek beceriyi söyler.
 
-CampusHack 2026 için Miraç ve Deniz tarafından geliştiriliyor.
+CampusHack 2026 için Miraç ve Deniz tarafından geliştirildi.
 
-![Skadi giriş ekranı](docs/giris.png)
+![Skadi açılış ekranı](docs/giris.jpg)
 
 ## Problem
 
-Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorusunu hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz.
+Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorusunu hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Öğrenciler ne öğrenmeleri gerektiğini sosyal medyadaki başarı hikâyelerinden ve birbirini tutmayan tavsiyelerden çıkarmaya çalışıyor.
 
 | Bulgu | Kaynak |
 |---|---|
@@ -19,44 +19,67 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 
 ## Çözüm
 
-1. **Açılış:** Sayfa boyunca arkada akan bir video ve tek bir cümle: "Haritasız başladın. Herkes öyle başladı."
-2. **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, aşağı indikçe açılan sekmelerde.
-3. **Hareketli çizimler:** Her sorunun kodla çizilmiş kendi sahnesi var. Önce çizim, sonra iki cümle.
-4. **Devamını gör:** İsteyen kaynaklı verilere ve gerçek ilan sayılarına bakar.
+1. **Bildiklerini seç.** Derste görüp küçük bir şey yapabildiğin becerileri işaretlersin. Hesap açman gerekmez.
+2. **Gerçek ilanlarla karşılaştır.** Her alanın (web, veri, yapay zekâ, siber güvenlik, DevOps, mobil) ilanlarının istediği becerilerin ne kadarını bildiğini görürsün.
+3. **Tek bir adım al.** Yakınlığını en çok artıracak beceriyi ve onu bir saatte denemenin yolunu söyleriz.
 
-Kariyer siteleri çoğunlukla ilandan başlar ve uzun yazılarla anlatır. Skadi kaygıdan başlar, çizimle anlatır ve kimseyi başkasıyla karşılaştırmaz.
+Bunların yanında:
+
+- **Türkiye'deki açık ilanlar:** Alana ve yeni mezuna açık olup olmamasına göre süzülebilir. Bildiğin beceriler ilanlarda işaretlenir.
+- **Sekiz soru:** Öğrencilerin en çok sorduğu sorular, kodla çizilmiş hareketli sahnelerle ve kaynaklı rakamlarla.
+- **Kaygını adım adım ele al:** Kaygı cümleni seçersin, kısa bir cevap okursun, bir saatlik deneme yaparsın. Başta ve sonda ne kadar net hissettiğini karşılaştırırsın.
 
 Skadi bir tedavi veya teşhis aracı değildir.
 
+### Neden bu çözüm?
+
+| | Gerçek ilan verisi | Sana özel | Ne öğreneceğini söyler | Kaynağını gösterir |
+|---|:-:|:-:|:-:|:-:|
+| İlan siteleri (Kariyer.net, LinkedIn) | ✓ | | | ✓ |
+| Yol haritaları (roadmap.sh gibi) | | | ✓ | ✓ |
+| Genel amaçlı sohbet botları | | ✓ | ✓ | |
+| Kariyer merkezi, danışman | | ✓ | ✓ | |
+| **Skadi** | ✓ | ✓ | ✓ | ✓ |
+
+- **Önerinin doğruluğu:** Yakınlık, ilan başına "istenen becerilerin kaçını biliyorsun" oranının ortalamasıdır. Bu yüzden her becerinin katkısı ayrı ayrı toplanır. Katkısı en büyük beceriyi önermek tahmin değil, kesin en iyi seçimdir. İlk *k* beceri de *k* becerilik bütün seçenekler arasında en iyisidir (`app.js` içindeki `gains`).
+- **Hafiflik:** Çatı, paket, sunucu ya da hesap yok. Site tek bir statik klasördür ve ilk açılıştan sonra internet olmadan da çalışır.
+- **Gizlilik:** Seçimler yalnızca tarayıcıda saklanır, hiçbir yere gönderilmez.
+
 ## Teknoloji
 
-- **Site:** HTML, CSS ve JavaScript. Çatı veya paket kullanılmıyor.
+- **Site:** HTML, CSS ve JavaScript. Çatı veya paket kullanılmıyor. Arka plandaki harita çizgileri kodla çiziliyor.
+- **Çevrimdışı:** Service worker ve web uygulama bildirimi (manifest). Telefona uygulama gibi eklenebilir.
 - **Veri toplayıcı:** Python 3.12, yalnızca standart kütüphane.
-- **Saklama:** Tarayıcının kendi belleği. Hesap ve sunucu yok, seçimler cihazdan çıkmaz.
+- **Otomasyon:** GitHub Actions ilan verisini her gün yeniler (`.github/workflows/veri.yml`).
+- **Saklama:** Tarayıcının kendi belleği. Hesap ve sunucu yok.
 
 ## Mimari
 
 ```
-Lever, Greenhouse, Ashby (herkese açık ilan API'leri)
+Lever, Greenhouse, Ashby, Recruitee (şirketlerin kendi herkese açık ilan API'leri)
         |
-collector/run.py      ilanları çeker, eler, becerileri bulur
+collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, becerileri bulur
         |
 data/postings.csv     okunabilir veri
 data/postings.js      sitenin okuduğu veri
         |
-index.html + app.js   ekranlar ve hesap
+index.html + app.js   ekranlar ve yakınlık hesabı (tamamen tarayıcıda)
+        |
+sw.js                 son kopyayı saklar, internet yokken de açılır
 ```
 
 | Dosya | Görevi |
 |---|---|
-| `content.js` | Sorular, metinler, kaynaklar |
+| `content.js` | Sorular, metinler, kaynaklar, karşılaştırma tablosu |
 | `app.js` | Ekranlar, geçişler, yakınlık hesabı |
 | `scenes.js` | Hareketli çizimler (SVG) |
-| `world.js` | Arka plan videosu, yüklenmezse kodla çizilen bloklu dünya |
+| `map.js` | Arka plandaki eş yükselti çizgileri |
 | `theme.js` | Renk ve biçim ayarları |
 | `design.js` | Yalnızca yerelde görünen tasarım paneli |
+| `sw.js`, `manifest.webmanifest` | Çevrimdışı çalışma, uygulama gibi ekleme |
 | `collector/skills.py` | Beceri listesi ve tanıma kuralları |
 | `collector/companies.json` | Taranan şirketler |
+| `data/kontrol.md` | Beceri tanıma doğruluk kontrolü |
 
 ## Kurulum
 
@@ -68,39 +91,44 @@ python -m http.server 8787 --bind 127.0.0.1
 
 Ardından tarayıcıda `http://127.0.0.1:8787` adresini açın.
 
-İlan verisini yenilemek için (yaklaşık bir dakika):
+İlan verisini elle yenilemek için (yaklaşık bir dakika):
 
 ```
 python collector/run.py
 ```
 
+Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışmıyorsa) dosya yazılmaz. Yine de yazmak için `--zorla` ekleyin.
+
 ## Veri
 
-19 Aralık 2026 tarihli veride 46 şirketten 663 ilan var: 646 dünya, 17 Türkiye.
+19 Aralık 2026 tarihli veride 53 şirketten 694 ilan var: 651 dünya, 43 Türkiye. Taranan 2291 teknik ilandan en az 3 beceri isteyenler alındı.
+
+- Kaynak yalnızca şirketlerin kendi ilan sayfaları (Lever, Greenhouse, Ashby, Recruitee). Kariyer.net, LinkedIn gibi ilan siteleri kullanım şartları ve veritabanı hakları nedeniyle kazınmıyor.
+- Dünya setinde kıdemli ve yönetici ilanları çıkarılır, şirket başına en çok 60 ilan alınır, bir yıldan eski ilanlar alınmaz.
+- Türkiye setinde tarih sınırı yok, çünkü oyun stüdyoları aynı ilanı yıllarca açık tutuyor. Şu an açık olan ilan alınır.
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
 
-![Nasıl çalışır sayfası](docs/nasil.png)
+![Türkiye'deki açık ilanlar](docs/turkiye.jpg)
 
 ### Sınırlar
 
 - İlanlar bütün iş piyasasını temsil etmez, teknoloji şirketleri ağırlıktadır.
-- Türkiye verisi yüzde vermek için çok az. Bu yüzden ilanlar liste olarak gösterilir.
-- Beceriler kurallarla otomatik bulunur. **Doğruluk oranı henüz ölçülmedi.** Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
-- Veri şu an elle yenileniyor, otomatik güncelleme henüz yok.
+- Türkiye verisi yüzde vermek için çok az (her alanda 30'dan az ilan). Bu yüzden ilanlar liste olarak gösterilir. Türkiye ilanları çoğunlukla İstanbul'daki teknoloji ve oyun şirketlerinden geliyor.
+- Beceriler kurallarla otomatik bulunur. 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. Kontrolü bir yapay zekâ asistanı yaptı, insan değil. **Kaçan beceriler ölçülmedi.** Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Elle kontrol için 40 ilanlık örnek `data/dogrulama.csv` dosyasında.
 - İlan metinleri ve kişisel veri saklanmaz. Yalnızca başlık, şirket, konum, tarih, beceriler ve bağlantı tutulur.
+
+![Veri ve yöntem sayfası](docs/nasil.jpg)
 
 ## Ekip
 
 | Kişi | Katkı |
 |---|---|
-| Miraç | Fikir, kullanıcı deneyimi, tasarım kararları |
-| Deniz | Ürün taslağı, veri kaynakları araştırması |
+| Miraç | Fikir, kullanıcı deneyimi, sorular ve hareketli çizimler |
+| Deniz | Veri hattı, yakınlık hesabı, doğruluk kontrolü, ürün akışı |
 
 Geliştirmede yapay zekâ kodlama aracı olarak Claude Code kullanıldı.
 
-## Kaynaklar ve lisans
+## Lisans ve kaynaklar
 
-Arka plan videosu: GameplaysForFree (YouTube), "Minecraft Parkour 7 Minutes Free To Use Gameplay". Skadi resmî bir Minecraft ürünü değildir, Mojang veya Microsoft ile bağlantısı yoktur.
-
-Çizimler ve bloklu dünya sahnesi proje için kodla hazırlandı.
+Çizimler, harita arka planı ve simge proje için kodla hazırlandı. İlan verisi şirketlerin herkese açık ilan sayfalarından alınır; her ilan kendi sayfasına bağlanır.
