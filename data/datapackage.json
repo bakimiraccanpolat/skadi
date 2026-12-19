@@ -1,0 +1,168 @@
+{
+  "profile": "tabular-data-package",
+  "name": "skadi-tech-jobs-archive",
+  "title": "Skadi: Açık Teknoloji İş İlanları ve Beceri Endeksi Arşivi",
+  "description": "Şirketlerin herkese açık ATS ilan panolarından (Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters) günlük olarak derlenen, kural tabanlı beceri ve olgu çıkarımlı açık teknoloji iş piyasası veri seti.",
+  "version": "1.0.0",
+  "licenses": [
+    {
+      "name": "MIT",
+      "title": "MIT License"
+    }
+  ],
+  "keywords": [
+    "labor-market",
+    "job-postings",
+    "skills",
+    "software-engineering",
+    "turkey",
+    "open-data"
+  ],
+  "resources": [
+    {
+      "name": "postings",
+      "path": "postings.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "description": "Eşleştirme ve Beceri Endeksi örneklemi (en az 3 beceri; dünya setinde 365 gün sınırı, kıdemli hariç, şirket başına en çok 60 ilan; Türkiye'de kota ve yaş sınırı yok).",
+      "schema": {
+        "primaryKey": "url",
+        "fields": [
+          {"name": "source", "type": "string", "constraints": {"enum": ["greenhouse", "lever", "ashby", "recruitee", "smartrecruiters"]}},
+          {"name": "company", "type": "string"},
+          {"name": "title", "type": "string"},
+          {"name": "location", "type": "string"},
+          {"name": "date", "type": "string", "description": "ISO 8601 YYYY-MM-DD (ilan yayın tarihi; boş olabilir)"},
+          {"name": "url", "type": "string", "format": "uri"},
+          {"name": "region", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
+          {"name": "field", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "junior", "type": "boolean"},
+          {"name": "senior", "type": "boolean"},
+          {"name": "skills", "type": "string", "description": "'; ' ile ayrılmış kapalı beceri listesi"}
+        ]
+      }
+    },
+    {
+      "name": "kayit",
+      "path": "kayit.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "description": "Görülen her teknik ilanın ilk ve son görülme tarihi (ilan ömrü ve kapanma analizi için).",
+      "schema": {
+        "primaryKey": "id",
+        "fields": [
+          {"name": "id", "type": "string", "description": "İlan URL'sinin SHA-1 özetinin ilk 12 karakteri"},
+          {"name": "sirket", "type": "string"},
+          {"name": "kaynak", "type": "string"},
+          {"name": "baslik", "type": "string"},
+          {"name": "bolge", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "ilk_gorulme", "type": "date"},
+          {"name": "son_gorulme", "type": "date"}
+        ]
+      }
+    },
+    {
+      "name": "seri",
+      "path": "seri.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "description": "Uzun biçimde günlük bölge × alan × beceri sayıları ('*' toplam satırlarını gösterir).",
+      "schema": {
+        "fields": [
+          {"name": "tarih", "type": "date"},
+          {"name": "bolge", "type": "string", "constraints": {"enum": ["*", "tr", "dunya"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["*", "web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "beceri", "type": "string"},
+          {"name": "ilan", "type": "integer"},
+          {"name": "toplam", "type": "integer"}
+        ]
+      }
+    },
+    {
+      "name": "istatistik",
+      "path": "istatistik.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "description": "Güncel gün için bölge × alan × beceri oranları ve binom Wilson %95 güven aralıkları.",
+      "schema": {
+        "fields": [
+          {"name": "tarih", "type": "date"},
+          {"name": "bolge", "type": "string", "constraints": {"enum": ["*", "tr", "dunya"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["*", "web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "beceri", "type": "string"},
+          {"name": "ilan", "type": "integer"},
+          {"name": "toplam", "type": "integer"},
+          {"name": "oran", "type": "number", "description": "0-1 aralığında gözlenen pay (ilan / toplam)"},
+          {"name": "ci95_alt", "type": "number", "description": "Wilson %95 güven aralığı alt sınırı [0, 1]"},
+          {"name": "ci95_ust", "type": "number", "description": "Wilson %95 güven aralığı üst sınırı [0, 1]"}
+        ]
+      }
+    },
+    {
+      "name": "dogrulama",
+      "path": "dogrulama.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "description": "İnsan doğrulaması için bölge × alan tabakalı 40 ilanlık örneklem (değerlendirme: python collector/degerlendir.py).",
+      "schema": {
+        "fields": [
+          {"name": "url", "type": "string", "format": "uri"},
+          {"name": "baslik", "type": "string"},
+          {"name": "sistemin_alani", "type": "string"},
+          {"name": "sistemin_becerileri", "type": "string"},
+          {"name": "dogru_alan", "type": "string"},
+          {"name": "yanlis_beceriler", "type": "string"},
+          {"name": "eksik_beceriler", "type": "string"}
+        ]
+      }
+    },
+    {
+      "name": "arsiv-gunluk",
+      "path": "arsiv/2026-12-19.csv.gz",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "O gün açık olan bütün teknik ilanlar ve çıkarılan 20 olgu sütunu (her gün yeni YYYY-MM-DD.csv.gz eklenir).",
+      "schema": {
+        "primaryKey": "id",
+        "fields": [
+          {"name": "id", "type": "string"},
+          {"name": "tarih", "type": "date"},
+          {"name": "kaynak", "type": "string"},
+          {"name": "sirket", "type": "string"},
+          {"name": "baslik", "type": "string"},
+          {"name": "konum", "type": "string"},
+          {"name": "ulke", "type": "string"},
+          {"name": "bolge", "type": "string", "constraints": {"enum": ["tr", "dunya"]}},
+          {"name": "alan", "type": "string", "constraints": {"enum": ["web", "veri", "ai", "guvenlik", "devops", "mobil"]}},
+          {"name": "seviye", "type": "string"},
+          {"name": "calisma", "type": "string"},
+          {"name": "deneyim_yil", "type": "integer"},
+          {"name": "derece", "type": "string"},
+          {"name": "dengi_kabul", "type": "integer"},
+          {"name": "ucret_min", "type": "integer"},
+          {"name": "ucret_max", "type": "integer"},
+          {"name": "para", "type": "string"},
+          {"name": "ilan_tarihi", "type": "string"},
+          {"name": "beceriler", "type": "string"},
+          {"name": "url", "type": "string", "format": "uri"}
+        ]
+      }
+    },
+    {
+      "name": "ai-analiz",
+      "path": "ai_analiz.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "Şirket kotası ve GroupKFold CV ile üretilen beceri birliktelik ağı (NPMI/Lift), alan imza becerileri, öğrenci öğrenme yolları ve Bernoulli Naive Bayes sınıflandırıcı ağırlıkları."
+    }
+  ]
+}

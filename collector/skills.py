@@ -79,10 +79,10 @@ _COMPILED = {k: re.compile(v[1], re.I) for k, v in SKILLS.items()}
 
 # Sıra önemli: ilk eşleşen alan kazanır.
 _TITLE = [(f, re.compile(p, re.I)) for f, p in [
-    (None, r"\b(sales|account|recruit\w*|marketing|counsel|legal|finance|accountant|customer success|partner\w*|career days|content producer|designer|artist|illustrator|animator|talent|payroll|buyer|solutions? (?:engineer|architect|consultant)|support engineer|adoption|electrical|mechanical|hardware|acoustics?|aerodynamics?|propulsion|propellant|manufacturing|avionics|structures|thermal|materials|chemical|civil|welding|machinist|technician|composites?|optical|photonics|solar|battery|antenna|rf|gnc|launch|tutor|process engineer|production engineer|supply chain|facilities|customer engineer|evangelist|advocate|manager|director|vice president|vp|head of)\b"),
+    (None, r"\b(sales|account|recruit\w*|marketing|counsel|legal|finance|accountant|customer success|partner\w*|career days|content producer|designer|artist|illustrator|animator|talent|payroll|buyer|solutions? (?:engineer|architect|consultant)|support engineer|adoption|electrical|mechanical|hardware|acoustics?|aerodynamics?|propulsion|propellant|manufacturing|avionics|structures|thermal|materials|chemical|civil|welding|machinist|technician|composites?|optical|photonics|solar|battery|antenna|rf|gnc|launch|tutor|process engineer|production engineer|supply chain|facilities|customer engineer|evangelist|advocate|manager|director|vice president|vp|head of|physical security|security guard|security officer|compliance officer|mlro|operations associate|process operator|environmental engineer|bdr|sdr|ad creative)\b"),
     ("guvenlik", r"\b(security|siber|cyber|penetration|soc analyst|threat|vulnerability|detection)\b"),
     ("veri", r"\b(data (?:engineer|scientist|analyst|science)|analytics engineer|veri)\b|\bdata platform\b"),
-    ("ai", r"\b(machine learning|ml|ai|deep learning|llm|nlp|research engineer|applied scientist|computer vision|yapay zek)"),
+    ("ai", r"\b(machine learning|ml|ai|deep learning|llm|nlp|research engineer|applied scientist|computer vision)\b|\byapay zek"),
     ("mobil", r"\b(android|ios|mobile|mobil|flutter|game developer|unity)\b"),
     ("devops", r"\b(devops|sre|site reliability|platform engineer|infrastructure|cloud engineer|systems? engineer|production engineer|network engineer)\b"),
     ("web", r"\b(software|backend|back-end|front-?end|full-?stack|web|yazılım|developer|engineer(?:ing)?|qa|test)\b"),

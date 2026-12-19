@@ -8,8 +8,12 @@ ilanları çeker, becerilere ayırır ve sitenin okuduğu data/postings.js dosya
 """
 import csv
 import datetime as dt
+import gzip
 import html
+import http.client
+import io
 import json
+import os
 import random
 import re
 import sys
@@ -21,22 +25,23 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import arsiv
-from enrich import enrich
+from enrich import TR_RE as TR, enrich
 from skills import SKILLS, extract, field_of, is_junior, is_senior
 
-sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 UA = "skadi-student-research/0.1"
 MIN_SKILLS = 3        # daha az beceri sayan ilan eşleştirmede yanıltıcı olur
 CAP = 60              # dünya setinde tek şirket sonucu belirlemesin
 MAX_AGE = 365         # günden eski ilanlar alınmaz
-TR = re.compile(r"istanbul|i̇stanbul|turkey|türkiye|turkiye|izmir|i̇zmir|ankara", re.I)
+MAX_FAIL_RATIO = 0.35 # şirketlerin bu oranından fazlası hata verirse yazma
+WORKERS = {"greenhouse": 14, "ashby": 14, "lever": 8, "recruitee": 4, "smartrecruiters_tr": 2}
 URLS = {
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
     "recruitee": "https://{}.recruitee.com/api/offers/",
+    "smartrecruiters_tr": "https://api.smartrecruiters.com/v1/companies/{}/postings?country=tr&limit=100",
 }
 
 
@@ -44,10 +49,25 @@ def plain(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(s or ""))))
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+def get(url, retries=2):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding", "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, OSError):
+            if attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
 
 
 def normalize(source, d):
@@ -60,7 +80,8 @@ def normalize(source, d):
                 loc += ", Turkey"
             text = " ".join([p.get("description") or "", p.get("additional") or "",
                              *[f"{x.get('text')} {x.get('content')}" for x in p.get("lists") or []]])
-            day = dt.datetime.fromtimestamp((p.get("createdAt") or 0) / 1000, dt.timezone.utc).date().isoformat()
+            created = p.get("createdAt")
+            day = dt.datetime.fromtimestamp(created / 1000, dt.timezone.utc).date().isoformat() if created else ""
             yield p["text"], loc, day, p["hostedUrl"], text
     elif source == "greenhouse":
         for p in d["jobs"]:
@@ -71,6 +92,31 @@ def normalize(source, d):
             loc = ", ".join(x for x in [p.get("city"), p.get("country"), p.get("location")] if x)
             text = f"{p.get('description') or ''} {p.get('requirements') or ''}"
             yield p["title"], loc, (p.get("published_at") or p.get("created_at") or "")[:10], p["careers_url"], text
+    elif source == "smartrecruiters_tr":
+        for p in d.get("content") or []:
+            title = p.get("name") or ""
+            if not field_of(title):
+                continue
+            try:
+                det = get(p["ref"])
+            except Exception:
+                continue
+            loc_obj = det.get("location") or p.get("location") or {}
+            base_loc = re.sub(r",\s*,+", ",", (loc_obj.get("fullLocation") or loc_obj.get("city") or "").strip(", "))
+            parts = [base_loc] if base_loc else []
+            if not TR.search(base_loc):
+                parts.append("Turkey")
+            if loc_obj.get("remote"):
+                parts.append("Remote")
+            if loc_obj.get("hybrid"):
+                parts.append("Hybrid")
+            loc = ", ".join(x for x in parts if x)
+            secs = (det.get("jobAd") or {}).get("sections") or {}
+            text = " ".join((secs.get(k) or {}).get("text") or "" for k in ("jobDescription", "qualifications", "additionalInformation"))
+            day = (det.get("releasedDate") or p.get("releasedDate") or "")[:10]
+            comp_id = (p.get("company") or {}).get("identifier", "")
+            url = det.get("postingUrl") or f"https://jobs.smartrecruiters.com/{comp_id}/{p.get('id', '')}"
+            yield title, loc, day, url, text
     else:
         for p in d["jobs"]:
             locs = [p.get("location") or "", *[x.get("location") or "" for x in p.get("secondaryLocations") or []]]
@@ -81,66 +127,121 @@ def same(a, b):
     return re.sub(r"[\W_]+", "", a.lower()) == re.sub(r"[\W_]+", "", b.lower())
 
 
-def collect(source, companies, hq=None):
+def collect(source, companies, hq=None, today=None):
     """Bir kaynaktaki şirketleri sırayla, aralarda bekleyerek gezer.
 
     hq: konum alanına şehir yerine şirket adını yazan şirketler için bilinen merkez
     (ör. "good-job-games": "Istanbul, Turkey"). Yalnızca konum boşsa ya da şirket adıysa kullanılır.
     """
     hq = hq or {}
+    ref_day = dt.date.fromisoformat(today) if today else dt.datetime.now(dt.timezone.utc).date()
     out, log = [], []
     for company in companies:
         try:
             rows = list(normalize(source, get(URLS[source].format(company))))
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, OSError, ValueError, KeyError, AttributeError) as e:
             log.append((source, company, f"hata: {e}", 0, 0))
             continue
         kept = 0
         tr = 0
+        # Her ilanın başlık alanını ve yalnızca gereken metinleri bir kez çözümle.
+        fields = [field_of(r[0]) for r in rows]
+        cache = {}
+        def _body_skills(idx):
+            val = cache.get(idx)
+            if val is None:
+                b = plain(rows[idx][4])
+                val = (b, extract(b))
+                cache[idx] = val
+            return val
         # Şirketin teknik olmayan ilanlarının yarısından çoğunda geçen beceri,
         # ilanın şartı değil tanıtım metnidir; o şirket için sayılmaz.
-        other = [r for r in rows if not field_of(r[0])][:30]
-        seen = Counter(s for r in other for s in extract(plain(r[4])))
-        boiler = {s for s, n in seen.items() if len(other) >= 5 and n > len(other) / 2}
+        other_idx = [i for i, f in enumerate(fields) if not f][:30]
+        seen = Counter(s for i in other_idx for s in _body_skills(i)[1])
+        boiler = {s for s, n in seen.items() if len(other_idx) >= 5 and n > len(other_idx) / 2}
         # Şirketin bütün ilanlarının başında aynı tanıtım paragrafı varsa ("AI & ML teknolojileriyle çalışıyoruz"),
-        # neredeyse her ilanda geçen beceri o şirket için sayılmaz.
-        everywhere = Counter(s for r in rows for s in extract(plain(r[4])))
-        boiler |= {s for s, n in everywhere.items() if len(rows) >= 8 and n >= .8 * len(rows)}
-        oldest = (dt.date.today() - dt.timedelta(days=MAX_AGE)).isoformat()
-        for title, loc, day, url, text in rows:
-            if company in hq and (not loc.strip(", ") or same(loc, company)):
+        # neredeyse her ilanda geçen beceri o şirket için sayılmaz. Büyük şirketlerde en çok 60 ilan örneklenir.
+        step = max(1, len(rows) // 60)
+        sample_idx = list(range(0, len(rows), step))[:60]
+        everywhere = Counter(s for i in sample_idx for s in _body_skills(i)[1])
+        boiler |= {s for s, n in everywhere.items() if len(sample_idx) >= 8 and n >= .8 * len(sample_idx)}
+        oldest = (ref_day - dt.timedelta(days=MAX_AGE)).isoformat()
+        for idx, (title, loc, day, url, text) in enumerate(rows):
+            if company in hq and (not loc.strip(", ") or same(loc, company) or loc.strip().lower() in ("full-time", "part-time")):
                 loc = hq[company]
             region = "tr" if TR.search(loc) else "dunya"
             tr += region == "tr"
-            field = field_of(title)
+            field = fields[idx]
             # API yalnızca şu an açık ilanları verir. Türkiye'de stüdyolar aynı ilanı yıllarca açık tuttuğu için
-            # yaş sınırı yalnızca dünya setine uygulanır; Türkiye setinde açık olan her ilan sayılır.
-            if not field or (region == "dunya" and day < oldest):
+            # yaş sınırı yalnızca dünya setine uygulanır; tarihi boş olan ilanlar yaş filtresine takılmaz.
+            if not field or (region == "dunya" and day and day < oldest):
                 continue
             kept += 1
-            body = plain(text)
-            out.append({"source": source, "company": company, "title": title.strip(), "location": loc.strip(", "),
+            body, sk = _body_skills(idx)
+            src_label = "smartrecruiters" if source == "smartrecruiters_tr" else source
+            out.append({"source": src_label, "company": company, "title": title.strip(), "location": loc.strip(", "),
                         "date": day, "url": url, "region": region, "field": field,
                         "junior": is_junior(title), "senior": is_senior(title),
-                        "skills": [s for s in extract(body) if s not in boiler],
+                        "skills": [s for s in sk if s not in boiler],
                         **enrich(title, loc, body)})
         log.append((source, company, len(rows), tr, kept))
-        time.sleep(0.4)
+        time.sleep(0.1)
     return out, log
 
 
+def _stratified_sample(items, k, rng):
+    """Bölge × alan tabakalarından dengeli örneklem seçer (akademik doğrulama için)."""
+    if len(items) <= k:
+        return list(items)
+    buckets = {}
+    for p in items:
+        buckets.setdefault((p["region"], p["field"]), []).append(p)
+    picked, picked_urls = [], set()
+    keys = sorted(buckets.keys())
+    # Önce her tabakadan dengeli pay al (Türkiye tabakalarına öncelik vererek en az 2'şer)
+    for key in keys:
+        group = sorted(buckets[key], key=lambda p: p["url"])
+        take = min(len(group), 3 if key[0] == "tr" else 4)
+        for p in rng.sample(group, take):
+            if len(picked) < k and p["url"] not in picked_urls:
+                picked.append(p)
+                picked_urls.add(p["url"])
+    if len(picked) < k:
+        rest = sorted([p for p in items if p["url"] not in picked_urls], key=lambda p: p["url"])
+        picked.extend(rng.sample(rest, min(k - len(picked), len(rest))))
+    return picked[:k]
+
+
+def _atomic_text(path, text, encoding="utf-8"):
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding=encoding)
+    os.replace(tmp, path)
+
+
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     cfg = json.loads((Path(__file__).parent / "companies.json").read_text("utf-8"))
     hq = cfg.pop("hq", {})
     cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
-    # Kaynak başına en çok 3 eşzamanlı istek: hızlı ama sunucuları zorlamaz.
-    batches = [(src, names[i::3], hq) for src, names in cfg.items() for i in range(3) if names[i::3]]
+    total_boards = sum(len(v) for v in cfg.values())
+    batches = [(src, names[i::WORKERS.get(src, 5)], hq, today)
+               for src, names in cfg.items()
+               for i in range(WORKERS.get(src, 5)) if names[i::WORKERS.get(src, 5)]]
     with ThreadPoolExecutor(len(batches)) as ex:
         results = list(ex.map(lambda b: collect(*b), batches))
     found = list({p["url"]: p for r in results for p in r[0]}.values())
-    print(f"{'kaynak':<11}{'şirket':<15}{'toplam':>8}{'TR':>5}{'teknik':>8}")
-    for row in (x for r in results for x in r[1]):
-        print(f"{row[0]:<11}{row[1]:<15}{row[2]!s:>8}{row[3]:>5}{row[4]:>8}")
+    all_logs = [x for r in results for x in r[1]]
+    failed = {row[1] for row in all_logs if isinstance(row[2], str) and row[2].startswith("hata:")}
+    print(f"{'kaynak':<11}{'şirket':<20}{'toplam':>8}{'TR':>5}{'teknik':>8}")
+    for row in all_logs:
+        print(f"{row[0]:<11}{row[1]:<20}{row[2]!s:>8}{row[3]:>5}{row[4]:>8}")
+    if failed:
+        print(f"\nHata veren pano sayısı: {len(failed)}/{total_boards} ({', '.join(sorted(failed)[:15])}{'...' if len(failed) > 15 else ''})")
+
+    if total_boards and len(failed) / total_boards > MAX_FAIL_RATIO and "--zorla" not in sys.argv:
+        sys.exit(f"{total_boards} panonun {len(failed)} tanesi hata verdi; eski veri korunuyor, dosya yazılmadı. Yine de yazmak için --zorla ekleyin.")
 
     usable = [p for p in found if len(p["skills"]) >= MIN_SKILLS]
     rng = random.Random(42)
@@ -157,48 +258,71 @@ def main():
     # Otomatik çalışmada bir kaynak çökerse veri sessizce küçülmesin: öncekinin %60'ından azsa yazma.
     old = DATA / "postings.js"
     if old.exists() and "--zorla" not in sys.argv:
-        before = old.read_text("utf-8").count('"url":')
+        try:
+            before = len(json.loads(old.read_text("utf-8").split("=", 1)[1].rstrip(";\n")).get("items", []))
+        except Exception:
+            before = old.read_text("utf-8").count('"url":')
         if len(items) < before * .6:
             sys.exit(f"{before} ilandan {len(items)} ilana düştü; kaynaklardan biri çalışmıyor olabilir. Dosya yazılmadı. Yine de yazmak için --zorla ekleyin.")
 
     DATA.mkdir(exist_ok=True)
     cols = ["source", "company", "title", "location", "date", "url", "region", "field", "junior", "senior", "skills"]
-    with open(DATA / "postings.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, cols, extrasaction="ignore")
-        w.writeheader()
-        w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
+    csv_buf = io.StringIO()
+    w = csv.DictWriter(csv_buf, cols, extrasaction="ignore")
+    w.writeheader()
+    w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
+    _atomic_text(DATA / "postings.csv", csv_buf.getvalue(), encoding="utf-8-sig")
 
-    sample = rng.sample(items, min(40, len(items)))
+    sample = _stratified_sample(items, 40, rng)
     vpath = DATA / "dogrulama.csv"
-    labelled = vpath.exists() and any(
-        r["dogru_alan"] or r["yanlis_beceriler"] or r["eksik_beceriler"]
-        for r in csv.DictReader(open(vpath, encoding="utf-8-sig")))
+    labelled = False
+    if vpath.exists():
+        with open(vpath, encoding="utf-8-sig", newline="") as vf:
+            labelled = any(
+                r["dogru_alan"] or r["yanlis_beceriler"] or r["eksik_beceriler"]
+                for r in csv.DictReader(vf)
+            )
     if not labelled:  # elle doldurulmuş etiketlerin üstüne yazma
-        with open(vpath, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
-            w.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
-            w.writerows([p["url"], p["title"], p["field"], "; ".join(p["skills"]), "", "", ""] for p in sample)
+        vbuf = io.StringIO()
+        vw = csv.writer(vbuf)
+        vw.writerow(["url", "baslik", "sistemin_alani", "sistemin_becerileri", "dogru_alan", "yanlis_beceriler", "eksik_beceriler"])
+        vw.writerows([p["url"], p["title"], p["field"], "; ".join(p["skills"]), "", "", ""] for p in sample)
+        _atomic_text(vpath, vbuf.getvalue(), encoding="utf-8-sig")
 
-    n_rows, n_ever = arsiv.write(found, DATA)
+    n_rows, n_ever = arsiv.write(found, DATA, today=today, failed_companies=failed)
     print(f"Arşiv: bugün {n_rows} teknik ilan, kayıtta toplam {n_ever} ilan.")
 
     payload = {
-        "meta": {"updated": dt.date.today().isoformat(), "companies": len({p["company"] for p in items}),
+        "meta": {"updated": today, "companies": len({p["company"] for p in items}),
                  "found": len(found), "minSkills": MIN_SKILLS, "cap": CAP},
         "skills": {k: v[0] for k, v in SKILLS.items()},
         "items": [{k: p[k] for k in ("company", "title", "url", "region", "field", "junior", "senior", "skills")} for p in items],
     }
-    (DATA / "postings.js").write_text("window.PUSULA_DATA=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", "utf-8")
+    _atomic_text(DATA / "postings.js", "window.PUSULA_DATA=" + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"\nTeknik {len(found)}, kullanılan {len(items)}:", dict(Counter(p["region"] for p in items)))
     for region in ("dunya", "tr"):
         print(region, dict(Counter(p["field"] for p in items if p["region"] == region)),
               "giriş seviyesi:", sum(p["junior"] for p in items if p["region"] == region))
 
+    import ai_engine
+    ai_payload = ai_engine.generate(found, DATA, day=today)
+    m = ai_payload["modelMeta"]
+    print(f"AI analiz: {len(ai_payload['skillGraph'])} düğüm, NB ({m['cvMode']}) acc={m['accuracy']*100:.1f}%, macroF1={m['macroF1']*100:.1f}%, brier={m['brier']}")
+
     try:
         import gundem
-        gundem.collect()
+        gundem.collect(DATA / "gundem.js", today=today)
     except Exception as e:
         print(f"Gündem atlandı: {e}")
+
+    arsiv.write_manifest(DATA, {
+        "boardsTotal": total_boards,
+        "boardsFailed": len(failed),
+        "failedCompanies": sorted(failed),
+        "archiveRows": n_rows,
+        "registryEver": n_ever,
+        "matchingRows": len(items),
+    })
 
 
 if __name__ == "__main__":

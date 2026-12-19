@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-19T12:15:07Z",
+  "python": "3.13.2",
+  "run": {
+    "boardsTotal": 449,
+    "boardsFailed": 0,
+    "failedCompanies": [],
+    "archiveRows": 10673,
+    "registryEver": 10778,
+    "matchingRows": 2566
+  },
+  "files": {
+    "postings.csv": {
+      "bytes": 628385,
+      "sha256": "c56ffabc9f5812f48a5d0340790c4ccd884248f3d58c57689bbea6c90504667a"
+    },
+    "postings.js": {
+      "bytes": 740070,
+      "sha256": "d566291ff83a5d7111e96ea3e4e4fbdbf0871cc78eef4fac8ceee9dc5fd09855"
+    },
+    "ozet.js": {
+      "bytes": 4761,
+      "sha256": "67b9f2a1f810ed57875c785c7e1d1ca5db7c50dd3fab2d5680589decbac35c0f"
+    },
+    "gundem.js": {
+      "bytes": 13683,
+      "sha256": "2540c908084b51605cca542412c2bad9dcacb87e43d46db79de6a70f1d71977a"
+    },
+    "ai_analiz.js": {
+      "bytes": 48022,
+      "sha256": "ade916ddc453df88db8e2c1f7dd6b3eafe08f40efcece134ac9b5f5ac91226c9"
+    },
+    "ai_analiz.json": {
+      "bytes": 93788,
+      "sha256": "5f98d8e42c9ef1ade9d271fb2599adef2a855ce324bd037e9249f958e650af0b"
+    },
+    "kayit.csv": {
+      "bytes": 1136160,
+      "sha256": "ff6d7f894a2a4a3515e946e8359923fe781d6755fef03fd389b106409d61748e"
+    },
+    "seri.csv": {
+      "bytes": 43442,
+      "sha256": "0195c4a38a733668d5a774c246bb9c1a43345fe0b17edca4a56985b905a58fcf"
+    },
+    "istatistik.csv": {
+      "bytes": 66987,
+      "sha256": "791f139cc2f5ae636ea1936b5a5db277e1c48d687875af4cbcb1433f310d8d01"
+    },
+    "dogrulama.csv": {
+      "bytes": 7535,
+      "sha256": "541fe24a84bf6ee73a7a5abf160fdf5925642d22886f79a0aaa62d90170515cb"
+    },
+    "arsiv/2026-12-19.csv.gz": {
+      "bytes": 532329,
+      "sha256": "f6958ecb3e042b0607df26617284a88bf96f4b73fc0712146f56023a0f05ac10"
+    }
+  }
+}

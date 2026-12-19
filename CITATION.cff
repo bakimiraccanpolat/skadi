@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Skadi: Açık Teknoloji İş İlanları ve Beceri Endeksi Arşivi"
+message: "Bu veri setini veya veri hattını akademik çalışmalarda kullanıyorsanız lütfen aşağıdaki biçimde atıf verin."
+type: dataset
+authors:
+  - family-names: "Akkoyun"
+    given-names: "Deniz"
+  - family-names: "Canpolat"
+    given-names: "Baki Miraç"
+repository-code: "https://github.com/bakimiraccanpolat/skadi"
+version: "1.0.0"
+date-released: "2026-12-19"
+keywords:
+  - labor-market-analytics
+  - job-postings
+  - skill-extraction
+  - computer-science-education
+  - open-dataset
+  - turkey-tech-market
+license: MIT

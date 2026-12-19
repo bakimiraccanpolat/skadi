@@ -5,9 +5,9 @@ Hepsi ilanda açıkça yazanı okur, tahmin etmez. Yazmıyorsa alan boş kalır 
 """
 import re
 
-REMOTE = re.compile(r"\bremote\b|\buzaktan\b|\bwork from home\b|\bwfh\b", re.I)
-HYBRID = re.compile(r"\bhybrid\b|\bhibrit\b", re.I)
-REMOTE_TEXT = re.compile(r"\b(?:fully|100%) remote\b|\bremote[- ]first\b|\bthis (?:role|position) is remote\b|\btamamen uzaktan\b", re.I)
+REMOTE = re.compile(r"\bremote\b|\buzaktan\b|\bwork from home\b|\bwfh\b|\bwork from anywhere\b|\bdistributed team\b", re.I)
+HYBRID = re.compile(r"\bhybrid\b|\bhibrit\b|\bdays? (?:a|per) week in (?:the )?office\b", re.I)
+REMOTE_TEXT = re.compile(r"\b(?:fully|100%) remote\b|\bremote[- ]first\b|\bremote[- ]friendly\b|\bthis (?:role|position) is remote\b|\btamamen uzaktan\b", re.I)
 
 INTERN = re.compile(r"\bintern(?:ship)?\b|\bstaj(?:yer)?\b|\bco-?op\b|\bapprentice", re.I)
 ENTRY = re.compile(r"\bnew grad|\bgraduate\b|\bjunior\b|\bentry[- ]level\b|\bearly career\b|\bassociate\b|\byeni mezun\b|\bjr\.?\b", re.I)
@@ -28,24 +28,72 @@ SALARY = re.compile(r"([$€£])\s?" + _NUM + r"(?:\s?(?:USD|EUR|GBP))?\s*(?:-|�
 CUR = {"$": "USD", "€": "EUR", "£": "GBP"}
 LOCAL_DOLLAR = {"CA": "CAD", "AU": "AUD", "SG": "SGD"}
 
+TR_RE = re.compile(
+    r"\b(?:turkey|türkiye|turkiye|istanbul|i̇stanbul|ankara|izmir|i̇zmir|bursa|antalya|"
+    r"kocaeli|gebze|eskişehir|eskisehir|adana|mersin|konya|kayseri|gaziantep|"
+    r"trabzon|sakarya|tekirdağ|tekirdag|muğla|mugla|denizli|odtü|odtu|teknokent)\b",
+    re.I,
+)
+
 COUNTRY = [
-    ("TR", r"turkey|türkiye|turkiye|istanbul|i̇stanbul|ankara|izmir|i̇zmir"),
-    ("GB", r"united kingdom|\buk\b|london|manchester|edinburgh|cambridge, uk|england"),
-    ("DE", r"germany|deutschland|berlin|munich|münchen|hamburg|frankfurt"),
-    ("NL", r"netherlands|amsterdam|rotterdam|utrecht"),
-    ("IE", r"ireland|dublin"),
-    ("FR", r"france|paris"),
-    ("CA", r"canada|toronto|vancouver|montreal|ottawa"),
-    ("IN", r"india|bangalore|bengaluru|hyderabad|pune|mumbai|delhi|chennai"),
-    ("ES", r"spain|madrid|barcelona"),
-    ("PL", r"poland|warsaw|kraków|krakow"),
-    ("SG", r"singapore"),
-    ("JP", r"japan|tokyo"),
-    ("AU", r"australia|sydney|melbourne"),
-    ("BR", r"brazil|são paulo|sao paulo"),
+    ("TR", TR_RE.pattern),
+    ("GB", r"\b(?:united kingdom|uk|london|manchester|edinburgh|cambridge, uk|bristol|oxford|birmingham, uk|glasgow|england|scotland|wales)\b"),
+    ("DE", r"\b(?:germany|deutschland|berlin|munich|münchen|hamburg|frankfurt|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig)\b"),
+    ("NL", r"\b(?:netherlands|amsterdam|rotterdam|utrecht|eindhoven|the hague|den haag)\b"),
+    ("IE", r"\b(?:ireland|dublin|cork|galway)\b"),
+    ("FR", r"\b(?:france|paris|lyon|marseille|toulouse|nantes|bordeaux|lille|nice)\b"),
+    ("CA", r"\b(?:canada|toronto|vancouver|montreal|montréal|ottawa|calgary|waterloo|edmonton|quebec)\b"),
+    ("IN", r"\b(?:india|bangalore|bengaluru|hyderabad|pune|mumbai|delhi|gurgaon|gurugram|noida|chennai|kolkata)\b"),
+    ("ES", r"\b(?:spain|españa|madrid|barcelona|valencia|seville|sevilla|malaga|málaga|bilbao)\b"),
+    ("PL", r"\b(?:poland|polska|warsaw|warszawa|kraków|krakow|wrocław|wroclaw|gdańsk|gdansk|poznań|poznan)\b"),
+    ("SG", r"\bsingapore\b"),
+    ("JP", r"\b(?:japan|tokyo|osaka|kyoto|yokohama|fukuoka)\b"),
+    ("AU", r"\b(?:australia|sydney|melbourne|brisbane|perth|adelaide|canberra)\b"),
+    ("BR", r"\b(?:brazil|brasil|são paulo|sao paulo|rio de janeiro|belo horizonte|curitiba|florianópolis)\b"),
+    ("SE", r"\b(?:sweden|sverige|stockholm|gothenburg|göteborg|malmö|malmo)\b"),
+    ("CH", r"\b(?:switzerland|schweiz|suisse|zurich|zürich|geneva|genève|basel|bern|lausanne|zug)\b"),
+    ("IL", r"\b(?:israel|tel aviv|jerusalem|haifa|herzliya|ra'anana|petah tikva)\b"),
+    ("PT", r"\b(?:portugal|lisbon|lisboa|porto|braga|coimbra)\b"),
+    ("IT", r"\b(?:italy|italia|milan|milano|rome|roma|turin|torino|bologna|florence|firenze)\b"),
+    ("BE", r"\b(?:belgium|belgië|belgique|brussels|bruxelles|antwerp|ghent|leuven)\b"),
+    ("AT", r"\b(?:austria|österreich|vienna|wien|graz|linz|salzburg)\b"),
+    ("DK", r"\b(?:denmark|danmark|copenhagen|københavn|aarhus|odense)\b"),
+    ("FI", r"\b(?:finland|suomi|helsinki|espoo|tampere|turku|oulu)\b"),
+    ("NO", r"\b(?:norway|norge|oslo|bergen|trondheim|stavanger)\b"),
+    ("CZ", r"\b(?:czech|czechia|prague|praha|brno)\b"),
+    ("RO", r"\b(?:romania|românia|bucharest|bucurești|cluj|timișoara|timisoara|iași|iasi)\b"),
+    ("UA", r"\b(?:ukraine|kyiv|kiev|lviv|kharkiv|odesa|odessa)\b"),
+    ("BG", r"\b(?:bulgaria|sofia|plovdiv|varna)\b"),
+    ("HU", r"\b(?:hungary|budapest|debrecen|szeged)\b"),
+    ("GR", r"\b(?:greece|athens|thessaloniki)\b"),
+    ("AE", r"\b(?:united arab emirates|uae|dubai|abu dhabi)\b"),
+    ("KR", r"\b(?:south korea|korea|seoul|busan|pangyo)\b"),
+    ("TW", r"\b(?:taiwan|taipei|hsinchu|taichung)\b"),
+    ("HK", r"\bhong kong\b"),
+    ("MX", r"\b(?:mexico|méxico|mexico city|cdmx|guadalajara|monterrey)\b"),
+    ("AR", r"\b(?:argentina|buenos aires|córdoba, ar|rosario)\b"),
+    ("CO", r"\b(?:colombia|bogotá|bogota|medellín|medellin|cali)\b"),
+    ("CL", r"\b(?:chile|santiago)\b"),
+    ("NZ", r"\b(?:new zealand|auckland|wellington|christchurch)\b"),
+    ("ZA", r"\b(?:south africa|cape town|johannesburg|pretoria)\b"),
+    ("EE", r"\b(?:estonia|tallinn|tartu)\b"),
+    ("LT", r"\b(?:lithuania|vilnius|kaunas)\b"),
+    ("LV", r"\b(?:latvia|riga)\b"),
+    ("HR", r"\b(?:croatia|zagreb|split)\b"),
+    ("RS", r"\b(?:serbia|belgrade|beograd|novi sad)\b"),
+    ("CY", r"\b(?:cyprus|limassol|nicosia|larnaca)\b"),
+    ("LU", r"\bluxembourg\b"),
+    ("CN", r"\b(?:china|beijing|shanghai|shenzhen|hangzhou|guangzhou)\b"),
+    ("MY", r"\b(?:malaysia|kuala lumpur|penang)\b"),
+    ("ID", r"\b(?:indonesia|jakarta|bandung|bali)\b"),
+    ("VN", r"\b(?:vietnam|ho chi minh|hanoi|da nang)\b"),
+    ("PH", r"\b(?:philippines|manila|cebu|makati)\b"),
+    ("TH", r"\b(?:thailand|bangkok|chiang mai)\b"),
     # ABD en sonda: "London or Remote" gibi konumlar başka ülkeye düşsün diye. Eyalet kısaltması yalnızca ", CA" biçiminde.
-    ("US", r"united states|\busa\b|\bu\.s\.|\bus\b|new york|san francisco|seattle|austin|boston|chicago|los angeles|denver|atlanta|"
-           r"(?-i:, (?:CA|NY|WA|TX|MA|IL|CO|GA|NC|VA|OR|PA|NJ|FL|AZ|UT|MN|MI|OH|MD|DC)\b)"),
+    ("US", r"\b(?:united states|usa|u\.s\.|us|california|new york|san francisco|seattle|austin|boston|chicago|los angeles|denver|atlanta|"
+           r"miami|dallas|houston|san diego|san jose|palo alto|mountain view|menlo park|washington,?\s*d\.?c\.?|philadelphia|phoenix|portland|"
+           r"salt lake|minneapolis|raleigh|durham|detroit|pittsburgh|bellevue|cambridge, ma|boulder|redwood city|sunnyvale|santa clara|san mateo)\b|"
+           r"(?-i:, (?:CA|NY|WA|TX|MA|IL|CO|GA|NC|VA|OR|PA|NJ|FL|AZ|UT|MN|MI|OH|MD|DC|CT|TN|WI|MO|IN|NV|SC|AL|KY|LA|OK|IA|KS|NE|NM|ID|HI|ME|NH|RI|VT|DE|MT|WY|ND|SD|AK|WV|AR|MS)\b)"),
 ]
 COUNTRY = [(c, re.compile(r, re.I)) for c, r in COUNTRY]
 

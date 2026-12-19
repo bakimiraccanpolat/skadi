@@ -13,6 +13,9 @@ import gzip
 import hashlib
 import io
 import json
+import math
+import os
+import platform
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -21,6 +24,18 @@ COLS = ["id", "tarih", "kaynak", "sirket", "baslik", "konum", "ulke", "bolge", "
         "deneyim_yil", "derece", "dengi_kabul", "ucret_min", "ucret_max", "para", "ilan_tarihi", "beceriler", "url"]
 KAYIT = ["id", "sirket", "kaynak", "baslik", "bolge", "alan", "ilk_gorulme", "son_gorulme"]
 SERI = ["tarih", "bolge", "alan", "beceri", "ilan", "toplam"]
+ISTATISTIK = ["tarih", "bolge", "alan", "beceri", "ilan", "toplam", "oran", "ci95_alt", "ci95_ust"]
+
+
+def wilson95(k, n, z=1.959963984540054):
+    """Binom oranı için Wilson %95 güven aralığı [0, 1]."""
+    if not n:
+        return 0.0, 0.0
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
 
 
 def pid(url):
@@ -43,29 +58,44 @@ def _read(path):
         return list(csv.DictReader(f))
 
 
+def _atomic_bytes(path, data):
+    tmp = path.with_name(f".{path.name}.tmp")
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+
+
+def _atomic_text(path, text, encoding="utf-8"):
+    _atomic_bytes(path, text.encode(encoding))
+
+
 def _write(path, cols, rows):
-    with open(path, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, cols)
-        w.writeheader()
-        w.writerows(rows)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, cols)
+    w.writeheader()
+    w.writerows(rows)
+    _atomic_text(path, buf.getvalue(), encoding="utf-8-sig")
 
 
 def _share(n, t):
     return round(100 * n / t) if t else 0
 
 
-def write(found, data, today=None):
-    today = today or dt.date.today().isoformat()
+def write(found, data, today=None, failed_companies=None):
+    today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
+    failed = set(failed_companies or ())
     (data / "arsiv").mkdir(parents=True, exist_ok=True)
     rows = [_row(p, today) for p in found]
 
-    # 1) günlük anlık görüntü
+    # 1) günlük anlık görüntü (atomik yazma)
     buf = io.StringIO()
     w = csv.DictWriter(buf, COLS)
     w.writeheader()
     w.writerows(rows)
-    with gzip.GzipFile(data / "arsiv" / f"{today}.csv.gz", "wb", compresslevel=9, mtime=0) as f:
+    gz_buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=gz_buf, mode="wb", compresslevel=9, mtime=0) as f:
         f.write(buf.getvalue().encode("utf-8"))
+    _atomic_bytes(data / "arsiv" / f"{today}.csv.gz", gz_buf.getvalue())
 
     # 2) ilan ömrü kaydı
     reg = {r["id"]: r for r in _read(data / "kayit.csv")}
@@ -89,10 +119,60 @@ def write(found, data, today=None):
         seri += [{"tarih": today, "bolge": reg_, "alan": fld, "beceri": s, "ilan": n, "toplam": len(ps)} for s, n in sorted(c.items())]
     _write(data / "seri.csv", SERI, seri)
 
-    # 4) site özeti
-    (data / "ozet.js").write_text("window.SKADI_OZET=" + json.dumps(summary(found, reg, seri, today), ensure_ascii=False,
-                                                                        separators=(",", ":")) + ";\n", "utf-8")
+    # 3b) akademik istatistik tablosu: bugünkü bölge × alan × beceri oranları ve Wilson %95 güven aralıkları
+    stat_rows = []
+    for (reg_, fld), ps in sorted(groups.items()):
+        tot = len(ps)
+        c = Counter(s for p in ps for s in p["skills"])
+        for s, n in sorted(c.items(), key=lambda x: (-x[1], x[0])):
+            lo, hi = wilson95(n, tot)
+            stat_rows.append({
+                "tarih": today, "bolge": reg_, "alan": fld, "beceri": s,
+                "ilan": n, "toplam": tot,
+                "oran": f"{n / tot:.4f}" if tot else "0.0000",
+                "ci95_alt": f"{lo:.4f}", "ci95_ust": f"{hi:.4f}",
+            })
+    _write(data / "istatistik.csv", ISTATISTIK, stat_rows)
+
+    # 4) site özeti (atomik yazma)
+    _atomic_text(
+        data / "ozet.js",
+        "window.SKADI_OZET=" + json.dumps(summary(found, reg, seri, today, failed_companies=failed),
+                                          ensure_ascii=False, separators=(",", ":")) + ";\n",
+    )
     return len(rows), len(reg)
+
+
+def write_manifest(data, meta=None):
+    """Üretilen tüm veri dosyalarının SHA-256 özetleri ve koşu üstverisi (akademik tekrarlanabilirlik)."""
+    data = Path(data)
+    files = {}
+    targets = [
+        "postings.csv", "postings.js", "ozet.js", "gundem.js",
+        "ai_analiz.js", "ai_analiz.json",
+        "kayit.csv", "seri.csv", "istatistik.csv", "dogrulama.csv",
+    ]
+    arsiv_dir = data / "arsiv"
+    if arsiv_dir.exists():
+        for gz in sorted(arsiv_dir.glob("*.csv.gz")):
+            targets.append(f"arsiv/{gz.name}")
+    for rel in targets:
+        p = data / rel
+        if p.exists():
+            raw = p.read_bytes()
+            files[rel] = {
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+    manifest = {
+        "schemaVersion": "1.0",
+        "generatedAtUtc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "python": platform.python_version(),
+        "run": meta or {},
+        "files": files,
+    }
+    _atomic_text(data / "manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+    return manifest
 
 
 def _profile(ps):
@@ -115,12 +195,18 @@ def _profile(ps):
     }
 
 
-def summary(found, reg, seri, today):
-    days = sorted({r["tarih"] for r in seri})
-    daily = [{"d": d, "n": int(r["ilan"])} for d in days for r in seri
-             if r["tarih"] == d and r["bolge"] == "*" and r["alan"] == "*" and r["beceri"] == "*"]
+def summary(found, reg, seri, today, failed_companies=None):
+    failed = set(failed_companies or ())
+    daily_map = {
+        r["tarih"]: int(r["ilan"])
+        for r in seri
+        if r["bolge"] == "*" and r["alan"] == "*" and r["beceri"] == "*"
+    }
+    days = sorted(daily_map.keys())
+    daily = [{"d": d, "n": daily_map[d]} for d in days]
     prev = days[-2] if len(days) > 1 else None
-    closed = sum(1 for r in reg.values() if r["son_gorulme"] == prev) if prev else 0
+    # Bugün erişilemeyen şirketlerin dünkü ilanları yanlışlıkla kapanan sayılmasın.
+    closed = sum(1 for r in reg.values() if r["son_gorulme"] == prev and r["sirket"] not in failed) if prev else 0
     fresh = sum(1 for r in reg.values() if r["ilk_gorulme"] == today and len(days) > 1)
     skills = Counter(s for p in found for s in p["skills"])
 
@@ -135,13 +221,40 @@ def summary(found, reg, seri, today):
     by_field = defaultdict(list)
     for p in found:
         by_field[p["field"]].append(p)
+    known_countries = {p["ulke"] for p in found if p["ulke"] and p["ulke"] != "?"}
+    n_found = len(found)
+    top_skills = skills.most_common(20)
+    wilson_top = []
+    for s, cnt in top_skills:
+        lo, hi = wilson95(cnt, n_found)
+        wilson_top.append([s, cnt, round(100 * cnt / n_found, 2) if n_found else 0.0,
+                           round(100 * lo, 2), round(100 * hi, 2)])
+    missingness = {
+        "calisma": round(sum(1 for p in found if not p["calisma"]) / n_found, 4) if n_found else 0.0,
+        "deneyim_yil": round(sum(1 for p in found if p["deneyim_yil"] is None) / n_found, 4) if n_found else 0.0,
+        "derece": round(sum(1 for p in found if not p["derece"]) / n_found, 4) if n_found else 0.0,
+        "ucret": round(sum(1 for p in found if not p["ucret_min"]) / n_found, 4) if n_found else 0.0,
+        "ulke": round(sum(1 for p in found if not p["ulke"]) / n_found, 4) if n_found else 0.0,
+    }
+    by_src = defaultdict(list)
+    for p in found:
+        by_src[p["source"]].append(p)
+    source_mix = {
+        src: {"ilan": len(ps), "sirket": len({p["company"] for p in ps})}
+        for src, ps in sorted(by_src.items())
+    }
     return {
         "updated": today, "days": days, "daily": daily, "new": fresh, "closed": closed,
-        "ever": len(reg), "n": len(found), "companies": len({p["company"] for p in found}),
+        "ever": len(reg), "n": n_found, "companies": len({p["company"] for p in found}),
         "regions": dict(Counter(p["region"] for p in found)),
+        "countryCount": len(known_countries),
         "countries": Counter(p["ulke"] or "?" for p in found).most_common(12),
-        "skills": [[s, n] for s, n in skills.most_common(20)],
+        "skills": [[s, n] for s, n in top_skills],
+        "wilson95": wilson_top,
+        "missingness": missingness,
+        "sourceMix": source_mix,
         "movers": movers,
+        "failedCompanies": sorted(failed),
         "all": _profile(found),
         "fields": {f: _profile(ps) for f, ps in sorted(by_field.items())},
     }
