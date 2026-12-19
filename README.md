@@ -160,6 +160,21 @@ Sitedeki elle yazılmış her rakam 19 Aralık 2026'da kaynağından tekrar okun
 
 ![Veri ve yöntem sayfası](docs/nasil.jpg)
 
+## Açık veri (araştırmacılar için)
+
+Veri hattı her sabah bütün teknik ilanları ayrıca bir araştırma arşivine ekler. Sitede **Açık veri** sayfası bu arşivin özetini ve indirme bağlantılarını gösterir.
+
+| Dosya | İçerik |
+|---|---|
+| `data/arsiv/YYYY-MM-DD.csv.gz` | O gün açık olan bütün teknik ilanlar: şirket, başlık, konum, ülke, alan, seviye, çalışma biçimi, istenen deneyim yılı, anılan derece, ücret aralığı, beceriler, bağlantı |
+| `data/kayit.csv` | Görülen her ilanın ilk ve son görüldüğü gün (ilan ömrü, kapanma) |
+| `data/seri.csv` | Gün × bölge × alan × beceri sayıları (zaman serisi) |
+| `data/ozet.js` | Sitenin okuduğu günlük özet |
+
+Ek olgular (`collector/enrich.py`) kural tabanlıdır ve yalnızca ilanda açıkça yazanı okur: seviye başlıktan, çalışma biçimi konumdan, deneyim yılı "3+ years of experience" gibi kalıplardan, ücret "$120,000 – $160,000" gibi aralıklardan. Yazmıyorsa alan boş kalır. İlan metni saklanmaz. Ücret özetinde yalnızca ABD konumlu ve dolar yazan ilanlar kullanılır; Kanada, Avustralya ve Singapur'daki "$" kendi para birimi sayılır.
+
+Arşiv 19 Aralık 2026'da başladı. O gün açık olan ilanların gerçek açılış günü bilinmez; zaman serisi ve ilan ömrü ikinci günden itibaren anlam kazanır.
+
 ## Ekip
 
 | Kişi | Katkı |

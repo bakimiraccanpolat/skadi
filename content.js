@@ -56,7 +56,7 @@ const FIELDS = {
 // Açılış cümlesi ve aşağı indikçe açılan sorular. "data" alanı app.js içindeki DATA_BLOCKS'tan gerçek ilan sayılarını getirir.
 const HERO = { title: "Haritasız başladın.", sub: "Herkes öyle başladı.",
   eyebrow: "Bilgisayar mühendisliği ve yakın bölümler için",
-  pitch: "Önce bir meslek seç. O mesleğin bugün ne istediğini şirketlerin açık ilanlarından ve resmî istatistiklerden gör, sonra bildiklerinle karşılaştır ve bu hafta atacağın tek adımı öğren." };
+  pitch: "Ne yapacağını bilmiyorsan doğru yerdesin. Aklındaki soruyla bir kapıdan gir; cevabı şirketlerin bugün açık olan ilanlarında ve resmî istatistiklerde birlikte bulalım. Sonunda bu hafta atacağın tek adımı söyleyelim." };
 
 // Meslek seçimi. Bu prototip bilgisayar mühendisliği ve yakın bölümler içindir; diğer bölümler sonra eklenecek.
 // "live: true" olan bölümler aynı teknik ilanları kullanır.
@@ -156,6 +156,7 @@ const MENU = [
   { t: "Kendine bak", items: TOOLS.map(x => [x.t, x.go]) },
   ...(SHOW_SPEAKERS ? [{ t: "Konuşanlar", items: Object.entries(VOICES).map(([k, v]) => [v.who, "kisi-" + k]) }] : []),
   { t: "Beceri Endeksi", go: "endeks" },
+  { t: "Açık veri", go: "veri" },
   { t: "Destek", go: "destek" },
   { t: "Ekip", go: "ekip" },
 ];

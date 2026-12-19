@@ -145,20 +145,26 @@ const views = {
     const [is, yol, gundem] = QUESTIONS;
     const door = q => `<section class="panel door" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}"><div class="pbody"><div class="art">${SCENES[q.scene]}</div>
       <h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2><p data-t="s-${q.id}-metin">${q.text}</p>${list(q)}${go(q)}</div></section>`;
-    return `<section class="hero"><div class="hwrap"><div class="htext">
+    const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Nereden başlasam?", "Üç kapı. Hangisi seni dürtüyorsa ondan gir.", "Her kapının içinde, sorduğun soruya cevap veren kaynaklı grafikler var. Veri sen içeri girdikçe açılır.")}
+        <div class="doors">${door(is)}${door(yol)}
+        <section class="panel door gwide" id="s-gundem" data-enter="gundem" aria-labelledby="h-gundem"><div class="pbody"><div class="bhead"><div><h2 id="h-gundem" data-t="s-gundem-soru">${gundem.q}</h2><p data-t="s-gundem-metin">${gundem.punch}</p>${go(gundem)}</div>
+        <ol class="heads">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol></div>${list(gundem)}</div></section></div></section>`;
+    return `<section class="hero solo"><div class="hwrap"><div class="htext">
         <p class="eyebrow">${HERO.eyebrow}</p><h1 data-t="acilis">${HERO.title}</h1><p class="hsub" data-t="acilis-alt">${HERO.sub}</p>
         <p class="pitch">${HERO.pitch}</p>
-        <ul class="live" aria-label="Veri"><li><b>${nW + nT}</b> açık ilan</li><li><b>${m.companies}</b> şirket</li><li><b>${nT}</b> Türkiye ilanı</li><li>Güncelleme <b>${date}</b></li></ul>
-      </div>
-      <div class="pick" role="group" aria-labelledby="pick-1">
-        <p class="step" id="pick-1"><b>1</b> Bölümün</p>
-        <div class="depts">${DEPTS.map(d => d.live ? `<button type="button" data-dept="${d.id}" aria-pressed="${d.id === dept.id}">${d.t}</button>` : `<button type="button" disabled title="Yakında">${d.t} <small>yakında</small></button>`).join("")}</div>
-        <p class="step"><b>2</b> Hangi meslek seni çekiyor?</p>
-        <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
-        <p class="pick-foot"><a href="#s-meslekler">Kararsızım, meslekleri yan yana göster ↓</a><a class="demo" href="#sonuc?b=Python|Git|SQL">Örnek öğrenciyle dene: Python, Git ve SQL bilen 2. sınıf →</a></p>
+        <p class="cta"><a class="go" href="#s-sorular">Bir kapıdan gir ↓</a><a class="ghost" href="#s-meslekler">Mesleğimi seçeyim</a><a class="ghost demo" href="#sonuc?b=Python|Git|SQL">Örnek öğrenciyle dene →</a></p>
+        <ul class="live" aria-label="Veri"><li><b>${OZ ? nf(OZ.n) : nW + nT}</b> açık teknik ilan</li><li><b>${OZ ? OZ.companies : m.companies}</b> şirket</li><li><b>${OZ ? OZ.regions.tr || 0 : nT}</b> Türkiye ilanı</li><li>Güncelleme <b>${date}</b></li></ul>
       </div></div></section>
 
-      <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Meslekleri karşılaştır", `${dept.t} mezunu ne iş yapar?`, "İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan. Başlığa dokunarak sırala, satıra dokunarak mesleğe gir.")}
+      ${qs}
+
+      ${nabiz()}
+
+      <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Mesleğini seç", `${dept.t} mezunu ne iş yapar?`, "Bir meslek seç ya da tabloda yan yana karşılaştır. İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan.")}
+        <div class="pick wide" role="group" aria-label="Bölüm ve meslek">
+          <div class="depts">${DEPTS.map(d => d.live ? `<button type="button" data-dept="${d.id}" aria-pressed="${d.id === dept.id}">${d.t}</button>` : `<button type="button" disabled title="Yakında">${d.t} <small>yakında</small></button>`).join("")}</div>
+          <div class="roles">${Object.entries(ROLES).map(roleTile).join("")}</div>
+        </div>
         <div id="lb">${leaderboard()}</div></section>
 
       <section class="sec band" id="s-sorun" aria-labelledby="h-sorun">${head("sorun", "Türkiye'de durum", PROBLEM.h, PROBLEM.text)}<ul class="stats">${facts}</ul></section>
@@ -166,11 +172,6 @@ const views = {
       <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
         <p class="note center">Önerilen beceri, yakınlığını en çok artıran beceridir. Yakınlık ilan başına hesaplanıp ortalandığı için her becerinin katkısı ayrı ayrı toplanır; bu yüzden ilk öneri tahmin değil, kesin en iyi seçimdir. <a href="#nasil">Yöntemi oku</a></p></section>
-
-      <section class="sec qs" id="s-sorular" aria-labelledby="h-sorular">${head("sorular", "Merak ettiklerin", "Mezun olunca ne olacak?", "Üç kapı, her birinin içinde kaynaklı grafikler. Birine dokun, içeri gir.")}
-        <div class="doors">${door(is)}${door(yol)}
-        <section class="panel door gwide" id="s-gundem" data-enter="gundem" aria-labelledby="h-gundem"><div class="pbody"><div class="bhead"><div><h2 id="h-gundem" data-t="s-gundem-soru">${gundem.q}</h2><p data-t="s-gundem-metin">${gundem.punch}</p>${go(gundem)}</div>
-        <ol class="heads">${NEWS.slice(0, 3).map(n => `<li><time datetime="${n.d}">${when(n.d)}</time><a href="#v-gundem" data-enter="gundem" data-at="haber">${n.t}</a></li>`).join("")}</ol></div>${list(gundem)}</div></section></div></section>
 
       <section class="sec" id="s-araclar" aria-labelledby="h-araclar">${head("araclar", "Kendine bak", "Diğer araçlar")}
         <div class="tgrid">${TOOLS.map(x => `<a class="tcard" href="#${x.go}"><h3>${x.t}</h3><p>${x.d}</p><span class="go">${x.cta} →</span></a>`).join("")}</div></section>
@@ -241,6 +242,7 @@ const views = {
     <p><button class="plain" data-go="sonuc">Başka bir yola bak</button> <button class="plain" data-reset>Baştan başla</button></p>`;
   },
   endeks: () => endeksView(),
+  veri: () => veriView(),
   meslek: () => meslekView(),
   turkiye() {
     const all = pool("tr"), have = new Set(state.skills), f = trView.field, jr = trView.junior;
