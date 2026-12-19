@@ -35,12 +35,13 @@ MIN_SKILLS = 3        # daha az beceri sayan ilan eşleştirmede yanıltıcı ol
 CAP = 60              # dünya setinde tek şirket sonucu belirlemesin
 MAX_AGE = 365         # günden eski ilanlar alınmaz
 MAX_FAIL_RATIO = 0.35 # şirketlerin bu oranından fazlası hata verirse yazma
-WORKERS = {"greenhouse": 10, "ashby": 10, "lever": 6, "recruitee": 4}
+WORKERS = {"greenhouse": 14, "ashby": 14, "lever": 8, "recruitee": 4, "smartrecruiters_tr": 2}
 URLS = {
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
     "recruitee": "https://{}.recruitee.com/api/offers/",
+    "smartrecruiters_tr": "https://api.smartrecruiters.com/v1/companies/{}/postings?country=tr&limit=100",
 }
 
 
@@ -78,6 +79,27 @@ def normalize(source, d):
             loc = ", ".join(x for x in [p.get("city"), p.get("country"), p.get("location")] if x)
             text = f"{p.get('description') or ''} {p.get('requirements') or ''}"
             yield p["title"], loc, (p.get("published_at") or p.get("created_at") or "")[:10], p["careers_url"], text
+    elif source == "smartrecruiters_tr":
+        for p in d.get("content") or []:
+            title = p.get("name") or ""
+            if not field_of(title):
+                continue
+            try:
+                det = get(p["ref"])
+            except Exception:
+                continue
+            loc_obj = det.get("location") or p.get("location") or {}
+            parts = [loc_obj.get("fullLocation") or loc_obj.get("city") or "", "Turkey"]
+            if loc_obj.get("remote"):
+                parts.append("Remote")
+            if loc_obj.get("hybrid"):
+                parts.append("Hybrid")
+            loc = ", ".join(x for x in parts if x)
+            secs = (det.get("jobAd") or {}).get("sections") or {}
+            text = " ".join((secs.get(k) or {}).get("text") or "" for k in ("jobDescription", "qualifications", "additionalInformation"))
+            day = (det.get("releasedDate") or p.get("releasedDate") or "")[:10]
+            url = det.get("postingUrl") or f"https://jobs.smartrecruiters.com/{p.get('company', {}).get('identifier', '')}/{p.get('id', '')}"
+            yield title, loc, day, url, text
     else:
         for p in d["jobs"]:
             locs = [p.get("location") or "", *[x.get("location") or "" for x in p.get("secondaryLocations") or []]]
@@ -138,7 +160,8 @@ def collect(source, companies, hq=None):
                 continue
             kept += 1
             body, sk = _body_skills(idx)
-            out.append({"source": source, "company": company, "title": title.strip(), "location": loc.strip(", "),
+            src_label = "smartrecruiters" if source == "smartrecruiters_tr" else source
+            out.append({"source": src_label, "company": company, "title": title.strip(), "location": loc.strip(", "),
                         "date": day, "url": url, "region": region, "field": field,
                         "junior": is_junior(title), "senior": is_senior(title),
                         "skills": [s for s in sk if s not in boiler],
@@ -146,6 +169,29 @@ def collect(source, companies, hq=None):
         log.append((source, company, len(rows), tr, kept))
         time.sleep(0.1)
     return out, log
+
+
+def _stratified_sample(items, k, rng):
+    """Bölge × alan tabakalarından dengeli örneklem seçer (akademik doğrulama için)."""
+    if len(items) <= k:
+        return list(items)
+    buckets = {}
+    for p in items:
+        buckets.setdefault((p["region"], p["field"]), []).append(p)
+    picked, picked_urls = [], set()
+    keys = sorted(buckets.keys())
+    # Önce her tabakadan dengeli pay al (Türkiye tabakalarına öncelik vererek en az 2'şer)
+    for key in keys:
+        group = sorted(buckets[key], key=lambda p: p["url"])
+        take = min(len(group), 3 if key[0] == "tr" else 4)
+        for p in rng.sample(group, take):
+            if len(picked) < k and p["url"] not in picked_urls:
+                picked.append(p)
+                picked_urls.add(p["url"])
+    if len(picked) < k:
+        rest = sorted([p for p in items if p["url"] not in picked_urls], key=lambda p: p["url"])
+        picked.extend(rng.sample(rest, min(k - len(picked), len(rest))))
+    return picked[:k]
 
 
 def _atomic_text(path, text, encoding="utf-8"):
@@ -203,7 +249,7 @@ def main():
     w.writerows({**p, "skills": "; ".join(p["skills"])} for p in items)
     _atomic_text(DATA / "postings.csv", csv_buf.getvalue(), encoding="utf-8-sig")
 
-    sample = rng.sample(items, min(40, len(items)))
+    sample = _stratified_sample(items, 40, rng)
     vpath = DATA / "dogrulama.csv"
     labelled = vpath.exists() and any(
         r["dogru_alan"] or r["yanlis_beceriler"] or r["eksik_beceriler"]
@@ -235,6 +281,15 @@ def main():
         gundem.collect(DATA / "gundem.js")
     except Exception as e:
         print(f"Gündem atlandı: {e}")
+
+    arsiv.write_manifest(DATA, {
+        "boardsTotal": total_boards,
+        "boardsFailed": len(failed),
+        "failedCompanies": sorted(failed),
+        "archiveRows": n_rows,
+        "registryEver": n_ever,
+        "matchingRows": len(items),
+    })
 
 
 if __name__ == "__main__":
