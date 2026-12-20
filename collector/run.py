@@ -132,6 +132,8 @@ WK_SEARCH = "https://jobs.workable.com/api/v1/jobs?{}"
 WK_ROWS = {}  # Workable arama sonuçları şirket adına göre: {şirket: [(başlık, konum, tarih, url, metin)]}
 # İşveren değil, yapay zekâ eğitimi için serbest çalışan toplayan platformlar: aynı ilanı her ülkeye açtıkları için Türkiye payını şişirir.
 WK_SKIP = {"mindrift"}
+# Kendi işi için değil, başka ülkelerdeki müşterileri için aday arayan aracı/işe alım firmaları.
+WK_SKIP |= {"volga partners", "eram talent", "planet s.a.", "hire overseas", "weekday ai"}
 
 
 def workable_tr(queries):

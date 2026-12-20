@@ -37,7 +37,7 @@ JOB_RX = re.compile(
     re.I,
 )
 NOISE_RX = re.compile(
-    r"hisse|borsa|valuation|raises \$|funding|series [a-d]|stock|shares|virüs|malware|ransomware|banker|mba|gifts first|workstation|siri|güncelleme|özellik sunuyor|milyon dolar yatırım|yükseliş potansiyeli|hedef fiyat|kripto|price target",
+    r"hisse|borsa|valuation|raises \$|funding|series [a-d]|stock|shares|virüs|malware|ransomware|banker|mba|gifts first|workstation|siri|güncelleme|özellik sunuyor|milyon dolar yatırım|yükseliş potansiyeli|hedef fiyat|kripto|price target|basın ilan|bik'ten|\bbik\b",
     re.I,
 )
 
@@ -113,13 +113,22 @@ def hackernews(limit=8):
     return out[:limit]
 
 
+def _words(t):
+    return {w for w in re.findall(r"[a-z0-9çğıöşü]+", t.lower()) if len(w) > 3}
+
+
 def dedup(items):
-    seen, out = set(), []
+    """Aynı haberin farklı sitelerdeki kopyalarını eler: başlık kelimelerinin %60'ı ortaksa aynı haber sayılır."""
+    seen, kept, out = set(), [], []
     for it in items:
         key = re.sub(r"[^a-z0-9çğıöşü]+", "", it["t"].lower())[:55]
         if not key or key in seen:
             continue
+        w = _words(it["t"])
+        if w and any(len(w & k) / max(1, min(len(w), len(k))) >= .6 for k in kept):
+            continue
         seen.add(key)
+        kept.append(w)
         out.append(it)
     return out
 

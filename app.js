@@ -261,7 +261,7 @@ const views = {
           ["Hiç bilmiyorum", "Henüz kod yazmadıysan ya da hangi alanın sana uyduğunu bilmiyorsan: 12 soruluk ilgi testi seni meslek alanlarıyla eşleştirir.", "#ilgi", "İlgi testine başla"],
           ["Biraz biliyorum", "Derste birkaç şey gördüysen: bildiklerini işaretle, hangi alana ne kadar yakın olduğunu ve öğrenmen gereken sıradaki beceriyi gör.", "#endeks", "Beceri Sihirbazı'nı aç"],
           ["Kendi projemi yapmak istiyorum", "Seviyene göre proje fikirleri ve öğrenciyken projeni büyütebileceğin destekler.", "#v-yol", "Proje fikirlerine bak"],
-        ].map(([t, d, h, c], i) => `<a role="listitem" class="door3" href="${h}"${i === 2 ? ' data-enter="yol" data-at="proje"' : ""}><small>${["Yeni başlayan", "Biraz bilen", "Üretmek isteyen"][i]}</small><h3>${t}</h3><p>${d}</p><span class="go">${c} →</span></a>`).join("")}</div>
+        ].map(([t, d, h, c], i) => `<a role="listitem" class="door3" href="${h}"${i === 2 ? ' data-enter="yol" data-at="proje" data-jump' : ""}><small>${["Yeni başlayan", "Biraz bilen", "Üretmek isteyen"][i]}</small><h3>${t}</h3><p>${d}</p><span class="go">${c} →</span></a>`).join("")}</div>
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
 </section>
 
@@ -650,7 +650,7 @@ $("#app").addEventListener("click", e => {
       state.dept = dp.id; save(); const h = $("#h-meslekler"); if (h) h.textContent = `${dp.t} mezunu ne iş yapar?`;
       document.querySelectorAll(".depts [aria-current]").forEach(x => x.removeAttribute("aria-current")); into.setAttribute("aria-current", "true");
     }
-    portal.enter(into.dataset.enter, into.dataset.at); return;
+    portal.enter(into.dataset.enter, into.dataset.at, "jump" in into.dataset); return;
   }
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;

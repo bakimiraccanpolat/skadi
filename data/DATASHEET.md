@@ -18,7 +18,7 @@ Makinece okunabilir tam şema `data/datapackage.json`, her üretimin dosya bazl�
 | `data/istatistik.csv` | Bölge × alan × beceri payları ve **Wilson %95 güven aralıkları** | İstatistiksel çıkarım ve karşılaştırma |
 | `data/ai_analiz.json` / `ai_analiz.js` | Beceri birliktelik ağı (NPMI/Lift), alan imza becerileri, öğrenci öğrenme yolları ve GroupKFold CV'li Bernoulli Naive Bayes modeli | Çevrimdışı açıklanabilir ML çıkarımı ve beceri grafı analizi |
 | `data/postings.csv` / `postings.js` | Eşleştirme ve Beceri Endeksi örneklemi (≥3 beceri, dünya kotası ≤60, kıdemli hariç) | Öğrenci/giriş seviyesi beceri analizi |
-| `data/dogrulama.csv` | Bölge × alan tabakalı 40 ilanlık insan doğrulama kuyruğu | Precision/Recall/F1 ve Cohen's κ ölçümü (`collector/degerlendir.py`) |
+| `data/dogrulama.csv` | Bölge × alan tabakalı 40 ilanlık doğrulama kuyruğu (şu an tek etiketleyici yapay zekâ; ikinci, insan etiketleyici yol haritasında) | Precision/Recall/F1 ve Cohen's κ ölçümü (`collector/degerlendir.py`) |
 | `data/manifest.json` | Üretim UTC zamanı, Python sürümü, pano hata sayısı ve SHA-256 özetleri | Bütünlük ve tekrarlanabilirlik doğrulaması |
 
 ## 3. Toplama, Temizleme ve Çıkarım Metodolojisi

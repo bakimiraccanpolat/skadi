@@ -35,7 +35,7 @@ const SRC = {
 const CLAIMS = [
   { say: "“Yazılım bitti, yapay zekâ her şeyi ele geçirdi.”", tone: "neg", n: "%70", d: "ABD'de son sınıftaki bilgisayar bilimi öğrencilerinin %70'i kariyeri konusunda karamsar. Bütün son sınıflarda bu oran %61.", s: "handshake" },
   { say: "“Hayır, en hızlı büyüyen işler hâlâ teknolojide.”", tone: "pos", n: "+%38", d: "WEF'e göre yapay zekâ ve makine öğrenmesi uzmanları 2027–2032'de %38, güvenlik yönetimi uzmanları %44 büyüyecek.", s: "wef27" },
-  { say: "“Yapay zekâ kodu yazıyor, geliştiriciye gerek kalmayacak.”", tone: "neg", n: "%46", d: "Geliştiricilerin %84'ü yapay zekâ araçlarını kullanıyor ya da kullanmayı planlıyor. Ama %46'sı araçların çıktısının doğruluğuna güvenmiyor. Kodu kontrol edecek insan yine gerekiyor.", s: "so25" },
+  { say: "“Yapay zekâ kodu yazıyor, geliştiriciye gerek kalmayacak.”", tone: "neg", n: "%46", d: "Geliştiricilerin %84'ü yapay zekâ araçlarını kullanıyor ya da kullanmayı planlıyor. Ama %46'sı araçların çıktısının doğruluğuna güvenmiyor; 2026 anketinde de yapay zekâya ancak doğrulayabildiğinde güvenenler %48. Kodu kontrol edecek insan yine gerekiyor.", s: "so25" },
   { say: "“Türkiye'de bilgisayar mühendisi işsiz kalıyor.”", tone: "pos", n: "%76,7", d: "TÜİK'e göre bilişim ve iletişim mezunlarının %76,7'si kayıtlı bir işte çalışıyor; bütün lisans mezunlarında bu oran %73,9. İlk işi bulma süresi de daha kısa: 11,4 ay, ortalama 14,2 ay.", s: "eko" },
 ];
 const VERDICT = "İki taraf da kısmen haklı. Kapı kapanmadı, şekil değiştirdi: Giriş seviyesi zorlaştı, yapay zekâ, güvenlik ve veri tarafı büyüyor, Türkiye'de bilişim mezunları ortalamanın üstünde. Bu yüzden asıl soru “bitti mi?” değil, “hangi alan ve hangi beceri?” sorusu. Skadi bunu yanıtlamak için var.";

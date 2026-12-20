@@ -97,7 +97,7 @@ _TITLE = [(f, re.compile(p, re.I)) for f, p in [
 _JUNIOR = re.compile(r"\b(intern(?:ship)?|junior|jr|new ?grad\w*|graduate(?!\s+degree)|entry[- ]level|early career|apprentice(?:ship)?|co-?op|stajyer|yeni mezun|university grad\w*"
                      r"|associate(?=\s+(?:software|data|ml|machine|ai|backend|frontend|full|engineer|developer)))\b", re.I)
 # Donanım, üretim ve satış/pazarlama işleri: "Hardware Test Engineer" gibi başlıklar rol kurtarmasıyla geri gelmesin.
-_HARD_NO = re.compile(r"\b(pcb|radio frequency|flight dynamics|evaluator|annotator|rater|construction|oil|gas|asic|silicon|physical design|design verification|supplier quality|manufactur\w*|mfg|mechanical|hardware|rf|welder|"
+_HARD_NO = re.compile(r"\b(harness|flight|(?<!site )(?<!database )reliability engineer|pcb|radio frequency|flight dynamics|evaluator|annotator|rater|construction|oil|gas|asic|silicon|physical design|design verification|supplier quality|manufactur\w*|mfg|mechanical|hardware|rf|welder|"
                       r"fluids?|structural|field engineer|marketer|advocate|evangelist|teknisyen\w*|technician|purchasing|logistics|maintenance)\b", re.I)
 _SOFT = re.compile(r"\bsoftware\b|yazılım|\bfirmware\b|\bembedded\b", re.I)
 

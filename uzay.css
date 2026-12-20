@@ -73,7 +73,7 @@ header .brand{margin-right:2vw}
 }
 
 /* Bölüm başlıkları */
-.sechead .eyebrow,.said{display:flex;align-items:center;gap:14px;letter-spacing:.16em;font-size:12px;font-weight:600;color:var(--btn);text-transform:uppercase}
+.sechead .eyebrow,.said{display:flex;align-items:center;gap:14px;letter-spacing:.14em;font-size:13.5px;font-weight:600;color:var(--btn);text-transform:uppercase}
 .sechead .eyebrow{justify-content:center}
 .sechead .eyebrow:before,.sechead .eyebrow:after{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .sechead .eyebrow:after{scale:-1}

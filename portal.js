@@ -70,7 +70,7 @@ const portal = (() => {
   })();
 
   /* ---------- zaman çizgisi: p = 0 ana sayfa, p = 1 içerisi ---------- */
-  let p = 0, dir = 0, raf = 0, last = 0, start = 0, go = 0, id = null, inner = false, y0 = 0, from = [.5, .5], anims = [], want = "", guard = 0;
+  let p = 0, dir = 0, raf = 0, last = 0, start = 0, go = 0, id = null, inner = false, y0 = 0, from = [.5, .5], anims = [], want = "", jump = false, guard = 0;
   // Adres değişince tarayıcı sayfayı kaydırabilir; çıkan kişi girdiği yere döner.
   const stay = () => { if (Math.abs(scrollY - y0) > 1) scrollTo({ top: y0, behavior: "instant" }); };
   const ease = t => t * t * (3 - 2 * t);
@@ -116,8 +116,9 @@ const portal = (() => {
       body.classList.add("inside"); box.classList.add("here"); film?.pause();
       $("#portal-t").classList.add("reveal"); $("#portal-t").focus({ preventScroll: true }); wakeEmbeds(box);
       // Portal her zaman en üstten başlar. İstenen bölüm içindekiler listesinde vurgulanır; düğmesine basınca o bölüme inilir.
-      const at = want; want = "";
-      place(""); setTimeout(() => { if (id && box.classList.contains("here")) place(""); }, 160);
+      // Yalnızca açıkça "şu bölüme git" diyen bağlantılar (ör. "Proje fikirlerine bak") doğrudan o bölüme iner.
+      const at = want, to = jump ? at : ""; want = ""; jump = false;
+      place(to); setTimeout(() => { if (id && box.classList.contains("here")) place(to); }, 160);
       if (at) $(`.toc [data-to="${at}"]`, box)?.classList.add("want");
     } else {
       anims.forEach(a => a.cancel()); anims = []; body.classList.remove("warp"); root.classList.remove("lock"); box.hidden = true; box.innerHTML = "";
@@ -177,5 +178,5 @@ const portal = (() => {
   new MutationObserver(() => { if (id && !dir) { seek(); if (p === 1) $("#back video")?.pause(); } }).observe($("#back"), { childList: true, subtree: true });
   // İlk girişte takılmasın diye girdabı sayfa boşken bir kez hazırlar.
   if (gfx) addEventListener("load", () => setTimeout(() => { if (!id) gfx.draw(.3, [.5, .5], 0, 0); }, 600));
-  return { open, close, enter: (q, at) => { inner = true; want = at || ""; location.hash = "v-" + q; }, get id() { return id; } };
+  return { open, close, enter: (q, at, go) => { inner = true; want = at || ""; jump = !!go; location.hash = "v-" + q; }, get id() { return id; } };
 })();

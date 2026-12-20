@@ -120,12 +120,12 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 ## Mimari
 
 ```
-Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR ve Workable'ın açık Türkiye araması (20 Aralık'ta 461 şirketten ilan geldi)
+Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR ve Workable'ın açık Türkiye araması (20 Aralık'ta 458 işverenden ilan geldi; 15'i Workable aramasından)
         |
 collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, 11 alana ve 70 beceriye ayırır
 collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold Bernoulli NB modeli
         |
-data/postings.*       eşleştirme örneklemi (2.712 ilan, 89'u Türkiye)
+data/postings.*       eşleştirme örneklemi (2.705 ilan, 88'i Türkiye)
 data/ozet.js          günlük özet + Wilson %95 GA + kaynak/eksik veri dağılımı
 data/ai_analiz.*      çevrimdışı ML modeli ve beceri grafı (window.SKADI_AI)
 data/istatistik.csv   bölge × alan × beceri Wilson %95 güven aralıkları
@@ -183,10 +183,10 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 ## Veri ve Akademik Standartlar
 
-20 Aralık 2026 [arşiv özetinde](data/ozet.js) **461 aktif şirketten 10.497 teknik ilan** ve **53 ülke** bulunuyor (544 ilanın ülkesi konumdan okunamadı) (6 açık kaynak: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR, Workable Türkiye araması; Türkiye'de 109 teknik ilan). [Eşleştirme örnekleminde](data/postings.csv) **2.712 ilan** (2.623 dünya, 89 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
+20 Aralık 2026 [arşiv özetinde](data/ozet.js) **458 işverenden 10.427 teknik ilan** ve **53 ülke** bulunuyor (541 ilanın ülkesi konumdan okunamadı) (6 açık kaynak: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR, Workable Türkiye araması; Türkiye'de 107 teknik ilan). [Eşleştirme örnekleminde](data/postings.csv) **2.705 ilan** (2.617 dünya, 88 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
 
-- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 461 teknoloji şirketinin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
-- **FAIR & Tekrarlanabilirlik:** Makinece okunabilir şema [data/datapackage.json](data/datapackage.json), dosya bütünlüğü [data/manifest.json](data/manifest.json) (SHA-256), akademik atıf [CITATION.cff](CITATION.cff), otomatik bütünlük testleri [tests/test_pipeline.py](tests/test_pipeline.py) (`python -m unittest discover -s tests -v`) ve insan doğrulama hesaplayıcısı [collector/degerlendir.py](collector/degerlendir.py).
+- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 458 işverenin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
+- **FAIR & Tekrarlanabilirlik:** Makinece okunabilir şema [data/datapackage.json](data/datapackage.json), dosya bütünlüğü [data/manifest.json](data/manifest.json) (SHA-256), akademik atıf [CITATION.cff](CITATION.cff), otomatik bütünlük testleri [tests/test_pipeline.py](tests/test_pipeline.py) (`python -m unittest discover -s tests -v`) ve doğrulama hesaplayıcısı [collector/degerlendir.py](collector/degerlendir.py) (etiketler şu an tek etiketleyici olarak yapay zekâ tarafından konuldu; ikinci, insan etiketleyici yol haritasında).
 - **Kaynak etiği:** Kariyer.net, LinkedIn gibi üçüncü parti ilan siteleri kazınmaz; kişisel veri ve ham ilan gövdesi saklanmaz.
 - **Eşleştirme kuralları:** Dünya setinde kıdemli/yönetici ilanları çıkarılır (başlığı aynı zamanda giriş seviyesi diyenler, örneğin "Senior/Junior", kalır), şirket başına en çok 60 ilan alınır ve 365 günden eski ilanlar dışlanır. Türkiye setinde kota uygulanmaz; 2 yıldan eski ilanlar dışlanır (19 Aralık toplamasında bu kural 14 eski Türkiye ilanını çıkardı).
 - **Çevrimdışı alan tahmini:** Bernoulli Naive Bayes, şirket bazlı 5-katlı GroupKFold ile değerlendirilir. Alanı %57 doğru tahmin eder; hep en kalabalık alanı (web) söylemek %41 tutturur, ilk iki tahmin %81 isabetlidir. Brier (çok sınıflı, sınıflar üzerinden toplam) 0,59; yalnız alan paylarıyla 0,77. Etiketler başlıktan kuralla çıkarıldığı için bu ölçü kural etiketleriyle uyumdur. Sitede "kaba ipucu" olarak sunulur.
@@ -215,7 +215,9 @@ Sitedeki elle yazılmış her rakam 19 Aralık 2026'da kaynağından tekrar okun
 
 ### Sınırlar
 
-- İlanlar bütün iş piyasasını temsil etmez, teknoloji şirketleri ağırlıktadır.
+- İlanlar bütün iş piyasasını temsil etmez, teknoloji şirketleri ağırlıktadır. Arşivi tek başına en çok etkileyen işveren SpaceX'tir (%9,4); öneriler şirket başına en çok 60 ilanla hesaplandığı için tek şirket öneriyi belirleyemez, ama Açık veri sayfasındaki ham dağılımlar bu ağırlığı taşır.
+- Alan başlıktan sınıflandırılır: yalnızca "Engineer" yazan başlıklar genel yazılım alanına düşer; donanım başlıkları (PCB, RF, uçuş, üretim) elenir ama bazıları kaçabilir.
+- Türkiye için Workable'ın herkese açık arama uç noktası da kullanılır. robots.txt arama sayfalarını kısıtlar ve yapay zekâ eğitimine izin vermez; istekler günde bir kez atılır, bu ilanlar ML modelinin eğitiminde kullanılmaz, aracı/işe alım firmaları elenir. Türkiye'deki açık ilanların yalnızca birkaçı staj veya yeni mezun ilanıdır.
 - Türkiye verisi yüzde vermek için çok az (her alanda 30'dan az ilan). Bu yüzden ilanlar liste olarak gösterilir. Türkiye ilanları çoğunlukla İstanbul'daki teknoloji ve oyun şirketlerinden geliyor.
 - Beceriler kurallarla otomatik bulunur. İlk sürümde (6 alanlı sınıflandırma) 30 ilanlık bir kontrolde bulunan 168 becerinin 161'i (%96) doğruydu, alan 30 ilanın 26'sında doğruydu. Bu ölçüm bugünkü 11 alanlı sınıflandırmayı kapsamaz ve kaçan becerileri ölçmedi. Ayrıntı: [`data/kontrol.md`](data/kontrol.md). Güncel 11 alanlı sınıflandırma, 40 ilanlık tabakalı örnekte (`data/dogrulama.csv`, her ilanın tam metni okunarak) ölçüldü: alan %95 (38/40, κ 0,945), beceri kesinliği %96,6, sözlük içi duyarlılık %97,4 (`python collector/degerlendir.py`). Etiketleri bir yapay zekâ (Claude) koydu, tek etiketleyicidir; ayrıntı ve sınırlar `data/kontrol.md`'de.
 - Aynı şirketin ilanları birbirine benzediği için gerçek belirsizlik, Wilson aralıklarının yaklaşık 3–6 katıdır (şirket kümelemesi; örneğin AWS'de SpaceX ilanların %10,6'sı). `istatistik.csv` aralıkları bu yüzden alt sınır kabul edilmelidir.

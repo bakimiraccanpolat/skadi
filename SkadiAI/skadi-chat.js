@@ -1,4 +1,4 @@
-// Skadi AI: Agentic kariyer danışmanı (DeepSeek V4.1 Flash JSON aksiyon protokolü + 10.497 gerçek ilan + çevrimdışı ML yedeği).
+// Skadi AI: Agentic kariyer danışmanı (DeepSeek V4.1 Flash JSON aksiyon protokolü + 10.427 gerçek ilan + çevrimdışı ML yedeği).
 (() => {
   const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
   const OR_MODEL = "deepseek/deepseek-v4.1-flash-1214";
@@ -507,9 +507,10 @@
     const mm = window.SKADI_AI && SKADI_AI.modelMeta;
     const hasKey = Boolean(getApiKey());
     popup("Skadi AI hakkında", `
-      <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.497"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 461} şirket, ${OZ && OZ.countryCount ? OZ.countryCount : 53} ülke, 11 uzmanlık alanı) dayandırır.</p>
+      <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.427"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 458} şirket, ${OZ && OZ.countryCount ? OZ.countryCount : 53} ülke, 11 uzmanlık alanı) dayandırır.</p>
       <p><b>Agentic mod:</b> Önerilen seçenekler tıklanabilir buton olarak çıkar; profiline beceri ekleyebilir ve ilgili Skadi ekranlarını tek tıkla açabilir.</p>
       <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (görmediği şirketlerde %${Math.round(mm.accuracy * 100)} doğru; hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)})` : ""} devreye girer.</p>
+      <p class="note"><b>Gizlilik:</b> Anahtar girilmediyse (çevrimdışı mod) yazdıkların cihazından çıkmaz. Anahtar girildiyse mesajların cevap üretilmesi için OpenRouter üzerinden dil modeline gönderilir.</p>
       <p class="note">Sohbet geçmişin yalnızca bu sekmede tutulur. <a href="#veri">Açık veri ve yöntem →</a></p>
       <p class="note">Dış araştırma kayıtları ayrıca <a href="#arastirma">Raporlar</a> ve <a href="#akademik">Akademik beceriler</a> sayfalarında kapsam, yöntem ve kaynaklarıyla gösterilir.</p><div class="sai-keybox"><label for="sai-key-in">CampusHack Skadi için geçici demo anahtarı / kendi OpenRouter anahtarınız (${hasKey ? "etkin" : "çevrimdışı mod"}) · yalnızca bu sekmede tutulur, sekmeyi kapatınca silinir</label>
         <div class="sai-keyrow"><input id="sai-key-in" type="password" placeholder="sk-or-v1-..." value=""><button type="button" class="plain" data-sai-savekey>Kaydet</button></div></div>

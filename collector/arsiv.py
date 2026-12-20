@@ -262,6 +262,8 @@ def summary(found, reg, seri, today, failed_companies=None):
         "wilson95": wilson_top,
         "missingness": missingness,
         "sourceMix": source_mix,
+        # Arşivi tek başına en çok etkileyen işverenler: Açık veri sayfasında dürüstçe gösterilir.
+        "topCompanies": Counter(p["company"] for p in found).most_common(5),
         "movers": movers,
         "failedCompanies": sorted(failed),
         "all": _profile(found),
