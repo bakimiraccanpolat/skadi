@@ -419,7 +419,7 @@ if (SHOW_SPEAKERS) for (const [k, v] of Object.entries(VOICES)) views["kisi-" + 
 const menu = (() => {
   const nav = $("#menu"), burger = $(".burger"), wide = matchMedia("(min-width:1081px)");
   nav.innerHTML = MENU.map((m, i) => m.items
-    ? `<div class="m"${m.go ? ` data-home="${m.go}"` : ""}><button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button><div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
+    ? `<div class="m${m.go ? " split" : ""}">${m.go ? `<a href="#${m.go}" data-t="menu-${i}">${m.t}</a><button type="button" class="caret" aria-expanded="false" aria-controls="sub-${i}" aria-label="${m.t} alt menüsü"></button>` : `<button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button>`}<div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
     : `<div class="m"><a href="#${m.go}" data-t="menu-${i}">${m.t}</a></div>`).join("");
   const groups = [...nav.querySelectorAll(".m")];
   const open = g => groups.forEach(x => { x.classList.toggle("open", x === g); x.querySelector("button")?.setAttribute("aria-expanded", x === g); });
@@ -428,11 +428,7 @@ const menu = (() => {
   groups.forEach(g => {
     g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && wide.matches) open(g); });
     g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && wide.matches) open(null); });
-    g.querySelector("button")?.addEventListener("click", e => {
-      // Keşfet'in kendisine fareyle basınca ana sayfanın başına gider; alt menü üstüne gelince açılır. Dokunmatikte önce menüyü açar.
-      if (g.dataset.home && e.pointerType === "mouse" && wide.matches) { close(); if (location.hash.slice(1) === g.dataset.home || !location.hash) { homeScrollY = 0; scrollTo({ top: 0, behavior: "instant" }); } else { homeScrollY = 0; location.hash = g.dataset.home; } return; }
-      open(e.pointerType === "mouse" && wide.matches || !g.classList.contains("open") ? g : null);
-    });
+    g.querySelector("button")?.addEventListener("click", e => open(e.pointerType === "mouse" && wide.matches || !g.classList.contains("open") ? g : null));
   });
   burger.addEventListener("click", () => drawer(!nav.classList.contains("show")));
   nav.addEventListener("click", e => {
@@ -576,7 +572,10 @@ function render(focus) {
   if (focus) { scrollTo({top: 0, behavior: "instant"}); app.focus({ preventScroll: true }); }
 }
 document.addEventListener("click", e => {
-  if (e.target.closest("a.brand")) homeScrollY = 0;
+  // Logo ya da Keşfet: tek tıkla ana sayfanın en başı. Zaten ana sayfadaysak adres değişmez, bu yüzden elle başa kaydırılır.
+  const a = e.target.closest('a[href="#ana"]'); if (!a) return;
+  homeScrollY = 0;
+  if (document.body.dataset.view === "ana" && (location.hash === "#ana" || !location.hash)) { e.preventDefault(); menu.close?.(); scrollTo({ top: 0, behavior: "instant" }); }
 });
 addEventListener("hashchange", () => {
   const h = location.hash.slice(1), home = document.body.dataset.view === "ana";
