@@ -331,7 +331,7 @@
     if (/(türkiye|turkiye|veri|ilan).{0,40}(neden az|az mı|yetersiz|çok az|güvenilir mi)|neden (bu kadar )?az/i.test(t)) {
       const n = typeof DATA !== "undefined" ? DATA.items.filter(p => p.region === "tr").length : null;
       return say(`Haklı bir soru. Türkiye'deki teknik ilanların önemli bir kısmı Kariyer.net ve LinkedIn gibi kazınmasına izin verilmeyen sitelerde; biz yalnızca şirketlerin herkese açık ilan panolarını ve Workable'ın açık aramasını kullanıyoruz${n ? `, bu yüzden eşleştirmede ${n} Türkiye ilanı var` : ""}. Açık ilanlar zaten piyasanın görünen kısmı. Bu yüzden ilan verisini "ne isteniyor" sorusu için, TÜİK'in kayıtlı istihdam verisini "mezunlar gerçekte nerede" sorusu için, WEF ve anketleri de "gelecek ne getiriyor" sorusu için birlikte okuyoruz.`,
-        ["Türkiye'de staj ilanları", "Yapay zekâ ve gelecek"], [{ type: "navigate", label: "Verinin kör noktasını oku", hash: "#veri" }], [], [{ kind: "data_scope" }]);
+        ["Türkiye'de staj ilanları", "Yapay zekâ ve gelecek"], [{ type: "navigate", label: "Verinin kör noktasını oku", hash: "#veri", anchor: "kor" }], [], [{ kind: "data_scope" }]);
     }
     // Bölüm adı geçiyorsa: o bölümün dersleriyle en doğrudan bağlı meslekler ve verinin kapsamı.
     const deptHit = typeof DEPTS !== "undefined" ? DEPTS.find(d => new RegExp({ bm: "bilgisayar mühendis", ym: "yazılım mühendis", bb: "bilgisayar bilim|matematik", ybs: "yönetim bilişim|\\bybs\\b", eem: "elektrik|elektronik", end: "endüstri" }[d.id], "i").test(t)) : null;
@@ -689,6 +689,8 @@
           paintChat();
         }
       } else if (act.type === "navigate" && act.hash) {
+        // anchor: sayfa çizildikten sonra o bölüme kaydır (ör. Açık veri → kör nokta).
+        if (act.anchor) document.addEventListener("skadi:render", () => setTimeout(() => document.getElementById(act.anchor)?.scrollIntoView({ behavior: "instant", block: "start" }), 30), { once: true });
         location.hash = act.hash;
       } else if (act.type === "filter_tr" && act.field) {
         if (typeof trView !== "undefined") trView.field = act.field;

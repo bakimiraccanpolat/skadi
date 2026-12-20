@@ -109,7 +109,7 @@ function kaynakArsiv() {
     <p class="ka-none" hidden>Bu aramaya uyan kaynak yok.</p></section>`;
 }
 function korNokta() {
-  return `<section class="kor" aria-labelledby="kor-h"><h2 id="kor-h">Verimizin kör noktası ve onu nasıl kapatıyoruz</h2>
+  return `<section class="kor" id="kor" aria-labelledby="kor-h"><h2 id="kor-h">Verimizin kör noktası ve onu nasıl kapatıyoruz</h2>
     <p>İkinci Dünya Savaşı'nda dönen uçakların kurşun izlerine bakılıp en çok delinen yerlerin güçlendirilmesi önerilmişti. İstatistikçi Abraham Wald tersini söyledi: Motorundan vurulan uçaklar zaten geri dönemiyordu. Görünmeyen veri, görünenden daha önemliydi.</p>
     <p>Açık ilanlar da yalnızca görünen kısım. Bazı işlere ilan açılmadan, tavsiye ya da staj üzerinden alım yapılır. Türkiye'deki teknik ilanların önemli bir kısmı da kazınmasına izin verilmeyen Kariyer.net ve LinkedIn gibi sitelerde; bu yüzden onları toplamıyoruz. Topladığımız Türkiye ilanı bu nedenle küçük bir örneklem. Skadi bu yüzden tek bir kaynağa yaslanmıyor:</p>
     <ol class="kor-l"><li><b>İlanlar ne istiyor?</b> Şirketlerin kendi ilan panolarından ve Workable'ın herkese açık aramasından topladığımız ilanlar: becerilerin göreli payı.</li>

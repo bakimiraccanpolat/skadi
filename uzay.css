@@ -538,7 +538,7 @@ html{scroll-padding-top:96px}
 .emp-go p{margin:0 6px 0 0;color:var(--soft);font-size:15px;width:100%;text-align:center}
 .emp-go a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;font-size:15px;text-decoration:none;color:inherit}
 .emp-go a:hover,.emp-go a:focus-visible{border-color:var(--accent);background:#ffffff14}
-@media(max-width:1100px){.emp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.emp-n{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}.emp-n .src{grid-column:2}}
+@media(max-width:1100px){.emp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.emp-n{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}.emp-n .src,.emp-n .info-wrap{grid-column:2}}
 @media(max-width:700px){.emp-grid{grid-template-columns:minmax(0,1fr)}.emp-n{display:flex}}
 
 /* Mezun olunca: özet, maddeler, yan yana iki halka */
