@@ -114,13 +114,63 @@ const DEPTS = [
   { id: "bm", t: "Bilgisayar mühendisliği", live: true, d: "Yazılımdan donanıma, bilgisayar sistemlerinin tasarımını ve yapımını kapsar." },
   { id: "ym", t: "Yazılım mühendisliği", live: true, d: "Büyük yazılımların tasarımına, geliştirilmesine, testine ve bakımına odaklanır." },
   { id: "bb", t: "Bilgisayar bilimleri, matematik-bilgisayar", live: true, d: "Hesaplamanın kuramsal temellerine, algoritmalara ve matematiksel modellemeye odaklanır." },
-  { id: "ybs", t: "Yönetim bilişim sistemleri", d: "İşletme ile bilişimi birleştirir. İş analizi, kurumsal yazılım, veri analizi ve proje yönetimi bu bölümden açılan yollar arasında." },
-  { id: "eem", t: "Elektrik-elektronik mühendisliği", d: "Elektrik, elektronik ve haberleşme sistemlerini kapsar. Gömülü sistemler, haberleşme, enerji ve otomasyon bu bölümden açılan yollar arasında." },
-  { id: "end", t: "Endüstri mühendisliği", d: "Sistemlerin ve süreçlerin verimli çalışmasını inceler. Üretim planlama, tedarik zinciri, veri analizi ve yöneylem araştırması bu bölümden açılan yollar arasında." },
+  { id: "ybs", t: "Yönetim bilişim sistemleri", live: true, d: "İşletme ile bilişimi birleştirir. İş analizi, kurumsal yazılım, veri analizi ve proje yönetimi bu bölümden açılan yollar arasında." },
+  { id: "eem", t: "Elektrik-elektronik mühendisliği", live: true, d: "Elektrik, elektronik ve haberleşme sistemlerini kapsar. Gömülü sistemler, haberleşme, enerji ve otomasyon bu bölümden açılan yollar arasında." },
+  { id: "end", t: "Endüstri mühendisliği", live: true, d: "Sistemlerin ve süreçlerin verimli çalışmasını inceler. Üretim planlama, tedarik zinciri, veri analizi ve yöneylem araştırması bu bölümden açılan yollar arasında." },
 ];
-// Bölüm portalının "Mezunlar ne yapıyor, nasıl ilerliyor?" verisi. Kaynaklı veri gelince bölüm kimliğiyle buraya eklenir:
-// { who: [[iş, açıklama, kaynak adı, bağlantı]], path: [[basamak, açıklama, kaynak adı, bağlantı]] }. Kaynaksız rakam yazmayın.
-const DEPT_INFO = {};
+// Bölüm portalı içeriği. Rakam yok: ders içerikleri ve yönelimler genel müfredat bilgisidir,
+// ilan sayıları ve büyüme beklentileri sayfada canlı veriden hesaplanır.
+// roles: [alan anahtarı, bu bölümden bu mesleğe neden geçilir] — en yaygından en aza.
+const DEPT_INFO = {
+  bm: {
+    about: "Bilgisayar mühendisliği, bir bilgisayar sisteminin her katmanını öğretir: devrelerden işlemciye, işletim sisteminden ağlara ve kullanıcının dokunduğu yazılıma kadar. Mezunlar bu geniş temel sayesinde yazılımın hemen her alanında ve donanıma yakın işlerde çalışabilir.",
+    learn: ["Programlama ve veri yapıları", "Algoritmalar ve karmaşıklık", "Bilgisayar mimarisi ve sayısal tasarım", "İşletim sistemleri", "Veritabanı sistemleri", "Bilgisayar ağları", "Yazılım mühendisliği", "Mikroişlemciler ve gömülü sistemler"],
+    fits: "Bir sistemin baştan sona nasıl çalıştığını merak eden, hem kod yazmayı hem de makinenin içini anlamayı seven öğrenciler.",
+    roles: [["web", "Bölümün en yaygın çıkışı. Programlama, veritabanı ve ağ derslerinin hepsi doğrudan kullanılır."], ["backend", "İşletim sistemleri, ağlar ve veritabanı dersleri büyük sistemlerin temelini oluşturur."], ["ai", "Algoritma, olasılık ve lineer cebir temeli yapay zekâya geçişi kolaylaştırır."], ["gomulu", "Bilgisayar mühendisliğini yazılım bölümlerinden ayıran alan: mimari ve mikroişlemci dersleri burada işe yarar."], ["guvenlik", "Ağ ve işletim sistemi bilgisi siber güvenliğin temelidir."], ["devops", "Sistem ve ağ bilgisi bulut altyapısına doğal bir geçiş sağlar."]],
+    diff: "Yazılım mühendisliğine göre donanım ve sistem dersleri daha ağırdır; bilgisayar bilimlerine göre daha uygulamalıdır. Bu yüzden en geniş meslek yelpazesini açan bölümdür.",
+    path: [["1–2. sınıf", "Programlama, veri yapıları ve matematik temelini sağlamlaştır. Küçük projelerini GitHub'a koymaya başla."], ["3. sınıf", "Merak ettiğin bir alanı seç (web, veri, gömülü…) ve o alanda bir proje bitir. Yaz stajı için başvur."], ["4. sınıf", "Bitirme projesini ilgi alanında yap. İkinci bir staj ya da yarı zamanlı iş dene."], ["Mezuniyet sonrası", "Giriş seviyesi ilanlara ve yeni mezun programlarına başvur. İlk yıllarda öğrenmeyi bırakma."]],
+  },
+  ym: {
+    about: "Yazılım mühendisliği, büyük yazılımların bir ekip tarafından nasıl tasarlandığını, geliştirildiğini, test edildiğini ve yıllarca nasıl bakımının yapıldığını öğretir. Odak donanım değil; yazılım sürecinin kendisi ve kaliteli ürün çıkarmaktır.",
+    learn: ["Nesne yönelimli programlama", "Yazılım gereksinim analizi", "Yazılım mimarisi ve tasarım desenleri", "Yazılım testi ve kalite güvencesi", "Çevik yöntemler ve proje yönetimi", "Veritabanı tasarımı", "Web ve mobil uygulama geliştirme", "Sürüm kontrolü ve sürekli teslim"],
+    fits: "İnsanların gerçekten kullandığı ürünler yapmak, ekip içinde çalışmak ve düzenli, sürdürülebilir kod yazmak isteyen öğrenciler.",
+    roles: [["web", "Ürün geliştirme bölümün ana çıkışıdır; derslerin çoğu doğrudan bu işi hedefler."], ["frontend", "Kullanıcı arayüzü ve deneyimi dersleri bu mesleğe hazırlar."], ["mobil", "Mobil uygulama dersleri ve proje deneyimi bu alana kapı açar."], ["qa", "Test ve kalite güvencesi dersleri doğrudan bu mesleği anlatır."], ["backend", "Mimari ve tasarım desenleri dersleri arka uç sistemlerde işe yarar."], ["devops", "Sürekli teslim ve süreç bilgisi, yazılımı canlıya taşıyan ekiplerde aranır."]],
+    diff: "Bilgisayar mühendisliğine göre donanım dersleri azdır; yerine yazılım süreci, test, mimari ve proje yönetimi dersleri gelir. Ürün ekiplerine en hızlı uyum sağlayan bölümlerden biridir.",
+    path: [["1–2. sınıf", "Bir programlama dilinde rahatla, nesne yönelimli tasarımı öğren. Küçük bir uygulamayı baştan sona bitir."], ["3. sınıf", "Ekip projelerinde Git, test ve kod incelemesiyle çalışmayı alışkanlık hâline getir. Yaz stajı için başvur."], ["4. sınıf", "Bitirme projeni gerçek kullanıcısı olan bir ürün gibi yap: gereksinim, test ve dağıtımıyla."], ["Mezuniyet sonrası", "Ürün şirketlerinin yeni mezun ilanlarına başvur. Portfolyondaki bitmiş projeler en güçlü kanıtın olur."]],
+  },
+  bb: {
+    about: "Bilgisayar bilimleri ve matematik-bilgisayar bölümleri, hesaplamanın kuramsal temellerini öğretir: bir problemin neden çözülebildiğini, ne kadar hızlı çözülebileceğini ve matematiksel olarak nasıl modelleneceğini. Güçlü bir matematik altyapısıyla zor problemlere yaklaşmayı kazandırır.",
+    learn: ["Ayrık matematik", "Algoritmalar ve karmaşıklık kuramı", "Hesaplama kuramı ve otomatlar", "Lineer cebir, olasılık ve istatistik", "Sayısal yöntemler", "Programlama dilleri", "Veri yapıları", "Optimizasyon"],
+    fits: "Matematikten keyif alan, bir şeyin yalnızca çalışmasıyla değil neden çalıştığıyla da ilgilenen öğrenciler.",
+    roles: [["ai", "Olasılık, lineer cebir ve optimizasyon yapay zekâ ve makine öğrenmesinin dilidir."], ["veri", "İstatistik ve modelleme becerisi veri biliminde doğrudan kullanılır."], ["backend", "Algoritma ve karmaşıklık bilgisi hızlı ve ölçeklenebilir sistemler kurmayı sağlar."], ["guvenlik", "Kriptografinin temelinde sayı kuramı ve ayrık matematik vardır."], ["oyun", "Grafik ve fizik motorları yoğun matematik ister."], ["web", "Güçlü programlama temeliyle genel yazılım geliştirmeye de geçilebilir."]],
+    diff: "Mühendislik bölümlerine göre daha kuramsaldır, daha az proje ve donanım dersi içerir. Araştırmaya ve yüksek lisansa geçiş için en sağlam temeli verir; sektöre girerken proje deneyimini kendin tamamlaman gerekir.",
+    path: [["1–2. sınıf", "Matematik derslerini ihmal etme; bir programlama dilini de yanında iyi öğren."], ["3. sınıf", "Kuram bilgini kodda göster: algoritma yarışmaları, veri analizi ya da makine öğrenmesi projeleri dene."], ["4. sınıf", "Araştırma ilgin varsa bir hocayla proje yap; sektörü düşünüyorsan staj ve portfolyo üzerine yoğunlaş."], ["Mezuniyet sonrası", "Veri, yapay zekâ ve algoritma ağırlıklı ilanlara başvur ya da yüksek lisansla derinleş."]],
+  },
+  ybs: {
+    about: "Yönetim bilişim sistemleri, işletmeyle teknolojiyi birleştirir. Bir şirketin nasıl çalıştığını anlar ve onu yazılımla nasıl daha iyi çalıştırabileceğini tasarlarsın. Mezunlar teknik ekiplerle iş birimleri arasında köprü kurar.",
+    learn: ["Programlama temelleri", "Veritabanı yönetimi ve SQL", "Sistem analizi ve tasarımı", "İş süreçleri ve kurumsal yazılımlar (ERP)", "Veri analizi ve iş zekâsı", "Bilişim projeleri yönetimi", "İşletme, muhasebe ve pazarlama temelleri", "E-ticaret ve dijital dönüşüm"],
+    fits: "Teknolojiyi seven ama yalnızca kod yazmakla yetinmeyip bir işin neden ve nasıl yapıldığını da merak eden öğrenciler.",
+    roles: [["veri", "İş zekâsı ve veri analizi dersleri, veri analisti rollerine doğrudan hazırlar."], ["web", "Programlama ve veritabanı temeliyle kurumsal uygulamalar geliştirilebilir."], ["qa", "İş gereksinimlerini bilen biri, yazılımın doğru şeyi yapıp yapmadığını iyi test eder."], ["frontend", "Kullanıcının ihtiyacını anlamak, arayüz tasarımında büyük avantajdır."]],
+    diff: "Bilgisayar ve yazılım mühendisliğine göre daha az teknik derin ders, daha çok işletme dersi içerir. İş analisti, ERP danışmanı ve ürün yöneticisi gibi teknik olmayan ama teknolojiyle iç içe işlere de açılır; bu işler ilan verimizde ayrı bir alan olarak yer almıyor.",
+    path: [["1–2. sınıf", "SQL ve bir programlama dilini iyi öğren; işletme derslerini teknolojiyle bağlayarak düşün."], ["3. sınıf", "Bir veri analizi ya da kurumsal yazılım projesi yap. Staj için hem yazılım hem iş analizi ilanlarına bak."], ["4. sınıf", "Teknik mi yoksa iş tarafı mı sana daha yakın, staj deneyiminle karar ver."], ["Mezuniyet sonrası", "Veri analisti, iş analisti, ERP danışmanı ya da yazılım geliştirici ilanlarına başvurabilirsin."]],
+  },
+  eem: {
+    about: "Elektrik-elektronik mühendisliği, elektrik, elektronik ve haberleşme sistemlerini öğretir. Devrelerden işlemcilere, sinyallerden kontrol sistemlerine uzanan bu temel, yazılımın donanımla buluştuğu alanlarda güçlü bir avantaj sağlar.",
+    learn: ["Devre analizi", "Analog ve sayısal elektronik", "Sinyaller ve sistemler", "Mikroişlemciler ve mikrodenetleyiciler", "Kontrol sistemleri", "Haberleşme sistemleri", "Elektromanyetik alanlar", "Güç sistemleri"],
+    fits: "Fiziksel dünyada çalışan şeyler yapmayı, devre kurmayı ve donanımı programlamayı seven öğrenciler.",
+    roles: [["gomulu", "Mikrodenetleyici ve elektronik bilgisi gömülü sistemler ve robotiğin tam merkezindedir."], ["ai", "Sinyal işleme ve kontrol kuramı makine öğrenmesiyle güçlü bağlar taşır."], ["veri", "Sinyal ve ölçüm verisiyle çalışma alışkanlığı veri analizine taşınabilir."], ["guvenlik", "Haberleşme ve ağ bilgisi, özellikle donanım ve ağ güvenliğinde işe yarar."]],
+    diff: "Yazılım bölümlerine göre programlama dersleri azdır ama donanım bilgisi derindir. Yazılıma geçmek isteyenler programlamayı kendileri güçlendirmelidir; gömülü sistemlerde ise rakipsiz bir temel verir.",
+    path: [["1–2. sınıf", "Devre ve elektronik temelinin yanında C ve Python öğren."], ["3. sınıf", "Arduino ya da benzeri bir kartla gerçek bir gömülü proje yap. Staj için savunma, otomotiv ve elektronik şirketlerine bak."], ["4. sınıf", "Bitirme projende donanım ile yazılımı birleştir."], ["Mezuniyet sonrası", "Gömülü yazılım, robotik ve otomasyon ilanlarına başvur."]],
+  },
+  end: {
+    about: "Endüstri mühendisliği, sistemlerin ve süreçlerin en verimli şekilde çalışmasını inceler: bir fabrikanın üretimi, bir şirketin tedarik zinciri ya da bir hastanenin randevu sistemi. Bu iş giderek daha çok veriyle ve yazılımla yapılıyor.",
+    learn: ["Yöneylem araştırması ve optimizasyon", "Olasılık ve istatistik", "Üretim planlama ve kontrol", "Tedarik zinciri yönetimi", "Benzetim (simülasyon)", "Kalite yönetimi", "İş etüdü ve ergonomi", "Programlama ve veri analizi"],
+    fits: "Bir işi daha hızlı, daha ucuz ve daha akıllı yapmanın yolunu arayan, sayılarla düşünmeyi seven öğrenciler.",
+    roles: [["veri", "İstatistik, optimizasyon ve modelleme dersleri veri biliminin en doğal hazırlığıdır."], ["ai", "Optimizasyon ve tahmin modelleri makine öğrenmesine köprü kurar."], ["qa", "Kalite yönetimi kültürü yazılım testine iyi taşınır."], ["web", "Programlamayı güçlendirenler süreç yazılımları geliştirebilir."]],
+    diff: "Yazılım bölümlerine göre programlama dersleri azdır; güçlü yanı istatistik, optimizasyon ve süreç bilgisidir. Veri analisti ve planlama uzmanı gibi işlerde öne çıkar.",
+    path: [["1–2. sınıf", "İstatistik derslerini sağlam geç; Python ya da R ile veri analizi öğren."], ["3. sınıf", "Gerçek bir süreç verisiyle (üretim, lojistik) analiz projesi yap. Staj için planlama ve veri ekiplerine başvur."], ["4. sınıf", "Bitirme projende optimizasyon ya da tahmin modeli kur."], ["Mezuniyet sonrası", "Veri analisti, iş zekâsı ve planlama uzmanı ilanlarına başvur."]],
+  },
+};
 // Her meslek bir ilan alanına bağlıdır. "bls": ABD Çalışma İstatistikleri Bürosu, 2025-35 projeksiyonu ve Mayıs 2025 medyan yıllık ücret.
 // ABD verisidir; Türkiye'yi göstermez. Birebir karşılığı olmayan meslekte en yakın BLS mesleği yazılır ve "near" notu düşülür.
 const BLS_ALL = 3; // bütün mesleklerin ortalama büyümesi, 2025-35

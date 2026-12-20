@@ -669,3 +669,13 @@ dialog.guide-pop{width:min(640px,calc(100% - 24px))}
   .sky canvas+canvas{animation:none;opacity:.85;transition:none}
   .sky i{display:none}
 }
+/* Bölüm sayfası: dersler, meslek kartları, yol haritası */
+.dr-learn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.dr-learn li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;font-size:16px}
+.dr .dr-d b{color:var(--accent)}
+.dr .dr-m{font-size:14.5px!important}
+.dr-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+.dr-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;border:1px solid var(--line);border-radius:14px;background:#ffffff06}
+.dr-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--on-btn);font-weight:700;font-size:14px}
+.dr-steps b{font-size:17px}
+.dr-steps p{margin:4px 0 0;font-size:16px;line-height:1.55}

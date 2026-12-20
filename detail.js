@@ -224,25 +224,24 @@ function detailClick(e) {
 const LEVEL_NAMES = [["staj", "Staj"], ["giriş", "Giriş seviyesi"], ["belirtilmemiş", "Seviye yazmıyor"], ["kıdemli", "Kıdemli ve yönetici"]];
 function deptPortal(d) {
   const info = DEPT_INFO[d.id] || {}, OZ = window.SKADI_OZET;
-  const roles = d.live ? Object.entries(ROLES).map(([k, r]) => { const ps = pool("dunya", k), jr = ps.filter(p => p.junior).length;
-    return `<li class="dr"><a href="#m-${k}"><b>${r.t}</b><span>${r.e}</span></a><p class="dr-d">${r.d}</p><p class="dr-m"><span><b>${ps.length}</b> ilan</span><span>${ps.length < SMALL ? "az veri" : `<b>%${pct(jr, ps.length)}</b> yeni mezun`}</span><span>ABD büyüme <b>+%${r.bls.g}</b></span></p></li>`; }).join("") : "";
-  const who = info.who ? `<ul class="dr-list">${info.who.map(([t, x, s, u]) => `<li><b>${t}</b><p>${x}</p>${s ? `<p class="src">Kaynak: ${out(s, u)}</p>` : ""}</li>`).join("")}</ul>` : "";
-  const soon = what => `<div class="soon"><b>Yakında</b><p>${what} Kaynağıyla doğrulanmış veriler eklendiğinde burada görünecek.</p></div>`;
+  // Bu bölüme özgü meslekler, bölümden geçiş sırasıyla; her biri için "neden" ve canlı ilan verisi.
+  const outlook = k => typeof WEF27 !== "undefined" && WEF27[k] ? `Dünya beklentisi <b>${WEF27[k][0] > 0 ? "+%" : "−%"}${Math.abs(WEF27[k][0])}</b> (WEF)` : `ABD büyüme <b>+%${ROLES[k].bls.g}</b>`;
+  const roles = (info.roles || []).filter(([k]) => ROLES[k]).map(([k, why], i) => { const r = ROLES[k], ps = pool("dunya", k), jr = ps.filter(p => p.junior).length;
+    return `<li class="dr"><a href="#m-${k}"><b>${i + 1}. ${r.t}</b><span>${r.e}</span></a><p class="dr-d"><b>Neden bu bölümden?</b> ${why}</p><p class="dr-m"><span><b>${nf(ps.length)}</b> dünya ilanı</span><span>${ps.length < SMALL ? "yeni mezun payı: az veri" : `<b>%${pct(jr, ps.length)}</b> staj / yeni mezun`}</span><span>${outlook(k)}</span><span>Türkiye'de <b>${pool("tr", k).length}</b> ilan</span></p></li>`; }).join("");
   const A = OZ && OZ.all;
   const levels = A ? hbars(LEVEL_NAMES.map(([k, t]) => [t, pct(A.seviye[k] || 0, OZ.n), k === "giriş" || k === "staj"])) : "";
   const years = A && A.deneyim.n ? hbars(Object.entries(A.deneyim.dagilim).map(([y, n]) => [y === "10" ? "10 yıl ve üstü" : `en az ${y} yıl`, pct(n, A.deneyim.n)])) : "";
   const arch = A ? `<p class="src">Kaynak: ${OZ.companies} şirketin bugün açık ${nf(OZ.n)} teknik ilanı, ${day(OZ.updated)}. Seviye başlıktan, deneyim ilanda yazan yıldan okunur.</p>` : "";
-  const path = info.path ? `<ol class="dr-path">${info.path.map(([t, x, s, u]) => `<li><b>${t}</b><p>${x}</p>${s ? `<p class="src">Kaynak: ${out(s, u)}</p>` : ""}</li>`).join("")}</ol>` : "";
-  const body = () => `${d.id === "bm" ? tiles([["%80,8", "kayıtlı istihdam oranı, bölüm geneli*"], ["11,2 ay", "ilk işi bulma süresi, ortalama*"]]) + `<p class="src">* TÜİK 2025 bölüm genelini Tercih Rehberim aktarıyor (ikincil kaynak).</p>` + from("bolum") : ""}
-    ${part("kim", "Kimler ne yapıyor?", d.live
-      ? `<p>${d.t} mezunlarının girdiği başlıca teknik meslekler yanda. Sayılar şirketlerin açık ilanlarından, büyüme ABD Çalışma İstatistikleri Bürosu'ndan.</p><p>Her satır bir meslek: ne iş yaptığı, kaç açık ilan olduğu ve ABD'deki büyüme beklentisi. Bir mesleğin adına dokunursan ayrıntılı sayfası açılır.</p>`
-      : `<p>${d.d}</p><p>Bu bölümün mezunlarına ait meslek verisini henüz eklemedik.</p>`,
-      (roles ? fig("Bu bölümden açılan teknik meslekler", `<ul class="dr-roles">${roles}</ul>`, own() + from("bls")) : "") + (who || (d.live ? "" : soon("Bu bölümün mezunlarının hangi işlerde çalıştığı."))), true) }
-    ${part("yol", "Nasıl ilerliyor?", d.live
-      ? `<p>İlanlar kariyerin basamaklarını da gösteriyor: Kimi staj ya da giriş seviyesi arıyor, kimi yıllarca deneyim istiyor.</p><p>Bu tablo bir takvim değil. Herkes kendi hızında ilerler.</p>`
-      : `<p>Bu bölümden mezun olanların kariyerinde nasıl ilerlediğine dair veri hazırlanıyor.</p>`,
-      (d.live && A ? `<div class="fig-row">${fig("Bugünkü ilanlar hangi seviyeyi arıyor?", levels, arch)}${years ? fig("Deneyim yılı yazan ilanlarda istenen en az deneyim", years, arch) : ""}</div>` : "") + (path || soon("Mezunların kariyer basamakları ve ilerleyişi.")), true) }`;
-  return { tab: "Bölümler", q: `${d.t} mezunları ne yapıyor?`, punch: d.d, parts: [["kim", "Kimler ne yapıyor?"], ["yol", "Nasıl ilerliyor?"]], body };
+  const path = info.path ? `<ol class="dr-steps">${info.path.map(([t, x]) => `<li><b>${t}</b><p>${x}</p></li>`).join("")}</ol>` : "";
+  const learn = info.learn ? `<ul class="dr-learn">${info.learn.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  const body = () => `${d.id === "bm" ? tiles([["%80,8", "Kayıtlı istihdam oranı (bölüm geneli)*"], ["11,2 ay", "İlk işi bulma süresi (ortalama)*"], ["%73,9", "Bütün lisans mezunlarında kayıtlı istihdam"], ["14,2 ay", "Bütün lisans mezunlarında ilk iş süresi"]]) + `<p class="src">* TÜİK 2025 bölüm genelini Tercih Rehberim aktarıyor (ikincil kaynak).</p>` + from("bolum") : ""}
+    ${part("bolum", "Bu bölümde ne öğrenirsin?", `<p>${info.about || d.d}</p>${info.fits ? `<p><b>Kimler için uygun?</b> ${info.fits}</p>` : ""}`,
+      fig("Başlıca dersler ve konular", learn, `<p class="src">Türkiye'deki lisans programlarında yaygın dersler; okula göre değişebilir.</p>`))}
+    ${part("kim", "Hangi mesleklere yöneliyor?", `<p>${d.t} mezunlarının en sık yöneldiği teknik meslekler, bölümden geçişin en kolay olduğu sırayla. Her birinin yanında bu bölümün sana o meslekte neden avantaj sağladığı yazıyor.</p><p>Sayılar topladığımız açık ilanlardan, büyüme beklentisi Dünya Ekonomik Forumu'ndan (yoksa ABD BLS'den). Bir mesleğin adına dokunursan ayrıntılı sayfası açılır.</p>${info.diff ? `<p><b>Benzer bölümlerden farkı:</b> ${info.diff}</p>` : ""}`,
+      roles ? fig("Bu bölümden açılan meslekler", `<ul class="dr-roles">${roles}</ul>`, own()) : "", true)}
+    ${part("yol", "Nasıl ilerlersin?", `<p>Aşağıda sınıf sınıf önerilen adımlar ve bugünkü ilanların hangi seviyeyi aradığı var. Bu bir takvim değil; herkes kendi hızında ilerler.</p>`,
+      (path ? fig("Sınıf sınıf yol haritası", path) : "") + (A ? `<div class="fig-row">${fig("Bugünkü ilanlar hangi seviyeyi arıyor?", levels, arch)}${years ? fig("Deneyim yılı yazan ilanlarda istenen en az deneyim", years, arch) : ""}</div>` : ""), true)}`;
+  return { tab: "Bölümler", q: `${d.t} mezunları ne yapıyor?`, punch: d.d, parts: [["bolum", "Bu bölümde ne öğrenirsin?"], ["kim", "Hangi mesleklere yöneliyor?"], ["yol", "Nasıl ilerlersin?"]], body };
 }
 // Portalın açabildiği her şey: üç soru ve bölümler.
 function portalInfo(id) {
