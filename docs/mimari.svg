@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif">
+  <title>Skadi mimarisi</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0a20"/>
+      <stop offset="1" stop-color="#171236"/>
+    </linearGradient>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c4b5fd"/>
+    </marker>
+    <style>
+      .kart { fill: #1d1940; stroke: #3d3678; stroke-width: 1.5; }
+      .baslik { fill: #f5f3ff; font-size: 22px; font-weight: 700; }
+      .metin { fill: #d4cff0; font-size: 18px; }
+      .soluk { fill: #a39dc9; font-size: 16px; }
+      .kod { font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-weight: 700; }
+      .sutun { fill: #f5f3ff; font-size: 26px; font-weight: 700; }
+      .alt { fill: #a39dc9; font-size: 17px; }
+      .ok { stroke: #c4b5fd; stroke-width: 4; fill: none; marker-end: url(#ok); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g fill="#fff" opacity="0.5">
+    <circle cx="120" cy="40" r="1.2"/><circle cx="380" cy="95" r="1"/><circle cx="700" cy="30" r="1.4"/>
+    <circle cx="1040" cy="60" r="1"/><circle cx="1300" cy="25" r="1.3"/><circle cx="1500" cy="110" r="1"/>
+    <circle cx="60" cy="860" r="1"/><circle cx="820" cy="880" r="1.2"/><circle cx="1560" cy="860" r="1"/>
+  </g>
+
+  <!-- Başlık -->
+  <text x="30" y="68" fill="#f5f3ff" font-size="44" font-weight="800">Skadi mimarisi</text>
+  <text x="30" y="108" fill="#c4bfe0" font-size="22">Sunucu yok: veri her sabah bir kez toplanır, bütün hesap öğrencinin tarayıcısında yapılır.</text>
+
+  <!-- Sütun başlıkları -->
+  <g>
+    <circle cx="48" cy="160" r="18" fill="#7dd3fc"/><text x="48" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#0c0a20">1</text>
+    <text x="76" y="169" class="sutun">Kaynaklar</text>
+
+    <circle cx="438" cy="160" r="18" fill="#a78bfa"/><text x="438" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#0c0a20">2</text>
+    <text x="466" y="169" class="sutun">Veri hattı</text>
+
+    <circle cx="878" cy="160" r="18" fill="#fcd34d"/><text x="878" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#0c0a20">3</text>
+    <text x="906" y="169" class="sutun">Açık veri</text>
+
+    <circle cx="1248" cy="160" r="18" fill="#6ee7b7"/><text x="1248" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#0c0a20">4</text>
+    <text x="1276" y="169" class="sutun">Tarayıcı</text>
+  </g>
+  <text x="30" y="200" class="alt">Herkese açık uç noktalar</text>
+  <text x="420" y="200" class="alt">GitHub Actions · her gün 07.00</text>
+  <text x="860" y="200" class="alt">data/ klasörü · statik dosyalar</text>
+  <text x="1230" y="200" class="alt">GitHub Pages · hesap yok</text>
+
+  <!-- 1. Kaynaklar -->
+  <g>
+    <rect x="30" y="220" width="320" height="250" rx="14" class="kart" stroke="#7dd3fc"/>
+    <text x="50" y="254" class="baslik">Şirket ilan API'leri</text>
+    <text x="50" y="290" class="metin">Greenhouse · Lever · Ashby</text>
+    <text x="50" y="318" class="metin">Recruitee · SmartRecruiters TR</text>
+    <text x="50" y="346" class="metin">Workable Türkiye araması</text>
+    <line x1="50" y1="368" x2="330" y2="368" stroke="#3d3678"/>
+    <text x="50" y="408" fill="#7dd3fc" font-size="30" font-weight="800">10.427 ilan</text>
+    <text x="50" y="440" class="soluk">458 işveren · 53 ülke (20 Aralık)</text>
+
+    <rect x="30" y="486" width="320" height="130" rx="14" class="kart"/>
+    <text x="50" y="520" class="baslik">Gündem</text>
+    <text x="50" y="556" class="metin">Google Haberler (TR, dünya)</text>
+    <text x="50" y="584" class="metin">Hacker News</text>
+
+    <rect x="30" y="632" width="320" height="148" rx="14" class="kart"/>
+    <text x="50" y="666" class="baslik">Araştırmalar</text>
+    <text x="50" y="702" class="metin">WEF · OECD · IMF · ILO</text>
+    <text x="50" y="730" class="metin">TÜİK · BLS · O*NET 31.1</text>
+    <text x="50" y="760" class="soluk">25 çalışma, elle doğrulanır</text>
+  </g>
+
+  <!-- 2. Veri hattı -->
+  <g>
+    <rect x="420" y="220" width="370" height="560" rx="16" fill="#151131" stroke="#a78bfa" stroke-width="2" stroke-dasharray="8 6"/>
+
+    <rect x="438" y="236" width="334" height="92" rx="12" class="kart"/>
+    <text x="456" y="268" class="baslik kod">run.py</text>
+    <text x="456" y="298" class="metin">İlanları çeker, eler ve</text>
+    <text x="456" y="320" class="metin">11 alana, 70 beceriye ayırır</text>
+
+    <rect x="438" y="340" width="334" height="92" rx="12" class="kart"/>
+    <text x="456" y="372" class="baslik kod">enrich.py · arsiv.py</text>
+    <text x="456" y="402" class="metin">Seviye, çalışma biçimi, ücret;</text>
+    <text x="456" y="424" class="metin">günlük araştırma arşivi</text>
+
+    <rect x="438" y="444" width="334" height="92" rx="12" class="kart"/>
+    <text x="456" y="476" class="baslik kod">ai_engine.py</text>
+    <text x="456" y="506" class="metin">Naive Bayes + lojistik regresyon,</text>
+    <text x="456" y="528" class="metin">NPMI beceri grafı</text>
+
+    <rect x="438" y="548" width="334" height="92" rx="12" class="kart"/>
+    <text x="456" y="580" class="baslik kod">gundem.py · research.py</text>
+    <text x="456" y="610" class="metin">Günlük gündem ve</text>
+    <text x="456" y="632" class="metin">araştırma kayıtları</text>
+
+    <rect x="438" y="656" width="334" height="108" rx="12" fill="#2a2208" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="456" y="690" fill="#fcd34d" font-size="22" font-weight="700">Kapı: 32 test</text>
+    <text x="456" y="720" class="metin">Test geçmezse ya da veri</text>
+    <text x="456" y="744" class="metin">%60'tan az gelirse commit yok</text>
+  </g>
+
+  <!-- 3. Açık veri -->
+  <g>
+    <rect x="860" y="220" width="300" height="560" rx="16" class="kart" stroke="#fcd34d"/>
+    <g>
+      <text x="880" y="260" class="metin kod" fill="#fcd34d" style="fill:#fcd34d">postings.js</text>
+      <text x="880" y="284" class="soluk">2.705 ilanlık eşleştirme örneği</text>
+      <line x1="880" y1="304" x2="1140" y2="304" stroke="#3d3678"/>
+
+      <text x="880" y="338" class="metin kod" style="fill:#fcd34d">ozet.js</text>
+      <text x="880" y="362" class="soluk">Günlük özet, Wilson %95 aralığı</text>
+      <line x1="880" y1="382" x2="1140" y2="382" stroke="#3d3678"/>
+
+      <text x="880" y="416" class="metin kod" style="fill:#fcd34d">ai_analiz.js</text>
+      <text x="880" y="440" class="soluk">Çevrimdışı alan tahmini modeli</text>
+      <line x1="880" y1="460" x2="1140" y2="460" stroke="#3d3678"/>
+
+      <text x="880" y="494" class="metin kod" style="fill:#fcd34d">gundem.js · research.js</text>
+      <text x="880" y="518" class="soluk">Haberler ve araştırmalar</text>
+      <line x1="880" y1="538" x2="1140" y2="538" stroke="#3d3678"/>
+
+      <text x="880" y="572" class="metin kod" style="fill:#fcd34d">arsiv/*.csv.gz</text>
+      <text x="880" y="596" class="soluk">Araştırmacılar için ham arşiv</text>
+      <line x1="880" y1="616" x2="1140" y2="616" stroke="#3d3678"/>
+
+      <text x="880" y="650" class="metin kod" style="fill:#fcd34d">manifest.json</text>
+      <text x="880" y="674" class="soluk">Her dosyanın SHA-256 özeti</text>
+
+      <rect x="880" y="700" width="260" height="60" rx="10" fill="#2a2208"/>
+      <text x="1010" y="737" text-anchor="middle" fill="#fcd34d" font-size="18" font-weight="700">CC BY 4.0 · indirilebilir</text>
+    </g>
+  </g>
+
+  <!-- 4. Tarayıcı -->
+  <g>
+    <rect x="1230" y="220" width="340" height="124" rx="14" class="kart" stroke="#6ee7b7"/>
+    <text x="1250" y="254" class="baslik kod">app.js · endeks.js</text>
+    <text x="1250" y="286" class="metin">Yakınlık hesabı, sıradaki adım,</text>
+    <text x="1250" y="312" class="metin">Beceri Sihirbazı, grafikler</text>
+
+    <rect x="1230" y="358" width="340" height="164" rx="14" class="kart" stroke="#6ee7b7"/>
+    <text x="1250" y="392" class="baslik">Skadi AI</text>
+    <text x="1250" y="424" class="metin">Anahtarsız: veriden kurallarla</text>
+    <text x="1250" y="450" class="metin">grafikli cevap</text>
+    <text x="1250" y="482" class="soluk">İsteğe bağlı: kendi anahtarınla</text>
+    <text x="1250" y="506" class="soluk">OpenRouter (DeepSeek)</text>
+
+    <rect x="1230" y="536" width="164" height="110" rx="14" class="kart"/>
+    <text x="1248" y="570" class="baslik kod">sw.js</text>
+    <text x="1248" y="600" class="metin">İnternet</text>
+    <text x="1248" y="624" class="metin">olmadan açılır</text>
+
+    <rect x="1406" y="536" width="164" height="110" rx="14" class="kart"/>
+    <text x="1424" y="570" class="baslik">Gizlilik</text>
+    <text x="1424" y="600" class="metin">Seçimler</text>
+    <text x="1424" y="624" class="metin">cihazda kalır</text>
+
+    <rect x="1230" y="662" width="340" height="118" rx="14" fill="#0f2a22" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="1400" y="702" text-anchor="middle" fill="#6ee7b7" font-size="24" font-weight="800">Öğrenci</text>
+    <text x="1400" y="734" text-anchor="middle" class="metin">"Hangi alana yakınım,</text>
+    <text x="1400" y="760" text-anchor="middle" class="metin">sırada ne öğrenmeliyim?"</text>
+  </g>
+
+  <!-- Oklar -->
+  <path d="M352 500 H414" class="ok"/>
+  <path d="M792 500 H854" class="ok"/>
+  <path d="M1162 500 H1224" class="ok"/>
+  <text x="383" y="482" text-anchor="middle" class="soluk" font-size="14">HTTPS</text>
+  <text x="823" y="482" text-anchor="middle" class="soluk" font-size="14">commit</text>
+  <text x="1193" y="482" text-anchor="middle" class="soluk" font-size="14">CDN</text>
+
+  <!-- Alt şerit -->
+  <rect x="30" y="808" width="1540" height="64" rx="14" fill="#1d1940"/>
+  <g font-size="19" fill="#e9e5ff">
+    <text x="60" y="847"><tspan fill="#c4b5fd" font-weight="700">Çatı yok:</tspan> HTML, CSS, JS · Python 3.12 standart kütüphane</text>
+    <text x="700" y="847"><tspan fill="#c4b5fd" font-weight="700">Barındırma:</tspan> 0 TL</text>
+    <text x="930" y="847"><tspan fill="#c4b5fd" font-weight="700">Ölçek:</tspan> 50 ile 50.000 kullanıcı arasında fark yalnızca statik trafik</text>
+  </g>
+</svg>

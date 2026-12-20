@@ -121,22 +121,7 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 
 ## Mimari
 
-```
-Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR ve Workable'ın açık Türkiye araması (20 Aralık'ta 458 işverenden ilan geldi; 15'i Workable aramasından)
-        |
-collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, 11 alana ve 70 beceriye ayırır
-collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold ile ölçülen alan tahmin modeli (Naive Bayes + lojistik regresyon)
-        |
-data/postings.*       eşleştirme örneklemi (2.705 ilan, 88'i Türkiye)
-data/ozet.js          günlük özet + Wilson %95 GA + kaynak/eksik veri dağılımı
-data/ai_analiz.*      çevrimdışı ML modeli ve beceri grafı (window.SKADI_AI)
-data/istatistik.csv   bölge × alan × beceri Wilson %95 güven aralıkları
-data/manifest.json    tüm veri dosyalarının SHA-256 doğrulama özetleri
-        |
-index.html + app.js + SkadiAI/   ekranlar, yakınlık hesabı ve Skadi AI sohbeti
-        |
-sw.js                 son kopyayı saklar, internet yokken de açılır
-```
+![Skadi mimarisi: kaynaklar, günlük veri hattı, açık veri ve tarayıcı](docs/mimari.svg)
 
 | Dosya | Görevi |
 |---|---|
