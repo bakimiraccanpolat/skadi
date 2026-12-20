@@ -119,7 +119,7 @@
 022cb4eb32c2,enpal,ashby,Praktikum AI & Automation – Virtual Power Plant (m/w/d),dunya,ai,2026-12-19,2026-12-20,
 023338eb396a,cloudflare,greenhouse,Network Deployment Engineer,dunya,web,2026-12-19,2026-12-20,
 0237d7dfe589,temporal,ashby,"Executive Assistant, Engineering",dunya,web,2026-12-19,2026-12-20,
-023e26d5bb81,spacex,greenhouse,"Construction Superintendent, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+023e26d5bb81,spacex,greenhouse,"Construction Superintendent, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 02475c71afb7,wealthfront,lever,iOS Engineer,dunya,mobil,2026-12-19,2026-12-20,
 02499c0e13f1,block,greenhouse,"People Technology Architect, AI Integrations & Automations",dunya,ai,2026-12-19,2026-12-20,
 0253f9e348d7,grafanalabs,greenhouse,AI Staff Application Security Engineer | Germany | Remote,dunya,guvenlik,2026-12-19,2026-12-20,
@@ -169,7 +169,7 @@
 03584daa6196,grafanalabs,greenhouse,AI Staff Application Security Engineer | Sweden | Remote,dunya,guvenlik,2026-12-19,2026-12-20,
 035df243037a,openai,ashby,"Applied AI Engineer, Cyber, Government",dunya,guvenlik,2026-12-19,2026-12-20,
 03616f274c3b,spacex,greenhouse,Sr. Site Reliability Engineer (Starlink),dunya,devops,2026-12-19,2026-12-20,
-03659dfb86b8,spacex,greenhouse,Construction Project Engineer (MEP),dunya,web,2026-12-19,2026-12-20,
+03659dfb86b8,spacex,greenhouse,Construction Project Engineer (MEP),dunya,web,2026-12-19,2026-12-20,2026-12-20
 03675ec5e6da,kodiak,greenhouse,Senior Autonomy Engineer,dunya,gomulu,2026-12-19,2026-12-20,
 036bcd9d780e,spacex,greenhouse,Sr. Automation & Controls Engineer,dunya,web,2026-12-19,2026-12-20,
 036d0e230934,veeva,lever,Associate Quality Engineer,dunya,qa,2026-12-19,2026-12-20,
@@ -462,7 +462,7 @@
 0ad5bc75aa2d,klaviyo,greenhouse,"Sr. Lead Engineer, Applied AI (Customer Agent)",dunya,ai,2026-12-19,2026-12-20,
 0ae2e1be94c4,spacex,greenhouse,Loads & Dynamics Engineer (Starfall),dunya,web,2026-12-19,2026-12-20,
 0aeaf14383d0,iceye,ashby,Flight Software Engineer,dunya,gomulu,2026-12-19,2026-12-20,
-0af178dcaa24,tenstorrent,greenhouse,"Sr. Engineer, PCB Power Design",dunya,web,2026-12-19,2026-12-20,
+0af178dcaa24,tenstorrent,greenhouse,"Sr. Engineer, PCB Power Design",dunya,web,2026-12-19,2026-12-20,2026-12-20
 0af7c1702982,grafanalabs,greenhouse,Senior Backend Engineer - Databases - Analytics | Canada | Remote,dunya,backend,2026-12-19,2026-12-20,
 0af86d8343db,sentry,ashby,"Senior Software Engineer, Billing Platform",dunya,web,2026-12-19,2026-12-20,
 0afc82f91748,cerebras,ashby,"Senior Product, Test and Yield Enhancement Engineer - Taiwan",dunya,web,2026-12-19,2026-12-20,
@@ -501,7 +501,7 @@
 0baae2d608ae,spacex,greenhouse,Flight Software Engineer (Starlink Mobile),dunya,mobil,2026-12-19,2026-12-20,
 0badc58eca55,graphcore,greenhouse,Senior Linux Distribution & Validation Engineer,dunya,web,2026-12-19,2026-12-20,
 0bb3ae1963e4,nium,lever,Consultant - Compliance Quality Assurance,dunya,qa,2026-12-19,2026-12-20,
-0bbd2431b4e8,spacex,greenhouse,Sr. Construction Engineer,dunya,web,2026-12-19,2026-12-20,
+0bbd2431b4e8,spacex,greenhouse,Sr. Construction Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 0bbd35f9f2d6,robinhood,greenhouse,"Software Engineer II, Backend",dunya,backend,2026-12-19,2026-12-20,
 0bc4ff9fc147,block,greenhouse,"Software Engineer, Financial Platform - Issuing",dunya,web,2026-12-19,2026-12-20,
 0bc80ad15b65,spacex,greenhouse,"Sr. Full Stack Engineer, Platform Systems",dunya,web,2026-12-19,2026-12-20,
@@ -593,7 +593,7 @@
 0dfa20e062cc,databricks,greenhouse,Staff Developer Advocate,dunya,web,2026-12-19,2026-12-19,2026-12-19
 0dfead591af8,rocketlab,greenhouse,Senior Integration & Test Engineer I,dunya,qa,2026-12-19,2026-12-20,
 0e09b57d9727,roku,greenhouse,"Senior Machine Learning Engineer, Search & Recommendations",dunya,ai,2026-12-19,2026-12-20,
-0e0bf5a4567a,spacex,greenhouse,"Lead Environmental Health & Safety Engineer, Construction Safety",dunya,web,2026-12-19,2026-12-20,
+0e0bf5a4567a,spacex,greenhouse,"Lead Environmental Health & Safety Engineer, Construction Safety",dunya,web,2026-12-19,2026-12-20,2026-12-20
 0e0e31a713bd,pinterest,greenhouse,"Principal Engineer, Big Data Platform",dunya,veri,2026-12-19,2026-12-20,
 0e10fb6b2a34,graphcore,greenhouse,Senior System Tests & Diagnostics Engineer,dunya,web,2026-12-19,2026-12-20,
 0e13e18770cb,toast,greenhouse,"Senior Software Engineer, Vision AI",dunya,ai,2026-12-19,2026-12-20,
@@ -635,7 +635,7 @@
 0ef7094712c1,assemblyai,greenhouse,Applied AI Engineer,dunya,ai,2026-12-19,2026-12-20,
 0efb46e6cd2c,mozilla,greenhouse,"Senior Software Engineer, Windows/Enterprise",dunya,web,2026-12-19,2026-12-20,
 0efcc3db94d3,clickup,ashby,"Staff Backend Engineer, Hierarchy",dunya,backend,2026-12-19,2026-12-20,
-0efd0a6d7c0c,rocketlab,greenhouse,Senior Flight Dynamics Engineer II - Secret Clearance,dunya,web,2026-12-19,2026-12-20,
+0efd0a6d7c0c,rocketlab,greenhouse,Senior Flight Dynamics Engineer II - Secret Clearance,dunya,web,2026-12-19,2026-12-20,2026-12-20
 0f002be2ee4e,BoschGroup,smartrecruiters,Design Engineer,tr,web,2026-12-19,2026-12-20,
 0f13c079f497,livekit,ashby,Senior Infrastructure Engineer,dunya,devops,2026-12-19,2026-12-20,
 0f157e3bfd48,zoox,lever,Software Engineer - Mission Planning,dunya,web,2026-12-19,2026-12-20,
@@ -660,7 +660,7 @@
 0f7c52c4fae7,trainline,ashby,Senior Platform Engineer,dunya,devops,2026-12-19,2026-12-20,
 0f7e412be03e,graphcore,greenhouse,Senior Software Engineer,dunya,web,2026-12-19,2026-12-20,
 0f80b945a765,bybit,greenhouse,Principal SRE Engineer,dunya,devops,2026-12-19,2026-12-20,
-0f8723bae370,spacex,greenhouse,"Boilermaker, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+0f8723bae370,spacex,greenhouse,"Boilermaker, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 0f879ae2addf,sezzle,greenhouse,"Senior Data Engineer, Credit Reporting",dunya,veri,2026-12-19,2026-12-20,
 0f8a364d014b,graphcore,greenhouse,Silicon Logical Design Engineer,dunya,web,2026-12-19,2026-12-19,2026-12-19
 0f8f1c0ec1cd,wayve,ashby,"Software Engineer, Data Ingestion",dunya,web,2026-12-19,2026-12-20,
@@ -752,7 +752,7 @@
 11acdad7977c,cloudflare,greenhouse,"Principal, Developer Platform Positioning",dunya,web,2026-12-19,2026-12-20,
 11b5f1a9273f,block,greenhouse,"Senior Software Engineer, Developer Platform",dunya,web,2026-12-19,2026-12-19,2026-12-19
 11b7eea09b07,lunar,ashby,"Staff Software Engineer, Platform",dunya,web,2026-12-19,2026-12-20,
-11bbb8654525,spacex,greenhouse,Sr. Construction Safety Engineer,dunya,web,2026-12-19,2026-12-20,
+11bbb8654525,spacex,greenhouse,Sr. Construction Safety Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 11c162a56a37,veeva,lever,Analytics Engineer - OpenData EMEA (Remote),dunya,veri,2026-12-19,2026-12-20,
 11c54f1349f1,elastic,greenhouse,Senior Software Engineer - Agent Framework,dunya,web,2026-12-19,2026-12-20,
 11c558076c2f,openai,ashby,"Applied AI Engineer, Digital Natives",dunya,ai,2026-12-19,2026-12-20,
@@ -842,7 +842,7 @@
 13a3a2005191,scaleai,greenhouse,Staff Applied AI Engineer,dunya,ai,2026-12-19,2026-12-20,
 13a491d8348a,spacex,greenhouse,"Supplier Development Engineer, Harnessing (Starlink)",dunya,web,2026-12-19,2026-12-20,
 13c193f19fbf,kodiak,greenhouse,Senior AI Infrastructure Engineer - Model Training,dunya,ai,2026-12-19,2026-12-20,
-13c24470a483,rocketlab,greenhouse,Senior PCB Layout Engineer I,dunya,web,2026-12-19,2026-12-20,
+13c24470a483,rocketlab,greenhouse,Senior PCB Layout Engineer I,dunya,web,2026-12-19,2026-12-20,2026-12-20
 13c5dc62719a,stripe,greenhouse,"Integration Reliability Engineer, Payments",dunya,web,2026-12-19,2026-12-20,
 13c95578cc86,fluidstack,ashby,"Security Engineer, Offensive Security",dunya,guvenlik,2026-12-19,2026-12-20,
 13dc368ea141,affirm,greenhouse,"Senior Software Engineer, Backend (ML Training and Serving)",dunya,ai,2026-12-19,2026-12-20,
@@ -1176,7 +1176,7 @@
 1b94fdea0953,matx,ashby,Rust SW-Silicon Co-verification Engineer,dunya,qa,2026-12-19,2026-12-19,2026-12-19
 1b9b9e5bbe45,spacex,greenhouse,"Software Engineer, Supercomputer Network (Starlink)",dunya,web,2026-12-19,2026-12-20,
 1b9db4fb071b,materialsecurity,ashby,Sr. Enterprise Security Engineer,dunya,guvenlik,2026-12-19,2026-12-20,
-1ba72f7e4b53,spacex,greenhouse,Environmental Health & Safety Engineer (Construction Safety),dunya,web,2026-12-19,2026-12-20,
+1ba72f7e4b53,spacex,greenhouse,Environmental Health & Safety Engineer (Construction Safety),dunya,web,2026-12-19,2026-12-20,2026-12-20
 1ba8293eb1d8,openai,ashby,"Applied AI Engineer, Cyber | Tokyo",dunya,guvenlik,2026-12-19,2026-12-20,
 1bb7e0652d23,anthropic,greenhouse,"Applied AI Architect, Public Sector (GovTech)",dunya,ai,2026-12-19,2026-12-20,
 1bc188781170,assemblyai,greenhouse,"Forward Deployed Engineer, Onboarding",dunya,web,2026-12-19,2026-12-20,
@@ -1738,7 +1738,7 @@
 28d31c95bf14,okta,greenhouse,Senior Site Reliability Engineer (Auth0),dunya,devops,2026-12-19,2026-12-20,
 28d6c522e246,fluidstack,ashby,"Security Engineer, Corp IT",dunya,guvenlik,2026-12-19,2026-12-20,
 28d87ffdd6d1,bybit,greenhouse,Test Engineer,dunya,qa,2026-12-19,2026-12-20,
-28dc51582b2a,d-matrix,ashby,Sr. Staff PCB Design Engineer,dunya,web,2026-12-19,2026-12-20,
+28dc51582b2a,d-matrix,ashby,Sr. Staff PCB Design Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 28fad44f0d16,neo4j,greenhouse,Software Engineer - Connectors,dunya,web,2026-12-19,2026-12-20,
 29071c5bc22e,spacex,greenhouse,"Software Engineer, Internal Applications",dunya,web,2026-12-19,2026-12-20,
 290fb9857e65,spacex,greenhouse,"New Graduate Engineer, Power Generation (Starship)",dunya,web,2026-12-19,2026-12-20,
@@ -1890,9 +1890,9 @@
 2c398d745655,spacex,greenhouse,"Superintelligence (SI) Engineer, Special Programs - Top Secret Clearance",dunya,web,2026-12-19,2026-12-20,
 2c436a24a488,riotgames,greenhouse,Data Engineering Intern - Summer 2027,dunya,web,2026-12-19,2026-12-20,
 2c46bb0f8187,openai,ashby,Early Access Deployment Engineer,dunya,web,2026-12-19,2026-12-20,
-2c4dd9ce17b5,iceye,ashby,Senior Flight Dynamics Engineer,dunya,web,2026-12-19,2026-12-20,
+2c4dd9ce17b5,iceye,ashby,Senior Flight Dynamics Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 2c55d6644066,okta,greenhouse,Senior Software Engineer - Java Developer,dunya,web,2026-12-19,2026-12-20,
-2c5a1b74c5ec,spacex,greenhouse,"Sr. Construction Superintendent, Starbase Infrastructure",dunya,devops,2026-12-19,2026-12-20,
+2c5a1b74c5ec,spacex,greenhouse,"Sr. Construction Superintendent, Starbase Infrastructure",dunya,devops,2026-12-19,2026-12-20,2026-12-20
 2c5ea3b15d2a,coupang,greenhouse,"Staff Machine Learning Engineer, Offsite Ads",dunya,ai,2026-12-19,2026-12-20,
 2c656627718c,elastic,greenhouse,Senior Software Developer - Vector Search - Elasticsearch,dunya,web,2026-12-19,2026-12-20,
 2c6b3806bc57,pinterest,greenhouse,"Staff Machine Learning Engineer, Ads Lightweight Ranking",dunya,ai,2026-12-19,2026-12-20,
@@ -2086,7 +2086,7 @@
 311100ddead7,openai,ashby,"Software Engineer, API Enterprise Controls",dunya,web,2026-12-19,2026-12-20,
 3119dee20c83,anthropic,greenhouse,"Research Engineer, Cybersecurity RL (Reinforcement Learning)",dunya,ai,2026-12-19,2026-12-20,
 311b15552714,databricks,greenhouse,"Sr Software Engineer, Infrastructure",dunya,devops,2026-12-19,2026-12-20,
-311f304ef6d0,rocketlab,greenhouse,Senior Flight Dynamics Engineer I - Secret Clearance,dunya,web,2026-12-19,2026-12-20,
+311f304ef6d0,rocketlab,greenhouse,Senior Flight Dynamics Engineer I - Secret Clearance,dunya,web,2026-12-19,2026-12-20,2026-12-20
 3121616987d0,vestiairecollective,lever,Senior Data Scientist - Applied Scientist,dunya,ai,2026-12-19,2026-12-20,
 3128b7368854,clickhouse,ashby,Full Stack Software Engineer - SQL Console,dunya,web,2026-12-19,2026-12-20,
 312a28e314da,affirm,greenhouse,"Staff Software Engineer, Mobile (App Infrastructure)",dunya,mobil,2026-12-19,2026-12-20,
@@ -2097,7 +2097,7 @@
 3160fe495bab,spacex,greenhouse,"Software Security Engineer, Infrastructure (Starlink)",dunya,guvenlik,2026-12-19,2026-12-20,
 31715c6b15ef,airwallex,ashby,"Senior Frontend Engineer, Growth",dunya,frontend,2026-12-19,2026-12-20,
 317403b89e3e,tailscale,greenhouse,Curriculum Developer,dunya,web,2026-12-19,2026-12-20,
-3177c014ada8,iceye,ashby,Radio Frequency Engineer,dunya,web,2026-12-19,2026-12-20,
+3177c014ada8,iceye,ashby,Radio Frequency Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 318df0cb948e,verkada,greenhouse,"Embedded Software Engineer, Access Control",dunya,gomulu,2026-12-19,2026-12-20,
 319a0a2ff61f,epicgames,greenhouse,Senior AI Programmer,dunya,ai,2026-12-19,2026-12-20,
 319c3f0f54f0,block,greenhouse,"Staff Software Engineer, Financial Platform - Issuing",dunya,web,2026-12-19,2026-12-20,
@@ -2279,7 +2279,7 @@
 3628221a2af1,snowflake,ashby,"Staff Software Engineer, Cortex AI Search Infrastructure",dunya,ai,2026-12-19,2026-12-20,
 3628a6224d02,pennylane,ashby,Staff Engineer,dunya,web,2026-12-19,2026-12-20,
 362b361f82d8,scaleai,greenhouse,Software Engineering Intern (Summer 2027),dunya,web,2026-12-19,2026-12-20,
-362bb1415623,spacex,greenhouse,"Superintendent, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+362bb1415623,spacex,greenhouse,"Superintendent, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 362ea6046b82,notion,ashby,"Software Engineer, New Grad (Dec 2026)",dunya,web,2026-12-19,2026-12-20,
 3644c4730542,samsara,greenhouse,"Specialist Seller, Enterprise Core (AI Products)",dunya,ai,2026-12-19,2026-12-20,
 3646a9b589c4,intercom,greenhouse,Senior Forward Deployed Engineer,dunya,web,2026-12-19,2026-12-20,
@@ -2538,7 +2538,7 @@
 3bb16bde42a0,waymo,greenhouse,Product Safety Engineer,dunya,web,2026-12-19,2026-12-20,
 3bbf5debf8b7,deliveroo,greenhouse,"Senior Software Engineer, Event Streaming Systems",dunya,web,2026-12-19,2026-12-20,
 3bc91d956338,etched,ashby,"Product Engineer, Silicon Validation",dunya,web,2026-12-19,2026-12-19,2026-12-19
-3bcc69e9ca2a,spacex,greenhouse,"Environmental Health & Safety Engineer, Construction (Starlink)",dunya,web,2026-12-19,2026-12-20,
+3bcc69e9ca2a,spacex,greenhouse,"Environmental Health & Safety Engineer, Construction (Starlink)",dunya,web,2026-12-19,2026-12-20,2026-12-20
 3bd2a7aad403,rocketlab,greenhouse,Senior Systems Engineer II - Mission Architecture,dunya,devops,2026-12-19,2026-12-20,
 3bd6b9248c86,anyscale,ashby,"Software Engineer, Platform Infrastructure (Foundations)",dunya,devops,2026-12-19,2026-12-20,
 3bec564f5f42,sezzle,greenhouse,Senior Payments Engineer — Acquiring & Payment Processing,dunya,web,2026-12-19,2026-12-20,
@@ -2631,7 +2631,7 @@
 3e153dead43c,dave,ashby,"Senior Software Engineer, Fullstack",dunya,web,2026-12-19,2026-12-20,
 3e2317a56de7,livekit,ashby,"Senior Software Engineer, Distributed Systems",dunya,backend,2026-12-19,2026-12-20,
 3e2da9933689,ramp,ashby,Senior Design Systems Engineer,dunya,devops,2026-12-19,2026-12-20,
-3e3b0b7c9d34,rocketlab,greenhouse,Flight Dynamics Engineer II,dunya,web,2026-12-19,2026-12-20,
+3e3b0b7c9d34,rocketlab,greenhouse,Flight Dynamics Engineer II,dunya,web,2026-12-19,2026-12-20,2026-12-20
 3e48e71fb9bf,spacex,greenhouse,"Sr. Software Engineer, Components Test (Starshield)",dunya,web,2026-12-19,2026-12-20,
 3e53d1c36e71,roku,greenhouse,"Senior Software Engineer, Platform Portability",dunya,web,2026-12-19,2026-12-20,
 3e59ca1e70f3,spacex,greenhouse,"Software Engineer, Telemetry (Starlink)",dunya,web,2026-12-19,2026-12-20,
@@ -2667,7 +2667,7 @@
 3ef5e8227bb8,block,greenhouse,"Software Engineer, Bank Rails",dunya,web,2026-12-19,2026-12-20,
 3ef5fee44853,wayve,ashby,"Staff Software Engineer, AI Libraries",dunya,ai,2026-12-19,2026-12-20,
 3ef9ee67d4a4,anthropic,greenhouse,"AI Infrastructure Operations, Demand Planning",dunya,ai,2026-12-19,2026-12-20,
-3efb1a8264b5,spacex,greenhouse,"Supervisor, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+3efb1a8264b5,spacex,greenhouse,"Supervisor, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 3efb9f589f59,sezzle,greenhouse,"Senior Data Engineer, Credit Reporting",dunya,veri,2026-12-19,2026-12-20,
 3eff169d89ce,kodiak,greenhouse,"Senior Software Engineer, Behavior & Motion Planning",dunya,web,2026-12-19,2026-12-20,
 3f05293187b3,tether,recruitee,Applied Protocol Cryptographer (100% remote),dunya,guvenlik,2026-12-19,2026-12-20,
@@ -2693,7 +2693,7 @@
 3f6ea1d13c8b,stripe,greenhouse,"Full Stack Software Engineer, Brazil",dunya,web,2026-12-19,2026-12-20,
 3f6f3d4c2aaa,pleo,ashby,Senior Fullstack Data Analyst (Commercial Analytics),dunya,veri,2026-12-19,2026-12-20,
 3f7058f3fbc5,zoox,lever,Embedded Software Engineer,dunya,gomulu,2026-12-19,2026-12-20,
-3f714a450b2e,voodoo,ashby,Senior Game Developer - Paper.io2,tr,oyun,2026-12-19,2026-12-20,
+3f714a450b2e,voodoo,ashby,Senior Game Developer - Paper.io2,dunya,oyun,2026-12-19,2026-12-20,
 3f71e86f3d55,apptronik,greenhouse,"Staff Software Engineer, ML",dunya,ai,2026-12-19,2026-12-20,
 3f72966e7b94,celonis,greenhouse,Senior Value Engineer,dunya,web,2026-12-19,2026-12-20,
 3f7d69b66f32,plaid,ashby,Senior Software Engineer - Product Security,dunya,guvenlik,2026-12-19,2026-12-20,
@@ -2719,7 +2719,7 @@
 401db5dd9163,netskope,greenhouse,"Staff Engineer, CASB API",dunya,web,2026-12-19,2026-12-20,
 40239967b4df,headway,ashby,Security Engineer (Product),dunya,guvenlik,2026-12-19,2026-12-20,
 40295774996c,lambda,ashby,Senior Software Enginering - Mk8S/Control Plane,dunya,web,2026-12-19,2026-12-20,
-402b11ef736b,spacex,greenhouse,Construction Safety Engineer (AI Supercomputer),dunya,ai,2026-12-19,2026-12-20,
+402b11ef736b,spacex,greenhouse,Construction Safety Engineer (AI Supercomputer),dunya,ai,2026-12-19,2026-12-20,2026-12-20
 4031ebb857da,block,greenhouse,"Staff Software Engineer, Cards",dunya,web,2026-12-19,2026-12-19,2026-12-19
 4047efad6194,matx,ashby,Runtime Engineer,dunya,web,2026-12-19,2026-12-20,
 4047fc5c7284,oura,greenhouse,"Senior Data Analyst, Hardware",dunya,veri,2026-12-19,2026-12-19,2026-12-19
@@ -3386,7 +3386,7 @@
 503bc6f025ff,mongodb,greenhouse,"Senior Software Engineer, AI Framework Integrations",dunya,ai,2026-12-19,2026-12-20,
 505071d34224,intercom,greenhouse,GTM Data Scientist,dunya,veri,2026-12-19,2026-12-20,
 505ed215f4a8,sigmacomputing,greenhouse,Software Engineer - Compiler,dunya,web,2026-12-19,2026-12-20,
-506a79014ea1,rocketlab,greenhouse,Senior Flight Dynamics Engineer I,dunya,web,2026-12-19,2026-12-20,
+506a79014ea1,rocketlab,greenhouse,Senior Flight Dynamics Engineer I,dunya,web,2026-12-19,2026-12-20,2026-12-20
 506defe2127b,okx,greenhouse,"Senior/Staff Engineer, Decentralize Exchange (DEX)",dunya,web,2026-12-19,2026-12-20,
 5072524905b5,cerebras,ashby,ML Research Scientist - Inference ML,dunya,ai,2026-12-19,2026-12-20,
 5074e2cff571,newrelic,greenhouse,Senior Software Engineer,dunya,web,2026-12-19,2026-12-20,
@@ -3500,7 +3500,7 @@
 52e040f6fbd0,duolingo,greenhouse,"Senior Software Engineer, Android",dunya,mobil,2026-12-19,2026-12-20,
 52e389309963,spacex,greenhouse,Software Engineer (Starlink Enterprise Products),dunya,web,2026-12-19,2026-12-20,
 52e41fc51587,mollie,ashby,Presales Engineer - Poland & CEE,dunya,web,2026-12-19,2026-12-20,
-52e76f152334,rocketlab,greenhouse,Team Lead - Radio Frequency Engineer (Ground Segment),dunya,web,2026-12-19,2026-12-20,
+52e76f152334,rocketlab,greenhouse,Team Lead - Radio Frequency Engineer (Ground Segment),dunya,web,2026-12-19,2026-12-20,2026-12-20
 52f8edd8cbfd,block,greenhouse,Senior Sourcing Security Assurance Analyst,dunya,guvenlik,2026-12-19,2026-12-20,
 52f8fa971747,wolt,greenhouse,"Senior Software Engineer, Operations Foundations",dunya,web,2026-12-19,2026-12-20,
 5305c0f6f0e7,roblox,greenhouse,Safety Threat Investigator,dunya,guvenlik,2026-12-19,2026-12-20,
@@ -4177,7 +4177,7 @@
 624420839bd1,backmarket,ashby,Senior Lead Data Analyst - Commercial Strategy & Performance Analytics,dunya,veri,2026-12-19,2026-12-20,
 6246297ee09a,chime,greenhouse,"Software Engineer, Deposits & Insights",dunya,web,2026-12-19,2026-12-20,
 625251d6529a,twilio,greenhouse,Staff Data Engineer,dunya,veri,2026-12-19,2026-12-20,
-625630a8bee9,spacex,greenhouse,"Electrician, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+625630a8bee9,spacex,greenhouse,"Electrician, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 62570452ed14,lyft,greenhouse,"Développeur(se) Logiciel Android, Lyft Solutions Urbaines",dunya,mobil,2026-12-19,2026-12-20,
 625f0c18d44d,waymo,greenhouse,"2027 Summer Intern, MS/PhD, Software Engineer, Sys Intel & Machine Learning",dunya,ai,2026-12-19,2026-12-20,
 6264bb5fc0a4,crusoe,ashby,"Senior Software Engineer, Developer Experience",dunya,web,2026-12-19,2026-12-20,
@@ -4339,7 +4339,7 @@
 65a38e2c862c,moloco,greenhouse,Software Engineer Intern (3 months),dunya,web,2026-12-19,2026-12-20,
 65a4d596187f,bitwarden,greenhouse,Senior Site Reliability Engineer - FedRAMP,dunya,devops,2026-12-19,2026-12-20,
 65af8a4eed2d,ripple,greenhouse,"Senior Staff Security Engineer, Product Security",dunya,guvenlik,2026-12-19,2026-12-20,
-65b3b78c866f,spacex,greenhouse,MEP/Construction Engineer,dunya,web,2026-12-19,2026-12-20,
+65b3b78c866f,spacex,greenhouse,MEP/Construction Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 65b4e3eb60a4,roblox,greenhouse,"Senior Network Engineer, AI Infra",dunya,ai,2026-12-19,2026-12-20,
 65b912ce810a,graphcore,greenhouse,Senior Systems Engineer,dunya,devops,2026-12-19,2026-12-20,
 65c0a0a96895,anthropic,greenhouse,"Research Engineer, Cybersecurity RL (Reinforcement Learning)",dunya,ai,2026-12-19,2026-12-20,
@@ -4536,7 +4536,7 @@
 6a5956b7d50d,spacex,greenhouse,"Full Stack Software Engineer, Flight Software",dunya,gomulu,2026-12-19,2026-12-20,
 6a5ce9d8d215,iceye,ashby,Senior Software Engineer (Developer Enablement),dunya,web,2026-12-19,2026-12-20,
 6a5d3a0f4951,clickup,ashby,"Senior Backend Engineer, Cloud Platform",dunya,backend,2026-12-19,2026-12-20,
-6a6c1b7f4021,spacex,greenhouse,"Pipefitter, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+6a6c1b7f4021,spacex,greenhouse,"Pipefitter, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 6a712c2e9df7,1x,ashby,Softgoods Development Engineer,dunya,web,2026-12-19,2026-12-20,
 6a9aa21f082b,grafanalabs,greenhouse,Senior Business Value Engineer | Germany | Remote,dunya,web,2026-12-19,2026-12-20,
 6aa6f93460a0,spacex,greenhouse,"Software Engineer, Application Software",dunya,web,2026-12-19,2026-12-20,
@@ -4570,7 +4570,7 @@
 6b36e86865e4,instacart,greenhouse,Data Science PhD Intern,dunya,veri,2026-12-19,2026-12-20,
 6b389cb041bc,clickhouse,ashby,Senior Software Engineer - Cloud Partner Integrations,dunya,web,2026-12-19,2026-12-20,
 6b395b35d001,toast,greenhouse,"Senior Software Engineer, Android",dunya,mobil,2026-12-19,2026-12-20,
-6b3991d24043,spacex,greenhouse,"Supplier Development Engineer, PCB/PCBA (Starshield)",dunya,web,2026-12-19,2026-12-20,
+6b3991d24043,spacex,greenhouse,"Supplier Development Engineer, PCB/PCBA (Starshield)",dunya,web,2026-12-19,2026-12-20,2026-12-20
 6b3a0aa753fa,sonatype,lever,Staff Info Sec AI Researcher,dunya,ai,2026-12-19,2026-12-20,
 6b3e3ff609c9,stripe,greenhouse,"Product Integration Reliability Engineer, Money Management",dunya,web,2026-12-19,2026-12-20,
 6b41ff2b0621,spotdraft,ashby,Software Development Engineer III | Backend,dunya,backend,2026-12-19,2026-12-20,
@@ -4584,7 +4584,7 @@
 6b849ea55b5f,anthropic,greenhouse,"Staff+ Software Engineer, Product Sandboxing",dunya,web,2026-12-19,2026-12-20,
 6b8bedcd1361,plaid,ashby,Senior Analytics Engineer,dunya,veri,2026-12-19,2026-12-20,
 6b98ccac268b,elastic,greenhouse,"Senior Software Engineer - Query Engine, Database Internals - Elasticsearch",dunya,web,2026-12-19,2026-12-20,
-6b9cadda9ea5,spacex,greenhouse,Plumber - Level 4/5 (Mobile Construction),dunya,mobil,2026-12-19,2026-12-20,
+6b9cadda9ea5,spacex,greenhouse,Plumber - Level 4/5 (Mobile Construction),dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 6b9f843795dd,baseten,ashby,Software Engineer - Inference Performance,dunya,web,2026-12-19,2026-12-20,
 6bada3fc5080,suno,ashby,"Software Engineer, Trust & Safety",dunya,web,2026-12-19,2026-12-20,
 6bb49a27d592,roblox,greenhouse,"Software Engineer, Engine Systems",dunya,web,2026-12-19,2026-12-20,
@@ -5179,7 +5179,7 @@
 79bd40e9d6d1,stabilityai,greenhouse,"Senior Full Stack Engineer, Visual Research Product",dunya,web,2026-12-19,2026-12-20,
 79c7f0dafa69,databricks,greenhouse,Sr. Forward Deployed Engineer,dunya,web,2026-12-19,2026-12-20,
 79cdcb5e3bf8,spacex,greenhouse,Regulatory Affairs Engineer (Starship),dunya,web,2026-12-19,2026-12-20,
-79d1a92b2ce9,rocketlab,greenhouse,Junior Radio Frequency Engineer - Test,dunya,web,2026-12-19,2026-12-20,
+79d1a92b2ce9,rocketlab,greenhouse,Junior Radio Frequency Engineer - Test,dunya,web,2026-12-19,2026-12-20,2026-12-20
 79d9727d6fbd,langchain,ashby,Deployed Engineer (Chicago),dunya,web,2026-12-19,2026-12-20,
 79e07369eed8,graphcore,greenhouse,Staff Silicon Verification Engineer,dunya,qa,2026-12-19,2026-12-19,2026-12-19
 79f9a43a2fea,gainsight,ashby,"Customer Advisor, AI & Human Powered CS",dunya,ai,2026-12-19,2026-12-20,
@@ -5260,7 +5260,7 @@
 7bbd0479b952,okta,greenhouse,Staff Network Engineer,dunya,devops,2026-12-19,2026-12-20,
 7bcc828cc2c0,openai,ashby,"Software Engineer, Inference Services - Multicloud",dunya,web,2026-12-19,2026-12-20,
 7bd0c62c0c60,insitro,ashby,"Full Stack Software Engineer, Lab Platform (LIMS)",dunya,web,2026-12-19,2026-12-20,
-7bd302fcf110,spacex,greenhouse,"Heavy Equipment Operator, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+7bd302fcf110,spacex,greenhouse,"Heavy Equipment Operator, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 7bd4f31f261e,cohere,ashby,"Forward Deployed Engineer, Infrastructure Specialist (Public Sector)",dunya,devops,2026-12-19,2026-12-20,
 7bd9346cbdec,pinterest,greenhouse,Sr. UX Engineer,dunya,web,2026-12-19,2026-12-20,
 7be051c0f0e3,cloudflare,greenhouse,"Software Engineer Intern (2027) - London, UK",dunya,web,2026-12-19,2026-12-20,
@@ -5877,7 +5877,7 @@
 8a7bf956d8b4,mozilla,greenhouse,"Staff Software Engineer, Windows/Enterprise",dunya,web,2026-12-19,2026-12-20,
 8a902f414ef6,block,greenhouse,"Senior Software Engineer, Service Infrastructure — Compute & Observability",dunya,devops,2026-12-19,2026-12-19,2026-12-19
 8a94d71dc66e,lyrahealth,lever,Sr. Software Engineer - Internal Efficiency,dunya,web,2026-12-19,2026-12-20,
-8aa6fbc231a8,spacex,greenhouse,Sr. Construction Safety Engineer (Terafab),dunya,web,2026-12-19,2026-12-20,
+8aa6fbc231a8,spacex,greenhouse,Sr. Construction Safety Engineer (Terafab),dunya,web,2026-12-19,2026-12-20,2026-12-20
 8aa86b02995f,dreamgames,lever,Senior Software Engineer,tr,web,2026-12-19,2026-12-19,2026-12-19
 8aac5dac91e3,apollo,ashby,"Senior Software Engineer (Hybrid, San Francisco)",dunya,web,2026-12-19,2026-12-20,
 8ab74c9f7003,brex,greenhouse,"Senior Software Engineer, Backend (Product Engineering)",dunya,backend,2026-12-19,2026-12-20,
@@ -6007,7 +6007,7 @@
 8de1fb9ae802,snyk,ashby,Senior Security Researcher,dunya,guvenlik,2026-12-19,2026-12-20,
 8de3a91e3e2a,skydio,ashby,Senior Software Engineer - Streaming Infrastructure,dunya,devops,2026-12-19,2026-12-20,
 8de8a513d5f6,handshake,ashby,"Senior Forward Deployed Engineer, Enterprise AI",dunya,ai,2026-12-19,2026-12-20,
-8df0f0e69c43,spacex,greenhouse,"Foreman, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+8df0f0e69c43,spacex,greenhouse,"Foreman, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 8df58f340e59,robinhood,greenhouse,"Staff Software Engineer, Exchange Platform",dunya,web,2026-12-19,2026-12-20,
 8df84407f598,fastly,greenhouse,Senior Backend Software Engineer (APIs),dunya,backend,2026-12-19,2026-12-20,
 8df948145bf6,coupa,lever,AI-Native Functional Consultants Lead,dunya,ai,2026-12-19,2026-12-20,
@@ -6039,7 +6039,7 @@
 8ee8fa4e6fe7,lovable,ashby,"Organic Discovery, Growth Engineer",dunya,web,2026-12-19,2026-12-20,
 8eea28b29e13,pinegames,lever,Backend Engineer,tr,backend,2026-12-19,2026-12-19,2026-12-19
 8eec7fb35d7f,snorkelai,greenhouse,Senior / Staff Software Engineer — AI / ML,dunya,ai,2026-12-19,2026-12-20,
-8eecad42d2fc,spacex,greenhouse,"Millwright (Gas/Steam Turbines), Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+8eecad42d2fc,spacex,greenhouse,"Millwright (Gas/Steam Turbines), Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 8eefd8e5b94c,graphcore,greenhouse,Senior Software Engineer (ML QA),dunya,ai,2026-12-19,2026-12-20,
 8ef2d610a545,openai,ashby,"Customer Service Systems Engineer, Government",dunya,devops,2026-12-19,2026-12-20,
 8f008ec32196,clickhouse,ashby,Senior Cloud Performance Engineer,dunya,web,2026-12-19,2026-12-20,
@@ -6319,7 +6319,7 @@
 959450d7c5fb,crusoe,ashby,Principal Software Engineer,dunya,web,2026-12-19,2026-12-20,
 95959b0bca2d,waymo,greenhouse,"Staff ML Engineer, Generative Model Performance & Efficiency",dunya,ai,2026-12-19,2026-12-20,
 9596581496c0,roblox,greenhouse,"Principal Security Software Engineer, IAM",dunya,guvenlik,2026-12-19,2026-12-20,
-959b198959da,iceye,ashby,Senior Radio Frequency Engineer,dunya,web,2026-12-19,2026-12-20,
+959b198959da,iceye,ashby,Senior Radio Frequency Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 95a928cf3edb,stripe,greenhouse,"Staff Data Scientist, MaaS Risk",dunya,veri,2026-12-19,2026-12-20,
 95b531360e96,zoox,lever,Staff Logistics Engineer,dunya,web,2026-12-19,2026-12-19,2026-12-19
 95c3a4d50b55,docplanner,ashby,Staff Engineer (100% Remote within Poland),dunya,web,2026-12-19,2026-12-20,
@@ -6347,7 +6347,7 @@
 965b18ebef52,pingidentity,greenhouse,Staff Software Engineer,dunya,web,2026-12-19,2026-12-20,
 965ec9743ecc,snowflake,ashby,Incident Response Engineer,dunya,web,2026-12-19,2026-12-20,
 96621ebd0125,gamma,ashby,"Software Engineer, Distributed Systems - Infra",dunya,backend,2026-12-19,2026-12-20,
-96633c87962d,rocketlab,greenhouse,Senior Flight Dynamics Engineer I,dunya,web,2026-12-19,2026-12-20,
+96633c87962d,rocketlab,greenhouse,Senior Flight Dynamics Engineer I,dunya,web,2026-12-19,2026-12-20,2026-12-20
 966a10768d56,buildkite,greenhouse,Forward Deployed Engineer,dunya,web,2026-12-19,2026-12-20,
 96726cca9e2d,everai,ashby,LLM Engineer — Post-Training (Remote - UK),dunya,ai,2026-12-19,2026-12-20,
 967a3c3f5987,plaid,ashby,Senior Machine Learning Engineer - Embedded Insights,dunya,ai,2026-12-19,2026-12-20,
@@ -6384,7 +6384,7 @@
 9773e71800f2,cloudflare,greenhouse,"Senior Software Engineer, Network Performance & Reliability",dunya,web,2026-12-19,2026-12-20,
 9777d2250ef9,epicgames,greenhouse,Principal Backend Programmer (Developer Platform),dunya,backend,2026-12-19,2026-12-20,
 9780bc817ddd,formenergy,ashby,Staff Commissioning Engineer,dunya,web,2026-12-19,2026-12-20,
-978851bbc28b,paradox,ashby,AI Native Creative Strategist - EdTech (French fluent 🇫🇷),tr,ai,2026-12-19,2026-12-20,
+978851bbc28b,paradox,ashby,AI Native Creative Strategist - EdTech (French fluent 🇫🇷),dunya,ai,2026-12-19,2026-12-20,
 979a619d963a,coupang,greenhouse,Staff Security Software Engineer,dunya,guvenlik,2026-12-19,2026-12-20,
 979b859ec0d0,inter,greenhouse,SOFTWARE DEVELOPER SPECIALIST I,dunya,web,2026-12-19,2026-12-20,
 97a281825572,oura,greenhouse,"Senior Data Scientist, Hardware Quality",dunya,veri,2026-12-19,2026-12-19,2026-12-19
@@ -6543,7 +6543,7 @@
 9b95b528a8d1,gitlab,greenhouse,"Backend Engineer, Source Code: Repository Services (Ruby)",dunya,backend,2026-12-19,2026-12-20,
 9b9e9a0555d4,epicgames,greenhouse,"ML Programmer, Memory",dunya,ai,2026-12-19,2026-12-20,
 9b9ee75392ab,spacex,greenhouse,CMM Programmer (Starship),dunya,web,2026-12-19,2026-12-20,
-9bb7fcaa2a39,spacex,greenhouse,Supplier Development Engineer (PCB/PCBA),dunya,web,2026-12-19,2026-12-20,
+9bb7fcaa2a39,spacex,greenhouse,Supplier Development Engineer (PCB/PCBA),dunya,web,2026-12-19,2026-12-20,2026-12-20
 9bb9185a5c49,oura,greenhouse,Senior ML Data Scientist - Women’s Health,dunya,ai,2026-12-19,2026-12-20,
 9bc8a06816d7,matillion,lever,"Field Engineering Platform & Automation Architect, Principal",dunya,web,2026-12-19,2026-12-20,
 9bcd0874e7a4,zscaler,greenhouse,Sr. Staff Machine Learning Engineer,dunya,ai,2026-12-19,2026-12-20,
@@ -6831,7 +6831,7 @@ a22acb013a1d,veeva,lever,Intern Software Engineer (Summer 2027),dunya,web,2026-1
 a22ed8441164,coderabbit,ashby,IT Operations Engineer,dunya,web,2026-12-19,2026-12-20,
 a238c383101c,openai,ashby,"Full-Stack Software Engineer, Child Safety Tools & Systems (London)",dunya,web,2026-12-19,2026-12-20,
 a23bd19549af,spacex,greenhouse,Sr. Application Software Engineer,dunya,web,2026-12-19,2026-12-20,
-a240cc02cfca,spacex,greenhouse,"Automation & Controls Engineer, PCB (Starlink/Starmind)",dunya,web,2026-12-19,2026-12-20,
+a240cc02cfca,spacex,greenhouse,"Automation & Controls Engineer, PCB (Starlink/Starmind)",dunya,web,2026-12-19,2026-12-20,2026-12-20
 a247cce5f570,alan,ashby,Data Engineer,dunya,veri,2026-12-19,2026-12-20,
 a248136ab494,spacex,greenhouse,"Senior Field Engineer, Strategic-Enterprise",dunya,web,2026-12-19,2026-12-19,2026-12-19
 a248f47a9027,roblox,greenhouse,"Principal Machine Learning Engineer, Reliability",dunya,ai,2026-12-19,2026-12-20,
@@ -7035,7 +7035,7 @@ a6c2a5118f95,airwallex,ashby,"Senior Backend Engineer, Stablecoin Platform",duny
 a6c9fce9cf7b,benchling,ashby,"Research Engineer, Model Evaluation and Improvement",dunya,ai,2026-12-19,2026-12-20,
 a6cb422a2a83,crusoe,ashby,"Senior Software Engineer, Storage",dunya,web,2026-12-19,2026-12-20,
 a6cb7048323d,celonis,greenhouse,Lead Value Engineer,dunya,web,2026-12-19,2026-12-20,
-a6d345b26f3b,crusoe,ashby,Associate Construction Engineer - Power Infrastructure,dunya,devops,2026-12-19,2026-12-20,
+a6d345b26f3b,crusoe,ashby,Associate Construction Engineer - Power Infrastructure,dunya,devops,2026-12-19,2026-12-20,2026-12-20
 a6de3191ef00,iceye,ashby,"Senior Platform Engineer, Infrastructure Platform",dunya,devops,2026-12-19,2026-12-20,
 a6e70c2e9a7d,hopper,ashby,"Ingénieur(e) IA en déploiement avancé// Forward Deployed Engineer, AI Trust and Reliability",dunya,ai,2026-12-19,2026-12-20,
 a6ec35208822,klaviyo,greenhouse,"Staff Engineer, Applied AI (Customer Agent)",dunya,ai,2026-12-19,2026-12-20,
@@ -7225,7 +7225,7 @@ aaebd7e4e2b0,cloudflare,greenhouse,"Principal Systems Engineer, Data Intelligenc
 aaf03ee39fe4,tenstorrent,greenhouse,Infrastructure Operations Engineer / SRE,dunya,devops,2026-12-19,2026-12-20,
 aaf615f19703,riotgames,greenhouse,"Senior Software Engineer, VALORANT, Personalization",dunya,web,2026-12-19,2026-12-20,
 aaf9b63bca77,snowflake,ashby,"Principal Technical Architect, Frontier Engineering",dunya,web,2026-12-19,2026-12-20,
-aafcea0cdc7a,spacex,greenhouse,"Plumber, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+aafcea0cdc7a,spacex,greenhouse,"Plumber, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 aafe7c7d8ffd,lyft,greenhouse,"Senior Software Engineer, Rider",dunya,web,2026-12-19,2026-12-20,
 aafe97232515,sysdig,lever,Senior Software Engineer (Monitor Ingestion team),dunya,web,2026-12-19,2026-12-20,
 ab0aba56bc9b,elastic,greenhouse,Senior Software Engineer - Agent Framework,dunya,web,2026-12-19,2026-12-20,
@@ -7603,7 +7603,7 @@ b3ad767c2997,preply,ashby,Senior II Platform Cloud Engineer,dunya,devops,2026-12
 b3b4d8a4b245,riotgames,greenhouse,"Staff Software Engineer (AI), HR Systems",dunya,ai,2026-12-19,2026-12-20,
 b3b8f206dd73,mongodb,greenhouse,Staff Engineer - Netsuite Business Systems,dunya,web,2026-12-19,2026-12-20,
 b3c8b07a9149,spacex,greenhouse,"Field Engineer, Enterprise",dunya,web,2026-12-19,2026-12-19,2026-12-19
-b3cde95a7423,spacex,greenhouse,"Supplier Development Engineer, PCB (Starlink)",dunya,web,2026-12-19,2026-12-20,
+b3cde95a7423,spacex,greenhouse,"Supplier Development Engineer, PCB (Starlink)",dunya,web,2026-12-19,2026-12-20,2026-12-20
 b3d2888609fb,okx,greenhouse,"Senior/Staff Software Engineer. Liquidity Platform, Options Market Making",dunya,web,2026-12-19,2026-12-20,
 b3e385a6ed6d,classpass,ashby,Senior Software Engineer – Data Science & Machine Learning,dunya,ai,2026-12-19,2026-12-20,
 b3e9754f23e0,nebius,greenhouse,Infrastructure Software Engineer,dunya,devops,2026-12-19,2026-12-20,
@@ -8093,7 +8093,7 @@ bef9c03652fd,spacex,greenhouse,Sr. Embedded Security Engineer (Starlink),dunya,g
 bef9c4b0260c,zscaler,greenhouse,Staff Software Development Engineer - Java/Go + Distributed Systems,dunya,backend,2026-12-19,2026-12-20,
 bf0abbd8b86f,rocketlab,greenhouse,Senior IT Network Engineer II,dunya,devops,2026-12-19,2026-12-20,
 bf1289b42f63,roku,greenhouse,Senior Software Engineer,dunya,web,2026-12-19,2026-12-20,
-bf1f4776d155,spacex,greenhouse,"Ironworker, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+bf1f4776d155,spacex,greenhouse,"Ironworker, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 bf260c0e34dc,anthropic,greenhouse,"Staff+ Security Engineer, Public Sector",dunya,guvenlik,2026-12-19,2026-12-20,
 bf33002a26bf,spacex,greenhouse,Security Operator 3,dunya,guvenlik,2026-12-19,2026-12-20,
 bf4462909a36,snowflake,ashby,Staff Software Engineer,dunya,web,2026-12-19,2026-12-20,
@@ -8325,7 +8325,7 @@ c4b6a67c9567,perplexity,ashby,"Member of Technical Staff (TPM, Compute)",dunya,w
 c4c14b7e209b,greptile,ashby,"Engineer, Product Engineering",dunya,web,2026-12-19,2026-12-20,
 c4c5db00debe,spacex,greenhouse,Sr. Incident Response Engineer (Starshield),dunya,web,2026-12-19,2026-12-20,
 c4c99e33f313,stripe,greenhouse,"Software Engineer, New Grad",dunya,web,2026-12-19,2026-12-20,
-c4cf281c1bcb,spacex,greenhouse,"Sr. Automation & Controls Engineer, PCB (Starlink/Starmind)",dunya,web,2026-12-19,2026-12-20,
+c4cf281c1bcb,spacex,greenhouse,"Sr. Automation & Controls Engineer, PCB (Starlink/Starmind)",dunya,web,2026-12-19,2026-12-20,2026-12-20
 c4d000904e4e,vultr,ashby,"Principal Engineer, Network Security",dunya,guvenlik,2026-12-19,2026-12-20,
 c4d02ccf6f3a,verkada,greenhouse,Frontend Software Engineering Intern 2027,dunya,frontend,2026-12-19,2026-12-20,
 c4d0901e86fd,sezzle,greenhouse,Principal Infrastructure Engineer,dunya,devops,2026-12-19,2026-12-20,
@@ -8506,7 +8506,7 @@ c8bf175a6a97,heygen,greenhouse,Agent Infrastructure Engineer,dunya,devops,2026-1
 c8c3142454df,langchain,ashby,IT Systems Engineer,dunya,devops,2026-12-19,2026-12-20,
 c8c9b913c531,affirm,greenhouse,"Software Engineer I, Backend",dunya,backend,2026-12-19,2026-12-20,
 c8d10e6f7550,preply,ashby,Staff Data Scientist - Marketing,dunya,veri,2026-12-19,2026-12-20,
-c8e5b3cc6911,rocketlab,greenhouse,Flight Dynamics Engineer II,dunya,web,2026-12-19,2026-12-20,
+c8e5b3cc6911,rocketlab,greenhouse,Flight Dynamics Engineer II,dunya,web,2026-12-19,2026-12-20,2026-12-20
 c8e66ae29a38,palantir,lever,"Year at Palantir - Forward Deployed Software Engineer, Internship - USG",dunya,web,2026-12-19,2026-12-20,
 c8eb1941a225,vonage,greenhouse,Software Developer in Test (automated),dunya,web,2026-12-19,2026-12-20,
 c8f5b13f71ce,openai,ashby,"System Performance Engineer, Consumer Devices",dunya,web,2026-12-19,2026-12-20,
@@ -8745,7 +8745,7 @@ ce41ce801bf5,doctolib,ashby,Staff AI Engineer - Agent Evaluation Platform (x/f/m
 ce4446391fd6,supabase,ashby,"Senior Developer Relations, Twitter Brand Rep",dunya,web,2026-12-19,2026-12-20,
 ce4621fac5ac,fluidstack,ashby,"Decision Engineer, Business Operations",dunya,web,2026-12-19,2026-12-20,
 ce484b75fce8,plaid,ashby,"Software Engineer, Full Stack",dunya,web,2026-12-19,2026-12-20,
-ce491169bfb3,spacex,greenhouse,"Pipefitter, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,
+ce491169bfb3,spacex,greenhouse,"Pipefitter, Mobile Construction",dunya,mobil,2026-12-19,2026-12-20,2026-12-20
 ce4b563ca3cf,krafton,greenhouse,[Publishing Platform Div.] Game Security S/W Engineer (5년 이상),dunya,guvenlik,2026-12-19,2026-12-20,
 ce4f9cb8c0c1,assemblyai,greenhouse,"Senior Research Engineer, Evaluations",dunya,ai,2026-12-19,2026-12-20,
 ce51b0585e33,lithic,greenhouse,"Senior Software Engineer, Processing",dunya,web,2026-12-19,2026-12-20,
@@ -8879,7 +8879,7 @@ d0fd42b3a1ba,anthropic,greenhouse,"Senior/Staff Security Engineer, Detection & R
 d0fd596dc47e,scaleai,greenhouse,Senior Applied AI Engineer,dunya,ai,2026-12-19,2026-12-20,
 d103a9136188,binance,greenhouse,Binance Accelerator Program - Security - Content & Product Operations,dunya,guvenlik,2026-12-19,2026-12-20,
 d104aee415a3,riotgames,greenhouse,"Game Producer, Cosmetics & Events - FFGS/金铲铲之战",dunya,oyun,2026-12-19,2026-12-20,
-d1081ed8919f,spacex,greenhouse,"Operations Engineer, Construction & Site Efficiency",dunya,web,2026-12-19,2026-12-20,
+d1081ed8919f,spacex,greenhouse,"Operations Engineer, Construction & Site Efficiency",dunya,web,2026-12-19,2026-12-20,2026-12-20
 d1102bf3965a,1password,ashby,"Senior Developer, Device Trust",dunya,web,2026-12-19,2026-12-20,
 d11ed9da7c1b,elastic,greenhouse,Software Engineer II - AI Observability,dunya,ai,2026-12-19,2026-12-20,
 d128a0071a3e,clickhouse,ashby,Database Reliability Engineer - Core Team,dunya,web,2026-12-19,2026-12-20,
@@ -8974,7 +8974,7 @@ d360dcbd4811,roblox,greenhouse,"Senior Software Engineer, Engine Harmony",dunya,
 d363fe9cd954,preply,ashby,Senior II Platform Cloud Engineer,dunya,devops,2026-12-19,2026-12-20,
 d36961730d46,tailscale,greenhouse,Customer Reliability Engineer,dunya,web,2026-12-19,2026-12-20,
 d36c4041d6a4,spacex,greenhouse,Sr. Cyber Assurance Analyst (Starlink),dunya,guvenlik,2026-12-19,2026-12-20,
-d36eff764512,spacex,greenhouse,PCB Reliability Engineer (Starshield),dunya,web,2026-12-19,2026-12-20,
+d36eff764512,spacex,greenhouse,PCB Reliability Engineer (Starshield),dunya,web,2026-12-19,2026-12-20,2026-12-20
 d3706e7ed4a6,mozilla,greenhouse,"Staff Performance Engineer, JavaScript Engine (SpiderMonkey)",dunya,web,2026-12-19,2026-12-20,
 d376b11350e6,spacex,greenhouse,IT Storage Engineer,dunya,web,2026-12-19,2026-12-20,
 d376d79acc15,attentive,greenhouse,"Senior Software Engineer, Shopper Data Platform",dunya,veri,2026-12-19,2026-12-20,
@@ -9275,7 +9275,7 @@ d9e1a373ff40,formenergy,ashby,"Senior Equipment Engineer, Operations",dunya,web,
 d9e4b491f667,flexport,greenhouse,Software Engineer II: Autonomous Supply Chains,dunya,gomulu,2026-12-19,2026-12-20,
 d9f0e46b71b5,grafanalabs,greenhouse,Staff Mobile Engineer - Session Replay | Canada | Remote,dunya,mobil,2026-12-19,2026-12-20,
 d9f5f6b46830,synthesia,ashby,Staff SecOps Security Engineer,dunya,guvenlik,2026-12-19,2026-12-20,
-da04f9db0b30,paradox,ashby,AI Native Right Hand of the CEO - EdTech (French fluent 🇫🇷),tr,ai,2026-12-19,2026-12-20,
+da04f9db0b30,paradox,ashby,AI Native Right Hand of the CEO - EdTech (French fluent 🇫🇷),dunya,ai,2026-12-19,2026-12-20,
 da18b76b5b14,fluidstack,ashby,"Decision Engineer, Infrastructure Development & Delivery",dunya,devops,2026-12-19,2026-12-20,
 da1efd50973f,1x,ashby,Senior DevOps Engineer,dunya,devops,2026-12-19,2026-12-20,
 da27fcd5b942,farfetch,lever,Senior Data Engineer,dunya,veri,2026-12-19,2026-12-20,
@@ -9304,7 +9304,7 @@ dab77010ac00,neo4j,greenhouse,Senior SOC Engineer,dunya,web,2026-12-19,2026-12-2
 dac0de35f5de,robinhood,greenhouse,"Android Engineer II, Money Experience",dunya,mobil,2026-12-19,2026-12-20,
 dac3c9177b52,matx,ashby,SoC Power Analysis & Optimization Engineer,dunya,web,2026-12-19,2026-12-20,
 dac4d56a55bc,okx,greenhouse,DevOps / Site Reliability Engineer,dunya,devops,2026-12-19,2026-12-20,
-daca1c2076b3,spacex,greenhouse,"CAM Engineer, PCB (Starlink/Starmind)",dunya,web,2026-12-19,2026-12-20,
+daca1c2076b3,spacex,greenhouse,"CAM Engineer, PCB (Starlink/Starmind)",dunya,web,2026-12-19,2026-12-20,2026-12-20
 dad52d59ff94,motional,greenhouse,"ML Systems Engineer, ML Acceleration",dunya,ai,2026-12-19,2026-12-20,
 dad5ae842a6e,cribl,ashby,Sr Staff Site Reliability Engineer,dunya,devops,2026-12-19,2026-12-20,
 dae85cde6c33,dashlane,greenhouse,Staff Product Security Engineer,dunya,guvenlik,2026-12-19,2026-12-20,
@@ -9408,7 +9408,7 @@ dd6da140c0b1,1x,ashby,AI Researcher — Perception,dunya,ai,2026-12-19,2026-12-2
 dd701935682c,coderabbit,ashby,Principal Engineer- Backend,dunya,backend,2026-12-19,2026-12-20,
 dd78e4cd2a0d,veeva,lever,Platform Engineer - Commercial Services Tools,dunya,devops,2026-12-19,2026-12-20,
 dd7bb82b1955,roblox,greenhouse,"Software Engineer, Engine Harmony",dunya,web,2026-12-19,2026-12-20,
-dd7cad95584b,skydio,ashby,Senior/Staff PCB Layout Engineer,dunya,web,2026-12-19,2026-12-20,
+dd7cad95584b,skydio,ashby,Senior/Staff PCB Layout Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 dd7e77683b5d,ripple,greenhouse,Staff Software Engineer - Trust Platform,dunya,web,2026-12-19,2026-12-20,
 dd81b0afd399,zscaler,greenhouse,Senior Software Development Engineer,dunya,web,2026-12-19,2026-12-20,
 dd82214086da,multiverse,ashby,AI - Workshop Lead,dunya,ai,2026-12-19,2026-12-20,
@@ -9694,9 +9694,9 @@ e4237e846ed8,snowflake,ashby,"Senior Software Engineer, Compute Service",dunya,w
 e42ab5d43ab3,lucidsoftware,greenhouse,Sr. Security Assurance Analyst (FedRAMP),dunya,guvenlik,2026-12-19,2026-12-20,
 e43c15ffbfaf,tether,recruitee,Frontend Desktop Engineer,dunya,frontend,2026-12-19,2026-12-20,
 e447bc931033,airwallex,ashby,"Staff Software Engineer, Business Accounts",dunya,web,2026-12-19,2026-12-20,
-e46bd74a1d8a,spacex,greenhouse,Sr. Supplier Development Engineer (PCB/PCBA),dunya,web,2026-12-19,2026-12-20,
+e46bd74a1d8a,spacex,greenhouse,Sr. Supplier Development Engineer (PCB/PCBA),dunya,web,2026-12-19,2026-12-20,2026-12-20
 e4781e18491f,asana,greenhouse,Software Engineer Intern,dunya,web,2026-12-19,2026-12-20,
-e48aff8e0f07,spacex,greenhouse,Environmental Health & Safety Engineer (Construction),dunya,web,2026-12-19,2026-12-20,
+e48aff8e0f07,spacex,greenhouse,Environmental Health & Safety Engineer (Construction),dunya,web,2026-12-19,2026-12-20,2026-12-20
 e48b4ce3ff20,gitlab,greenhouse,Intermediate Backend Engineer,dunya,backend,2026-12-19,2026-12-20,
 e48e5b2b6721,tanium,greenhouse,Threat Hunter,dunya,guvenlik,2026-12-19,2026-12-20,
 e49038b0a576,elastic,greenhouse,Principal Software Engineer - Search Infra - Elasticsearch,dunya,web,2026-12-19,2026-12-20,
@@ -9824,7 +9824,7 @@ e767243129d7,coreweave,greenhouse,"Staff Engineer, Data Infrastructure Services"
 e76b026e20bc,toast,greenhouse,"Senior Software Engineer, Backend",dunya,backend,2026-12-19,2026-12-20,
 e771c30cd9be,oscar,greenhouse,"Senior Software Engineer, Cloud Infrastructure / SRE",dunya,devops,2026-12-19,2026-12-20,
 e77410b81400,adyen,greenhouse,Implementation Engineer,dunya,web,2026-12-19,2026-12-20,
-e7745837618a,spacex,greenhouse,Construction Engineer,dunya,web,2026-12-19,2026-12-20,
+e7745837618a,spacex,greenhouse,Construction Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 e77895250bcf,stripe,greenhouse,"Software Engineer, Revenue and Financial Automation",dunya,web,2026-12-19,2026-12-20,
 e78565656c00,apollo,ashby,"Staff Data Scientist, Fraud",dunya,veri,2026-12-19,2026-12-20,
 e786e8831d90,binance,greenhouse,Platform Engineer (CI/CD & Developer Productivity) - Fully Remote,dunya,devops,2026-12-19,2026-12-20,
@@ -9973,7 +9973,7 @@ eb2161e3ef98,applovin,greenhouse,ML Infrastructure Engineer,dunya,ai,2026-12-19,
 eb23d9a3b48f,clickup,ashby,Staff AI Engineer - Multi-Agent Frameworks,dunya,ai,2026-12-19,2026-12-20,
 eb2e011f80d2,graphcore,greenhouse,Staff Software Engineer (ML QA),dunya,ai,2026-12-19,2026-12-20,
 eb3014356d7a,coupang,greenhouse,[쿠팡페이] Staff iOS Engineer (Rocket Pay),dunya,mobil,2026-12-19,2026-12-20,
-eb324ea9683c,spacex,greenhouse,Construction Safety Engineer,dunya,web,2026-12-19,2026-12-20,
+eb324ea9683c,spacex,greenhouse,Construction Safety Engineer,dunya,web,2026-12-19,2026-12-20,2026-12-20
 eb3cbaa9903d,scopely,greenhouse,"Senior Engineer, Graphics - Unannounced Project",dunya,oyun,2026-12-19,2026-12-20,
 eb44b132f697,apptronik,greenhouse,Robot Learning Engineer - Dexterous Manipulation,dunya,web,2026-12-19,2026-12-20,
 eb44ccdde52c,anthropic,greenhouse,"Area Lead, Data Center Security Operations (NORAM - North East)",dunya,guvenlik,2026-12-19,2026-12-20,
@@ -10078,7 +10078,7 @@ eda3661c732d,togetherai,greenhouse,Senior Software Engineer — Infra Agent Syst
 edb60d4859c3,zoox,lever,Wireless Firmware Validation Engineer,dunya,gomulu,2026-12-19,2026-12-20,
 edb7eed3190a,supabase,ashby,OrioleDB Developer,dunya,web,2026-12-19,2026-12-20,
 edc3379edba9,sigmacomputing,greenhouse,Staff AI/ML Engineer,dunya,ai,2026-12-19,2026-12-20,
-edc558b3f042,openai,ashby,"PCB Layout Engineer, Robotics",dunya,gomulu,2026-12-19,2026-12-20,
+edc558b3f042,openai,ashby,"PCB Layout Engineer, Robotics",dunya,gomulu,2026-12-19,2026-12-20,2026-12-20
 edc824747706,farfetch,lever,Cloud Engineer,dunya,devops,2026-12-19,2026-12-20,
 edc983096001,cerebras,ashby,Senior Inference ML API SDET,dunya,ai,2026-12-19,2026-12-20,
 edd2c4cb5ddf,fivetran,greenhouse,"Staff Software Engineer, Backend",dunya,backend,2026-12-19,2026-12-20,
@@ -10887,9 +10887,9 @@ fff2b741accd,nebius,greenhouse,"Senior Machine Learning Engineer, Model Training
 241f91a27003,Vertigo,workable,Game Developer - Intern,tr,oyun,2026-12-20,2026-12-20,
 265f1fa98745,Mindrift,workable,Health Lab Report Documents - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 267f5b46d9b9,UserWise Services,workable,Principal Server Engineer,tr,backend,2026-12-20,2026-12-20,
-2b141a1821c4,Volga Partners,workable,"AI Evaluator - Musicians, Singers & Music Students (0-3 Yrs) | Middle East",tr,ai,2026-12-20,2026-12-20,
+2b141a1821c4,Volga Partners,workable,"AI Evaluator - Musicians, Singers & Music Students (0-3 Yrs) | Middle East",tr,ai,2026-12-20,2026-12-20,2026-12-20
 32e867d50e2c,flatironhealth,greenhouse,Senior Red Team Security Engineer,dunya,guvenlik,2026-12-20,2026-12-20,
-346b64b35ffe,Volga Partners,workable,"AI Evaluator - Musicologists, Music Theorists, Research (3-7 Yrs) | Middle East",tr,ai,2026-12-20,2026-12-20,
+346b64b35ffe,Volga Partners,workable,"AI Evaluator - Musicologists, Music Theorists, Research (3-7 Yrs) | Middle East",tr,ai,2026-12-20,2026-12-20,2026-12-20
 35e800dab301,Rapsodo,workable,Backend Team Leader,tr,backend,2026-12-20,2026-12-20,
 430c12658204,Vertigo,workable,Game Developer - New Grad,tr,oyun,2026-12-20,2026-12-20,
 471d4dc80fb4,Mindrift,workable,Health Lab Report Documents - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
@@ -10909,9 +10909,9 @@ fff2b741accd,nebius,greenhouse,"Senior Machine Learning Engineer, Model Training
 75db344dc345,flatironhealth,greenhouse,Senior Red Team Security Engineer,dunya,guvenlik,2026-12-20,2026-12-20,
 7892e6930843,Hiroba Games,workable,Product Specialist - Mobile Games,tr,oyun,2026-12-20,2026-12-20,
 7cd1597887da,Mindrift,workable,Medical Lab Report Holder - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
-7d710a5b0ddc,Hire Overseas,workable,Forward Deployed Engineer (PCS979),tr,web,2026-12-20,2026-12-20,
+7d710a5b0ddc,Hire Overseas,workable,Forward Deployed Engineer (PCS979),dunya,web,2026-12-20,2026-12-20,
 7fdffd157ab1,UserWise Services,workable,Senior UA Creative Strategist - Mobile Games,tr,oyun,2026-12-20,2026-12-20,
-7fe1656c3351,"World Business Lenders, LLC",workable,Cloud Engineering Analyst,tr,web,2026-12-20,2026-12-20,
+7fe1656c3351,"World Business Lenders, LLC",workable,Cloud Engineering Analyst,dunya,web,2026-12-20,2026-12-20,
 8109ffb0d671,Mindrift,workable,Adult with Own Lab Test Results - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 82c355cf3a14,Weekday AI,workable,Pod lead - Scientific Computing / Research Engineering Expert - Earth Sciences,tr,web,2026-12-20,2026-12-20,
 8530c0554db7,Volga Partners,workable,AI Language Specialist | Turkish L2 Expertise,tr,ai,2026-12-20,2026-12-20,
@@ -10921,33 +10921,34 @@ fff2b741accd,nebius,greenhouse,"Senior Machine Learning Engineer, Model Training
 93e5e466a280,Loom Games,workable,Data Scientist,tr,veri,2026-12-20,2026-12-20,
 944fee152881,Mindrift,workable,Medical Lab Report Holder - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 97f4a42bdcfd,Mindrift,workable,Health Lab Report Documents - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
-9dec96bed0e6,Lucida AI,workable,Flutter Developer II,tr,mobil,2026-12-20,2026-12-20,
+988a51346946,transmitsecurity,greenhouse,Engineering Team Lead,dunya,web,2026-12-20,2026-12-20,
+9dec96bed0e6,Lucida AI,workable,Flutter Developer II,tr,mobil,2026-12-20,2026-12-20,2026-12-20
 a0a03cf7f001,Mindrift,workable,Medical Lab Report Holder - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
-a91e2ce84591,Lucida AI,workable,Flutter Developer II,tr,mobil,2026-12-20,2026-12-20,
-ac23b36487c2,Lucida AI,workable,Flutter Developer(Fullstack),tr,mobil,2026-12-20,2026-12-20,
+a91e2ce84591,Lucida AI,workable,Flutter Developer II,tr,mobil,2026-12-20,2026-12-20,2026-12-20
+ac23b36487c2,Lucida AI,workable,Flutter Developer(Fullstack),tr,mobil,2026-12-20,2026-12-20,2026-12-20
 ada692cf20a5,Lucida AI,workable,Flutter Developer II,tr,mobil,2026-12-20,2026-12-20,
 b6afe1efd785,Vertigo,workable,Senior Game Developer,tr,oyun,2026-12-20,2026-12-20,
 bd3b78439e4b,cerebras,ashby,Staff RTL Design Engineer,dunya,web,2026-12-20,2026-12-20,
 c1599063660b,Oredata Yazılım Anonim Şirketi,workable,Java Full Stack Developer,tr,web,2026-12-20,2026-12-20,
-c1ab990333e4,PLANET S.A.,workable,Junior Engineering Expert / Construction Supervision,tr,web,2026-12-20,2026-12-20,
+c1ab990333e4,PLANET S.A.,workable,Junior Engineering Expert / Construction Supervision,tr,web,2026-12-20,2026-12-20,2026-12-20
 c21c40c16ba1,Mindrift,workable,Adult with Own Lab Test Results - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 c2e80e9ca11c,Rapsodo,workable,DevOps Engineer,tr,devops,2026-12-20,2026-12-20,
 c4102c9f2aef,Mindrift,workable,Adult with Own Lab Test Results - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 c5f64fba67cc,Hiroba Games,workable,Data Analyst - Mobile Games,tr,veri,2026-12-20,2026-12-20,
-c7fdad49f47a,Eram Talent,workable,Project Management Engineer - Oil & Gas (Saudi Arabia),tr,web,2026-12-20,2026-12-20,
-cc4e141b7129,"World Business Lenders, LLC",workable,Cyber Security Analyst,tr,guvenlik,2026-12-20,2026-12-20,
+c7fdad49f47a,Eram Talent,workable,Project Management Engineer - Oil & Gas (Saudi Arabia),tr,web,2026-12-20,2026-12-20,2026-12-20
+cc4e141b7129,"World Business Lenders, LLC",workable,Cyber Security Analyst,dunya,guvenlik,2026-12-20,2026-12-20,
 cd4679b134fb,Mindrift,workable,Health Lab Report Documents - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 cdc7f50cc9f7,Vertigo,workable,Game Community Specialist,tr,oyun,2026-12-20,2026-12-20,
 cf42022f7a9f,Mindrift,workable,Health Lab Report Documents - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 d0a286e8b914,Mindrift,workable,Medical Lab Report Holder - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
-d4c61c465004,Eram Talent,workable,Project Management Engineer - Oil & Gas (Saudi Arabia),tr,web,2026-12-20,2026-12-20,
-d895b2ac482c,PLANET S.A.,workable,Senior Engineering Expert - Construction Supervision,tr,web,2026-12-20,2026-12-20,
+d4c61c465004,Eram Talent,workable,Project Management Engineer - Oil & Gas (Saudi Arabia),tr,web,2026-12-20,2026-12-20,2026-12-20
+d895b2ac482c,PLANET S.A.,workable,Senior Engineering Expert - Construction Supervision,tr,web,2026-12-20,2026-12-20,2026-12-20
 e7d115dbf00b,Mindrift,workable,Health Lab Report Documents - Freelance AI Data Contributor,tr,ai,2026-12-20,2026-12-20,2026-12-20
 ef3774822ecd,Oredata Yazılım Anonim Şirketi,workable,AI Architect,tr,ai,2026-12-20,2026-12-20,
 f0fc29f5e914,Rapsodo,workable,Product Security Engineer,tr,guvenlik,2026-12-20,2026-12-20,
 f250cd7b06fe,Oredata Yazılım Anonim Şirketi,workable,Senior Azure & SAP RISE Migration Engineer / Architect,tr,web,2026-12-20,2026-12-20,
 f6263068b3e6,Rapsodo,workable,Back-End Engineer,tr,backend,2026-12-20,2026-12-20,
-f682696a12a0,Volga Partners,workable,AI Evaluator - Senior Music Producers & Audio Engineers (7+Yrs) | Middle East,tr,ai,2026-12-20,2026-12-20,
+f682696a12a0,Volga Partners,workable,AI Evaluator - Senior Music Producers & Audio Engineers (7+Yrs) | Middle East,tr,ai,2026-12-20,2026-12-20,2026-12-20
 f8e15b691c17,Digital Zone,workable,Staff Software Engineer,tr,web,2026-12-20,2026-12-20,
 fa40e486095a,Complead (formerly Sanction Scanner),workable,Growth Engineer,tr,web,2026-12-20,2026-12-20,
 fc0b873bb937,Lucida AI,workable,Flutter Developer(Fullstack),tr,mobil,2026-12-20,2026-12-20,

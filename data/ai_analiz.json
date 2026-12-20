@@ -1,932 +1,925 @@
 {
   "schemaVersion": "1.1",
   "updated": "2026-12-20",
-  "n": 10558,
+  "n": 10455,
   "skillGraph": {
     ".NET": [
       {
         "s": "C#",
         "n": 78,
         "cond": 0.75,
-        "lift": 22.02,
-        "npmi": 0.683
+        "lift": 22.69,
+        "npmi": 0.691
       },
       {
         "s": "Azure",
         "n": 44,
         "cond": 0.423,
-        "lift": 3.53,
+        "lift": 3.52,
         "npmi": 0.247
-      },
-      {
-        "s": "Mikroservis",
-        "n": 25,
-        "cond": 0.24,
-        "lift": 3.69,
-        "npmi": 0.231
       },
       {
         "s": "Ruby",
         "n": 19,
         "cond": 0.183,
-        "lift": 3.89,
-        "npmi": 0.229
+        "lift": 3.86,
+        "npmi": 0.228
+      },
+      {
+        "s": "Mikroservis",
+        "n": 24,
+        "cond": 0.231,
+        "lift": 3.54,
+        "npmi": 0.222
       },
       {
         "s": "Java",
-        "n": 53,
-        "cond": 0.51,
-        "lift": 2.76,
-        "npmi": 0.206
+        "n": 52,
+        "cond": 0.5,
+        "lift": 2.7,
+        "npmi": 0.202
       },
       {
         "s": "REST API",
-        "n": 24,
-        "cond": 0.231,
-        "lift": 3.24,
-        "npmi": 0.206
+        "n": 23,
+        "cond": 0.221,
+        "lift": 3.16,
+        "npmi": 0.2
       }
     ],
     "A/B testi": [
       {
         "s": "İstatistik",
-        "n": 237,
-        "cond": 0.307,
-        "lift": 4.35,
-        "npmi": 0.43
+        "n": 233,
+        "cond": 0.306,
+        "lift": 4.34,
+        "npmi": 0.428
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 398,
-        "cond": 0.516,
-        "lift": 1.95,
-        "npmi": 0.231
+        "n": 395,
+        "cond": 0.519,
+        "lift": 1.97,
+        "npmi": 0.233
       },
       {
         "s": "PyTorch",
-        "n": 120,
+        "n": 119,
         "cond": 0.156,
-        "lift": 2.5,
-        "npmi": 0.224
+        "lift": 2.51,
+        "npmi": 0.225
       },
       {
         "s": "Airflow",
-        "n": 79,
-        "cond": 0.102,
-        "lift": 2.6,
-        "npmi": 0.211
-      },
-      {
-        "s": "Veri ambarı",
-        "n": 143,
-        "cond": 0.185,
-        "lift": 2.03,
-        "npmi": 0.18
+        "n": 77,
+        "cond": 0.101,
+        "lift": 2.55,
+        "npmi": 0.207
       },
       {
         "s": "Spark",
-        "n": 87,
+        "n": 86,
         "cond": 0.113,
         "lift": 2.16,
         "npmi": 0.174
+      },
+      {
+        "s": "Veri ambarı",
+        "n": 136,
+        "cond": 0.179,
+        "lift": 1.96,
+        "npmi": 0.169
       }
     ],
     "AWS": [
       {
         "s": "GCP",
-        "n": 1055,
-        "cond": 0.505,
-        "lift": 3.02,
-        "npmi": 0.575
+        "n": 1051,
+        "cond": 0.504,
+        "lift": 3.03,
+        "npmi": 0.577
       },
       {
         "s": "Azure",
         "n": 799,
-        "cond": 0.382,
-        "lift": 3.19,
-        "npmi": 0.526
+        "cond": 0.383,
+        "lift": 3.18,
+        "npmi": 0.528
       },
       {
         "s": "Kubernetes",
-        "n": 1188,
+        "n": 1185,
         "cond": 0.568,
-        "lift": 2.18,
+        "lift": 2.17,
         "npmi": 0.431
       },
       {
         "s": "Terraform",
-        "n": 671,
-        "cond": 0.321,
-        "lift": 2.49,
-        "npmi": 0.385
+        "n": 667,
+        "cond": 0.32,
+        "lift": 2.48,
+        "npmi": 0.382
       },
       {
         "s": "Docker",
-        "n": 453,
-        "cond": 0.217,
-        "lift": 2.19,
-        "npmi": 0.283
+        "n": 450,
+        "cond": 0.216,
+        "lift": 2.18,
+        "npmi": 0.281
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 387,
-        "cond": 0.185,
-        "lift": 2.11,
-        "npmi": 0.255
+        "n": 384,
+        "cond": 0.184,
+        "lift": 2.1,
+        "npmi": 0.253
       }
     ],
     "Airflow": [
       {
         "s": "Spark",
         "n": 133,
-        "cond": 0.467,
-        "lift": 8.94,
-        "npmi": 0.548
+        "cond": 0.468,
+        "lift": 8.96,
+        "npmi": 0.55
       },
       {
         "s": "dbt",
         "n": 95,
-        "cond": 0.333,
-        "lift": 10.16,
-        "npmi": 0.535
+        "cond": 0.335,
+        "lift": 10.08,
+        "npmi": 0.534
       },
       {
         "s": "Veri ambarı",
-        "n": 165,
-        "cond": 0.579,
-        "lift": 6.34,
-        "npmi": 0.489
+        "n": 162,
+        "cond": 0.57,
+        "lift": 6.25,
+        "npmi": 0.483
       },
       {
         "s": "BI araçları",
-        "n": 44,
-        "cond": 0.154,
-        "lift": 5.96,
-        "npmi": 0.35
+        "n": 43,
+        "cond": 0.151,
+        "lift": 5.87,
+        "npmi": 0.346
       },
       {
         "s": "Kafka",
-        "n": 92,
-        "cond": 0.323,
-        "lift": 4.29,
-        "npmi": 0.334
+        "n": 90,
+        "cond": 0.317,
+        "lift": 4.22,
+        "npmi": 0.329
       },
       {
         "s": "SQL",
-        "n": 199,
-        "cond": 0.698,
-        "lift": 2.48,
-        "npmi": 0.253
+        "n": 197,
+        "cond": 0.694,
+        "lift": 2.46,
+        "npmi": 0.25
       }
     ],
     "Android": [
       {
         "s": "iOS",
-        "n": 200,
-        "cond": 0.712,
-        "lift": 20.81,
-        "npmi": 0.846
+        "n": 185,
+        "cond": 0.695,
+        "lift": 21.5,
+        "npmi": 0.839
       },
       {
         "s": "Swift",
-        "n": 82,
-        "cond": 0.292,
-        "lift": 13.09,
-        "npmi": 0.574
-      },
-      {
-        "s": "Flutter",
-        "n": 29,
-        "cond": 0.103,
-        "lift": 21.3,
-        "npmi": 0.554
+        "n": 75,
+        "cond": 0.282,
+        "lift": 13.13,
+        "npmi": 0.565
       },
       {
         "s": "Kotlin",
-        "n": 137,
-        "cond": 0.488,
-        "lift": 7.79,
-        "npmi": 0.518
+        "n": 130,
+        "cond": 0.489,
+        "lift": 7.88,
+        "npmi": 0.515
       },
       {
         "s": "React Native",
         "n": 46,
-        "cond": 0.164,
-        "lift": 7.3,
-        "npmi": 0.393
+        "cond": 0.173,
+        "lift": 7.8,
+        "npmi": 0.407
       },
       {
         "s": "Test otomasyonu",
-        "n": 56,
-        "cond": 0.199,
-        "lift": 2.3,
-        "npmi": 0.171
+        "n": 55,
+        "cond": 0.207,
+        "lift": 2.4,
+        "npmi": 0.179
+      },
+      {
+        "s": "REST API",
+        "n": 34,
+        "cond": 0.128,
+        "lift": 1.83,
+        "npmi": 0.113
       }
     ],
     "Angular": [
       {
         "s": "Vue",
-        "n": 31,
-        "cond": 0.437,
-        "lift": 32.85,
-        "npmi": 0.641
+        "n": 30,
+        "cond": 0.435,
+        "lift": 32.82,
+        "npmi": 0.637
       },
       {
         "s": "HTML/CSS",
-        "n": 21,
-        "cond": 0.296,
-        "lift": 13.61,
-        "npmi": 0.447
+        "n": 19,
+        "cond": 0.275,
+        "lift": 12.66,
+        "npmi": 0.428
       },
       {
         "s": "React",
-        "n": 55,
-        "cond": 0.775,
-        "lift": 5.98,
-        "npmi": 0.367
+        "n": 53,
+        "cond": 0.768,
+        "lift": 5.93,
+        "npmi": 0.363
       },
       {
         "s": "C#",
-        "n": 17,
-        "cond": 0.239,
-        "lift": 7.03,
-        "npmi": 0.322
+        "n": 16,
+        "cond": 0.232,
+        "lift": 7.02,
+        "npmi": 0.319
       },
       {
         "s": "JavaScript",
-        "n": 38,
-        "cond": 0.535,
-        "lift": 5.25,
-        "npmi": 0.316
+        "n": 37,
+        "cond": 0.536,
+        "lift": 5.22,
+        "npmi": 0.314
       },
       {
         "s": "REST API",
-        "n": 26,
-        "cond": 0.366,
-        "lift": 5.15,
-        "npmi": 0.291
+        "n": 23,
+        "cond": 0.333,
+        "lift": 4.76,
+        "npmi": 0.272
       }
     ],
     "Azure": [
       {
         "s": "GCP",
-        "n": 722,
-        "cond": 0.834,
-        "lift": 4.99,
-        "npmi": 0.698
+        "n": 718,
+        "cond": 0.832,
+        "lift": 5.0,
+        "npmi": 0.699
       },
       {
         "s": "AWS",
         "n": 799,
-        "cond": 0.923,
-        "lift": 3.19,
-        "npmi": 0.526
+        "cond": 0.926,
+        "lift": 3.18,
+        "npmi": 0.528
       },
       {
         "s": "Kubernetes",
-        "n": 508,
-        "cond": 0.587,
-        "lift": 2.25,
-        "npmi": 0.305
+        "n": 510,
+        "cond": 0.591,
+        "lift": 2.26,
+        "npmi": 0.308
       },
       {
         "s": "Docker",
-        "n": 232,
-        "cond": 0.268,
-        "lift": 2.71,
-        "npmi": 0.29
+        "n": 229,
+        "cond": 0.265,
+        "lift": 2.68,
+        "npmi": 0.286
       },
       {
         "s": "Terraform",
-        "n": 247,
-        "cond": 0.285,
-        "lift": 2.22,
-        "npmi": 0.236
+        "n": 243,
+        "cond": 0.282,
+        "lift": 2.18,
+        "npmi": 0.23
       },
       {
-        "s": "RAG",
-        "n": 91,
-        "cond": 0.105,
-        "lift": 2.22,
-        "npmi": 0.182
+        "s": "Olay müdahalesi",
+        "n": 188,
+        "cond": 0.218,
+        "lift": 1.91,
+        "npmi": 0.178
       }
     ],
     "Ağ bilgisi": [
       {
         "s": "Linux",
-        "n": 464,
-        "cond": 0.43,
-        "lift": 3.4,
-        "npmi": 0.446
+        "n": 461,
+        "cond": 0.432,
+        "lift": 3.42,
+        "npmi": 0.448
       },
       {
         "s": "Terraform",
-        "n": 366,
-        "cond": 0.34,
-        "lift": 2.64,
-        "npmi": 0.325
+        "n": 358,
+        "cond": 0.336,
+        "lift": 2.6,
+        "npmi": 0.319
       },
       {
         "s": "Kubernetes",
         "n": 543,
-        "cond": 0.504,
-        "lift": 1.93,
-        "npmi": 0.254
+        "cond": 0.509,
+        "lift": 1.95,
+        "npmi": 0.258
       },
       {
         "s": "Olay müdahalesi",
-        "n": 276,
-        "cond": 0.256,
-        "lift": 2.26,
-        "npmi": 0.249
+        "n": 272,
+        "cond": 0.255,
+        "lift": 2.24,
+        "npmi": 0.246
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 210,
-        "cond": 0.195,
-        "lift": 2.22,
-        "npmi": 0.225
+        "n": 205,
+        "cond": 0.192,
+        "lift": 2.19,
+        "npmi": 0.221
       },
       {
         "s": "Go",
-        "n": 427,
-        "cond": 0.396,
+        "n": 421,
+        "cond": 0.395,
         "lift": 1.72,
-        "npmi": 0.192
+        "npmi": 0.191
       }
     ],
     "BI araçları": [
       {
         "s": "dbt",
-        "n": 62,
-        "cond": 0.332,
-        "lift": 10.1,
-        "npmi": 0.486
+        "n": 60,
+        "cond": 0.324,
+        "lift": 9.77,
+        "npmi": 0.477
       },
       {
         "s": "Veri ambarı",
-        "n": 90,
-        "cond": 0.481,
-        "lift": 5.27,
-        "npmi": 0.379
+        "n": 85,
+        "cond": 0.459,
+        "lift": 5.03,
+        "npmi": 0.364
       },
       {
         "s": "Airflow",
-        "n": 44,
-        "cond": 0.235,
-        "lift": 5.96,
-        "npmi": 0.35
+        "n": 43,
+        "cond": 0.232,
+        "lift": 5.87,
+        "npmi": 0.346
       },
       {
         "s": "İstatistik",
-        "n": 61,
-        "cond": 0.326,
-        "lift": 4.62,
-        "npmi": 0.321
+        "n": 60,
+        "cond": 0.324,
+        "lift": 4.6,
+        "npmi": 0.319
       },
       {
         "s": "SQL",
-        "n": 153,
-        "cond": 0.818,
-        "lift": 2.9,
-        "npmi": 0.276
+        "n": 150,
+        "cond": 0.811,
+        "lift": 2.87,
+        "npmi": 0.273
       },
       {
         "s": "A/B testi",
-        "n": 62,
-        "cond": 0.332,
-        "lift": 3.11,
-        "npmi": 0.238
+        "n": 58,
+        "cond": 0.314,
+        "lift": 2.95,
+        "npmi": 0.225
       }
     ],
     "C#": [
       {
         "s": ".NET",
         "n": 78,
-        "cond": 0.317,
-        "lift": 22.02,
-        "npmi": 0.683
+        "cond": 0.329,
+        "lift": 22.69,
+        "npmi": 0.691
       },
       {
         "s": "Unity",
-        "n": 43,
-        "cond": 0.175,
-        "lift": 13.01,
-        "npmi": 0.501
+        "n": 37,
+        "cond": 0.156,
+        "lift": 13.02,
+        "npmi": 0.487
       },
       {
         "s": "Java",
-        "n": 133,
-        "cond": 0.541,
-        "lift": 2.93,
-        "npmi": 0.269
-      },
-      {
-        "s": "C++",
-        "n": 86,
-        "cond": 0.35,
-        "lift": 2.28,
-        "npmi": 0.186
+        "n": 129,
+        "cond": 0.544,
+        "lift": 2.94,
+        "npmi": 0.268
       },
       {
         "s": "NoSQL",
         "n": 48,
-        "cond": 0.195,
-        "lift": 2.52,
-        "npmi": 0.184
+        "cond": 0.203,
+        "lift": 2.61,
+        "npmi": 0.191
+      },
+      {
+        "s": "C++",
+        "n": 84,
+        "cond": 0.354,
+        "lift": 2.31,
+        "npmi": 0.188
       },
       {
         "s": "Azure",
-        "n": 68,
-        "cond": 0.276,
-        "lift": 2.31,
-        "npmi": 0.179
+        "n": 67,
+        "cond": 0.283,
+        "lift": 2.35,
+        "npmi": 0.183
       }
     ],
     "C++": [
       {
         "s": "Rust",
-        "n": 258,
-        "cond": 0.233,
-        "lift": 2.95,
-        "npmi": 0.325
+        "n": 254,
+        "cond": 0.231,
+        "lift": 2.92,
+        "npmi": 0.321
       },
       {
         "s": "Linux",
-        "n": 303,
-        "cond": 0.273,
+        "n": 300,
+        "cond": 0.272,
         "lift": 2.16,
-        "npmi": 0.243
+        "npmi": 0.242
       },
       {
         "s": "PyTorch",
-        "n": 126,
+        "n": 125,
         "cond": 0.114,
         "lift": 1.83,
         "npmi": 0.149
       },
       {
         "s": "Java",
-        "n": 296,
-        "cond": 0.267,
+        "n": 295,
+        "cond": 0.268,
         "lift": 1.45,
         "npmi": 0.116
       },
       {
         "s": "Ağ bilgisi",
-        "n": 229,
-        "cond": 0.207,
+        "n": 226,
+        "cond": 0.205,
         "lift": 1.38,
-        "npmi": 0.094
+        "npmi": 0.093
       },
       {
         "s": "Dağıtık sistemler",
-        "n": 316,
-        "cond": 0.285,
-        "lift": 1.29,
-        "npmi": 0.082
+        "n": 319,
+        "cond": 0.29,
+        "lift": 1.31,
+        "npmi": 0.086
       }
     ],
     "CI/CD": [
       {
         "s": "Git",
-        "n": 604,
-        "cond": 0.367,
-        "lift": 2.54,
-        "npmi": 0.376
+        "n": 594,
+        "cond": 0.366,
+        "lift": 2.57,
+        "npmi": 0.38
       },
       {
         "s": "Terraform",
-        "n": 502,
-        "cond": 0.305,
-        "lift": 2.37,
-        "npmi": 0.324
+        "n": 500,
+        "cond": 0.308,
+        "lift": 2.38,
+        "npmi": 0.326
       },
       {
         "s": "Docker",
-        "n": 378,
+        "n": 374,
         "cond": 0.23,
         "lift": 2.32,
         "npmi": 0.286
       },
       {
         "s": "Kubernetes",
-        "n": 801,
-        "cond": 0.487,
-        "lift": 1.87,
-        "npmi": 0.284
+        "n": 790,
+        "cond": 0.486,
+        "lift": 1.86,
+        "npmi": 0.281
       },
       {
         "s": "Test otomasyonu",
-        "n": 320,
-        "cond": 0.195,
-        "lift": 2.24,
-        "npmi": 0.259
+        "n": 313,
+        "cond": 0.193,
+        "lift": 2.23,
+        "npmi": 0.256
       },
       {
         "s": "AWS",
-        "n": 811,
-        "cond": 0.493,
-        "lift": 1.7,
-        "npmi": 0.244
+        "n": 807,
+        "cond": 0.497,
+        "lift": 1.71,
+        "npmi": 0.245
       }
     ],
     "Dağıtık sistemler": [
       {
         "s": "İzleme araçları",
-        "n": 757,
-        "cond": 0.475,
-        "lift": 1.81,
-        "npmi": 0.263
-      },
-      {
-        "s": "Java",
-        "n": 564,
-        "cond": 0.354,
-        "lift": 1.91,
-        "npmi": 0.255
+        "n": 754,
+        "cond": 0.474,
+        "lift": 1.8,
+        "npmi": 0.262
       },
       {
         "s": "Go",
-        "n": 671,
-        "cond": 0.421,
-        "lift": 1.83,
-        "npmi": 0.254
+        "n": 666,
+        "cond": 0.418,
+        "lift": 1.82,
+        "npmi": 0.252
+      },
+      {
+        "s": "Java",
+        "n": 561,
+        "cond": 0.352,
+        "lift": 1.9,
+        "npmi": 0.252
       },
       {
         "s": "Kubernetes",
-        "n": 732,
-        "cond": 0.459,
-        "lift": 1.76,
-        "npmi": 0.247
+        "n": 728,
+        "cond": 0.457,
+        "lift": 1.75,
+        "npmi": 0.244
       },
       {
         "s": "Mikroservis",
-        "n": 231,
-        "cond": 0.145,
-        "lift": 2.23,
-        "npmi": 0.232
+        "n": 230,
+        "cond": 0.144,
+        "lift": 2.21,
+        "npmi": 0.231
       },
       {
         "s": "Kafka",
         "n": 243,
-        "cond": 0.152,
-        "lift": 2.02,
-        "npmi": 0.208
+        "cond": 0.153,
+        "lift": 2.03,
+        "npmi": 0.21
       }
     ],
     "Derin öğrenme": [
       {
         "s": "PyTorch",
-        "n": 168,
-        "cond": 0.589,
-        "lift": 9.48,
+        "n": 167,
+        "cond": 0.59,
+        "lift": 9.49,
         "npmi": 0.598
       },
       {
         "s": "TensorFlow",
-        "n": 84,
-        "cond": 0.295,
-        "lift": 11.7,
-        "npmi": 0.552
+        "n": 83,
+        "cond": 0.293,
+        "lift": 11.68,
+        "npmi": 0.551
       },
       {
         "s": "NLP",
         "n": 60,
-        "cond": 0.211,
+        "cond": 0.212,
         "lift": 11.1,
-        "npmi": 0.502
+        "npmi": 0.503
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 265,
-        "cond": 0.93,
+        "n": 263,
+        "cond": 0.929,
         "lift": 3.52,
         "npmi": 0.381
       },
       {
         "s": "İstatistik",
-        "n": 64,
-        "cond": 0.225,
-        "lift": 3.18,
-        "npmi": 0.245
+        "n": 63,
+        "cond": 0.223,
+        "lift": 3.15,
+        "npmi": 0.243
       },
       {
         "s": "Spark",
         "n": 47,
-        "cond": 0.165,
-        "lift": 3.16,
-        "npmi": 0.228
+        "cond": 0.166,
+        "lift": 3.18,
+        "npmi": 0.23
       }
     ],
     "Django/FastAPI": [
       {
         "s": "Redis",
         "n": 39,
-        "cond": 0.245,
-        "lift": 5.5,
+        "cond": 0.247,
+        "lift": 5.51,
         "npmi": 0.327
       },
       {
         "s": "React",
         "n": 83,
-        "cond": 0.522,
-        "lift": 4.03,
-        "npmi": 0.312
+        "cond": 0.525,
+        "lift": 4.05,
+        "npmi": 0.314
       },
       {
         "s": "Spring",
         "n": 22,
-        "cond": 0.138,
-        "lift": 5.18,
-        "npmi": 0.284
+        "cond": 0.139,
+        "lift": 5.2,
+        "npmi": 0.285
       },
       {
         "s": "Git",
-        "n": 57,
-        "cond": 0.358,
-        "lift": 2.48,
-        "npmi": 0.187
+        "n": 58,
+        "cond": 0.367,
+        "lift": 2.59,
+        "npmi": 0.197
       },
       {
         "s": "SQL",
         "n": 95,
-        "cond": 0.597,
-        "lift": 2.12,
-        "npmi": 0.173
+        "cond": 0.601,
+        "lift": 2.13,
+        "npmi": 0.175
       },
       {
         "s": "REST API",
         "n": 28,
-        "cond": 0.176,
-        "lift": 2.47,
-        "npmi": 0.163
+        "cond": 0.177,
+        "lift": 2.53,
+        "npmi": 0.167
       }
     ],
     "Docker": [
       {
         "s": "Kubernetes",
-        "n": 571,
+        "n": 567,
         "cond": 0.799,
-        "lift": 3.06,
-        "npmi": 0.441
+        "lift": 3.05,
+        "npmi": 0.44
       },
       {
         "s": "GCP",
-        "n": 303,
-        "cond": 0.424,
-        "lift": 2.54,
-        "npmi": 0.294
-      },
-      {
-        "s": "Azure",
-        "n": 232,
-        "cond": 0.324,
-        "lift": 2.71,
+        "n": 297,
+        "cond": 0.418,
+        "lift": 2.51,
         "npmi": 0.29
       },
       {
         "s": "CI/CD",
-        "n": 378,
-        "cond": 0.529,
+        "n": 374,
+        "cond": 0.527,
         "lift": 2.32,
         "npmi": 0.286
       },
       {
+        "s": "Azure",
+        "n": 229,
+        "cond": 0.323,
+        "lift": 2.68,
+        "npmi": 0.286
+      },
+      {
         "s": "AWS",
-        "n": 453,
+        "n": 450,
         "cond": 0.634,
-        "lift": 2.19,
-        "npmi": 0.283
+        "lift": 2.18,
+        "npmi": 0.281
       },
       {
         "s": "Terraform",
-        "n": 233,
-        "cond": 0.326,
-        "lift": 2.53,
-        "npmi": 0.271
+        "n": 237,
+        "cond": 0.334,
+        "lift": 2.58,
+        "npmi": 0.279
       }
     ],
     "Excel": [
       {
         "s": "SQL",
         "n": 23,
-        "cond": 0.489,
-        "lift": 1.74,
-        "npmi": 0.096
+        "cond": 0.469,
+        "lift": 1.66,
+        "npmi": 0.089
       }
     ],
     "Flutter": [
       {
         "s": "Android",
-        "n": 29,
-        "cond": 0.829,
-        "lift": 21.3,
-        "npmi": 0.554
-      },
-      {
-        "s": "Swift",
-        "n": 19,
-        "cond": 0.543,
-        "lift": 24.35,
-        "npmi": 0.537
+        "n": 24,
+        "cond": 0.8,
+        "lift": 21.57,
+        "npmi": 0.539
       },
       {
         "s": "iOS",
-        "n": 25,
-        "cond": 0.714,
-        "lift": 20.88,
-        "npmi": 0.536
+        "n": 20,
+        "cond": 0.667,
+        "lift": 20.61,
+        "npmi": 0.514
       },
       {
         "s": "React Native",
         "n": 15,
-        "cond": 0.429,
-        "lift": 19.11,
-        "npmi": 0.478
+        "cond": 0.5,
+        "lift": 22.55,
+        "npmi": 0.505
       },
       {
         "s": "Kotlin",
-        "n": 23,
-        "cond": 0.657,
-        "lift": 10.5,
-        "npmi": 0.409
+        "n": 18,
+        "cond": 0.6,
+        "lift": 9.67,
+        "npmi": 0.379
       },
       {
         "s": "Yapay zekâ araçları",
         "n": 16,
-        "cond": 0.457,
-        "lift": 2.22,
-        "npmi": 0.131
+        "cond": 0.533,
+        "lift": 2.59,
+        "npmi": 0.156
       }
     ],
     "GCP": [
       {
         "s": "Azure",
-        "n": 722,
-        "cond": 0.599,
-        "lift": 4.99,
-        "npmi": 0.698
+        "n": 718,
+        "cond": 0.602,
+        "lift": 5.0,
+        "npmi": 0.699
       },
       {
         "s": "AWS",
-        "n": 1055,
-        "cond": 0.875,
-        "lift": 3.02,
-        "npmi": 0.575
+        "n": 1051,
+        "cond": 0.881,
+        "lift": 3.03,
+        "npmi": 0.577
       },
       {
         "s": "Kubernetes",
-        "n": 692,
+        "n": 685,
         "cond": 0.574,
         "lift": 2.2,
-        "npmi": 0.336
+        "npmi": 0.335
       },
       {
         "s": "Terraform",
-        "n": 391,
-        "cond": 0.324,
+        "n": 388,
+        "cond": 0.325,
         "lift": 2.52,
         "npmi": 0.317
       },
       {
         "s": "Docker",
-        "n": 303,
-        "cond": 0.251,
-        "lift": 2.54,
-        "npmi": 0.294
+        "n": 297,
+        "cond": 0.249,
+        "lift": 2.51,
+        "npmi": 0.29
       },
       {
         "s": "Go",
-        "n": 478,
-        "cond": 0.396,
-        "lift": 1.72,
-        "npmi": 0.2
+        "n": 476,
+        "cond": 0.399,
+        "lift": 1.74,
+        "npmi": 0.203
       }
     ],
     "Git": [
       {
         "s": "CI/CD",
-        "n": 604,
-        "cond": 0.578,
-        "lift": 2.54,
-        "npmi": 0.376
+        "n": 594,
+        "cond": 0.583,
+        "lift": 2.57,
+        "npmi": 0.38
       },
       {
         "s": "Docker",
-        "n": 252,
-        "cond": 0.241,
+        "n": 246,
+        "cond": 0.242,
         "lift": 2.44,
         "npmi": 0.265
       },
       {
         "s": "Terraform",
-        "n": 296,
-        "cond": 0.283,
-        "lift": 2.2,
-        "npmi": 0.247
+        "n": 287,
+        "cond": 0.282,
+        "lift": 2.18,
+        "npmi": 0.243
       },
       {
         "s": "REST API",
-        "n": 165,
-        "cond": 0.158,
-        "lift": 2.22,
-        "npmi": 0.211
+        "n": 157,
+        "cond": 0.154,
+        "lift": 2.2,
+        "npmi": 0.207
       },
       {
         "s": "Test otomasyonu",
-        "n": 180,
-        "cond": 0.172,
-        "lift": 1.98,
-        "npmi": 0.186
+        "n": 178,
+        "cond": 0.175,
+        "lift": 2.03,
+        "npmi": 0.191
       },
       {
         "s": "Yapay zekâ araçları",
-        "n": 368,
-        "cond": 0.352,
-        "lift": 1.71,
-        "npmi": 0.181
+        "n": 361,
+        "cond": 0.355,
+        "lift": 1.72,
+        "npmi": 0.182
       }
     ],
     "Go": [
       {
         "s": "Kubernetes",
-        "n": 875,
-        "cond": 0.527,
-        "lift": 2.02,
-        "npmi": 0.333
+        "n": 867,
+        "cond": 0.526,
+        "lift": 2.01,
+        "npmi": 0.331
       },
       {
         "s": "Rust",
-        "n": 336,
-        "cond": 0.202,
+        "n": 334,
+        "cond": 0.203,
         "lift": 2.56,
         "npmi": 0.307
       },
       {
         "s": "Dağıtık sistemler",
-        "n": 671,
+        "n": 666,
         "cond": 0.404,
-        "lift": 1.83,
-        "npmi": 0.254
+        "lift": 1.82,
+        "npmi": 0.252
       },
       {
         "s": "Terraform",
-        "n": 419,
-        "cond": 0.252,
+        "n": 417,
+        "cond": 0.253,
         "lift": 1.96,
-        "npmi": 0.237
+        "npmi": 0.236
       },
       {
         "s": "İzleme araçları",
-        "n": 737,
+        "n": 732,
         "cond": 0.444,
         "lift": 1.69,
-        "npmi": 0.231
+        "npmi": 0.23
       },
       {
         "s": "Java",
-        "n": 531,
+        "n": 527,
         "cond": 0.32,
         "lift": 1.73,
-        "npmi": 0.21
+        "npmi": 0.209
       }
     ],
     "GraphQL": [
       {
         "s": "React",
         "n": 129,
-        "cond": 0.571,
-        "lift": 4.4,
-        "npmi": 0.368
+        "cond": 0.573,
+        "lift": 4.43,
+        "npmi": 0.37
       },
       {
         "s": "REST API",
-        "n": 67,
-        "cond": 0.296,
-        "lift": 4.17,
-        "npmi": 0.305
+        "n": 66,
+        "cond": 0.293,
+        "lift": 4.19,
+        "npmi": 0.306
       },
       {
         "s": "gRPC",
         "n": 27,
-        "cond": 0.119,
-        "lift": 5.43,
-        "npmi": 0.303
+        "cond": 0.12,
+        "lift": 5.52,
+        "npmi": 0.306
       },
       {
         "s": "Node.js",
         "n": 48,
-        "cond": 0.212,
+        "cond": 0.213,
         "lift": 4.35,
         "npmi": 0.293
       },
       {
         "s": "TypeScript",
-        "n": 128,
-        "cond": 0.566,
-        "lift": 3.17,
-        "npmi": 0.286
+        "n": 127,
+        "cond": 0.564,
+        "lift": 3.15,
+        "npmi": 0.285
       },
       {
         "s": "Redis",
@@ -940,88 +933,88 @@
       {
         "s": "JavaScript",
         "n": 112,
-        "cond": 0.713,
+        "cond": 0.718,
         "lift": 7.0,
-        "npmi": 0.467
+        "npmi": 0.468
       },
       {
         "s": "Angular",
-        "n": 21,
-        "cond": 0.134,
-        "lift": 13.61,
-        "npmi": 0.447
+        "n": 19,
+        "cond": 0.122,
+        "lift": 12.66,
+        "npmi": 0.428
       },
       {
         "s": "Next.js",
         "n": 23,
-        "cond": 0.146,
-        "lift": 9.53,
-        "npmi": 0.392
+        "cond": 0.147,
+        "lift": 9.44,
+        "npmi": 0.391
       },
       {
         "s": "React",
-        "n": 105,
-        "cond": 0.669,
-        "lift": 5.16,
-        "npmi": 0.388
+        "n": 104,
+        "cond": 0.667,
+        "lift": 5.15,
+        "npmi": 0.387
       },
       {
         "s": "Vue",
         "n": 20,
-        "cond": 0.127,
-        "lift": 9.58,
-        "npmi": 0.384
+        "cond": 0.128,
+        "lift": 9.68,
+        "npmi": 0.386
       },
       {
         "s": "TypeScript",
-        "n": 103,
-        "cond": 0.656,
-        "lift": 3.68,
-        "npmi": 0.306
+        "n": 101,
+        "cond": 0.647,
+        "lift": 3.62,
+        "npmi": 0.302
       }
     ],
     "Java": [
       {
         "s": "Spring",
-        "n": 159,
+        "n": 158,
         "cond": 0.119,
-        "lift": 4.46,
-        "npmi": 0.392
+        "lift": 4.44,
+        "npmi": 0.391
       },
       {
         "s": "Kotlin",
-        "n": 279,
+        "n": 278,
         "cond": 0.209,
-        "lift": 3.34,
-        "npmi": 0.371
+        "lift": 3.37,
+        "npmi": 0.374
       },
       {
         "s": "Scala",
-        "n": 135,
-        "cond": 0.101,
+        "n": 133,
+        "cond": 0.1,
         "lift": 3.65,
-        "npmi": 0.326
+        "npmi": 0.324
       },
       {
         "s": "NoSQL",
-        "n": 277,
+        "n": 276,
         "cond": 0.208,
         "lift": 2.68,
-        "npmi": 0.303
+        "npmi": 0.302
       },
       {
         "s": "Kafka",
-        "n": 260,
+        "n": 259,
         "cond": 0.195,
-        "lift": 2.59,
-        "npmi": 0.286
+        "lift": 2.6,
+        "npmi": 0.288
       },
       {
         "s": "Mikroservis",
-        "n": 224,
+        "n": 223,
         "cond": 0.168,
-        "lift": 2.58,
-        "npmi": 0.273
+        "lift": 2.57,
+        "npmi": 0.272
       }
     ],
     "JavaScript": [
@@ -1030,33 +1023,33 @@
         "n": 112,
         "cond": 0.152,
         "lift": 7.0,
-        "npmi": 0.467
+        "npmi": 0.468
       },
       {
         "s": "TypeScript",
         "n": 393,
         "cond": 0.534,
-        "lift": 2.99,
-        "npmi": 0.376
+        "lift": 2.98,
+        "npmi": 0.377
       },
       {
         "s": "React",
-        "n": 286,
-        "cond": 0.389,
-        "lift": 3.0,
-        "npmi": 0.34
+        "n": 285,
+        "cond": 0.387,
+        "lift": 2.99,
+        "npmi": 0.339
       },
       {
         "s": "Node.js",
-        "n": 120,
-        "cond": 0.163,
-        "lift": 3.34,
-        "npmi": 0.294
+        "n": 119,
+        "cond": 0.162,
+        "lift": 3.29,
+        "npmi": 0.291
       },
       {
         "s": "REST API",
-        "n": 133,
-        "cond": 0.181,
+        "n": 131,
+        "cond": 0.178,
         "lift": 2.54,
         "npmi": 0.233
       },
@@ -1064,181 +1057,181 @@
         "s": "Ruby",
         "n": 74,
         "cond": 0.101,
-        "lift": 2.14,
-        "npmi": 0.166
+        "lift": 2.13,
+        "npmi": 0.165
       }
     ],
     "Kafka": [
       {
         "s": "Spark",
-        "n": 139,
-        "cond": 0.256,
-        "lift": 4.89,
-        "npmi": 0.402
+        "n": 136,
+        "cond": 0.253,
+        "lift": 4.83,
+        "npmi": 0.397
       },
       {
         "s": "Redis",
-        "n": 120,
-        "cond": 0.221,
-        "lift": 4.95,
-        "npmi": 0.39
+        "n": 121,
+        "cond": 0.225,
+        "lift": 5.02,
+        "npmi": 0.395
       },
       {
         "s": "Airflow",
-        "n": 92,
-        "cond": 0.169,
-        "lift": 4.29,
-        "npmi": 0.334
+        "n": 90,
+        "cond": 0.167,
+        "lift": 4.22,
+        "npmi": 0.329
       },
       {
         "s": "NoSQL",
-        "n": 147,
-        "cond": 0.27,
+        "n": 146,
+        "cond": 0.271,
         "lift": 3.49,
         "npmi": 0.321
       },
       {
         "s": "Spring",
-        "n": 63,
-        "cond": 0.116,
-        "lift": 4.33,
-        "npmi": 0.309
+        "n": 62,
+        "cond": 0.115,
+        "lift": 4.3,
+        "npmi": 0.307
       },
       {
         "s": "Mikroservis",
-        "n": 119,
-        "cond": 0.219,
-        "lift": 3.36,
-        "npmi": 0.295
+        "n": 121,
+        "cond": 0.225,
+        "lift": 3.45,
+        "npmi": 0.303
       }
     ],
     "Kimlik yönetimi": [
       {
         "s": "Tehdit modelleme",
-        "n": 112,
-        "cond": 0.177,
-        "lift": 4.57,
-        "npmi": 0.365
+        "n": 109,
+        "cond": 0.173,
+        "lift": 4.49,
+        "npmi": 0.359
       },
       {
         "s": "Terraform",
-        "n": 265,
+        "n": 263,
         "cond": 0.418,
-        "lift": 3.25,
-        "npmi": 0.357
+        "lift": 3.24,
+        "npmi": 0.355
       },
       {
         "s": "SIEM",
-        "n": 84,
-        "cond": 0.132,
-        "lift": 3.62,
-        "npmi": 0.289
+        "n": 81,
+        "cond": 0.129,
+        "lift": 3.54,
+        "npmi": 0.282
       },
       {
         "s": "Olay müdahalesi",
-        "n": 188,
-        "cond": 0.297,
-        "lift": 2.61,
-        "npmi": 0.263
+        "n": 186,
+        "cond": 0.296,
+        "lift": 2.59,
+        "npmi": 0.261
       },
       {
         "s": "AWS",
-        "n": 387,
+        "n": 384,
         "cond": 0.61,
-        "lift": 2.11,
-        "npmi": 0.255
+        "lift": 2.1,
+        "npmi": 0.253
       },
       {
         "s": "Ağ bilgisi",
-        "n": 210,
-        "cond": 0.331,
-        "lift": 2.22,
-        "npmi": 0.225
+        "n": 205,
+        "cond": 0.326,
+        "lift": 2.19,
+        "npmi": 0.221
       }
     ],
     "Kotlin": [
       {
         "s": "Swift",
-        "n": 118,
-        "cond": 0.261,
-        "lift": 11.71,
-        "npmi": 0.598
+        "n": 112,
+        "cond": 0.252,
+        "lift": 11.72,
+        "npmi": 0.592
       },
       {
         "s": "Android",
-        "n": 137,
-        "cond": 0.303,
-        "lift": 7.79,
-        "npmi": 0.518
+        "n": 130,
+        "cond": 0.292,
+        "lift": 7.88,
+        "npmi": 0.515
       },
       {
         "s": "React Native",
         "n": 67,
-        "cond": 0.148,
-        "lift": 6.61,
-        "npmi": 0.403
+        "cond": 0.151,
+        "lift": 6.79,
+        "npmi": 0.41
       },
       {
         "s": "iOS",
-        "n": 89,
-        "cond": 0.197,
-        "lift": 5.76,
-        "npmi": 0.398
+        "n": 82,
+        "cond": 0.184,
+        "lift": 5.7,
+        "npmi": 0.389
       },
       {
         "s": "Java",
-        "n": 279,
-        "cond": 0.617,
-        "lift": 3.34,
-        "npmi": 0.371
+        "n": 278,
+        "cond": 0.625,
+        "lift": 3.37,
+        "npmi": 0.374
       },
       {
         "s": "NoSQL",
         "n": 95,
-        "cond": 0.21,
-        "lift": 2.72,
-        "npmi": 0.231
+        "cond": 0.213,
+        "lift": 2.75,
+        "npmi": 0.234
       }
     ],
     "Kubernetes": [
       {
         "s": "Docker",
-        "n": 571,
-        "cond": 0.303,
-        "lift": 3.06,
-        "npmi": 0.441
+        "n": 567,
+        "cond": 0.302,
+        "lift": 3.05,
+        "npmi": 0.44
       },
       {
         "s": "AWS",
-        "n": 1188,
-        "cond": 0.631,
-        "lift": 2.18,
+        "n": 1185,
+        "cond": 0.632,
+        "lift": 2.17,
         "npmi": 0.431
       },
       {
         "s": "Terraform",
-        "n": 642,
+        "n": 640,
         "cond": 0.341,
-        "lift": 2.65,
-        "npmi": 0.403
+        "lift": 2.64,
+        "npmi": 0.402
       },
       {
         "s": "GCP",
-        "n": 692,
-        "cond": 0.367,
+        "n": 685,
+        "cond": 0.365,
         "lift": 2.2,
-        "npmi": 0.336
+        "npmi": 0.335
       },
       {
         "s": "Go",
-        "n": 875,
-        "cond": 0.464,
-        "lift": 2.02,
-        "npmi": 0.333
+        "n": 867,
+        "cond": 0.462,
+        "lift": 2.01,
+        "npmi": 0.331
       },
       {
         "s": "İzleme araçları",
-        "n": 944,
+        "n": 940,
         "cond": 0.501,
         "lift": 1.91,
         "npmi": 0.318
@@ -1247,43 +1240,43 @@
     "LLM": [
       {
         "s": "RAG",
-        "n": 312,
-        "cond": 0.161,
-        "lift": 3.4,
-        "npmi": 0.389
+        "n": 308,
+        "cond": 0.16,
+        "lift": 3.39,
+        "npmi": 0.388
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 862,
-        "cond": 0.445,
+        "n": 854,
+        "cond": 0.443,
         "lift": 1.68,
-        "npmi": 0.245
+        "npmi": 0.243
       },
       {
         "s": "PyTorch",
-        "n": 248,
-        "cond": 0.128,
-        "lift": 2.06,
-        "npmi": 0.214
+        "n": 245,
+        "cond": 0.127,
+        "lift": 2.04,
+        "npmi": 0.212
       },
       {
         "s": "Yapay zekâ araçları",
-        "n": 561,
+        "n": 557,
         "cond": 0.289,
-        "lift": 1.41,
-        "npmi": 0.134
+        "lift": 1.4,
+        "npmi": 0.133
       },
       {
         "s": "Python",
-        "n": 1253,
-        "cond": 0.647,
+        "n": 1249,
+        "cond": 0.648,
         "lift": 1.22,
-        "npmi": 0.113
+        "npmi": 0.114
       },
       {
         "s": "A/B testi",
-        "n": 277,
-        "cond": 0.143,
+        "n": 274,
+        "cond": 0.142,
         "lift": 1.34,
         "npmi": 0.089
       }
@@ -1291,133 +1284,133 @@
     "Linux": [
       {
         "s": "Ağ bilgisi",
-        "n": 464,
-        "cond": 0.508,
-        "lift": 3.4,
-        "npmi": 0.446
+        "n": 461,
+        "cond": 0.509,
+        "lift": 3.42,
+        "npmi": 0.448
       },
       {
         "s": "C++",
-        "n": 303,
-        "cond": 0.332,
+        "n": 300,
+        "cond": 0.331,
         "lift": 2.16,
-        "npmi": 0.243
-      },
-      {
-        "s": "Terraform",
-        "n": 238,
-        "cond": 0.26,
-        "lift": 2.02,
-        "npmi": 0.207
+        "npmi": 0.242
       },
       {
         "s": "Kubernetes",
-        "n": 425,
-        "cond": 0.465,
-        "lift": 1.78,
+        "n": 424,
+        "cond": 0.468,
+        "lift": 1.79,
+        "npmi": 0.206
+      },
+      {
+        "s": "Terraform",
+        "n": 235,
+        "cond": 0.259,
+        "lift": 2.01,
         "npmi": 0.204
       },
       {
         "s": "Docker",
-        "n": 175,
-        "cond": 0.191,
-        "lift": 1.93,
-        "npmi": 0.177
+        "n": 179,
+        "cond": 0.198,
+        "lift": 2.0,
+        "npmi": 0.187
       },
       {
         "s": "Go",
-        "n": 346,
-        "cond": 0.379,
-        "lift": 1.65,
-        "npmi": 0.164
+        "n": 342,
+        "cond": 0.377,
+        "lift": 1.64,
+        "npmi": 0.163
       }
     ],
     "Makine öğrenmesi": [
       {
         "s": "PyTorch",
-        "n": 411,
+        "n": 408,
         "cond": 0.216,
         "lift": 3.47,
         "npmi": 0.434
       },
       {
         "s": "Derin öğrenme",
-        "n": 265,
+        "n": 263,
         "cond": 0.139,
         "lift": 3.52,
         "npmi": 0.381
       },
       {
         "s": "İstatistik",
-        "n": 332,
+        "n": 330,
         "cond": 0.174,
         "lift": 2.47,
-        "npmi": 0.293
+        "npmi": 0.294
       },
       {
         "s": "LLM",
-        "n": 862,
-        "cond": 0.452,
+        "n": 854,
+        "cond": 0.451,
         "lift": 1.68,
-        "npmi": 0.245
+        "npmi": 0.243
       },
       {
         "s": "Spark",
-        "n": 226,
+        "n": 225,
         "cond": 0.119,
         "lift": 2.27,
         "npmi": 0.237
       },
       {
         "s": "A/B testi",
-        "n": 398,
+        "n": 395,
         "cond": 0.209,
-        "lift": 1.95,
-        "npmi": 0.231
+        "lift": 1.97,
+        "npmi": 0.233
       }
     ],
     "Mikroservis": [
       {
         "s": "NoSQL",
-        "n": 132,
-        "cond": 0.281,
-        "lift": 3.63,
-        "npmi": 0.322
+        "n": 130,
+        "cond": 0.278,
+        "lift": 3.58,
+        "npmi": 0.318
       },
       {
         "s": "Kafka",
-        "n": 119,
-        "cond": 0.253,
-        "lift": 3.36,
-        "npmi": 0.295
+        "n": 121,
+        "cond": 0.259,
+        "lift": 3.45,
+        "npmi": 0.303
       },
       {
         "s": "REST API",
-        "n": 113,
-        "cond": 0.24,
-        "lift": 3.38,
-        "npmi": 0.293
+        "n": 110,
+        "cond": 0.235,
+        "lift": 3.36,
+        "npmi": 0.29
       },
       {
         "s": "Spring",
-        "n": 51,
-        "cond": 0.109,
-        "lift": 4.06,
-        "npmi": 0.283
+        "n": 50,
+        "cond": 0.107,
+        "lift": 3.99,
+        "npmi": 0.279
       },
       {
         "s": "Java",
-        "n": 224,
-        "cond": 0.477,
-        "lift": 2.58,
-        "npmi": 0.273
+        "n": 223,
+        "cond": 0.476,
+        "lift": 2.57,
+        "npmi": 0.272
       },
       {
         "s": "Docker",
-        "n": 132,
-        "cond": 0.281,
-        "lift": 2.84,
-        "npmi": 0.261
+        "n": 129,
+        "cond": 0.276,
+        "lift": 2.78,
+        "npmi": 0.255
       }
     ],
     "NLP": [
@@ -1426,35 +1419,35 @@
         "n": 60,
         "cond": 0.438,
         "lift": 11.1,
-        "npmi": 0.502
+        "npmi": 0.503
       },
       {
         "s": "PyTorch",
         "n": 68,
         "cond": 0.496,
         "lift": 7.98,
-        "npmi": 0.445
+        "npmi": 0.446
       },
       {
         "s": "TensorFlow",
         "n": 34,
         "cond": 0.248,
-        "lift": 9.85,
-        "npmi": 0.427
+        "lift": 9.89,
+        "npmi": 0.428
       },
       {
         "s": "Makine öğrenmesi",
         "n": 129,
         "cond": 0.942,
         "lift": 3.57,
-        "npmi": 0.316
+        "npmi": 0.317
       },
       {
         "s": "RAG",
         "n": 28,
         "cond": 0.204,
-        "lift": 4.32,
-        "npmi": 0.263
+        "lift": 4.34,
+        "npmi": 0.265
       },
       {
         "s": "LLM",
@@ -1467,79 +1460,79 @@
     "Next.js": [
       {
         "s": "React",
-        "n": 94,
-        "cond": 0.847,
-        "lift": 6.53,
-        "npmi": 0.432
+        "n": 95,
+        "cond": 0.848,
+        "lift": 6.55,
+        "npmi": 0.435
       },
       {
         "s": "HTML/CSS",
         "n": 23,
-        "cond": 0.207,
-        "lift": 9.53,
-        "npmi": 0.392
+        "cond": 0.205,
+        "lift": 9.44,
+        "npmi": 0.391
       },
       {
         "s": "TypeScript",
-        "n": 90,
-        "cond": 0.811,
+        "n": 91,
+        "cond": 0.812,
         "lift": 4.54,
-        "npmi": 0.345
+        "npmi": 0.347
       },
       {
         "s": "Node.js",
         "n": 26,
-        "cond": 0.234,
-        "lift": 4.79,
-        "npmi": 0.278
+        "cond": 0.232,
+        "lift": 4.73,
+        "npmi": 0.276
       },
       {
         "s": "JavaScript",
-        "n": 44,
-        "cond": 0.396,
-        "lift": 3.89,
-        "npmi": 0.266
+        "n": 45,
+        "cond": 0.402,
+        "lift": 3.91,
+        "npmi": 0.269
       },
       {
         "s": "GraphQL",
         "n": 16,
-        "cond": 0.144,
-        "lift": 4.61,
-        "npmi": 0.25
+        "cond": 0.143,
+        "lift": 4.55,
+        "npmi": 0.248
       }
     ],
     "NoSQL": [
       {
         "s": "Redis",
         "n": 124,
-        "cond": 0.222,
-        "lift": 4.98,
+        "cond": 0.223,
+        "lift": 4.97,
         "npmi": 0.395
       },
       {
-        "s": "Mikroservis",
-        "n": 132,
-        "cond": 0.236,
-        "lift": 3.63,
-        "npmi": 0.322
-      },
-      {
         "s": "Kafka",
-        "n": 147,
-        "cond": 0.263,
+        "n": 146,
+        "cond": 0.262,
         "lift": 3.49,
         "npmi": 0.321
       },
       {
+        "s": "Mikroservis",
+        "n": 130,
+        "cond": 0.233,
+        "lift": 3.58,
+        "npmi": 0.318
+      },
+      {
         "s": "Java",
-        "n": 277,
+        "n": 276,
         "cond": 0.496,
         "lift": 2.68,
-        "npmi": 0.303
+        "npmi": 0.302
       },
       {
         "s": "SQL",
-        "n": 356,
+        "n": 355,
         "cond": 0.637,
         "lift": 2.26,
         "npmi": 0.271
@@ -1548,7 +1541,7 @@
         "s": "Ruby",
         "n": 86,
         "cond": 0.154,
-        "lift": 3.28,
+        "lift": 3.27,
         "npmi": 0.268
       }
     ],
@@ -1557,29 +1550,22 @@
         "s": "PHP",
         "n": 36,
         "cond": 0.102,
-        "lift": 12.28,
+        "lift": 12.22,
         "npmi": 0.473
       },
       {
         "s": "TypeScript",
-        "n": 255,
-        "cond": 0.722,
-        "lift": 4.05,
-        "npmi": 0.418
+        "n": 253,
+        "cond": 0.719,
+        "lift": 4.02,
+        "npmi": 0.416
       },
       {
         "s": "React",
-        "n": 173,
-        "cond": 0.49,
-        "lift": 3.78,
+        "n": 172,
+        "cond": 0.489,
+        "lift": 3.77,
         "npmi": 0.356
-      },
-      {
-        "s": "JavaScript",
-        "n": 120,
-        "cond": 0.34,
-        "lift": 3.34,
-        "npmi": 0.294
       },
       {
         "s": "GraphQL",
@@ -1589,99 +1575,106 @@
         "npmi": 0.293
       },
       {
+        "s": "JavaScript",
+        "n": 119,
+        "cond": 0.338,
+        "lift": 3.29,
+        "npmi": 0.291
+      },
+      {
         "s": "Redis",
-        "n": 48,
-        "cond": 0.136,
-        "lift": 3.05,
-        "npmi": 0.222
+        "n": 49,
+        "cond": 0.139,
+        "lift": 3.11,
+        "npmi": 0.228
       }
     ],
     "OWASP": [
       {
         "s": "Tehdit modelleme",
-        "n": 71,
-        "cond": 0.597,
-        "lift": 15.44,
-        "npmi": 0.592
+        "n": 70,
+        "cond": 0.603,
+        "lift": 15.62,
+        "npmi": 0.594
       },
       {
         "s": "Sızma testi",
-        "n": 52,
-        "cond": 0.437,
-        "lift": 17.73,
-        "npmi": 0.583
+        "n": 50,
+        "cond": 0.431,
+        "lift": 17.46,
+        "npmi": 0.576
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 52,
-        "cond": 0.437,
-        "lift": 4.98,
-        "npmi": 0.325
+        "n": 49,
+        "cond": 0.422,
+        "lift": 4.82,
+        "npmi": 0.315
       },
       {
         "s": "CI/CD",
-        "n": 66,
-        "cond": 0.555,
-        "lift": 2.44,
-        "npmi": 0.19
+        "n": 65,
+        "cond": 0.56,
+        "lift": 2.47,
+        "npmi": 0.192
       },
       {
         "s": "LLM",
-        "n": 73,
-        "cond": 0.613,
-        "lift": 2.29,
-        "npmi": 0.18
+        "n": 72,
+        "cond": 0.621,
+        "lift": 2.31,
+        "npmi": 0.182
       },
       {
         "s": "Olay müdahalesi",
-        "n": 35,
-        "cond": 0.294,
-        "lift": 2.59,
-        "npmi": 0.179
+        "n": 34,
+        "cond": 0.293,
+        "lift": 2.57,
+        "npmi": 0.176
       }
     ],
     "Olay müdahalesi": [
       {
         "s": "SIEM",
-        "n": 149,
-        "cond": 0.182,
-        "lift": 4.98,
-        "npmi": 0.414
+        "n": 148,
+        "cond": 0.181,
+        "lift": 4.97,
+        "npmi": 0.413
       },
       {
         "s": "Terraform",
-        "n": 288,
-        "cond": 0.352,
-        "lift": 2.73,
-        "npmi": 0.312
+        "n": 287,
+        "cond": 0.351,
+        "lift": 2.72,
+        "npmi": 0.311
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 188,
-        "cond": 0.23,
-        "lift": 2.61,
-        "npmi": 0.263
+        "n": 186,
+        "cond": 0.227,
+        "lift": 2.59,
+        "npmi": 0.261
       },
       {
         "s": "İzleme araçları",
-        "n": 437,
-        "cond": 0.534,
-        "lift": 2.04,
-        "npmi": 0.253
+        "n": 433,
+        "cond": 0.529,
+        "lift": 2.02,
+        "npmi": 0.25
       },
       {
         "s": "Ağ bilgisi",
-        "n": 276,
-        "cond": 0.337,
-        "lift": 2.26,
-        "npmi": 0.249
+        "n": 272,
+        "cond": 0.333,
+        "lift": 2.24,
+        "npmi": 0.246
       },
       {
         "s": "Kubernetes",
-        "n": 428,
-        "cond": 0.523,
-        "lift": 2.0,
-        "npmi": 0.246
+        "n": 424,
+        "cond": 0.518,
+        "lift": 1.98,
+        "npmi": 0.242
       }
     ],
     "PHP": [
@@ -1689,70 +1682,70 @@
         "s": "Node.js",
         "n": 36,
         "cond": 0.6,
-        "lift": 12.28,
+        "lift": 12.22,
         "npmi": 0.473
       },
       {
         "s": "Django/FastAPI",
         "n": 15,
         "cond": 0.25,
-        "lift": 11.36,
-        "npmi": 0.393
+        "lift": 11.35,
+        "npmi": 0.394
       },
       {
         "s": "Ruby",
         "n": 22,
         "cond": 0.367,
-        "lift": 7.81,
-        "npmi": 0.355
+        "lift": 7.76,
+        "npmi": 0.354
       },
       {
         "s": "JavaScript",
         "n": 29,
         "cond": 0.483,
-        "lift": 4.74,
-        "npmi": 0.282
+        "lift": 4.71,
+        "npmi": 0.281
       },
       {
         "s": "React",
         "n": 34,
         "cond": 0.567,
         "lift": 4.37,
-        "npmi": 0.275
+        "npmi": 0.276
       },
       {
         "s": "Java",
         "n": 39,
         "cond": 0.65,
-        "lift": 3.52,
+        "lift": 3.51,
         "npmi": 0.241
       }
     ],
     "PyTorch": [
       {
         "s": "TensorFlow",
-        "n": 171,
-        "cond": 0.381,
-        "lift": 15.11,
-        "npmi": 0.725
+        "n": 169,
+        "cond": 0.379,
+        "lift": 15.1,
+        "npmi": 0.724
       },
       {
         "s": "Derin öğrenme",
-        "n": 168,
+        "n": 167,
         "cond": 0.374,
-        "lift": 9.48,
+        "lift": 9.49,
         "npmi": 0.598
       },
       {
         "s": "NLP",
         "n": 68,
-        "cond": 0.151,
+        "cond": 0.152,
         "lift": 7.98,
-        "npmi": 0.445
+        "npmi": 0.446
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 411,
+        "n": 408,
         "cond": 0.915,
         "lift": 3.47,
         "npmi": 0.434
@@ -1760,57 +1753,57 @@
       {
         "s": "İstatistik",
         "n": 93,
-        "cond": 0.207,
-        "lift": 2.93,
-        "npmi": 0.247
+        "cond": 0.209,
+        "lift": 2.96,
+        "npmi": 0.249
       },
       {
         "s": "Spark",
-        "n": 70,
-        "cond": 0.156,
-        "lift": 2.99,
-        "npmi": 0.236
+        "n": 69,
+        "cond": 0.155,
+        "lift": 2.96,
+        "npmi": 0.234
       }
     ],
     "Python": [
       {
         "s": "İstatistik",
-        "n": 409,
-        "cond": 0.107,
-        "lift": 1.51,
-        "npmi": 0.144
+        "n": 404,
+        "cond": 0.106,
+        "lift": 1.5,
+        "npmi": 0.142
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 1269,
-        "cond": 0.331,
-        "lift": 1.25,
-        "npmi": 0.13
+        "n": 1263,
+        "cond": 0.332,
+        "lift": 1.26,
+        "npmi": 0.131
       },
       {
         "s": "Go",
-        "n": 1117,
+        "n": 1108,
         "cond": 0.291,
         "lift": 1.27,
-        "npmi": 0.127
+        "npmi": 0.126
       },
       {
         "s": "SQL",
-        "n": 1325,
+        "n": 1319,
         "cond": 0.346,
         "lift": 1.23,
-        "npmi": 0.12
+        "npmi": 0.121
       },
       {
         "s": "LLM",
-        "n": 1253,
-        "cond": 0.327,
+        "n": 1249,
+        "cond": 0.328,
         "lift": 1.22,
-        "npmi": 0.113
+        "npmi": 0.114
       },
       {
         "s": "Veri ambarı",
-        "n": 468,
+        "n": 465,
         "cond": 0.122,
         "lift": 1.34,
         "npmi": 0.106
@@ -1819,132 +1812,132 @@
     "RAG": [
       {
         "s": "LLM",
-        "n": 312,
-        "cond": 0.912,
-        "lift": 3.4,
-        "npmi": 0.389
+        "n": 308,
+        "cond": 0.911,
+        "lift": 3.39,
+        "npmi": 0.388
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 184,
-        "cond": 0.538,
-        "lift": 2.04,
-        "npmi": 0.194
-      },
-      {
-        "s": "Azure",
-        "n": 91,
-        "cond": 0.266,
-        "lift": 2.22,
-        "npmi": 0.182
-      },
-      {
-        "s": "PyTorch",
-        "n": 52,
-        "cond": 0.152,
-        "lift": 2.45,
-        "npmi": 0.181
+        "n": 180,
+        "cond": 0.533,
+        "lift": 2.02,
+        "npmi": 0.19
       },
       {
         "s": "Spark",
         "n": 44,
-        "cond": 0.129,
-        "lift": 2.46,
-        "npmi": 0.177
+        "cond": 0.13,
+        "lift": 2.49,
+        "npmi": 0.179
+      },
+      {
+        "s": "Azure",
+        "n": 89,
+        "cond": 0.263,
+        "lift": 2.19,
+        "npmi": 0.178
+      },
+      {
+        "s": "PyTorch",
+        "n": 49,
+        "cond": 0.145,
+        "lift": 2.33,
+        "npmi": 0.17
       },
       {
         "s": "Docker",
-        "n": 72,
-        "cond": 0.211,
-        "lift": 2.13,
-        "npmi": 0.164
+        "n": 68,
+        "cond": 0.201,
+        "lift": 2.03,
+        "npmi": 0.152
       }
     ],
     "REST API": [
       {
         "s": "gRPC",
-        "n": 63,
-        "cond": 0.123,
-        "lift": 5.57,
-        "npmi": 0.362
+        "n": 62,
+        "cond": 0.124,
+        "lift": 5.68,
+        "npmi": 0.366
       },
       {
         "s": "Spring",
-        "n": 60,
-        "cond": 0.117,
-        "lift": 4.37,
+        "n": 59,
+        "cond": 0.118,
+        "lift": 4.39,
         "npmi": 0.308
       },
       {
         "s": "GraphQL",
-        "n": 67,
-        "cond": 0.13,
-        "lift": 4.17,
-        "npmi": 0.305
+        "n": 66,
+        "cond": 0.131,
+        "lift": 4.19,
+        "npmi": 0.306
       },
       {
         "s": "Mikroservis",
-        "n": 113,
-        "cond": 0.22,
-        "lift": 3.38,
-        "npmi": 0.293
+        "n": 110,
+        "cond": 0.219,
+        "lift": 3.36,
+        "npmi": 0.29
       },
       {
         "s": "JavaScript",
-        "n": 133,
-        "cond": 0.259,
+        "n": 131,
+        "cond": 0.261,
         "lift": 2.54,
         "npmi": 0.233
       },
       {
-        "s": "Docker",
-        "n": 124,
-        "cond": 0.241,
-        "lift": 2.44,
-        "npmi": 0.219
+        "s": "Java",
+        "n": 201,
+        "cond": 0.4,
+        "lift": 2.16,
+        "npmi": 0.216
       }
     ],
     "React": [
       {
         "s": "TypeScript",
-        "n": 656,
+        "n": 651,
         "cond": 0.701,
-        "lift": 3.93,
-        "npmi": 0.57
+        "lift": 3.92,
+        "npmi": 0.569
       },
       {
         "s": "Next.js",
-        "n": 94,
-        "cond": 0.1,
-        "lift": 6.53,
-        "npmi": 0.432
+        "n": 95,
+        "cond": 0.102,
+        "lift": 6.55,
+        "npmi": 0.435
       },
       {
         "s": "React Native",
-        "n": 111,
-        "cond": 0.119,
-        "lift": 5.29,
-        "npmi": 0.399
+        "n": 108,
+        "cond": 0.116,
+        "lift": 5.24,
+        "npmi": 0.395
       },
       {
         "s": "HTML/CSS",
-        "n": 105,
+        "n": 104,
         "cond": 0.112,
-        "lift": 5.16,
-        "npmi": 0.388
+        "lift": 5.15,
+        "npmi": 0.387
       },
       {
         "s": "GraphQL",
         "n": 129,
-        "cond": 0.138,
-        "lift": 4.4,
-        "npmi": 0.368
+        "cond": 0.139,
+        "lift": 4.43,
+        "npmi": 0.37
       },
       {
         "s": "Node.js",
-        "n": 173,
+        "n": 172,
         "cond": 0.185,
-        "lift": 3.78,
+        "lift": 3.77,
         "npmi": 0.356
       }
     ],
@@ -1952,87 +1945,87 @@
       {
         "s": "Swift",
         "n": 55,
-        "cond": 0.34,
-        "lift": 15.23,
-        "npmi": 0.558
+        "cond": 0.346,
+        "lift": 16.11,
+        "npmi": 0.571
       },
       {
         "s": "iOS",
         "n": 47,
-        "cond": 0.29,
-        "lift": 8.48,
-        "npmi": 0.425
+        "cond": 0.296,
+        "lift": 9.14,
+        "npmi": 0.44
       },
       {
         "s": "Kotlin",
         "n": 67,
-        "cond": 0.414,
-        "lift": 6.61,
-        "npmi": 0.403
-      },
-      {
-        "s": "React",
-        "n": 111,
-        "cond": 0.685,
-        "lift": 5.29,
-        "npmi": 0.399
+        "cond": 0.421,
+        "lift": 6.79,
+        "npmi": 0.41
       },
       {
         "s": "Android",
         "n": 46,
-        "cond": 0.284,
-        "lift": 7.3,
-        "npmi": 0.393
+        "cond": 0.289,
+        "lift": 7.8,
+        "npmi": 0.407
+      },
+      {
+        "s": "React",
+        "n": 108,
+        "cond": 0.679,
+        "lift": 5.24,
+        "npmi": 0.395
       },
       {
         "s": "TypeScript",
-        "n": 113,
-        "cond": 0.698,
-        "lift": 3.91,
-        "npmi": 0.328
+        "n": 110,
+        "cond": 0.692,
+        "lift": 3.87,
+        "npmi": 0.324
       }
     ],
     "Redis": [
       {
         "s": "NoSQL",
         "n": 124,
-        "cond": 0.385,
-        "lift": 4.98,
+        "cond": 0.386,
+        "lift": 4.97,
         "npmi": 0.395
       },
       {
         "s": "Kafka",
-        "n": 120,
-        "cond": 0.373,
-        "lift": 4.95,
-        "npmi": 0.39
+        "n": 121,
+        "cond": 0.377,
+        "lift": 5.02,
+        "npmi": 0.395
       },
       {
         "s": "Django/FastAPI",
         "n": 39,
         "cond": 0.121,
-        "lift": 5.5,
+        "lift": 5.51,
         "npmi": 0.327
       },
       {
         "s": "SQL",
-        "n": 242,
-        "cond": 0.752,
-        "lift": 2.67,
-        "npmi": 0.289
+        "n": 241,
+        "cond": 0.751,
+        "lift": 2.66,
+        "npmi": 0.288
       },
       {
         "s": "Mikroservis",
         "n": 68,
-        "cond": 0.211,
-        "lift": 3.24,
-        "npmi": 0.252
+        "cond": 0.212,
+        "lift": 3.25,
+        "npmi": 0.253
       },
       {
-        "s": "Ruby",
-        "n": 52,
-        "cond": 0.161,
-        "lift": 3.44,
+        "s": "Spring",
+        "n": 33,
+        "cond": 0.103,
+        "lift": 3.84,
         "npmi": 0.25
       }
     ],
@@ -2041,29 +2034,29 @@
         "s": "Scala",
         "n": 43,
         "cond": 0.127,
-        "lift": 4.58,
-        "npmi": 0.297
+        "lift": 4.62,
+        "npmi": 0.299
       },
       {
         "s": "NoSQL",
         "n": 86,
         "cond": 0.254,
-        "lift": 3.28,
+        "lift": 3.27,
         "npmi": 0.268
       },
       {
         "s": "Redis",
-        "n": 52,
-        "cond": 0.153,
-        "lift": 3.44,
-        "npmi": 0.25
+        "n": 51,
+        "cond": 0.15,
+        "lift": 3.36,
+        "npmi": 0.245
       },
       {
         "s": "React",
         "n": 110,
         "cond": 0.324,
         "lift": 2.5,
-        "npmi": 0.219
+        "npmi": 0.22
       },
       {
         "s": "Go",
@@ -2076,226 +2069,226 @@
         "s": "Java",
         "n": 130,
         "cond": 0.383,
-        "lift": 2.08,
+        "lift": 2.07,
         "npmi": 0.182
       }
     ],
     "Rust": [
       {
         "s": "C++",
-        "n": 258,
-        "cond": 0.453,
-        "lift": 2.95,
-        "npmi": 0.325
+        "n": 254,
+        "cond": 0.448,
+        "lift": 2.92,
+        "npmi": 0.321
       },
       {
         "s": "Go",
-        "n": 336,
+        "n": 334,
         "cond": 0.589,
         "lift": 2.56,
         "npmi": 0.307
       },
       {
         "s": "Dağıtık sistemler",
-        "n": 247,
-        "cond": 0.433,
-        "lift": 1.96,
-        "npmi": 0.2
+        "n": 246,
+        "cond": 0.434,
+        "lift": 1.95,
+        "npmi": 0.199
       },
       {
         "s": "Linux",
-        "n": 133,
+        "n": 132,
         "cond": 0.233,
         "lift": 1.84,
         "npmi": 0.153
       },
       {
         "s": "Ağ bilgisi",
-        "n": 147,
-        "cond": 0.258,
+        "n": 146,
+        "cond": 0.257,
         "lift": 1.73,
-        "npmi": 0.14
+        "npmi": 0.141
       },
       {
-        "s": "İzleme araçları",
+        "s": "Kubernetes",
         "n": 237,
-        "cond": 0.416,
-        "lift": 1.59,
-        "npmi": 0.135
+        "cond": 0.418,
+        "lift": 1.6,
+        "npmi": 0.138
       }
     ],
     "SIEM": [
       {
         "s": "Olay müdahalesi",
-        "n": 149,
-        "cond": 0.564,
-        "lift": 4.98,
-        "npmi": 0.414
+        "n": 148,
+        "cond": 0.567,
+        "lift": 4.97,
+        "npmi": 0.413
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 84,
-        "cond": 0.318,
-        "lift": 3.62,
-        "npmi": 0.289
+        "n": 81,
+        "cond": 0.31,
+        "lift": 3.54,
+        "npmi": 0.282
       },
       {
         "s": "Sızma testi",
         "n": 30,
-        "cond": 0.114,
-        "lift": 4.61,
-        "npmi": 0.279
+        "cond": 0.115,
+        "lift": 4.66,
+        "npmi": 0.281
       },
       {
         "s": "Tehdit modelleme",
-        "n": 41,
-        "cond": 0.155,
-        "lift": 4.02,
-        "npmi": 0.269
+        "n": 39,
+        "cond": 0.149,
+        "lift": 3.87,
+        "npmi": 0.259
       },
       {
         "s": "GCP",
         "n": 117,
-        "cond": 0.443,
-        "lift": 2.65,
-        "npmi": 0.237
+        "cond": 0.448,
+        "lift": 2.69,
+        "npmi": 0.241
       },
       {
         "s": "AWS",
-        "n": 166,
-        "cond": 0.629,
-        "lift": 2.17,
-        "npmi": 0.206
+        "n": 164,
+        "cond": 0.628,
+        "lift": 2.16,
+        "npmi": 0.204
       }
     ],
     "SQL": [
       {
         "s": "Veri ambarı",
-        "n": 466,
-        "cond": 0.229,
-        "lift": 2.5,
-        "npmi": 0.335
+        "n": 461,
+        "cond": 0.228,
+        "lift": 2.49,
+        "npmi": 0.333
       },
       {
         "s": "dbt",
-        "n": 208,
-        "cond": 0.102,
+        "n": 209,
+        "cond": 0.103,
         "lift": 3.11,
-        "npmi": 0.32
+        "npmi": 0.321
       },
       {
         "s": "Redis",
-        "n": 242,
+        "n": 241,
         "cond": 0.119,
-        "lift": 2.67,
-        "npmi": 0.289
+        "lift": 2.66,
+        "npmi": 0.288
       },
       {
         "s": "NoSQL",
-        "n": 356,
+        "n": 355,
         "cond": 0.175,
         "lift": 2.26,
         "npmi": 0.271
       },
       {
         "s": "İstatistik",
-        "n": 312,
+        "n": 310,
         "cond": 0.153,
         "lift": 2.17,
         "npmi": 0.247
       },
       {
         "s": "Kafka",
-        "n": 318,
+        "n": 316,
         "cond": 0.156,
-        "lift": 2.07,
-        "npmi": 0.234
+        "lift": 2.08,
+        "npmi": 0.235
       }
     ],
     "Scala": [
       {
         "s": "Spark",
         "n": 78,
-        "cond": 0.39,
-        "lift": 7.47,
-        "npmi": 0.444
+        "cond": 0.396,
+        "lift": 7.57,
+        "npmi": 0.448
       },
       {
         "s": "Java",
-        "n": 135,
+        "n": 133,
         "cond": 0.675,
         "lift": 3.65,
-        "npmi": 0.326
+        "npmi": 0.324
       },
       {
         "s": "Ruby",
         "n": 43,
-        "cond": 0.215,
-        "lift": 4.58,
-        "npmi": 0.297
+        "cond": 0.218,
+        "lift": 4.62,
+        "npmi": 0.299
       },
       {
         "s": "Kafka",
         "n": 50,
-        "cond": 0.25,
-        "lift": 3.32,
-        "npmi": 0.241
+        "cond": 0.254,
+        "lift": 3.38,
+        "npmi": 0.245
       },
       {
         "s": "Airflow",
-        "n": 25,
-        "cond": 0.125,
-        "lift": 3.17,
-        "npmi": 0.203
+        "n": 26,
+        "cond": 0.132,
+        "lift": 3.33,
+        "npmi": 0.214
       },
       {
         "s": "Redis",
-        "n": 25,
-        "cond": 0.125,
-        "lift": 2.8,
-        "npmi": 0.182
+        "n": 26,
+        "cond": 0.132,
+        "lift": 2.95,
+        "npmi": 0.192
       }
     ],
     "Spark": [
       {
         "s": "Airflow",
         "n": 133,
-        "cond": 0.353,
-        "lift": 8.94,
-        "npmi": 0.548
+        "cond": 0.355,
+        "lift": 8.96,
+        "npmi": 0.55
       },
       {
         "s": "Scala",
         "n": 78,
-        "cond": 0.207,
-        "lift": 7.47,
-        "npmi": 0.444
+        "cond": 0.208,
+        "lift": 7.57,
+        "npmi": 0.448
       },
       {
         "s": "Kafka",
-        "n": 139,
-        "cond": 0.369,
-        "lift": 4.89,
-        "npmi": 0.402
+        "n": 136,
+        "cond": 0.363,
+        "lift": 4.83,
+        "npmi": 0.397
       },
       {
         "s": "Veri ambarı",
         "n": 131,
-        "cond": 0.347,
-        "lift": 3.8,
-        "npmi": 0.333
+        "cond": 0.349,
+        "lift": 3.82,
+        "npmi": 0.335
       },
       {
         "s": "TensorFlow",
         "n": 44,
         "cond": 0.117,
-        "lift": 4.63,
-        "npmi": 0.301
+        "lift": 4.67,
+        "npmi": 0.303
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 226,
-        "cond": 0.599,
+        "n": 225,
+        "cond": 0.6,
         "lift": 2.27,
         "npmi": 0.237
       }
@@ -2303,131 +2296,131 @@
     "Spring": [
       {
         "s": "Java",
-        "n": 159,
-        "cond": 0.824,
-        "lift": 4.46,
-        "npmi": 0.392
-      },
-      {
-        "s": "Kafka",
-        "n": 63,
-        "cond": 0.326,
-        "lift": 4.33,
-        "npmi": 0.309
+        "n": 158,
+        "cond": 0.823,
+        "lift": 4.44,
+        "npmi": 0.391
       },
       {
         "s": "REST API",
-        "n": 60,
-        "cond": 0.311,
-        "lift": 4.37,
+        "n": 59,
+        "cond": 0.307,
+        "lift": 4.39,
         "npmi": 0.308
+      },
+      {
+        "s": "Kafka",
+        "n": 62,
+        "cond": 0.323,
+        "lift": 4.3,
+        "npmi": 0.307
       },
       {
         "s": "Django/FastAPI",
         "n": 22,
-        "cond": 0.114,
-        "lift": 5.18,
-        "npmi": 0.284
+        "cond": 0.115,
+        "lift": 5.2,
+        "npmi": 0.285
       },
       {
         "s": "Mikroservis",
-        "n": 51,
-        "cond": 0.264,
-        "lift": 4.06,
-        "npmi": 0.283
+        "n": 50,
+        "cond": 0.26,
+        "lift": 3.99,
+        "npmi": 0.279
       },
       {
         "s": "Redis",
         "n": 33,
-        "cond": 0.171,
-        "lift": 3.83,
-        "npmi": 0.249
+        "cond": 0.172,
+        "lift": 3.84,
+        "npmi": 0.25
       }
     ],
     "Swift": [
       {
         "s": "iOS",
-        "n": 120,
-        "cond": 0.745,
-        "lift": 21.79,
+        "n": 113,
+        "cond": 0.734,
+        "lift": 22.68,
         "npmi": 0.752
       },
       {
         "s": "Kotlin",
-        "n": 118,
-        "cond": 0.733,
-        "lift": 11.71,
-        "npmi": 0.598
-      },
-      {
-        "s": "Android",
-        "n": 82,
-        "cond": 0.509,
-        "lift": 13.09,
-        "npmi": 0.574
+        "n": 112,
+        "cond": 0.727,
+        "lift": 11.72,
+        "npmi": 0.592
       },
       {
         "s": "React Native",
         "n": 55,
-        "cond": 0.342,
-        "lift": 15.23,
-        "npmi": 0.558
+        "cond": 0.357,
+        "lift": 16.11,
+        "npmi": 0.571
       },
       {
-        "s": "Flutter",
-        "n": 19,
-        "cond": 0.118,
-        "lift": 24.35,
-        "npmi": 0.537
+        "s": "Android",
+        "n": 75,
+        "cond": 0.487,
+        "lift": 13.13,
+        "npmi": 0.565
       },
       {
         "s": "TypeScript",
         "n": 56,
-        "cond": 0.348,
-        "lift": 1.95,
-        "npmi": 0.137
+        "cond": 0.364,
+        "lift": 2.03,
+        "npmi": 0.146
+      },
+      {
+        "s": "Test otomasyonu",
+        "n": 28,
+        "cond": 0.182,
+        "lift": 2.11,
+        "npmi": 0.134
       }
     ],
     "Sızma testi": [
       {
         "s": "Tehdit modelleme",
-        "n": 100,
-        "cond": 0.562,
-        "lift": 14.54,
-        "npmi": 0.626
+        "n": 98,
+        "cond": 0.554,
+        "lift": 14.33,
+        "npmi": 0.62
       },
       {
         "s": "OWASP",
-        "n": 52,
-        "cond": 0.292,
-        "lift": 17.73,
-        "npmi": 0.583
+        "n": 50,
+        "cond": 0.282,
+        "lift": 17.46,
+        "npmi": 0.576
       },
       {
         "s": "SIEM",
         "n": 30,
         "cond": 0.169,
-        "lift": 4.61,
-        "npmi": 0.279
+        "lift": 4.66,
+        "npmi": 0.281
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 51,
-        "cond": 0.287,
-        "lift": 3.26,
-        "npmi": 0.239
+        "n": 50,
+        "cond": 0.282,
+        "lift": 3.22,
+        "npmi": 0.236
       },
       {
         "s": "Olay müdahalesi",
-        "n": 50,
-        "cond": 0.281,
-        "lift": 2.48,
-        "npmi": 0.182
+        "n": 51,
+        "cond": 0.288,
+        "lift": 2.53,
+        "npmi": 0.187
       },
       {
         "s": "CI/CD",
-        "n": 88,
-        "cond": 0.494,
+        "n": 87,
+        "cond": 0.492,
         "lift": 2.17,
         "npmi": 0.176
       }
@@ -2435,131 +2428,131 @@
     "Tehdit modelleme": [
       {
         "s": "Sızma testi",
-        "n": 100,
-        "cond": 0.358,
-        "lift": 14.54,
-        "npmi": 0.626
+        "n": 98,
+        "cond": 0.354,
+        "lift": 14.33,
+        "npmi": 0.62
       },
       {
         "s": "OWASP",
-        "n": 71,
-        "cond": 0.254,
-        "lift": 15.44,
-        "npmi": 0.592
+        "n": 70,
+        "cond": 0.253,
+        "lift": 15.62,
+        "npmi": 0.594
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 112,
-        "cond": 0.401,
-        "lift": 4.57,
-        "npmi": 0.365
+        "n": 109,
+        "cond": 0.394,
+        "lift": 4.49,
+        "npmi": 0.359
       },
       {
         "s": "SIEM",
-        "n": 41,
-        "cond": 0.147,
-        "lift": 4.02,
-        "npmi": 0.269
+        "n": 39,
+        "cond": 0.141,
+        "lift": 3.87,
+        "npmi": 0.259
       },
       {
         "s": "Olay müdahalesi",
-        "n": 90,
-        "cond": 0.323,
-        "lift": 2.84,
-        "npmi": 0.238
+        "n": 89,
+        "cond": 0.321,
+        "lift": 2.82,
+        "npmi": 0.236
       },
       {
         "s": "CI/CD",
-        "n": 145,
+        "n": 144,
         "cond": 0.52,
-        "lift": 2.28,
-        "npmi": 0.211
+        "lift": 2.29,
+        "npmi": 0.212
       }
     ],
     "TensorFlow": [
       {
         "s": "PyTorch",
-        "n": 171,
-        "cond": 0.94,
-        "lift": 15.11,
-        "npmi": 0.725
+        "n": 169,
+        "cond": 0.939,
+        "lift": 15.1,
+        "npmi": 0.724
       },
       {
         "s": "Derin öğrenme",
-        "n": 84,
-        "cond": 0.462,
-        "lift": 11.7,
-        "npmi": 0.552
+        "n": 83,
+        "cond": 0.461,
+        "lift": 11.68,
+        "npmi": 0.551
       },
       {
         "s": "NLP",
         "n": 34,
-        "cond": 0.187,
-        "lift": 9.85,
-        "npmi": 0.427
+        "cond": 0.189,
+        "lift": 9.89,
+        "npmi": 0.428
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 179,
-        "cond": 0.984,
-        "lift": 3.72,
-        "npmi": 0.356
+        "n": 177,
+        "cond": 0.983,
+        "lift": 3.73,
+        "npmi": 0.355
       },
       {
         "s": "Spark",
         "n": 44,
-        "cond": 0.242,
-        "lift": 4.63,
-        "npmi": 0.301
+        "cond": 0.244,
+        "lift": 4.67,
+        "npmi": 0.303
       },
       {
         "s": "İstatistik",
-        "n": 53,
-        "cond": 0.291,
-        "lift": 4.12,
-        "npmi": 0.288
+        "n": 52,
+        "cond": 0.289,
+        "lift": 4.09,
+        "npmi": 0.286
       }
     ],
     "Terraform": [
       {
         "s": "Kubernetes",
-        "n": 642,
+        "n": 640,
         "cond": 0.691,
-        "lift": 2.65,
-        "npmi": 0.403
+        "lift": 2.64,
+        "npmi": 0.402
       },
       {
         "s": "AWS",
-        "n": 671,
-        "cond": 0.722,
-        "lift": 2.49,
-        "npmi": 0.385
+        "n": 667,
+        "cond": 0.72,
+        "lift": 2.48,
+        "npmi": 0.382
       },
       {
         "s": "Kimlik yönetimi",
-        "n": 265,
-        "cond": 0.285,
-        "lift": 3.25,
-        "npmi": 0.357
-      },
-      {
-        "s": "Ağ bilgisi",
-        "n": 366,
-        "cond": 0.394,
-        "lift": 2.64,
-        "npmi": 0.325
+        "n": 263,
+        "cond": 0.284,
+        "lift": 3.24,
+        "npmi": 0.355
       },
       {
         "s": "CI/CD",
-        "n": 502,
+        "n": 500,
         "cond": 0.54,
-        "lift": 2.37,
-        "npmi": 0.324
+        "lift": 2.38,
+        "npmi": 0.326
+      },
+      {
+        "s": "Ağ bilgisi",
+        "n": 358,
+        "cond": 0.387,
+        "lift": 2.6,
+        "npmi": 0.319
       },
       {
         "s": "GCP",
-        "n": 391,
-        "cond": 0.421,
+        "n": 388,
+        "cond": 0.419,
         "lift": 2.52,
         "npmi": 0.317
       }
@@ -2567,257 +2560,264 @@
     "Test otomasyonu": [
       {
         "s": "CI/CD",
-        "n": 320,
-        "cond": 0.51,
-        "lift": 2.24,
-        "npmi": 0.259
+        "n": 313,
+        "cond": 0.506,
+        "lift": 2.23,
+        "npmi": 0.256
       },
       {
         "s": "Git",
-        "n": 180,
-        "cond": 0.287,
-        "lift": 1.98,
-        "npmi": 0.186
+        "n": 178,
+        "cond": 0.288,
+        "lift": 2.03,
+        "npmi": 0.191
       },
       {
         "s": "REST API",
-        "n": 96,
-        "cond": 0.153,
-        "lift": 2.15,
-        "npmi": 0.177
+        "n": 91,
+        "cond": 0.147,
+        "lift": 2.1,
+        "npmi": 0.17
       },
       {
         "s": "Docker",
-        "n": 110,
-        "cond": 0.175,
-        "lift": 1.77,
-        "npmi": 0.137
+        "n": 106,
+        "cond": 0.171,
+        "lift": 1.73,
+        "npmi": 0.13
       },
       {
         "s": "Java",
-        "n": 185,
-        "cond": 0.295,
+        "n": 183,
+        "cond": 0.296,
         "lift": 1.6,
         "npmi": 0.128
       },
       {
-        "s": "JavaScript",
-        "n": 101,
-        "cond": 0.161,
-        "lift": 1.58,
-        "npmi": 0.107
+        "s": "Kotlin",
+        "n": 64,
+        "cond": 0.103,
+        "lift": 1.67,
+        "npmi": 0.108
       }
     ],
     "TypeScript": [
       {
         "s": "React",
-        "n": 656,
-        "cond": 0.509,
-        "lift": 3.93,
-        "npmi": 0.57
+        "n": 651,
+        "cond": 0.507,
+        "lift": 3.92,
+        "npmi": 0.569
       },
       {
         "s": "Node.js",
-        "n": 255,
-        "cond": 0.198,
-        "lift": 4.05,
-        "npmi": 0.418
+        "n": 253,
+        "cond": 0.197,
+        "lift": 4.02,
+        "npmi": 0.416
       },
       {
         "s": "JavaScript",
         "n": 393,
-        "cond": 0.305,
-        "lift": 2.99,
-        "npmi": 0.376
+        "cond": 0.306,
+        "lift": 2.98,
+        "npmi": 0.377
       },
       {
         "s": "Yapay zekâ araçları",
-        "n": 416,
-        "cond": 0.323,
-        "lift": 1.57,
-        "npmi": 0.158
+        "n": 412,
+        "cond": 0.321,
+        "lift": 1.56,
+        "npmi": 0.156
       },
       {
         "s": "Go",
-        "n": 452,
-        "cond": 0.351,
+        "n": 448,
+        "cond": 0.349,
         "lift": 1.52,
-        "npmi": 0.152
+        "npmi": 0.151
       },
       {
         "s": "REST API",
-        "n": 160,
-        "cond": 0.124,
+        "n": 156,
+        "cond": 0.122,
         "lift": 1.74,
-        "npmi": 0.146
+        "npmi": 0.144
       }
     ],
     "Unity": [
       {
         "s": "C#",
-        "n": 43,
-        "cond": 0.443,
-        "lift": 13.01,
-        "npmi": 0.501
+        "n": 37,
+        "cond": 0.43,
+        "lift": 13.02,
+        "npmi": 0.487
       },
       {
         "s": "iOS",
-        "n": 24,
-        "cond": 0.247,
-        "lift": 7.23,
-        "npmi": 0.347
-      },
-      {
-        "s": "Android",
-        "n": 24,
-        "cond": 0.247,
-        "lift": 6.36,
+        "n": 19,
+        "cond": 0.221,
+        "lift": 6.83,
         "npmi": 0.324
       },
       {
+        "s": "Android",
+        "n": 19,
+        "cond": 0.221,
+        "lift": 5.96,
+        "npmi": 0.301
+      },
+      {
         "s": "Git",
-        "n": 24,
-        "cond": 0.247,
-        "lift": 1.71,
-        "npmi": 0.094
+        "n": 21,
+        "cond": 0.244,
+        "lift": 1.72,
+        "npmi": 0.093
       },
       {
         "s": "C++",
-        "n": 18,
-        "cond": 0.186,
-        "lift": 1.21,
-        "npmi": 0.032
+        "n": 17,
+        "cond": 0.198,
+        "lift": 1.29,
+        "npmi": 0.042
+      },
+      {
+        "s": "CI/CD",
+        "n": 24,
+        "cond": 0.279,
+        "lift": 1.23,
+        "npmi": 0.037
       }
     ],
     "Veri ambarı": [
       {
         "s": "dbt",
         "n": 179,
-        "cond": 0.271,
-        "lift": 8.26,
+        "cond": 0.273,
+        "lift": 8.23,
         "npmi": 0.571
       },
       {
         "s": "Airflow",
-        "n": 165,
-        "cond": 0.25,
-        "lift": 6.34,
-        "npmi": 0.489
+        "n": 162,
+        "cond": 0.247,
+        "lift": 6.25,
+        "npmi": 0.483
       },
       {
         "s": "BI araçları",
-        "n": 90,
-        "cond": 0.136,
-        "lift": 5.27,
-        "npmi": 0.379
-      },
-      {
-        "s": "SQL",
-        "n": 466,
-        "cond": 0.706,
-        "lift": 2.5,
-        "npmi": 0.335
+        "n": 85,
+        "cond": 0.13,
+        "lift": 5.03,
+        "npmi": 0.364
       },
       {
         "s": "Spark",
         "n": 131,
-        "cond": 0.198,
-        "lift": 3.8,
+        "cond": 0.2,
+        "lift": 3.82,
+        "npmi": 0.335
+      },
+      {
+        "s": "SQL",
+        "n": 461,
+        "cond": 0.704,
+        "lift": 2.49,
         "npmi": 0.333
       },
       {
         "s": "Kafka",
-        "n": 136,
-        "cond": 0.206,
-        "lift": 2.74,
-        "npmi": 0.253
+        "n": 134,
+        "cond": 0.205,
+        "lift": 2.73,
+        "npmi": 0.252
       }
     ],
     "Vue": [
       {
         "s": "Angular",
-        "n": 31,
-        "cond": 0.323,
-        "lift": 32.85,
-        "npmi": 0.641
-      },
-      {
-        "s": "React",
-        "n": 73,
-        "cond": 0.76,
-        "lift": 5.87,
-        "npmi": 0.385
+        "n": 30,
+        "cond": 0.316,
+        "lift": 32.82,
+        "npmi": 0.637
       },
       {
         "s": "HTML/CSS",
         "n": 20,
-        "cond": 0.208,
-        "lift": 9.58,
+        "cond": 0.211,
+        "lift": 9.68,
+        "npmi": 0.386
+      },
+      {
+        "s": "React",
+        "n": 72,
+        "cond": 0.758,
+        "lift": 5.85,
         "npmi": 0.384
       },
       {
         "s": "JavaScript",
-        "n": 48,
-        "cond": 0.5,
-        "lift": 4.91,
-        "npmi": 0.317
+        "n": 47,
+        "cond": 0.495,
+        "lift": 4.82,
+        "npmi": 0.313
       },
       {
         "s": "Node.js",
-        "n": 19,
-        "cond": 0.198,
-        "lift": 4.05,
-        "npmi": 0.235
+        "n": 18,
+        "cond": 0.189,
+        "lift": 3.86,
+        "npmi": 0.226
       },
       {
         "s": "TypeScript",
-        "n": 50,
-        "cond": 0.521,
-        "lift": 2.92,
-        "npmi": 0.215
+        "n": 49,
+        "cond": 0.516,
+        "lift": 2.88,
+        "npmi": 0.212
       }
     ],
     "Yapay zekâ araçları": [
       {
         "s": "Git",
-        "n": 368,
-        "cond": 0.248,
-        "lift": 1.71,
-        "npmi": 0.181
-      },
-      {
-        "s": "TypeScript",
-        "n": 416,
-        "cond": 0.28,
-        "lift": 1.57,
-        "npmi": 0.158
+        "n": 361,
+        "cond": 0.245,
+        "lift": 1.72,
+        "npmi": 0.182
       },
       {
         "s": "CI/CD",
-        "n": 512,
-        "cond": 0.345,
+        "n": 508,
+        "cond": 0.344,
         "lift": 1.52,
-        "npmi": 0.157
+        "npmi": 0.158
+      },
+      {
+        "s": "TypeScript",
+        "n": 412,
+        "cond": 0.279,
+        "lift": 1.56,
+        "npmi": 0.156
       },
       {
         "s": "LLM",
-        "n": 561,
+        "n": 557,
         "cond": 0.378,
-        "lift": 1.41,
-        "npmi": 0.134
+        "lift": 1.4,
+        "npmi": 0.133
       },
       {
         "s": "React",
-        "n": 291,
-        "cond": 0.196,
-        "lift": 1.51,
-        "npmi": 0.129
+        "n": 287,
+        "cond": 0.195,
+        "lift": 1.5,
+        "npmi": 0.126
       },
       {
         "s": "REST API",
-        "n": 161,
-        "cond": 0.108,
-        "lift": 1.52,
+        "n": 158,
+        "cond": 0.107,
+        "lift": 1.53,
         "npmi": 0.111
       }
     ],
@@ -2825,182 +2825,182 @@
       {
         "s": "Veri ambarı",
         "n": 179,
-        "cond": 0.755,
-        "lift": 8.26,
+        "cond": 0.752,
+        "lift": 8.23,
         "npmi": 0.571
       },
       {
         "s": "Airflow",
         "n": 95,
-        "cond": 0.401,
-        "lift": 10.16,
-        "npmi": 0.535
+        "cond": 0.399,
+        "lift": 10.08,
+        "npmi": 0.534
       },
       {
         "s": "BI araçları",
-        "n": 62,
-        "cond": 0.262,
-        "lift": 10.1,
-        "npmi": 0.486
+        "n": 60,
+        "cond": 0.252,
+        "lift": 9.77,
+        "npmi": 0.477
       },
       {
         "s": "SQL",
-        "n": 208,
+        "n": 209,
         "cond": 0.878,
         "lift": 3.11,
-        "npmi": 0.32
+        "npmi": 0.321
       },
       {
         "s": "İstatistik",
-        "n": 51,
-        "cond": 0.215,
-        "lift": 3.05,
-        "npmi": 0.225
+        "n": 49,
+        "cond": 0.206,
+        "lift": 2.92,
+        "npmi": 0.215
       },
       {
         "s": "Spark",
         "n": 38,
         "cond": 0.16,
-        "lift": 3.07,
-        "npmi": 0.214
+        "lift": 3.05,
+        "npmi": 0.213
       }
     ],
     "gRPC": [
       {
         "s": "REST API",
-        "n": 63,
-        "cond": 0.396,
-        "lift": 5.57,
-        "npmi": 0.362
+        "n": 62,
+        "cond": 0.397,
+        "lift": 5.68,
+        "npmi": 0.366
       },
       {
         "s": "GraphQL",
         "n": 27,
-        "cond": 0.17,
-        "lift": 5.43,
-        "npmi": 0.303
+        "cond": 0.173,
+        "lift": 5.52,
+        "npmi": 0.306
       },
       {
         "s": "Kafka",
         "n": 47,
-        "cond": 0.296,
-        "lift": 3.92,
-        "npmi": 0.272
+        "cond": 0.301,
+        "lift": 4.02,
+        "npmi": 0.277
       },
       {
         "s": "Redis",
-        "n": 30,
-        "cond": 0.189,
-        "lift": 4.23,
-        "npmi": 0.263
+        "n": 29,
+        "cond": 0.186,
+        "lift": 4.15,
+        "npmi": 0.258
       },
       {
         "s": "Mikroservis",
-        "n": 38,
-        "cond": 0.239,
-        "lift": 3.67,
-        "npmi": 0.248
+        "n": 37,
+        "cond": 0.237,
+        "lift": 3.63,
+        "npmi": 0.245
       },
       {
         "s": "Dağıtık sistemler",
-        "n": 85,
-        "cond": 0.535,
-        "lift": 2.42,
-        "npmi": 0.199
+        "n": 83,
+        "cond": 0.532,
+        "lift": 2.4,
+        "npmi": 0.196
       }
     ],
     "iOS": [
       {
         "s": "Android",
-        "n": 200,
-        "cond": 0.81,
-        "lift": 20.81,
-        "npmi": 0.846
+        "n": 185,
+        "cond": 0.797,
+        "lift": 21.5,
+        "npmi": 0.839
       },
       {
         "s": "Swift",
-        "n": 120,
-        "cond": 0.486,
-        "lift": 21.79,
+        "n": 113,
+        "cond": 0.487,
+        "lift": 22.68,
         "npmi": 0.752
-      },
-      {
-        "s": "Flutter",
-        "n": 25,
-        "cond": 0.101,
-        "lift": 20.88,
-        "npmi": 0.536
       },
       {
         "s": "React Native",
         "n": 47,
-        "cond": 0.19,
-        "lift": 8.48,
-        "npmi": 0.425
+        "cond": 0.203,
+        "lift": 9.14,
+        "npmi": 0.44
       },
       {
         "s": "Kotlin",
-        "n": 89,
-        "cond": 0.36,
-        "lift": 5.76,
-        "npmi": 0.398
+        "n": 82,
+        "cond": 0.353,
+        "lift": 5.7,
+        "npmi": 0.389
       },
       {
         "s": "Test otomasyonu",
-        "n": 54,
-        "cond": 0.219,
-        "lift": 2.52,
-        "npmi": 0.189
+        "n": 53,
+        "cond": 0.228,
+        "lift": 2.65,
+        "npmi": 0.198
+      },
+      {
+        "s": "CI/CD",
+        "n": 90,
+        "cond": 0.388,
+        "lift": 1.71,
+        "npmi": 0.123
       }
     ],
     "İstatistik": [
       {
         "s": "A/B testi",
-        "n": 237,
-        "cond": 0.465,
-        "lift": 4.35,
-        "npmi": 0.43
+        "n": 233,
+        "cond": 0.46,
+        "lift": 4.34,
+        "npmi": 0.428
       },
       {
         "s": "BI araçları",
-        "n": 61,
-        "cond": 0.12,
-        "lift": 4.62,
-        "npmi": 0.321
+        "n": 60,
+        "cond": 0.119,
+        "lift": 4.6,
+        "npmi": 0.319
       },
       {
         "s": "Makine öğrenmesi",
-        "n": 332,
-        "cond": 0.651,
+        "n": 330,
+        "cond": 0.652,
         "lift": 2.47,
-        "npmi": 0.293
+        "npmi": 0.294
       },
       {
         "s": "TensorFlow",
-        "n": 53,
-        "cond": 0.104,
-        "lift": 4.12,
-        "npmi": 0.288
-      },
-      {
-        "s": "SQL",
-        "n": 312,
-        "cond": 0.612,
-        "lift": 2.17,
-        "npmi": 0.247
+        "n": 52,
+        "cond": 0.103,
+        "lift": 4.09,
+        "npmi": 0.286
       },
       {
         "s": "PyTorch",
         "n": 93,
-        "cond": 0.182,
-        "lift": 2.93,
+        "cond": 0.184,
+        "lift": 2.96,
+        "npmi": 0.249
+      },
+      {
+        "s": "SQL",
+        "n": 310,
+        "cond": 0.613,
+        "lift": 2.17,
         "npmi": 0.247
       }
     ],
     "İzleme araçları": [
       {
         "s": "Kubernetes",
-        "n": 944,
+        "n": 940,
         "cond": 0.499,
         "lift": 1.91,
         "npmi": 0.318
@@ -3008,37 +3008,37 @@
       {
         "s": "Terraform",
         "n": 500,
-        "cond": 0.264,
-        "lift": 2.05,
-        "npmi": 0.269
+        "cond": 0.266,
+        "lift": 2.06,
+        "npmi": 0.271
       },
       {
         "s": "Dağıtık sistemler",
-        "n": 757,
+        "n": 754,
         "cond": 0.4,
-        "lift": 1.81,
-        "npmi": 0.263
+        "lift": 1.8,
+        "npmi": 0.262
       },
       {
         "s": "Olay müdahalesi",
-        "n": 437,
-        "cond": 0.231,
-        "lift": 2.04,
-        "npmi": 0.253
+        "n": 433,
+        "cond": 0.23,
+        "lift": 2.02,
+        "npmi": 0.25
       },
       {
         "s": "Go",
-        "n": 737,
+        "n": 732,
         "cond": 0.389,
         "lift": 1.69,
-        "npmi": 0.231
+        "npmi": 0.23
       },
       {
         "s": "CI/CD",
-        "n": 729,
-        "cond": 0.385,
+        "n": 723,
+        "cond": 0.384,
         "lift": 1.69,
-        "npmi": 0.229
+        "npmi": 0.23
       }
     ]
   },
@@ -3050,19 +3050,24 @@
         "score": 1.7
       },
       {
-        "s": "Angular",
-        "share": 1.7,
+        "s": ".NET",
+        "share": 2.4,
         "score": 1.7
       },
       {
-        "s": ".NET",
-        "share": 2.4,
+        "s": "Angular",
+        "share": 1.6,
         "score": 1.64
       },
       {
+        "s": "C#",
+        "share": 5.2,
+        "score": 1.51
+      },
+      {
         "s": "Next.js",
-        "share": 2.4,
-        "score": 1.47
+        "share": 2.5,
+        "score": 1.49
       },
       {
         "s": "NoSQL",
@@ -3072,12 +3077,7 @@
       {
         "s": "HTML/CSS",
         "share": 3.4,
-        "score": 1.46
-      },
-      {
-        "s": "C#",
-        "share": 5.2,
-        "score": 1.38
+        "score": 1.44
       },
       {
         "s": "PHP",
@@ -3088,50 +3088,50 @@
     "backend": [
       {
         "s": "Spring",
-        "share": 12.9,
-        "score": 2.82
+        "share": 13.0,
+        "score": 2.84
       },
       {
         "s": "Kafka",
-        "share": 22.5,
-        "score": 2.04
+        "share": 22.8,
+        "score": 2.07
       },
       {
         "s": "PHP",
-        "share": 2.7,
-        "score": 2.04
+        "share": 2.8,
+        "score": 2.05
       },
       {
         "s": "Redis",
-        "share": 13.9,
-        "score": 2.0
+        "share": 13.8,
+        "score": 1.98
       },
       {
         "s": "Kotlin",
-        "share": 16.8,
-        "score": 1.77
+        "share": 17.0,
+        "score": 1.81
       },
       {
         "s": "Dağıtık sistemler",
-        "share": 45.5,
-        "score": 1.68
-      },
-      {
-        "s": "Mikroservis",
-        "share": 16.3,
-        "score": 1.65
+        "share": 45.6,
+        "score": 1.67
       },
       {
         "s": "NoSQL",
-        "share": 19.1,
-        "score": 1.64
+        "share": 19.0,
+        "score": 1.63
+      },
+      {
+        "s": "Mikroservis",
+        "share": 16.0,
+        "score": 1.61
       }
     ],
     "frontend": [
       {
         "s": "React",
         "share": 90.6,
-        "score": 6.07
+        "score": 6.08
       },
       {
         "s": "HTML/CSS",
@@ -3141,7 +3141,12 @@
       {
         "s": "Vue",
         "share": 17.1,
-        "score": 4.29
+        "score": 4.3
+      },
+      {
+        "s": "Angular",
+        "share": 11.1,
+        "score": 4.03
       },
       {
         "s": "TypeScript",
@@ -3149,83 +3154,78 @@
         "score": 4.0
       },
       {
-        "s": "Angular",
-        "share": 11.1,
-        "score": 3.99
-      },
-      {
         "s": "Next.js",
         "share": 13.7,
-        "score": 3.61
+        "score": 3.58
       },
       {
         "s": "JavaScript",
         "share": 53.0,
-        "score": 3.42
+        "score": 3.41
       },
       {
         "s": "React Native",
         "share": 15.4,
-        "score": 3.19
+        "score": 3.21
       }
     ],
     "ai": [
       {
-        "s": "NLP",
-        "share": 8.7,
-        "score": 4.34
+        "s": "Derin öğrenme",
+        "share": 17.7,
+        "score": 4.35
       },
       {
-        "s": "Derin öğrenme",
-        "share": 17.6,
-        "score": 4.33
+        "s": "NLP",
+        "share": 8.8,
+        "score": 4.35
       },
       {
         "s": "PyTorch",
         "share": 26.6,
-        "score": 4.23
+        "score": 4.22
       },
       {
         "s": "TensorFlow",
-        "share": 10.3,
-        "score": 3.72
+        "share": 10.4,
+        "score": 3.74
       },
       {
         "s": "Makine öğrenmesi",
-        "share": 66.8,
-        "score": 3.21
+        "share": 66.7,
+        "score": 3.2
       },
       {
         "s": "RAG",
-        "share": 15.2,
-        "score": 2.79
+        "share": 15.1,
+        "score": 2.78
       },
       {
         "s": "LLM",
-        "share": 60.1,
-        "score": 2.61
+        "share": 60.0,
+        "score": 2.6
       },
       {
         "s": "A/B testi",
-        "share": 21.6,
-        "score": 1.6
+        "share": 21.8,
+        "score": 1.63
       }
     ],
     "veri": [
       {
         "s": "dbt",
-        "share": 28.4,
-        "score": 4.83
+        "share": 28.7,
+        "score": 4.82
       },
       {
         "s": "BI araçları",
-        "share": 22.0,
-        "score": 4.63
+        "share": 21.2,
+        "score": 4.5
       },
       {
         "s": "İstatistik",
-        "share": 46.1,
-        "score": 4.32
+        "share": 45.7,
+        "score": 4.29
       },
       {
         "s": "SQL",
@@ -3234,8 +3234,8 @@
       },
       {
         "s": "Airflow",
-        "share": 25.1,
-        "score": 3.8
+        "share": 24.8,
+        "score": 3.75
       },
       {
         "s": "Veri ambarı",
@@ -3244,8 +3244,8 @@
       },
       {
         "s": "A/B testi",
-        "share": 37.8,
-        "score": 2.69
+        "share": 37.0,
+        "score": 2.64
       },
       {
         "s": "Spark",
@@ -3256,253 +3256,253 @@
     "guvenlik": [
       {
         "s": "Sızma testi",
-        "share": 22.2,
-        "score": 6.69
+        "share": 22.1,
+        "score": 6.59
       },
       {
         "s": "Tehdit modelleme",
         "share": 32.7,
-        "score": 6.19
+        "score": 6.18
       },
       {
         "s": "OWASP",
         "share": 12.7,
-        "score": 5.09
+        "score": 5.18
       },
       {
         "s": "SIEM",
-        "share": 26.2,
-        "score": 4.93
+        "share": 26.0,
+        "score": 4.91
       },
       {
         "s": "Kimlik yönetimi",
-        "share": 32.2,
-        "score": 2.85
+        "share": 31.8,
+        "score": 2.82
       },
       {
         "s": "Olay müdahalesi",
-        "share": 37.6,
-        "score": 2.71
+        "share": 38.0,
+        "score": 2.73
       },
       {
         "s": "AWS",
-        "share": 48.1,
-        "score": 1.34
+        "share": 47.8,
+        "score": 1.31
       },
       {
         "s": "GCP",
-        "share": 29.3,
-        "score": 1.2
+        "share": 29.1,
+        "score": 1.19
       }
     ],
     "devops": [
       {
         "s": "Terraform",
-        "share": 48.4,
-        "score": 3.19
+        "share": 47.9,
+        "score": 3.16
       },
       {
         "s": "Ağ bilgisi",
-        "share": 51.6,
-        "score": 3.07
+        "share": 51.7,
+        "score": 3.1
       },
       {
         "s": "Linux",
-        "share": 37.6,
-        "score": 2.42
+        "share": 38.1,
+        "score": 2.47
       },
       {
         "s": "Kubernetes",
-        "share": 55.7,
-        "score": 2.06
+        "share": 55.6,
+        "score": 2.05
       },
       {
         "s": "Olay müdahalesi",
-        "share": 29.1,
-        "score": 1.96
+        "share": 28.7,
+        "score": 1.92
       },
       {
         "s": "İzleme araçları",
-        "share": 53.9,
-        "score": 1.93
+        "share": 53.5,
+        "score": 1.9
       },
       {
         "s": "AWS",
-        "share": 50.4,
-        "score": 1.47
+        "share": 49.8,
+        "score": 1.43
       },
       {
         "s": "Kimlik yönetimi",
-        "share": 17.8,
-        "score": 1.34
+        "share": 17.4,
+        "score": 1.31
       }
     ],
     "mobil": [
       {
         "s": "Flutter",
-        "share": 17.4,
-        "score": 7.58
+        "share": 14.8,
+        "score": 7.3
       },
       {
         "s": "Swift",
-        "share": 59.6,
-        "score": 7.28
+        "share": 58.1,
+        "score": 7.2
       },
       {
         "s": "Android",
-        "share": 75.2,
+        "share": 74.2,
         "score": 7.0
       },
       {
         "s": "iOS",
-        "share": 67.7,
-        "score": 6.69
+        "share": 66.5,
+        "score": 6.7
       },
       {
         "s": "Kotlin",
-        "share": 64.0,
-        "score": 5.08
+        "share": 63.2,
+        "score": 5.03
       },
       {
         "s": "React Native",
-        "share": 24.8,
-        "score": 4.25
-      },
-      {
-        "s": "REST API",
-        "share": 14.9,
-        "score": 1.28
+        "share": 25.8,
+        "score": 4.34
       },
       {
         "s": "Test otomasyonu",
-        "share": 16.8,
-        "score": 1.16
+        "share": 17.4,
+        "score": 1.23
+      },
+      {
+        "s": "GraphQL",
+        "share": 5.8,
+        "score": 1.09
       }
     ],
     "oyun": [
       {
         "s": "Unity",
-        "share": 49.4,
-        "score": 6.98
+        "share": 47.4,
+        "score": 6.99
       },
       {
         "s": "C#",
-        "share": 35.6,
-        "score": 4.17
-      },
-      {
-        "s": "iOS",
-        "share": 20.7,
-        "score": 3.03
+        "share": 33.3,
+        "score": 4.05
       },
       {
         "s": "Android",
-        "share": 23.0,
-        "score": 3.02
+        "share": 20.5,
+        "score": 2.88
+      },
+      {
+        "s": "iOS",
+        "share": 17.9,
+        "score": 2.86
       },
       {
         "s": "C++",
-        "share": 46.0,
-        "score": 2.28
+        "share": 51.3,
+        "score": 2.58
       },
       {
         "s": "Ağ bilgisi",
-        "share": 18.4,
-        "score": 0.43
+        "share": 17.9,
+        "score": 0.41
       },
       {
         "s": "Yapay zekâ araçları",
-        "share": 17.2,
-        "score": -0.24
+        "share": 16.7,
+        "score": -0.29
       },
       {
         "s": "A/B testi",
-        "share": 8.0,
-        "score": -0.28
+        "share": 6.4,
+        "score": -0.56
       }
     ],
     "qa": [
       {
         "s": "Test otomasyonu",
-        "share": 59.0,
-        "score": 4.06
+        "share": 56.2,
+        "score": 3.91
       },
       {
         "s": "iOS",
-        "share": 10.3,
-        "score": 1.84
+        "share": 9.9,
+        "score": 1.87
       },
       {
         "s": "Android",
-        "share": 10.3,
-        "score": 1.63
+        "share": 9.9,
+        "score": 1.66
       },
       {
         "s": "REST API",
-        "share": 13.7,
-        "score": 1.14
+        "share": 13.2,
+        "score": 1.11
       },
       {
         "s": "Linux",
-        "share": 21.4,
-        "score": 0.97
+        "share": 21.5,
+        "score": 0.98
+      },
+      {
+        "s": "BI araçları",
+        "share": 4.1,
+        "score": 0.96
+      },
+      {
+        "s": "İstatistik",
+        "share": 11.6,
+        "score": 0.89
       },
       {
         "s": "Git",
-        "share": 23.9,
-        "score": 0.95
-      },
-      {
-        "s": "CI/CD",
-        "share": 35.0,
-        "score": 0.9
-      },
-      {
-        "s": "Docker",
-        "share": 14.5,
-        "score": 0.71
+        "share": 22.3,
+        "score": 0.85
       }
     ],
     "gomulu": [
       {
         "s": "C++",
-        "share": 76.4,
-        "score": 4.27
+        "share": 77.6,
+        "score": 4.37
       },
       {
         "s": "Linux",
-        "share": 39.2,
-        "score": 2.23
+        "share": 39.9,
+        "score": 2.28
       },
       {
         "s": "Derin öğrenme",
-        "share": 11.5,
-        "score": 1.79
+        "share": 11.9,
+        "score": 1.84
       },
       {
         "s": "Spring",
-        "share": 5.4,
-        "score": 1.24
+        "share": 5.6,
+        "score": 1.29
       },
       {
         "s": "Rust",
-        "share": 13.5,
-        "score": 0.95
+        "share": 14.0,
+        "score": 1.0
       },
       {
         "s": "TensorFlow",
-        "share": 4.1,
-        "score": 0.93
+        "share": 4.2,
+        "score": 0.99
       },
       {
         "s": "Test otomasyonu",
-        "share": 14.2,
-        "score": 0.87
+        "share": 13.3,
+        "score": 0.78
       },
       {
         "s": "Android",
-        "share": 4.7,
-        "score": 0.48
+        "share": 4.9,
+        "score": 0.6
       }
     ]
   },
@@ -3510,85 +3510,85 @@
     "web": [
       {
         "s": "Python",
-        "gain": 10.18,
+        "gain": 10.19,
         "cum": 10.2
       },
       {
         "s": "TypeScript",
-        "gain": 4.98,
+        "gain": 5.0,
         "cum": 15.2
       },
       {
         "s": "SQL",
-        "gain": 4.33,
+        "gain": 4.32,
         "cum": 19.5
+      },
+      {
+        "s": "Go",
+        "gain": 3.85,
+        "cum": 23.4
       },
       {
         "s": "LLM",
         "gain": 3.85,
-        "cum": 23.3
+        "cum": 27.2
       },
       {
         "s": "Java",
         "gain": 3.84,
-        "cum": 27.2
-      },
-      {
-        "s": "Go",
-        "gain": 3.82,
         "cum": 31.0
       },
       {
-        "s": "Dağıtık sistemler",
+        "s": "C++",
         "gain": 3.72,
-        "cum": 34.7
+        "cum": 34.8
       },
       {
-        "s": "C++",
-        "gain": 3.67,
-        "cum": 38.4
+        "s": "Dağıtık sistemler",
+        "gain": 3.7,
+        "cum": 38.5
       }
     ],
     "backend": [
       {
         "s": "SQL",
-        "gain": 8.19,
-        "cum": 8.2
+        "gain": 8.31,
+        "cum": 8.3
       },
       {
         "s": "Python",
-        "gain": 7.01,
-        "cum": 15.2
+        "gain": 7.2,
+        "cum": 15.5
       },
       {
         "s": "Dağıtık sistemler",
-        "gain": 6.11,
-        "cum": 21.3
+        "gain": 6.21,
+        "cum": 21.7
       },
       {
         "s": "Kubernetes",
         "gain": 5.87,
-        "cum": 27.2
+        "cum": 27.6
       },
       {
         "s": "Java",
-        "gain": 5.2,
-        "cum": 32.4
+        "gain": 5.34,
+        "cum": 32.9
       },
       {
         "s": "İzleme araçları",
-        "gain": 5.1,
-        "cum": 37.5
+        "gain": 5.17,
+        "cum": 38.1
       },
       {
         "s": "AWS",
-        "gain": 4.7,
-        "cum": 42.2
+        "gain": 4.54,
+        "cum": 42.6
       },
       {
         "s": "Go",
-        "gain": 3.98,
-        "cum": 46.2
+        "gain": 3.93,
+        "cum": 46.6
       }
     ],
     "frontend": [
@@ -3636,143 +3636,143 @@
     "ai": [
       {
         "s": "Python",
-        "gain": 13.05,
+        "gain": 13.06,
         "cum": 13.1
       },
       {
         "s": "Makine öğrenmesi",
-        "gain": 12.85,
+        "gain": 12.88,
         "cum": 25.9
       },
       {
         "s": "LLM",
-        "gain": 11.45,
+        "gain": 11.49,
         "cum": 37.4
       },
       {
         "s": "PyTorch",
-        "gain": 7.38,
-        "cum": 44.7
+        "gain": 7.41,
+        "cum": 44.8
       },
       {
         "s": "SQL",
-        "gain": 3.9,
-        "cum": 48.6
+        "gain": 3.89,
+        "cum": 48.7
       },
       {
         "s": "Derin öğrenme",
-        "gain": 3.6,
-        "cum": 52.2
+        "gain": 3.59,
+        "cum": 52.3
       },
       {
         "s": "A/B testi",
         "gain": 3.37,
-        "cum": 55.6
+        "cum": 55.7
       },
       {
         "s": "İzleme araçları",
-        "gain": 3.0,
-        "cum": 58.6
+        "gain": 3.02,
+        "cum": 58.7
       }
     ],
     "veri": [
       {
         "s": "SQL",
-        "gain": 15.05,
+        "gain": 15.03,
         "cum": 15.0
       },
       {
         "s": "Python",
-        "gain": 14.69,
+        "gain": 14.66,
         "cum": 29.7
       },
       {
         "s": "İstatistik",
-        "gain": 8.66,
+        "gain": 8.67,
         "cum": 38.4
       },
       {
         "s": "Makine öğrenmesi",
-        "gain": 6.94,
-        "cum": 45.3
+        "gain": 7.06,
+        "cum": 45.4
       },
       {
         "s": "Veri ambarı",
-        "gain": 6.9,
-        "cum": 52.2
+        "gain": 6.89,
+        "cum": 52.3
       },
       {
         "s": "A/B testi",
-        "gain": 5.64,
+        "gain": 5.6,
         "cum": 57.9
       },
       {
         "s": "dbt",
-        "gain": 5.13,
+        "gain": 5.09,
         "cum": 63.0
       },
       {
         "s": "BI araçları",
-        "gain": 3.97,
-        "cum": 67.0
+        "gain": 3.91,
+        "cum": 66.9
       }
     ],
     "guvenlik": [
       {
         "s": "Python",
-        "gain": 9.7,
+        "gain": 9.66,
         "cum": 9.7
       },
       {
         "s": "Olay müdahalesi",
-        "gain": 7.03,
+        "gain": 7.02,
         "cum": 16.7
       },
       {
         "s": "AWS",
-        "gain": 6.31,
+        "gain": 6.34,
         "cum": 23.0
       },
       {
         "s": "LLM",
-        "gain": 4.88,
+        "gain": 4.93,
         "cum": 27.9
       },
       {
         "s": "Tehdit modelleme",
-        "gain": 4.83,
+        "gain": 4.88,
         "cum": 32.8
       },
       {
         "s": "SIEM",
-        "gain": 4.73,
+        "gain": 4.7,
         "cum": 37.5
       },
       {
         "s": "Ağ bilgisi",
-        "gain": 4.52,
-        "cum": 42.0
+        "gain": 4.42,
+        "cum": 41.9
       },
       {
-        "s": "Kimlik yönetimi",
-        "gain": 4.26,
-        "cum": 46.3
+        "s": "CI/CD",
+        "gain": 4.17,
+        "cum": 46.1
       }
     ],
     "devops": [
       {
         "s": "Python",
-        "gain": 9.38,
+        "gain": 9.39,
         "cum": 9.4
       },
       {
         "s": "Ağ bilgisi",
-        "gain": 7.23,
+        "gain": 7.24,
         "cum": 16.6
       },
       {
         "s": "Kubernetes",
-        "gain": 6.75,
+        "gain": 6.76,
         "cum": 23.4
       },
       {
@@ -3782,7 +3782,7 @@
       },
       {
         "s": "Terraform",
-        "gain": 5.96,
+        "gain": 5.97,
         "cum": 35.8
       },
       {
@@ -3797,92 +3797,92 @@
       },
       {
         "s": "Go",
-        "gain": 4.99,
-        "cum": 51.4
+        "gain": 5.01,
+        "cum": 51.5
       }
     ],
     "mobil": [
       {
         "s": "Android",
-        "gain": 14.28,
-        "cum": 14.3
+        "gain": 14.06,
+        "cum": 14.1
       },
       {
         "s": "Kotlin",
-        "gain": 13.0,
-        "cum": 27.3
+        "gain": 12.7,
+        "cum": 26.8
       },
       {
         "s": "iOS",
-        "gain": 11.0,
-        "cum": 38.3
+        "gain": 10.57,
+        "cum": 37.3
       },
       {
         "s": "Swift",
-        "gain": 8.48,
-        "cum": 46.8
+        "gain": 7.9,
+        "cum": 45.2
       },
       {
         "s": "Java",
-        "gain": 5.35,
-        "cum": 52.1
-      },
-      {
-        "s": "REST API",
-        "gain": 4.04,
-        "cum": 56.2
-      },
-      {
-        "s": "Flutter",
-        "gain": 3.98,
-        "cum": 60.1
+        "gain": 5.68,
+        "cum": 50.9
       },
       {
         "s": "CI/CD",
-        "gain": 3.48,
-        "cum": 63.6
+        "gain": 3.7,
+        "cum": 54.6
+      },
+      {
+        "s": "React Native",
+        "gain": 3.34,
+        "cum": 57.9
+      },
+      {
+        "s": "Yapay zekâ araçları",
+        "gain": 3.33,
+        "cum": 61.3
       }
     ],
     "oyun": [
       {
         "s": "Unity",
-        "gain": 19.51,
-        "cum": 19.5
+        "gain": 21.55,
+        "cum": 21.6
       },
       {
         "s": "C#",
-        "gain": 18.98,
-        "cum": 38.5
+        "gain": 20.9,
+        "cum": 42.5
       },
       {
         "s": "Yapay zekâ araçları",
-        "gain": 13.73,
-        "cum": 52.2
+        "gain": 15.96,
+        "cum": 58.4
       },
       {
         "s": "iOS",
-        "gain": 6.37,
-        "cum": 58.6
+        "gain": 5.6,
+        "cum": 64.0
       },
       {
         "s": "Git",
-        "gain": 4.57,
-        "cum": 63.2
-      },
-      {
-        "s": "Android",
-        "gain": 4.41,
-        "cum": 67.6
-      },
-      {
-        "s": "A/B testi",
-        "gain": 3.43,
-        "cum": 71.0
+        "gain": 4.83,
+        "cum": 68.8
       },
       {
         "s": "CI/CD",
-        "gain": 3.34,
-        "cum": 74.3
+        "gain": 4.05,
+        "cum": 72.9
+      },
+      {
+        "s": "Test otomasyonu",
+        "gain": 3.4,
+        "cum": 76.3
+      },
+      {
+        "s": "Android",
+        "gain": 3.21,
+        "cum": 79.5
       }
     ],
     "qa": [
@@ -3930,42 +3930,42 @@
     "gomulu": [
       {
         "s": "C++",
-        "gain": 18.59,
-        "cum": 18.6
+        "gain": 18.33,
+        "cum": 18.3
       },
       {
         "s": "Python",
-        "gain": 14.43,
+        "gain": 14.69,
         "cum": 33.0
       },
       {
         "s": "Linux",
-        "gain": 9.69,
-        "cum": 42.7
-      },
-      {
-        "s": "Rust",
-        "gain": 5.41,
-        "cum": 48.1
+        "gain": 9.86,
+        "cum": 42.9
       },
       {
         "s": "Makine öğrenmesi",
-        "gain": 5.39,
-        "cum": 53.5
+        "gain": 5.48,
+        "cum": 48.4
       },
       {
         "s": "CI/CD",
-        "gain": 5.14,
-        "cum": 58.7
+        "gain": 5.23,
+        "cum": 53.6
+      },
+      {
+        "s": "Rust",
+        "gain": 4.92,
+        "cum": 58.5
       },
       {
         "s": "Test otomasyonu",
-        "gain": 4.6,
-        "cum": 63.3
+        "gain": 4.68,
+        "cum": 63.2
       },
       {
         "s": "Dağıtık sistemler",
-        "gain": 3.9,
+        "gain": 3.97,
         "cum": 67.2
       }
     ]
@@ -4046,162 +4046,162 @@
       "İzleme araçları"
     ],
     "priors": {
-      "web": -0.8904,
-      "backend": -2.8523,
-      "frontend": -4.0554,
-      "ai": -1.7626,
-      "veri": -2.5394,
-      "guvenlik": -2.2459,
-      "devops": -2.3313,
-      "mobil": -3.6987,
-      "oyun": -4.882,
-      "qa": -4.4972,
-      "gomulu": -4.0465
+      "web": -0.8865,
+      "backend": -2.8568,
+      "frontend": -4.0491,
+      "ai": -1.7628,
+      "veri": -2.5471,
+      "guvenlik": -2.2397,
+      "devops": -2.3331,
+      "mobil": -3.7242,
+      "oyun": -5.0064,
+      "qa": -4.4772,
+      "gomulu": -4.0491
     },
     "present": {
       "web": {
-        ".NET": -3.5798,
-        "A/B testi": -2.6368,
-        "AWS": -1.1269,
-        "Airflow": -3.5798,
-        "Android": -3.6211,
-        "Angular": -3.9718,
-        "Azure": -1.9075,
-        "Ağ bilgisi": -1.8483,
-        "BI araçları": -4.3575,
-        "C#": -2.8404,
-        "C++": -1.5559,
-        "CI/CD": -1.387,
-        "Dağıtık sistemler": -1.1362,
-        "Derin öğrenme": -4.4498,
-        "Django/FastAPI": -3.453,
-        "Docker": -2.0117,
-        "Excel": -5.3189,
-        "Flutter": -6.2744,
-        "GCP": -1.6475,
-        "Git": -1.7613,
-        "Go": -1.1893,
-        "GraphQL": -2.986,
-        "HTML/CSS": -3.1389,
-        "Java": -1.2387,
-        "JavaScript": -1.7354,
-        "Kafka": -2.2598,
-        "Kimlik yönetimi": -2.5178,
-        "Kotlin": -2.6909,
-        "Kubernetes": -1.2131,
-        "LLM": -1.526,
-        "Linux": -2.0089,
-        "Makine öğrenmesi": -1.6128,
-        "Mikroservis": -2.3544,
-        "NLP": -5.3189,
-        "Next.js": -3.5271,
-        "NoSQL": -1.9384,
-        "Node.js": -2.5178,
-        "OWASP": -5.1758,
-        "Olay müdahalesi": -2.4116,
-        "PHP": -4.2203,
-        "PyTorch": -3.6072,
-        "Python": -0.6482,
-        "RAG": -3.2887,
-        "REST API": -2.2313,
-        "React": -1.4429,
-        "React Native": -3.9326,
-        "Redis": -2.7305,
-        "Ruby": -2.5272,
-        "Rust": -2.0847,
-        "SIEM": -3.952,
-        "SQL": -1.1398,
-        "Scala": -3.1833,
-        "Spark": -3.0396,
-        "Spring": -3.2787,
-        "Swift": -4.3285,
-        "Sızma testi": -5.6866,
-        "Tehdit modelleme": -4.6649,
-        "TensorFlow": -4.5516,
-        "Terraform": -2.1249,
-        "Test otomasyonu": -2.2455,
-        "TypeScript": -1.2704,
-        "Unity": -4.6257,
-        "Veri ambarı": -2.3949,
-        "Vue": -3.8765,
-        "Yapay zekâ araçları": -1.4671,
-        "dbt": -3.8408,
-        "gRPC": -3.2589,
-        "iOS": -3.7249,
-        "İstatistik": -3.5271,
+        ".NET": -3.5641,
+        "A/B testi": -2.6293,
+        "AWS": -1.127,
+        "Airflow": -3.5641,
+        "Android": -3.6189,
+        "Angular": -3.9497,
+        "Azure": -1.9103,
+        "Ağ bilgisi": -1.8605,
+        "BI araçları": -4.3552,
+        "C#": -2.8253,
+        "C++": -1.5501,
+        "CI/CD": -1.3833,
+        "Dağıtık sistemler": -1.1293,
+        "Derin öğrenme": -4.4476,
+        "Django/FastAPI": -3.4507,
+        "Docker": -2.0066,
+        "Excel": -5.4837,
+        "Flutter": -6.2721,
+        "GCP": -1.6511,
+        "Git": -1.7635,
+        "Go": -1.1858,
+        "GraphQL": -2.9912,
+        "HTML/CSS": -3.1366,
+        "Java": -1.2339,
+        "JavaScript": -1.7331,
+        "Kafka": -2.2539,
+        "Kimlik yönetimi": -2.5017,
+        "Kotlin": -2.6886,
+        "Kubernetes": -1.207,
+        "LLM": -1.5307,
+        "Linux": -2.0179,
+        "Makine öğrenmesi": -1.6201,
+        "Mikroservis": -2.3521,
+        "NLP": -5.3166,
+        "Next.js": -3.5121,
+        "NoSQL": -1.9335,
+        "Node.js": -2.5109,
+        "OWASP": -5.2425,
+        "Olay müdahalesi": -2.4051,
+        "PHP": -4.218,
+        "PyTorch": -3.5911,
+        "Python": -0.6488,
+        "RAG": -3.2966,
+        "REST API": -2.2397,
+        "React": -1.4358,
+        "React Native": -3.9113,
+        "Redis": -2.7341,
+        "Ruby": -2.5203,
+        "Rust": -2.0825,
+        "SIEM": -3.9113,
+        "SQL": -1.1363,
+        "Scala": -3.172,
+        "Spark": -3.0295,
+        "Spring": -3.2764,
+        "Swift": -4.3262,
+        "Sızma testi": -5.579,
+        "Tehdit modelleme": -4.6627,
+        "TensorFlow": -4.5494,
+        "Terraform": -2.1195,
+        "Test otomasyonu": -2.2648,
+        "TypeScript": -1.2682,
+        "Unity": -4.6627,
+        "Veri ambarı": -2.3762,
+        "Vue": -3.8742,
+        "Yapay zekâ araçları": -1.4697,
+        "dbt": -3.8211,
+        "gRPC": -3.2664,
+        "iOS": -3.7227,
+        "İstatistik": -3.5775,
         "İzleme araçları": -1.1188
       },
       "backend": {
-        ".NET": -3.5264,
-        "A/B testi": -2.4903,
-        "AWS": -0.907,
-        "Airflow": -3.9783,
-        "Android": -3.8448,
-        "Angular": -4.8256,
-        "Azure": -2.3407,
-        "Ağ bilgisi": -2.557,
-        "BI araçları": -5.2311,
-        "C#": -3.0339,
-        "C++": -2.4277,
-        "CI/CD": -1.4356,
-        "Dağıtık sistemler": -0.7425,
-        "Derin öğrenme": -5.9243,
-        "Django/FastAPI": -2.8797,
-        "Docker": -1.8989,
-        "Excel": -5.9243,
-        "Flutter": -5.9243,
-        "GCP": -1.8299,
-        "Git": -1.8467,
-        "Go": -0.907,
-        "GraphQL": -2.4903,
-        "HTML/CSS": -4.538,
-        "Java": -0.9898,
-        "JavaScript": -2.7888,
-        "Kafka": -1.3917,
-        "Kimlik yönetimi": -2.4277,
-        "Kotlin": -1.6068,
-        "Kubernetes": -0.9004,
-        "LLM": -1.9924,
-        "Linux": -2.7462,
-        "Makine öğrenmesi": -2.0741,
-        "Mikroservis": -1.6901,
-        "NLP": -5.2311,
-        "Next.js": -5.2311,
-        "NoSQL": -1.5675,
-        "Node.js": -2.0956,
-        "OWASP": -3.9783,
-        "Olay müdahalesi": -2.2867,
-        "PHP": -3.4393,
-        "PyTorch": -5.2311,
-        "Python": -0.771,
-        "RAG": -3.9783,
-        "REST API": -2.2867,
-        "React": -2.6284,
-        "React Native": -4.8256,
-        "Redis": -1.7971,
-        "Ruby": -2.1866,
-        "Rust": -2.0122,
-        "SIEM": -5.2311,
-        "SQL": -0.7093,
-        "Scala": -2.9798,
-        "Spark": -3.0339,
-        "Spring": -1.9169,
-        "Swift": -4.8256,
-        "Sızma testi": -5.9243,
-        "Tehdit modelleme": -4.3148,
-        "TensorFlow": -5.2311,
-        "Terraform": -2.1866,
-        "Test otomasyonu": -2.4277,
-        "TypeScript": -1.7499,
-        "Unity": -5.2311,
-        "Veri ambarı": -2.7888,
-        "Vue": -3.8448,
-        "Yapay zekâ araçları": -1.5298,
-        "dbt": -4.3148,
-        "gRPC": -2.8332,
-        "iOS": -4.1325,
-        "İstatistik": -4.538,
-        "İzleme araçları": -1.0339
+        ".NET": -3.5156,
+        "A/B testi": -2.4795,
+        "AWS": -0.9029,
+        "Airflow": -3.9676,
+        "Android": -3.8341,
+        "Angular": -4.8149,
+        "Azure": -2.3582,
+        "Ağ bilgisi": -2.5813,
+        "BI araçları": -5.2204,
+        "C#": -3.0231,
+        "C++": -2.417,
+        "CI/CD": -1.4476,
+        "Dağıtık sistemler": -0.7374,
+        "Derin öğrenme": -5.9135,
+        "Django/FastAPI": -2.869,
+        "Docker": -1.9062,
+        "Excel": -5.9135,
+        "Flutter": -5.9135,
+        "GCP": -1.8882,
+        "Git": -1.8705,
+        "Go": -0.9096,
+        "GraphQL": -2.4795,
+        "HTML/CSS": -4.5272,
+        "Java": -0.979,
+        "JavaScript": -2.778,
+        "Kafka": -1.3809,
+        "Kimlik yönetimi": -2.417,
+        "Kotlin": -1.596,
+        "Kubernetes": -0.9029,
+        "LLM": -1.9817,
+        "Linux": -2.7354,
+        "Makine öğrenmesi": -2.0849,
+        "Mikroservis": -1.7088,
+        "NLP": -5.2204,
+        "Next.js": -5.2204,
+        "NoSQL": -1.5697,
+        "Node.js": -2.1068,
+        "OWASP": -3.9676,
+        "Olay müdahalesi": -2.33,
+        "PHP": -3.4286,
+        "PyTorch": -5.2204,
+        "Python": -0.766,
+        "RAG": -3.9676,
+        "REST API": -2.33,
+        "React": -2.6177,
+        "React Native": -4.8149,
+        "Redis": -1.8026,
+        "Ruby": -2.1758,
+        "Rust": -2.0015,
+        "SIEM": -5.2204,
+        "SQL": -0.7095,
+        "Scala": -2.9691,
+        "Spark": -3.0231,
+        "Spring": -1.9062,
+        "Swift": -4.8149,
+        "Sızma testi": -5.9135,
+        "Tehdit modelleme": -4.3041,
+        "TensorFlow": -5.2204,
+        "Terraform": -2.1758,
+        "Test otomasyonu": -2.4478,
+        "TypeScript": -1.7704,
+        "Unity": -5.2204,
+        "Veri ambarı": -2.778,
+        "Vue": -3.8341,
+        "Yapay zekâ araçları": -1.5315,
+        "dbt": -4.3041,
+        "gRPC": -2.9178,
+        "iOS": -4.1217,
+        "İstatistik": -4.5272,
+        "İzleme araçları": -1.0383
       },
       "frontend": {
         ".NET": -4.0342,
@@ -4276,181 +4276,181 @@
         "İzleme araçları": -1.6829
       },
       "ai": {
-        ".NET": -4.6142,
-        "A/B testi": -1.4211,
-        "AWS": -1.3845,
-        "Airflow": -2.7926,
-        "Android": -4.9327,
-        "Angular": -5.2204,
-        "Azure": -2.0563,
-        "Ağ bilgisi": -2.8225,
-        "BI araçları": -3.7932,
-        "C#": -4.0164,
-        "C++": -1.8416,
-        "CI/CD": -1.7918,
-        "Dağıtık sistemler": -1.7757,
-        "Derin öğrenme": -1.6049,
-        "Django/FastAPI": -3.6799,
-        "Docker": -2.2759,
-        "Excel": -7.0121,
-        "Flutter": -5.6258,
-        "GCP": -1.8192,
-        "Git": -2.4903,
-        "Go": -2.0705,
-        "GraphQL": -4.4472,
-        "HTML/CSS": -4.9327,
-        "Java": -2.0776,
-        "JavaScript": -2.7081,
-        "Kafka": -2.7926,
-        "Kimlik yönetimi": -3.6799,
-        "Kotlin": -3.1409,
-        "Kubernetes": -1.5697,
-        "LLM": -0.4568,
-        "Linux": -3.2985,
-        "Makine öğrenmesi": -0.3388,
-        "Mikroservis": -2.9346,
-        "NLP": -2.3393,
-        "Next.js": -4.8149,
-        "NoSQL": -3.3745,
-        "Node.js": -3.6799,
-        "OWASP": -4.9327,
-        "Olay müdahalesi": -2.885,
-        "PHP": -5.9135,
-        "PyTorch": -1.1542,
-        "Python": -0.3102,
-        "RAG": -1.734,
-        "REST API": -2.9012,
-        "React": -2.7494,
-        "React Native": -4.3731,
-        "Redis": -3.3232,
-        "Ruby": -4.1217,
-        "Rust": -3.162,
-        "SIEM": -5.6258,
-        "SQL": -1.4249,
-        "Scala": -3.4568,
-        "Spark": -2.2246,
-        "Spring": -4.8149,
-        "Swift": -4.3731,
-        "Sızma testi": -4.7095,
-        "Tehdit modelleme": -4.4472,
-        "TensorFlow": -2.0423,
-        "Terraform": -2.7217,
-        "Test otomasyonu": -2.7217,
-        "TypeScript": -2.0705,
-        "Unity": -4.0677,
-        "Veri ambarı": -2.3393,
-        "Vue": -5.2204,
-        "Yapay zekâ araçları": -1.5568,
-        "dbt": -4.0164,
-        "gRPC": -4.2395,
-        "iOS": -4.7095,
-        "İstatistik": -1.8646,
-        "İzleme araçları": -1.2918
+        ".NET": -4.6079,
+        "A/B testi": -1.4185,
+        "AWS": -1.389,
+        "Airflow": -2.8011,
+        "Android": -5.0599,
+        "Angular": -5.214,
+        "Azure": -2.0641,
+        "Ağ bilgisi": -2.8161,
+        "BI araçları": -3.7869,
+        "C#": -4.0614,
+        "C++": -1.8467,
+        "CI/CD": -1.7963,
+        "Dağıtık sistemler": -1.7747,
+        "Derin öğrenme": -1.6076,
+        "Django/FastAPI": -3.7477,
+        "Docker": -2.2873,
+        "Excel": -7.0058,
+        "Flutter": -5.6195,
+        "GCP": -1.8353,
+        "Git": -2.506,
+        "Go": -2.0641,
+        "GraphQL": -4.4408,
+        "HTML/CSS": -4.9263,
+        "Java": -2.0785,
+        "JavaScript": -2.7017,
+        "Kafka": -2.8161,
+        "Kimlik yönetimi": -3.6736,
+        "Kotlin": -3.1346,
+        "Kubernetes": -1.5677,
+        "LLM": -0.459,
+        "Linux": -3.2922,
+        "Makine öğrenmesi": -0.3414,
+        "Mikroservis": -2.9283,
+        "NLP": -2.3518,
+        "Next.js": -4.8086,
+        "NoSQL": -3.3682,
+        "Node.js": -3.6736,
+        "OWASP": -4.9263,
+        "Olay müdahalesi": -2.8787,
+        "PHP": -5.9072,
+        "PyTorch": -1.1565,
+        "Python": -0.3125,
+        "RAG": -1.7535,
+        "REST API": -2.8949,
+        "React": -2.7291,
+        "React Native": -4.3667,
+        "Redis": -3.3169,
+        "Ruby": -4.1154,
+        "Rust": -3.1556,
+        "SIEM": -5.6195,
+        "SQL": -1.4261,
+        "Scala": -3.4504,
+        "Spark": -2.2267,
+        "Spring": -4.8086,
+        "Swift": -4.3667,
+        "Sızma testi": -4.7032,
+        "Tehdit modelleme": -4.4408,
+        "TensorFlow": -2.05,
+        "Terraform": -2.7153,
+        "Test otomasyonu": -2.7291,
+        "TypeScript": -2.057,
+        "Unity": -4.1726,
+        "Veri ambarı": -2.3518,
+        "Vue": -5.214,
+        "Yapay zekâ araçları": -1.5548,
+        "dbt": -4.0101,
+        "gRPC": -4.2332,
+        "iOS": -4.8086,
+        "İstatistik": -1.8759,
+        "İzleme araçları": -1.2855
       },
       "veri": {
-        ".NET": -6.2364,
-        "A/B testi": -0.9737,
-        "AWS": -1.6617,
-        "Airflow": -1.3766,
-        "Android": -4.2905,
-        "Angular": -5.5432,
-        "Azure": -3.0175,
-        "Ağ bilgisi": -4.1569,
-        "BI araçları": -1.4489,
-        "C#": -6.2364,
-        "C++": -3.8385,
-        "CI/CD": -2.1255,
-        "Dağıtık sistemler": -2.7706,
-        "Derin öğrenme": -3.5973,
-        "Django/FastAPI": -4.6269,
-        "Docker": -2.9405,
-        "Excel": -3.6714,
-        "Flutter": -6.2364,
-        "GCP": -2.142,
-        "Git": -2.1092,
-        "Go": -2.8352,
-        "GraphQL": -5.5432,
-        "HTML/CSS": -6.2364,
-        "Java": -2.5475,
-        "JavaScript": -4.4446,
-        "Kafka": -2.1933,
-        "Kimlik yönetimi": -3.8385,
-        "Kotlin": -4.4446,
-        "Kubernetes": -2.4297,
-        "LLM": -1.4323,
-        "Linux": -4.8501,
-        "Makine öğrenmesi": -0.7983,
-        "Mikroservis": -3.7515,
-        "NLP": -3.8385,
-        "Next.js": -5.1378,
-        "NoSQL": -3.2919,
-        "Node.js": -3.7515,
-        "OWASP": -6.2364,
-        "Olay müdahalesi": -3.5973,
-        "PHP": -6.2364,
-        "PyTorch": -2.9783,
-        "Python": -0.1656,
-        "RAG": -3.4638,
-        "REST API": -3.7515,
-        "React": -4.4446,
-        "React Native": -6.2364,
-        "Redis": -4.6269,
-        "Ruby": -5.1378,
-        "Rust": -3.9338,
-        "SIEM": -4.8501,
-        "SQL": -0.1293,
-        "Scala": -3.0583,
-        "Spark": -1.5729,
-        "Spring": -4.4446,
-        "Swift": -6.2364,
-        "Sızma testi": -6.2364,
-        "Tehdit modelleme": -6.2364,
-        "TensorFlow": -3.5973,
-        "Terraform": -2.9042,
-        "Test otomasyonu": -2.8352,
-        "TypeScript": -3.4032,
-        "Unity": -4.0391,
-        "Veri ambarı": -0.8382,
-        "Vue": -5.1378,
-        "Yapay zekâ araçları": -1.6212,
-        "dbt": -1.2125,
-        "gRPC": -5.5432,
-        "iOS": -5.1378,
-        "İstatistik": -0.7557,
-        "İzleme araçları": -1.8175
+        ".NET": -6.2226,
+        "A/B testi": -0.9861,
+        "AWS": -1.6479,
+        "Airflow": -1.3863,
+        "Android": -4.6131,
+        "Angular": -5.5294,
+        "Azure": -3.0445,
+        "Ağ bilgisi": -4.1431,
+        "BI araçları": -1.469,
+        "C#": -6.2226,
+        "C++": -3.8247,
+        "CI/CD": -2.1282,
+        "Dağıtık sistemler": -2.7568,
+        "Derin öğrenme": -3.5835,
+        "Django/FastAPI": -4.6131,
+        "Docker": -2.9645,
+        "Excel": -3.7377,
+        "Flutter": -6.2226,
+        "GCP": -2.1621,
+        "Git": -2.1117,
+        "Go": -2.8214,
+        "GraphQL": -5.5294,
+        "HTML/CSS": -6.2226,
+        "Java": -2.5337,
+        "JavaScript": -4.4308,
+        "Kafka": -2.2152,
+        "Kimlik yönetimi": -3.92,
+        "Kotlin": -4.4308,
+        "Kubernetes": -2.4159,
+        "LLM": -1.4268,
+        "Linux": -4.8363,
+        "Makine öğrenmesi": -0.7889,
+        "Mikroservis": -3.7377,
+        "NLP": -3.8247,
+        "Next.js": -5.124,
+        "NoSQL": -3.2781,
+        "Node.js": -3.7377,
+        "OWASP": -6.2226,
+        "Olay müdahalesi": -3.5835,
+        "PHP": -6.2226,
+        "PyTorch": -3.0037,
+        "Python": -0.1681,
+        "RAG": -3.5145,
+        "REST API": -3.7377,
+        "React": -4.4308,
+        "React Native": -6.2226,
+        "Redis": -4.6131,
+        "Ruby": -5.124,
+        "Rust": -3.92,
+        "SIEM": -4.8363,
+        "SQL": -0.1313,
+        "Scala": -3.0445,
+        "Spark": -1.5686,
+        "Spring": -4.4308,
+        "Swift": -6.2226,
+        "Sızma testi": -6.2226,
+        "Tehdit modelleme": -6.2226,
+        "TensorFlow": -3.6576,
+        "Terraform": -2.8904,
+        "Test otomasyonu": -2.8214,
+        "TypeScript": -3.3894,
+        "Unity": -4.2767,
+        "Veri ambarı": -0.8519,
+        "Vue": -5.124,
+        "Yapay zekâ araçları": -1.6075,
+        "dbt": -1.2186,
+        "gRPC": -5.5294,
+        "iOS": -6.2226,
+        "İstatistik": -0.7587,
+        "İzleme araçları": -1.8159
       },
       "guvenlik": {
         ".NET": -5.4308,
         "A/B testi": -4.0445,
         "AWS": -0.6489,
         "Airflow": -5.8363,
-        "Android": -3.6962,
+        "Android": -3.7568,
         "Angular": -5.8363,
-        "Azure": -1.5322,
-        "Ağ bilgisi": -1.4925,
+        "Azure": -1.539,
+        "Ağ bilgisi": -1.486,
         "BI araçları": -5.4308,
         "C#": -4.5835,
-        "C++": -2.7228,
-        "CI/CD": -0.9236,
-        "Dağıtık sistemler": -2.0751,
+        "C++": -2.7452,
+        "CI/CD": -0.9163,
+        "Dağıtık sistemler": -2.0635,
         "Derin öğrenme": -5.4308,
         "Django/FastAPI": -4.3322,
         "Docker": -2.6582,
         "Excel": -6.5294,
         "Flutter": -6.5294,
-        "GCP": -1.1267,
-        "Git": -1.8566,
-        "Go": -0.9236,
+        "GCP": -1.1358,
+        "Git": -1.8381,
+        "Go": -0.9163,
         "GraphQL": -4.0445,
         "HTML/CSS": -5.8363,
-        "Java": -2.0186,
-        "JavaScript": -2.2528,
-        "Kafka": -3.4384,
-        "Kimlik yönetimi": -1.0571,
-        "Kotlin": -3.3939,
-        "Kubernetes": -0.9199,
-        "LLM": -1.0405,
-        "Linux": -1.6931,
+        "Java": -2.0296,
+        "JavaScript": -2.2667,
+        "Kafka": -3.4849,
+        "Kimlik yönetimi": -1.0488,
+        "Kotlin": -3.4384,
+        "Kubernetes": -0.9126,
+        "LLM": -1.0364,
+        "Linux": -1.7011,
         "Makine öğrenmesi": -1.7758,
         "Mikroservis": -3.0954,
         "NLP": -6.5294,
@@ -4458,544 +4458,544 @@
         "NoSQL": -3.8904,
         "Node.js": -3.6962,
         "OWASP": -1.9968,
-        "Olay müdahalesi": -0.9422,
+        "Olay müdahalesi": -0.9384,
         "PHP": -5.1431,
         "PyTorch": -5.4308,
         "Python": -0.4291,
         "RAG": -3.8214,
         "REST API": -3.1282,
-        "React": -2.7682,
-        "React Native": -3.4849,
+        "React": -2.7228,
+        "React Native": -3.3939,
         "Redis": -3.9645,
         "Ruby": -3.0954,
         "Rust": -2.5041,
-        "SIEM": -1.2771,
-        "SQL": -1.7091,
+        "SIEM": -1.2667,
+        "SQL": -1.6931,
         "Scala": -4.45,
         "Spark": -3.8904,
         "Spring": -4.7377,
         "Swift": -5.4308,
-        "Sızma testi": -1.5188,
+        "Sızma testi": -1.5121,
         "Tehdit modelleme": -1.0488,
         "TensorFlow": -5.4308,
-        "Terraform": -1.5255,
-        "Test otomasyonu": -3.1621,
-        "TypeScript": -1.7091,
+        "Terraform": -1.5188,
+        "Test otomasyonu": -3.1972,
+        "TypeScript": -1.6931,
         "Unity": -5.8363,
-        "Veri ambarı": -3.0329,
+        "Veri ambarı": -3.0637,
         "Vue": -5.8363,
-        "Yapay zekâ araçları": -1.2824,
+        "Yapay zekâ araçları": -1.2771,
         "dbt": -6.5294,
         "gRPC": -4.3322,
-        "iOS": -3.7568,
+        "iOS": -3.8214,
         "İstatistik": -4.5835,
         "İzleme araçları": -2.2119
       },
       "devops": {
-        ".NET": -4.2469,
-        "A/B testi": -3.6109,
-        "AWS": -0.5919,
-        "Airflow": -3.4484,
-        "Android": -3.7361,
-        "Angular": -5.3455,
-        "Azure": -1.4743,
-        "Ağ bilgisi": -0.6122,
-        "BI araçları": -4.3647,
-        "C#": -3.5538,
-        "C++": -1.9223,
-        "CI/CD": -0.9187,
-        "Dağıtık sistemler": -1.1359,
-        "Derin öğrenme": -5.751,
-        "Django/FastAPI": -4.4982,
-        "Docker": -1.9115,
-        "Excel": -5.751,
-        "Flutter": -6.4441,
-        "GCP": -1.213,
-        "Git": -1.3382,
-        "Go": -0.872,
-        "GraphQL": -3.8792,
-        "HTML/CSS": -4.3647,
-        "Java": -2.0497,
-        "JavaScript": -2.8606,
-        "Kafka": -2.6829,
-        "Kimlik yönetimi": -1.6905,
-        "Kotlin": -3.7361,
-        "Kubernetes": -0.4909,
-        "LLM": -2.0253,
-        "Linux": -0.9227,
-        "Makine öğrenmesi": -2.0133,
-        "Mikroservis": -2.594,
-        "NLP": -5.751,
-        "Next.js": -4.4982,
-        "NoSQL": -2.6599,
-        "Node.js": -3.2253,
-        "OWASP": -5.751,
-        "Olay müdahalesi": -1.1066,
-        "PHP": -5.0578,
-        "PyTorch": -4.8347,
-        "Python": -0.4452,
-        "RAG": -3.8051,
-        "REST API": -2.8888,
-        "React": -2.9178,
-        "React Native": -3.8792,
-        "Redis": -2.8606,
-        "Ruby": -3.186,
-        "Rust": -2.1266,
-        "SIEM": -3.3531,
-        "SQL": -1.5169,
-        "Scala": -5.0578,
-        "Spark": -3.6715,
-        "Spring": -4.4982,
-        "Swift": -3.9592,
-        "Sızma testi": -5.751,
-        "Tehdit modelleme": -5.0578,
-        "TensorFlow": -5.0578,
-        "Terraform": -0.6603,
-        "Test otomasyonu": -2.9784,
-        "TypeScript": -1.9555,
-        "Unity": -5.751,
-        "Veri ambarı": -2.6155,
-        "Vue": -5.751,
-        "Yapay zekâ araçları": -1.6078,
-        "dbt": -3.8792,
-        "gRPC": -4.6524,
-        "iOS": -3.9592,
-        "İstatistik": -3.9592,
-        "İzleme araçları": -0.5608
+        ".NET": -4.2389,
+        "A/B testi": -3.6029,
+        "AWS": -0.5984,
+        "Airflow": -3.4404,
+        "Android": -3.7971,
+        "Angular": -5.3375,
+        "Azure": -1.4733,
+        "Ağ bilgisi": -0.619,
+        "BI araçları": -4.3567,
+        "C#": -3.5458,
+        "C++": -1.9253,
+        "CI/CD": -0.9308,
+        "Dağıtık sistemler": -1.1529,
+        "Derin öğrenme": -5.743,
+        "Django/FastAPI": -4.4902,
+        "Docker": -1.9144,
+        "Excel": -5.743,
+        "Flutter": -6.4362,
+        "GCP": -1.2212,
+        "Git": -1.3672,
+        "Go": -0.8793,
+        "GraphQL": -3.8712,
+        "HTML/CSS": -4.3567,
+        "Java": -2.0541,
+        "JavaScript": -2.8526,
+        "Kafka": -2.6985,
+        "Kimlik yönetimi": -1.7177,
+        "Kotlin": -3.7281,
+        "Kubernetes": -0.4986,
+        "LLM": -2.0173,
+        "Linux": -0.9308,
+        "Makine öğrenmesi": -2.0294,
+        "Mikroservis": -2.586,
+        "NLP": -5.743,
+        "Next.js": -4.4902,
+        "NoSQL": -2.652,
+        "Node.js": -3.2173,
+        "OWASP": -6.4362,
+        "Olay müdahalesi": -1.1229,
+        "PHP": -5.0499,
+        "PyTorch": -4.8267,
+        "Python": -0.4472,
+        "RAG": -3.7971,
+        "REST API": -2.8808,
+        "React": -2.9098,
+        "React Native": -3.8712,
+        "Redis": -2.8526,
+        "Ruby": -3.1781,
+        "Rust": -2.1321,
+        "SIEM": -3.3916,
+        "SQL": -1.5383,
+        "Scala": -5.0499,
+        "Spark": -3.6636,
+        "Spring": -4.4902,
+        "Swift": -3.9512,
+        "Sızma testi": -5.743,
+        "Tehdit modelleme": -5.0499,
+        "TensorFlow": -5.0499,
+        "Terraform": -0.6678,
+        "Test otomasyonu": -2.9704,
+        "TypeScript": -1.9475,
+        "Unity": -6.4362,
+        "Veri ambarı": -2.6295,
+        "Vue": -5.743,
+        "Yapay zekâ araçları": -1.624,
+        "dbt": -3.8712,
+        "gRPC": -4.6444,
+        "iOS": -4.0383,
+        "İstatistik": -3.9512,
+        "İzleme araçları": -0.5669
       },
       "mobil": {
-        ".NET": -5.0814,
-        "A/B testi": -2.2482,
-        "AWS": -3.2896,
-        "Airflow": -5.0814,
-        "Android": -0.2451,
-        "Angular": -5.0814,
-        "Azure": -4.3883,
-        "Ağ bilgisi": -2.191,
-        "BI araçları": -5.0814,
-        "C#": -5.0814,
-        "C++": -2.8842,
-        "CI/CD": -1.2528,
-        "Dağıtık sistemler": -3.002,
-        "Derin öğrenme": -5.0814,
-        "Django/FastAPI": -4.3883,
-        "Docker": -5.0814,
-        "Excel": -5.0814,
-        "Flutter": -1.5849,
-        "GCP": -4.3883,
-        "Git": -1.7141,
-        "Go": -2.7788,
-        "GraphQL": -2.7788,
-        "HTML/CSS": -5.0814,
-        "Java": -1.4438,
-        "JavaScript": -2.191,
-        "Kafka": -3.6951,
-        "Kimlik yönetimi": -3.9828,
-        "Kotlin": -0.354,
-        "Kubernetes": -3.6951,
-        "LLM": -1.6802,
-        "Linux": -3.472,
-        "Makine öğrenmesi": -2.4423,
-        "Mikroservis": -4.3883,
-        "NLP": -5.0814,
-        "Next.js": -5.0814,
-        "NoSQL": -3.6951,
-        "Node.js": -3.9828,
-        "OWASP": -5.0814,
-        "Olay müdahalesi": -4.3883,
-        "PHP": -5.0814,
-        "PyTorch": -5.0814,
-        "Python": -2.5165,
-        "RAG": -3.2896,
-        "REST API": -1.8233,
-        "React": -2.0369,
-        "React Native": -1.2313,
-        "Redis": -4.3883,
-        "Ruby": -3.6951,
-        "Rust": -2.2482,
-        "SIEM": -5.0814,
-        "SQL": -3.002,
-        "Scala": -5.0814,
-        "Spark": -4.3883,
-        "Spring": -4.3883,
-        "Swift": -0.4863,
-        "Sızma testi": -5.0814,
-        "Tehdit modelleme": -4.3883,
-        "TensorFlow": -5.0814,
-        "Terraform": -3.6951,
-        "Test otomasyonu": -1.6157,
-        "TypeScript": -1.9459,
-        "Unity": -3.9828,
-        "Veri ambarı": -3.9828,
-        "Vue": -4.3883,
-        "Yapay zekâ araçları": -1.1496,
-        "dbt": -4.3883,
-        "gRPC": -3.9828,
-        "iOS": -0.3452,
-        "İstatistik": -5.0814,
-        "İzleme araçları": -1.7856
+        ".NET": -5.0499,
+        "A/B testi": -2.2166,
+        "AWS": -3.2581,
+        "Airflow": -5.0499,
+        "Android": -0.2541,
+        "Angular": -5.0499,
+        "Azure": -4.3567,
+        "Ağ bilgisi": -2.1595,
+        "BI araçları": -5.0499,
+        "C#": -5.0499,
+        "C++": -2.8526,
+        "CI/CD": -1.2212,
+        "Dağıtık sistemler": -2.9704,
+        "Derin öğrenme": -5.0499,
+        "Django/FastAPI": -4.3567,
+        "Docker": -5.0499,
+        "Excel": -5.0499,
+        "Flutter": -1.7177,
+        "GCP": -4.3567,
+        "Git": -1.8718,
+        "Go": -2.7473,
+        "GraphQL": -2.7473,
+        "HTML/CSS": -5.0499,
+        "Java": -1.4123,
+        "JavaScript": -2.1595,
+        "Kafka": -3.6636,
+        "Kimlik yönetimi": -3.9512,
+        "Kotlin": -0.3677,
+        "Kubernetes": -3.6636,
+        "LLM": -1.6487,
+        "Linux": -3.4404,
+        "Makine öğrenmesi": -2.4108,
+        "Mikroservis": -4.3567,
+        "NLP": -5.0499,
+        "Next.js": -5.0499,
+        "NoSQL": -3.6636,
+        "Node.js": -3.9512,
+        "OWASP": -5.0499,
+        "Olay müdahalesi": -4.3567,
+        "PHP": -5.0499,
+        "PyTorch": -5.0499,
+        "Python": -2.4849,
+        "RAG": -3.2581,
+        "REST API": -2.0053,
+        "React": -2.0053,
+        "React Native": -1.1997,
+        "Redis": -4.3567,
+        "Ruby": -3.6636,
+        "Rust": -2.2166,
+        "SIEM": -5.0499,
+        "SQL": -2.9704,
+        "Scala": -5.0499,
+        "Spark": -4.3567,
+        "Spring": -4.3567,
+        "Swift": -0.5066,
+        "Sızma testi": -5.0499,
+        "Tehdit modelleme": -4.3567,
+        "TensorFlow": -5.0499,
+        "Terraform": -3.6636,
+        "Test otomasyonu": -1.5841,
+        "TypeScript": -1.9144,
+        "Unity": -3.9512,
+        "Veri ambarı": -3.9512,
+        "Vue": -4.3567,
+        "Yapay zekâ araçları": -1.118,
+        "dbt": -4.3567,
+        "gRPC": -3.9512,
+        "iOS": -0.3585,
+        "İstatistik": -5.0499,
+        "İzleme araçları": -1.754
       },
       "oyun": {
-        ".NET": -3.2189,
-        "A/B testi": -2.5257,
-        "AWS": -3.2189,
-        "Airflow": -3.912,
-        "Android": -1.0217,
-        "Angular": -3.912,
-        "Azure": -3.912,
-        "Ağ bilgisi": -1.3471,
-        "BI araçları": -3.2189,
-        "C#": -0.734,
-        "C++": -0.8675,
-        "CI/CD": -1.8326,
-        "Dağıtık sistemler": -2.8134,
-        "Derin öğrenme": -3.912,
-        "Django/FastAPI": -3.912,
-        "Docker": -3.2189,
-        "Excel": -2.8134,
-        "Flutter": -3.912,
-        "GCP": -3.2189,
-        "Git": -1.8326,
-        "Go": -2.5257,
-        "GraphQL": -3.912,
-        "HTML/CSS": -3.912,
-        "Java": -2.3026,
-        "JavaScript": -3.912,
-        "Kafka": -3.912,
-        "Kimlik yönetimi": -3.912,
-        "Kotlin": -2.8134,
-        "Kubernetes": -2.5257,
-        "LLM": -2.8134,
-        "Linux": -2.5257,
-        "Makine öğrenmesi": -3.912,
-        "Mikroservis": -3.912,
-        "NLP": -3.912,
-        "Next.js": -3.912,
-        "NoSQL": -3.2189,
-        "Node.js": -3.912,
-        "OWASP": -3.912,
-        "Olay müdahalesi": -3.2189,
-        "PHP": -3.912,
-        "PyTorch": -3.912,
-        "Python": -2.5257,
-        "RAG": -3.912,
-        "REST API": -3.912,
-        "React": -3.912,
-        "React Native": -3.912,
-        "Redis": -3.2189,
-        "Ruby": -3.912,
-        "Rust": -2.5257,
-        "SIEM": -3.912,
-        "SQL": -2.5257,
-        "Scala": -3.912,
-        "Spark": -3.912,
-        "Spring": -3.912,
-        "Swift": -3.2189,
-        "Sızma testi": -3.912,
-        "Tehdit modelleme": -3.912,
-        "TensorFlow": -3.912,
-        "Terraform": -3.912,
-        "Test otomasyonu": -2.5257,
-        "TypeScript": -3.912,
-        "Unity": -0.5108,
-        "Veri ambarı": -2.8134,
-        "Vue": -3.912,
-        "Yapay zekâ araçları": -1.1394,
-        "dbt": -3.912,
-        "gRPC": -3.912,
-        "iOS": -1.0788,
-        "İstatistik": -3.2189,
-        "İzleme araçları": -2.8134
+        ".NET": -3.7842,
+        "A/B testi": -3.091,
+        "AWS": -3.091,
+        "Airflow": -3.7842,
+        "Android": -1.0761,
+        "Angular": -3.7842,
+        "Azure": -3.7842,
+        "Ağ bilgisi": -1.3863,
+        "BI araçları": -3.7842,
+        "C#": -0.7397,
+        "C++": -0.7397,
+        "CI/CD": -1.7047,
+        "Dağıtık sistemler": -2.6856,
+        "Derin öğrenme": -3.7842,
+        "Django/FastAPI": -3.7842,
+        "Docker": -3.091,
+        "Excel": -2.6856,
+        "Flutter": -3.7842,
+        "GCP": -3.091,
+        "Git": -1.8383,
+        "Go": -2.3979,
+        "GraphQL": -3.7842,
+        "HTML/CSS": -3.7842,
+        "Java": -2.3979,
+        "JavaScript": -3.7842,
+        "Kafka": -3.7842,
+        "Kimlik yönetimi": -3.7842,
+        "Kotlin": -3.091,
+        "Kubernetes": -2.3979,
+        "LLM": -3.091,
+        "Linux": -2.3979,
+        "Makine öğrenmesi": -3.7842,
+        "Mikroservis": -3.7842,
+        "NLP": -3.7842,
+        "Next.js": -3.7842,
+        "NoSQL": -3.091,
+        "Node.js": -3.7842,
+        "OWASP": -3.7842,
+        "Olay müdahalesi": -3.091,
+        "PHP": -3.7842,
+        "PyTorch": -3.7842,
+        "Python": -2.3979,
+        "RAG": -3.7842,
+        "REST API": -3.7842,
+        "React": -3.7842,
+        "React Native": -3.7842,
+        "Redis": -3.091,
+        "Ruby": -3.7842,
+        "Rust": -2.3979,
+        "SIEM": -3.7842,
+        "SQL": -3.091,
+        "Scala": -3.7842,
+        "Spark": -3.7842,
+        "Spring": -3.7842,
+        "Swift": -3.7842,
+        "Sızma testi": -3.7842,
+        "Tehdit modelleme": -3.7842,
+        "TensorFlow": -3.7842,
+        "Terraform": -3.7842,
+        "Test otomasyonu": -2.3979,
+        "TypeScript": -3.7842,
+        "Unity": -0.5261,
+        "Veri ambarı": -3.7842,
+        "Vue": -3.7842,
+        "Yapay zekâ araçları": -1.1451,
+        "dbt": -3.7842,
+        "gRPC": -3.7842,
+        "iOS": -1.1451,
+        "İstatistik": -3.091,
+        "İzleme araçları": -2.6856
       },
       "qa": {
-        ".NET": -4.2905,
-        "A/B testi": -4.2905,
-        "AWS": -1.5824,
-        "Airflow": -4.2905,
-        "Android": -1.8926,
-        "Angular": -4.2905,
-        "Azure": -2.681,
-        "Ağ bilgisi": -1.9879,
-        "BI araçları": -3.1918,
-        "C#": -3.1918,
-        "C++": -1.4001,
-        "CI/CD": -0.5528,
-        "Dağıtık sistemler": -2.211,
-        "Derin öğrenme": -4.2905,
-        "Django/FastAPI": -4.2905,
-        "Docker": -1.5179,
-        "Excel": -2.681,
-        "Flutter": -4.2905,
-        "GCP": -2.681,
-        "Git": -0.9583,
-        "Go": -3.1918,
-        "GraphQL": -3.5973,
-        "HTML/CSS": -4.2905,
-        "Java": -1.1124,
-        "JavaScript": -1.8926,
-        "Kafka": -4.2905,
-        "Kimlik yönetimi": -4.2905,
-        "Kotlin": -3.5973,
-        "Kubernetes": -1.6514,
-        "LLM": -1.5179,
-        "Linux": -1.1124,
-        "Makine öğrenmesi": -1.7255,
-        "Mikroservis": -2.211,
-        "NLP": -4.2905,
-        "Next.js": -3.5973,
-        "NoSQL": -2.681,
-        "Node.js": -4.2905,
-        "OWASP": -3.5973,
-        "Olay müdahalesi": -4.2905,
-        "PHP": -4.2905,
-        "PyTorch": -3.5973,
-        "Python": -0.3784,
-        "RAG": -3.5973,
-        "REST API": -1.5179,
-        "React": -3.5973,
-        "React Native": -3.5973,
-        "Redis": -2.9042,
-        "Ruby": -3.5973,
-        "Rust": -3.5973,
-        "SIEM": -2.9042,
-        "SQL": -1.2947,
-        "Scala": -4.2905,
-        "Spark": -3.5973,
-        "Spring": -4.2905,
-        "Swift": -3.5973,
-        "Sızma testi": -4.2905,
-        "Tehdit modelleme": -4.2905,
-        "TensorFlow": -4.2905,
-        "Terraform": -3.1918,
-        "Test otomasyonu": -0.2651,
-        "TypeScript": -2.211,
-        "Unity": -4.2905,
-        "Veri ambarı": -4.2905,
-        "Vue": -4.2905,
-        "Yapay zekâ araçları": -1.5824,
-        "dbt": -4.2905,
-        "gRPC": -3.1918,
-        "iOS": -1.8926,
-        "İstatistik": -3.1918,
-        "İzleme araçları": -1.8926
+        ".NET": -4.3041,
+        "A/B testi": -4.3041,
+        "AWS": -1.596,
+        "Airflow": -4.3041,
+        "Android": -1.9062,
+        "Angular": -4.3041,
+        "Azure": -2.6946,
+        "Ağ bilgisi": -2.0015,
+        "BI araçları": -2.9178,
+        "C#": -3.2055,
+        "C++": -1.4137,
+        "CI/CD": -0.5664,
+        "Dağıtık sistemler": -2.2246,
+        "Derin öğrenme": -4.3041,
+        "Django/FastAPI": -4.3041,
+        "Docker": -1.5315,
+        "Excel": -2.6946,
+        "Flutter": -4.3041,
+        "GCP": -2.6946,
+        "Git": -0.9719,
+        "Go": -3.2055,
+        "GraphQL": -3.6109,
+        "HTML/CSS": -4.3041,
+        "Java": -1.126,
+        "JavaScript": -1.9062,
+        "Kafka": -4.3041,
+        "Kimlik yönetimi": -4.3041,
+        "Kotlin": -3.6109,
+        "Kubernetes": -1.665,
+        "LLM": -1.5315,
+        "Linux": -1.126,
+        "Makine öğrenmesi": -1.7391,
+        "Mikroservis": -2.2246,
+        "NLP": -4.3041,
+        "Next.js": -3.6109,
+        "NoSQL": -2.6946,
+        "Node.js": -4.3041,
+        "OWASP": -3.6109,
+        "Olay müdahalesi": -4.3041,
+        "PHP": -4.3041,
+        "PyTorch": -3.6109,
+        "Python": -0.392,
+        "RAG": -3.6109,
+        "REST API": -1.5315,
+        "React": -3.6109,
+        "React Native": -3.6109,
+        "Redis": -2.9178,
+        "Ruby": -3.6109,
+        "Rust": -3.6109,
+        "SIEM": -2.9178,
+        "SQL": -1.2595,
+        "Scala": -4.3041,
+        "Spark": -3.6109,
+        "Spring": -4.3041,
+        "Swift": -3.6109,
+        "Sızma testi": -4.3041,
+        "Tehdit modelleme": -4.3041,
+        "TensorFlow": -4.3041,
+        "Terraform": -3.2055,
+        "Test otomasyonu": -0.2787,
+        "TypeScript": -2.2246,
+        "Unity": -4.3041,
+        "Veri ambarı": -4.3041,
+        "Vue": -4.3041,
+        "Yapay zekâ araçları": -1.596,
+        "dbt": -4.3041,
+        "gRPC": -3.2055,
+        "iOS": -1.9062,
+        "İstatistik": -2.9178,
+        "İzleme araçları": -1.9062
       },
       "gomulu": {
-        ".NET": -4.7362,
-        "A/B testi": -2.9444,
-        "AWS": -2.9444,
-        "Airflow": -4.0431,
-        "Android": -3.3499,
-        "Angular": -4.7362,
-        "Azure": -4.0431,
-        "Ağ bilgisi": -1.8458,
-        "BI araçları": -3.6376,
-        "C#": -4.7362,
-        "C++": -0.1512,
-        "CI/CD": -1.2397,
-        "Dağıtık sistemler": -1.9636,
-        "Derin öğrenme": -1.7918,
-        "Django/FastAPI": -3.6376,
-        "Docker": -2.2513,
-        "Excel": -4.7362,
-        "Flutter": -4.7362,
-        "GCP": -4.0431,
-        "Git": -1.6007,
-        "Go": -2.0971,
-        "GraphQL": -4.0431,
-        "HTML/CSS": -4.7362,
-        "Java": -2.4336,
-        "JavaScript": -4.0431,
-        "Kafka": -4.7362,
-        "Kimlik yönetimi": -4.7362,
-        "Kotlin": -3.6376,
-        "Kubernetes": -2.9444,
-        "LLM": -1.9636,
-        "Linux": -0.8044,
-        "Makine öğrenmesi": -1.0726,
-        "Mikroservis": -3.6376,
-        "NLP": -4.7362,
-        "Next.js": -4.0431,
-        "NoSQL": -4.7362,
-        "Node.js": -4.7362,
-        "OWASP": -4.7362,
-        "Olay müdahalesi": -4.0431,
-        "PHP": -4.7362,
-        "PyTorch": -2.1712,
-        "Python": -0.3542,
-        "RAG": -3.3499,
-        "REST API": -3.6376,
-        "React": -2.7903,
-        "React Native": -4.0431,
-        "Redis": -4.7362,
-        "Ruby": -3.3499,
-        "Rust": -1.5173,
-        "SIEM": -4.7362,
-        "SQL": -2.9444,
-        "Scala": -4.7362,
-        "Spark": -4.0431,
-        "Spring": -2.7903,
-        "Swift": -4.7362,
-        "Sızma testi": -4.0431,
-        "Tehdit modelleme": -4.7362,
-        "TensorFlow": -2.539,
-        "Terraform": -4.7362,
-        "Test otomasyonu": -1.6452,
-        "TypeScript": -2.7903,
-        "Unity": -3.6376,
-        "Veri ambarı": -4.0431,
-        "Vue": -4.7362,
-        "Yapay zekâ araçları": -2.9444,
-        "dbt": -4.7362,
-        "gRPC": -4.7362,
-        "iOS": -4.7362,
-        "İstatistik": -2.9444,
-        "İzleme araçları": -2.3383
+        ".NET": -4.7274,
+        "A/B testi": -2.9356,
+        "AWS": -2.9356,
+        "Airflow": -4.0342,
+        "Android": -3.3411,
+        "Angular": -4.7274,
+        "Azure": -4.0342,
+        "Ağ bilgisi": -1.837,
+        "BI araçları": -3.6288,
+        "C#": -4.7274,
+        "C++": -0.1527,
+        "CI/CD": -1.2617,
+        "Dağıtık sistemler": -1.9548,
+        "Derin öğrenme": -1.7829,
+        "Django/FastAPI": -3.6288,
+        "Docker": -2.2425,
+        "Excel": -4.7274,
+        "Flutter": -4.7274,
+        "GCP": -4.0342,
+        "Git": -1.5919,
+        "Go": -2.0883,
+        "GraphQL": -4.0342,
+        "HTML/CSS": -4.7274,
+        "Java": -2.4248,
+        "JavaScript": -4.0342,
+        "Kafka": -4.7274,
+        "Kimlik yönetimi": -4.7274,
+        "Kotlin": -3.6288,
+        "Kubernetes": -2.9356,
+        "LLM": -1.9548,
+        "Linux": -0.8154,
+        "Makine öğrenmesi": -1.0638,
+        "Mikroservis": -3.6288,
+        "NLP": -4.7274,
+        "Next.js": -4.0342,
+        "NoSQL": -4.7274,
+        "Node.js": -4.7274,
+        "OWASP": -4.7274,
+        "Olay müdahalesi": -4.0342,
+        "PHP": -4.7274,
+        "PyTorch": -2.1624,
+        "Python": -0.3454,
+        "RAG": -3.3411,
+        "REST API": -3.6288,
+        "React": -2.7815,
+        "React Native": -4.0342,
+        "Redis": -4.7274,
+        "Ruby": -3.3411,
+        "Rust": -1.5085,
+        "SIEM": -4.7274,
+        "SQL": -2.9356,
+        "Scala": -4.7274,
+        "Spark": -4.0342,
+        "Spring": -2.7815,
+        "Swift": -4.7274,
+        "Sızma testi": -4.0342,
+        "Tehdit modelleme": -4.7274,
+        "TensorFlow": -2.5302,
+        "Terraform": -4.7274,
+        "Test otomasyonu": -1.6363,
+        "TypeScript": -2.7815,
+        "Unity": -3.6288,
+        "Veri ambarı": -4.0342,
+        "Vue": -4.7274,
+        "Yapay zekâ araçları": -2.9356,
+        "dbt": -4.7274,
+        "gRPC": -4.7274,
+        "iOS": -4.7274,
+        "İstatistik": -2.9356,
+        "İzleme araçları": -2.3295
       }
     },
     "absent": {
       "web": {
-        ".NET": -0.0283,
-        "A/B testi": -0.0743,
+        ".NET": -0.0287,
+        "A/B testi": -0.0749,
         "AWS": -0.3916,
-        "Airflow": -0.0283,
-        "Android": -0.0271,
-        "Angular": -0.019,
-        "Azure": -0.1607,
-        "Ağ bilgisi": -0.1714,
+        "Airflow": -0.0287,
+        "Android": -0.0272,
+        "Angular": -0.0194,
+        "Azure": -0.1602,
+        "Ağ bilgisi": -0.1691,
         "BI araçları": -0.0129,
-        "C#": -0.0602,
-        "C++": -0.237,
-        "CI/CD": -0.2874,
-        "Dağıtık sistemler": -0.3872,
-        "Derin öğrenme": -0.0117,
+        "C#": -0.0611,
+        "C++": -0.2386,
+        "CI/CD": -0.2887,
+        "Dağıtık sistemler": -0.3905,
+        "Derin öğrenme": -0.0118,
         "Django/FastAPI": -0.0322,
-        "Docker": -0.1436,
-        "Excel": -0.0049,
+        "Docker": -0.1444,
+        "Excel": -0.0042,
         "Flutter": -0.0019,
-        "GCP": -0.2139,
-        "Git": -0.1885,
-        "Go": -0.363,
-        "GraphQL": -0.0518,
-        "HTML/CSS": -0.0443,
-        "Java": -0.3421,
-        "JavaScript": -0.194,
-        "Kafka": -0.1102,
-        "Kimlik yönetimi": -0.0841,
-        "Kotlin": -0.0702,
-        "Kubernetes": -0.3528,
-        "LLM": -0.2451,
-        "Linux": -0.144,
-        "Makine öğrenmesi": -0.2223,
-        "Mikroservis": -0.0998,
+        "GCP": -0.213,
+        "Git": -0.1881,
+        "Go": -0.3646,
+        "GraphQL": -0.0515,
+        "HTML/CSS": -0.0444,
+        "Java": -0.3441,
+        "JavaScript": -0.1945,
+        "Kafka": -0.1109,
+        "Kimlik yönetimi": -0.0855,
+        "Kotlin": -0.0704,
+        "Kubernetes": -0.3554,
+        "LLM": -0.2438,
+        "Linux": -0.1426,
+        "Makine öğrenmesi": -0.2205,
+        "Mikroservis": -0.1,
         "NLP": -0.0049,
-        "Next.js": -0.0298,
-        "NoSQL": -0.1554,
-        "Node.js": -0.0841,
-        "OWASP": -0.0057,
-        "Olay müdahalesi": -0.094,
+        "Next.js": -0.0303,
+        "NoSQL": -0.1562,
+        "Node.js": -0.0847,
+        "OWASP": -0.0053,
+        "Olay müdahalesi": -0.0946,
         "PHP": -0.0148,
-        "PyTorch": -0.0275,
-        "Python": -0.7402,
-        "RAG": -0.038,
-        "REST API": -0.1136,
-        "React": -0.2695,
-        "React Native": -0.0198,
-        "Redis": -0.0674,
-        "Ruby": -0.0833,
-        "Rust": -0.1328,
-        "SIEM": -0.0194,
-        "SQL": -0.3855,
-        "Scala": -0.0423,
-        "Spark": -0.049,
-        "Spring": -0.0384,
+        "PyTorch": -0.028,
+        "Python": -0.7395,
+        "RAG": -0.0377,
+        "REST API": -0.1126,
+        "React": -0.2717,
+        "React Native": -0.0202,
+        "Redis": -0.0672,
+        "Ruby": -0.0839,
+        "Rust": -0.1331,
+        "SIEM": -0.0202,
+        "SQL": -0.3871,
+        "Scala": -0.0428,
+        "Spark": -0.0495,
+        "Spring": -0.0385,
         "Swift": -0.0133,
-        "Sızma testi": -0.0034,
+        "Sızma testi": -0.0038,
         "Tehdit modelleme": -0.0095,
         "TensorFlow": -0.0106,
-        "Terraform": -0.1272,
-        "Test otomasyonu": -0.1119,
-        "TypeScript": -0.3295,
-        "Unity": -0.0098,
-        "Veri ambarı": -0.0956,
-        "Vue": -0.0209,
-        "Yapay zekâ araçları": -0.2621,
-        "dbt": -0.0217,
-        "gRPC": -0.0392,
-        "iOS": -0.0244,
-        "İstatistik": -0.0298,
+        "Terraform": -0.1279,
+        "Test otomasyonu": -0.1096,
+        "TypeScript": -0.3304,
+        "Unity": -0.0095,
+        "Veri ambarı": -0.0975,
+        "Vue": -0.021,
+        "Yapay zekâ araçları": -0.2613,
+        "dbt": -0.0221,
+        "gRPC": -0.0389,
+        "iOS": -0.0245,
+        "İstatistik": -0.0283,
         "İzleme araçları": -0.3955
       },
       "backend": {
-        ".NET": -0.0299,
-        "A/B testi": -0.0865,
-        "AWS": -0.5171,
-        "Airflow": -0.0189,
-        "Android": -0.0216,
+        ".NET": -0.0302,
+        "A/B testi": -0.0875,
+        "AWS": -0.5199,
+        "Airflow": -0.0191,
+        "Android": -0.0219,
         "Angular": -0.0081,
-        "Azure": -0.1012,
-        "Ağ bilgisi": -0.0807,
+        "Azure": -0.0994,
+        "Ağ bilgisi": -0.0787,
         "BI araçları": -0.0054,
-        "C#": -0.0493,
-        "C++": -0.0924,
-        "CI/CD": -0.2718,
-        "Dağıtık sistemler": -0.6461,
+        "C#": -0.0499,
+        "C++": -0.0934,
+        "CI/CD": -0.2681,
+        "Dağıtık sistemler": -0.6508,
         "Derin öğrenme": -0.0027,
-        "Django/FastAPI": -0.0578,
-        "Docker": -0.1622,
+        "Django/FastAPI": -0.0584,
+        "Docker": -0.1609,
         "Excel": -0.0027,
         "Flutter": -0.0027,
-        "GCP": -0.1749,
-        "Git": -0.1717,
-        "Go": -0.5171,
-        "GraphQL": -0.0865,
-        "HTML/CSS": -0.0108,
-        "Java": -0.4647,
-        "JavaScript": -0.0635,
-        "Kafka": -0.2859,
-        "Kimlik yönetimi": -0.0924,
-        "Kotlin": -0.2238,
-        "Kubernetes": -0.5216,
-        "LLM": -0.1466,
-        "Linux": -0.0663,
-        "Makine öğrenmesi": -0.1343,
-        "Mikroservis": -0.2039,
+        "GCP": -0.1641,
+        "Git": -0.1673,
+        "Go": -0.5153,
+        "GraphQL": -0.0875,
+        "HTML/CSS": -0.0109,
+        "Java": -0.4711,
+        "JavaScript": -0.0642,
+        "Kafka": -0.2895,
+        "Kimlik yönetimi": -0.0934,
+        "Kotlin": -0.2265,
+        "Kubernetes": -0.5199,
+        "LLM": -0.1483,
+        "Linux": -0.0671,
+        "Makine öğrenmesi": -0.1328,
+        "Mikroservis": -0.1998,
         "NLP": -0.0054,
         "Next.js": -0.0054,
-        "NoSQL": -0.2339,
-        "Node.js": -0.1312,
-        "OWASP": -0.0189,
-        "Olay müdahalesi": -0.1071,
-        "PHP": -0.0326,
+        "NoSQL": -0.2333,
+        "Node.js": -0.1297,
+        "OWASP": -0.0191,
+        "Olay müdahalesi": -0.1024,
+        "PHP": -0.033,
         "PyTorch": -0.0054,
-        "Python": -0.621,
-        "RAG": -0.0189,
-        "REST API": -0.1071,
-        "React": -0.0749,
+        "Python": -0.6252,
+        "RAG": -0.0191,
+        "REST API": -0.1024,
+        "React": -0.0758,
         "React Native": -0.0081,
-        "Redis": -0.1813,
-        "Ruby": -0.1191,
-        "Rust": -0.1435,
+        "Redis": -0.1802,
+        "Ruby": -0.1205,
+        "Rust": -0.1452,
         "SIEM": -0.0054,
-        "SQL": -0.6772,
-        "Scala": -0.0521,
-        "Spark": -0.0493,
-        "Spring": -0.1591,
+        "SQL": -0.6771,
+        "Scala": -0.0527,
+        "Spark": -0.0499,
+        "Spring": -0.1609,
         "Swift": -0.0081,
         "Sızma testi": -0.0027,
-        "Tehdit modelleme": -0.0135,
+        "Tehdit modelleme": -0.0136,
         "TensorFlow": -0.0054,
-        "Terraform": -0.1191,
-        "Test otomasyonu": -0.0924,
-        "TypeScript": -0.1909,
+        "Terraform": -0.1205,
+        "Test otomasyonu": -0.0905,
+        "TypeScript": -0.1867,
         "Unity": -0.0054,
-        "Veri ambarı": -0.0635,
-        "Vue": -0.0216,
-        "Yapay zekâ araçları": -0.2441,
-        "dbt": -0.0135,
-        "gRPC": -0.0606,
-        "iOS": -0.0162,
-        "İstatistik": -0.0108,
-        "İzleme araçları": -0.4395
+        "Veri ambarı": -0.0642,
+        "Vue": -0.0219,
+        "Yapay zekâ araçları": -0.2436,
+        "dbt": -0.0136,
+        "gRPC": -0.0556,
+        "iOS": -0.0163,
+        "İstatistik": -0.0109,
+        "İzleme araçları": -0.437
       },
       "frontend": {
         ".NET": -0.0179,
@@ -5071,180 +5071,180 @@
       },
       "ai": {
         ".NET": -0.01,
-        "A/B testi": -0.2763,
-        "AWS": -0.2883,
-        "Airflow": -0.0632,
-        "Android": -0.0072,
-        "Angular": -0.0054,
-        "Azure": -0.1369,
-        "Ağ bilgisi": -0.0613,
-        "BI araçları": -0.0228,
-        "C#": -0.0182,
-        "C++": -0.1726,
-        "CI/CD": -0.1823,
-        "Dağıtık sistemler": -0.1856,
-        "Derin öğrenme": -0.2243,
-        "Django/FastAPI": -0.0255,
-        "Docker": -0.1084,
+        "A/B testi": -0.2772,
+        "AWS": -0.2868,
+        "Airflow": -0.0627,
+        "Android": -0.0064,
+        "Angular": -0.0055,
+        "Azure": -0.1357,
+        "Ağ bilgisi": -0.0617,
+        "BI araçları": -0.0229,
+        "C#": -0.0174,
+        "C++": -0.1717,
+        "CI/CD": -0.1814,
+        "Dağıtık sistemler": -0.1858,
+        "Derin öğrenme": -0.2236,
+        "Django/FastAPI": -0.0239,
+        "Docker": -0.1071,
         "Excel": -0.0009,
         "Flutter": -0.0036,
-        "GCP": -0.1769,
-        "Git": -0.0865,
-        "Go": -0.1348,
-        "GraphQL": -0.0118,
-        "HTML/CSS": -0.0072,
-        "Java": -0.1338,
-        "JavaScript": -0.069,
-        "Kafka": -0.0632,
-        "Kimlik yönetimi": -0.0255,
-        "Kotlin": -0.0442,
-        "Kubernetes": -0.2333,
-        "LLM": -1.0033,
-        "Linux": -0.0376,
-        "Makine öğrenmesi": -1.2469,
-        "Mikroservis": -0.0546,
-        "NLP": -0.1014,
-        "Next.js": -0.0081,
-        "NoSQL": -0.0348,
-        "Node.js": -0.0255,
-        "OWASP": -0.0072,
-        "Olay müdahalesi": -0.0575,
+        "GCP": -0.1738,
+        "Git": -0.0851,
+        "Go": -0.1357,
+        "GraphQL": -0.0119,
+        "HTML/CSS": -0.0073,
+        "Java": -0.1337,
+        "JavaScript": -0.0694,
+        "Kafka": -0.0617,
+        "Kimlik yönetimi": -0.0257,
+        "Kotlin": -0.0445,
+        "Kubernetes": -0.2339,
+        "LLM": -0.9994,
+        "Linux": -0.0379,
+        "Makine öğrenmesi": -1.2406,
+        "Mikroservis": -0.055,
+        "NLP": -0.1,
+        "Next.js": -0.0082,
+        "NoSQL": -0.0351,
+        "Node.js": -0.0257,
+        "OWASP": -0.0073,
+        "Olay müdahalesi": -0.0579,
         "PHP": -0.0027,
-        "PyTorch": -0.3788,
-        "Python": -1.3218,
-        "RAG": -0.1943,
-        "REST API": -0.0565,
-        "React": -0.0661,
-        "React Native": -0.0127,
-        "Redis": -0.0367,
-        "Ruby": -0.0163,
-        "Rust": -0.0433,
+        "PyTorch": -0.3777,
+        "Python": -1.3154,
+        "RAG": -0.1901,
+        "REST API": -0.0569,
+        "React": -0.0675,
+        "React Native": -0.0128,
+        "Redis": -0.0369,
+        "Ruby": -0.0165,
+        "Rust": -0.0435,
         "SIEM": -0.0036,
-        "SQL": -0.2751,
-        "Scala": -0.032,
-        "Spark": -0.1144,
-        "Spring": -0.0081,
-        "Swift": -0.0127,
-        "Sızma testi": -0.009,
-        "Tehdit modelleme": -0.0118,
-        "TensorFlow": -0.139,
-        "Terraform": -0.068,
-        "Test otomasyonu": -0.068,
-        "TypeScript": -0.1348,
-        "Unity": -0.0173,
-        "Veri ambarı": -0.1014,
-        "Vue": -0.0054,
-        "Yapay zekâ araçları": -0.2367,
-        "dbt": -0.0182,
-        "gRPC": -0.0145,
-        "iOS": -0.009,
-        "İstatistik": -0.1684,
-        "İzleme araçları": -0.3213
+        "SQL": -0.2748,
+        "Scala": -0.0322,
+        "Spark": -0.1142,
+        "Spring": -0.0082,
+        "Swift": -0.0128,
+        "Sızma testi": -0.0091,
+        "Tehdit modelleme": -0.0119,
+        "TensorFlow": -0.1378,
+        "Terraform": -0.0685,
+        "Test otomasyonu": -0.0675,
+        "TypeScript": -0.1368,
+        "Unity": -0.0155,
+        "Veri ambarı": -0.1,
+        "Vue": -0.0055,
+        "Yapay zekâ araçları": -0.2373,
+        "dbt": -0.0183,
+        "gRPC": -0.0146,
+        "iOS": -0.0082,
+        "İstatistik": -0.1663,
+        "İzleme araçları": -0.3237
       },
       "veri": {
         ".NET": -0.002,
-        "A/B testi": -0.4743,
-        "AWS": -0.2105,
-        "Airflow": -0.2909,
-        "Android": -0.0138,
-        "Angular": -0.0039,
-        "Azure": -0.0502,
-        "Ağ bilgisi": -0.0158,
-        "BI araçları": -0.2677,
+        "A/B testi": -0.4668,
+        "AWS": -0.2138,
+        "Airflow": -0.2877,
+        "Android": -0.01,
+        "Angular": -0.004,
+        "Azure": -0.0488,
+        "Ağ bilgisi": -0.016,
+        "BI araçları": -0.2616,
         "C#": -0.002,
-        "C++": -0.0218,
-        "CI/CD": -0.1271,
-        "Dağıtık sistemler": -0.0647,
-        "Derin öğrenme": -0.0278,
-        "Django/FastAPI": -0.0098,
-        "Docker": -0.0543,
-        "Excel": -0.0258,
+        "C++": -0.0221,
+        "CI/CD": -0.1268,
+        "Dağıtık sistemler": -0.0656,
+        "Derin öğrenme": -0.0282,
+        "Django/FastAPI": -0.01,
+        "Docker": -0.053,
+        "Excel": -0.0241,
         "Flutter": -0.002,
-        "GCP": -0.1249,
-        "Git": -0.1293,
-        "Go": -0.0605,
-        "GraphQL": -0.0039,
+        "GCP": -0.1223,
+        "Git": -0.129,
+        "Go": -0.0614,
+        "GraphQL": -0.004,
         "HTML/CSS": -0.002,
-        "Java": -0.0815,
-        "JavaScript": -0.0118,
-        "Kafka": -0.1183,
-        "Kimlik yönetimi": -0.0218,
-        "Kotlin": -0.0118,
-        "Kubernetes": -0.0922,
-        "LLM": -0.2728,
-        "Linux": -0.0079,
-        "Makine öğrenmesi": -0.598,
-        "Mikroservis": -0.0238,
-        "NLP": -0.0218,
-        "Next.js": -0.0059,
-        "NoSQL": -0.0379,
-        "Node.js": -0.0238,
+        "Java": -0.0827,
+        "JavaScript": -0.012,
+        "Kafka": -0.1156,
+        "Kimlik yönetimi": -0.02,
+        "Kotlin": -0.012,
+        "Kubernetes": -0.0935,
+        "LLM": -0.2745,
+        "Linux": -0.008,
+        "Makine öğrenmesi": -0.6058,
+        "Mikroservis": -0.0241,
+        "NLP": -0.0221,
+        "Next.js": -0.006,
+        "NoSQL": -0.0384,
+        "Node.js": -0.0241,
         "OWASP": -0.002,
-        "Olay müdahalesi": -0.0278,
+        "Olay müdahalesi": -0.0282,
         "PHP": -0.002,
-        "PyTorch": -0.0522,
-        "Python": -1.8797,
-        "RAG": -0.0318,
-        "REST API": -0.0238,
-        "React": -0.0118,
+        "PyTorch": -0.0509,
+        "Python": -1.8659,
+        "RAG": -0.0302,
+        "REST API": -0.0241,
+        "React": -0.012,
         "React Native": -0.002,
-        "Redis": -0.0098,
-        "Ruby": -0.0059,
-        "Rust": -0.0198,
-        "SIEM": -0.0079,
-        "SQL": -2.1092,
-        "Scala": -0.0481,
-        "Spark": -0.2325,
-        "Spring": -0.0118,
+        "Redis": -0.01,
+        "Ruby": -0.006,
+        "Rust": -0.02,
+        "SIEM": -0.008,
+        "SQL": -2.0954,
+        "Scala": -0.0488,
+        "Spark": -0.2336,
+        "Spring": -0.012,
         "Swift": -0.002,
         "Sızma testi": -0.002,
         "Tehdit modelleme": -0.002,
-        "TensorFlow": -0.0278,
-        "Terraform": -0.0564,
-        "Test otomasyonu": -0.0605,
-        "TypeScript": -0.0338,
-        "Unity": -0.0178,
-        "Veri ambarı": -0.5665,
-        "Vue": -0.0059,
-        "Yapay zekâ araçları": -0.2202,
-        "dbt": -0.353,
-        "gRPC": -0.0039,
-        "iOS": -0.0059,
-        "İstatistik": -0.6343,
-        "İzleme araçları": -0.1772
+        "TensorFlow": -0.0261,
+        "Terraform": -0.0572,
+        "Test otomasyonu": -0.0614,
+        "TypeScript": -0.0343,
+        "Unity": -0.014,
+        "Veri ambarı": -0.5561,
+        "Vue": -0.006,
+        "Yapay zekâ araçları": -0.2236,
+        "dbt": -0.3505,
+        "gRPC": -0.004,
+        "iOS": -0.002,
+        "İstatistik": -0.6316,
+        "İzleme araçları": -0.1776
       },
       "guvenlik": {
         ".NET": -0.0044,
         "A/B testi": -0.0177,
         "AWS": -0.7395,
         "Airflow": -0.0029,
-        "Android": -0.0251,
+        "Android": -0.0236,
         "Angular": -0.0029,
-        "Azure": -0.2434,
-        "Ağ bilgisi": -0.2547,
+        "Azure": -0.2416,
+        "Ağ bilgisi": -0.2565,
         "BI araçları": -0.0044,
         "C#": -0.0103,
-        "C++": -0.068,
-        "CI/CD": -0.506,
-        "Dağıtık sistemler": -0.1342,
+        "C++": -0.0664,
+        "CI/CD": -0.5108,
+        "Dağıtık sistemler": -0.1358,
         "Derin öğrenme": -0.0044,
         "Django/FastAPI": -0.0132,
         "Docker": -0.0726,
         "Excel": -0.0015,
         "Flutter": -0.0015,
-        "GCP": -0.3917,
-        "Git": -0.1698,
-        "Go": -0.506,
+        "GCP": -0.3874,
+        "Git": -0.1733,
+        "Go": -0.5108,
         "GraphQL": -0.0177,
         "HTML/CSS": -0.0029,
-        "Java": -0.1425,
-        "JavaScript": -0.1111,
-        "Kafka": -0.0326,
-        "Kimlik yönetimi": -0.4269,
-        "Kotlin": -0.0342,
-        "Kubernetes": -0.5084,
-        "LLM": -0.4358,
-        "Linux": -0.2033,
+        "Java": -0.1409,
+        "JavaScript": -0.1094,
+        "Kafka": -0.0311,
+        "Kimlik yönetimi": -0.4313,
+        "Kotlin": -0.0326,
+        "Kubernetes": -0.5133,
+        "LLM": -0.4381,
+        "Linux": -0.2015,
         "Makine öğrenmesi": -0.1855,
         "Mikroservis": -0.0463,
         "NLP": -0.0015,
@@ -5252,469 +5252,469 @@
         "NoSQL": -0.0206,
         "Node.js": -0.0251,
         "OWASP": -0.1459,
-        "Olay müdahalesi": -0.4939,
+        "Olay müdahalesi": -0.4963,
         "PHP": -0.0059,
         "PyTorch": -0.0044,
         "Python": -1.053,
         "RAG": -0.0221,
         "REST API": -0.0448,
-        "React": -0.0648,
-        "React Native": -0.0311,
+        "React": -0.068,
+        "React Native": -0.0342,
         "Redis": -0.0192,
         "Ruby": -0.0463,
         "Rust": -0.0853,
-        "SIEM": -0.3269,
-        "SQL": -0.1997,
+        "SIEM": -0.3309,
+        "SQL": -0.2033,
         "Scala": -0.0117,
         "Spark": -0.0206,
         "Spring": -0.0088,
         "Swift": -0.0044,
-        "Sızma testi": -0.2472,
+        "Sızma testi": -0.249,
         "Tehdit modelleme": -0.4313,
         "TensorFlow": -0.0044,
-        "Terraform": -0.2453,
-        "Test otomasyonu": -0.0433,
-        "TypeScript": -0.1997,
+        "Terraform": -0.2472,
+        "Test otomasyonu": -0.0417,
+        "TypeScript": -0.2033,
         "Unity": -0.0029,
-        "Veri ambarı": -0.0494,
+        "Veri ambarı": -0.0478,
         "Vue": -0.0029,
-        "Yapay zekâ araçları": -0.3249,
+        "Yapay zekâ araçları": -0.3269,
         "dbt": -0.0015,
         "gRPC": -0.0132,
-        "iOS": -0.0236,
+        "iOS": -0.0221,
         "İstatistik": -0.0103,
         "İzleme araçları": -0.116
       },
       "devops": {
-        ".NET": -0.0144,
-        "A/B testi": -0.0274,
-        "AWS": -0.8058,
-        "Airflow": -0.0323,
-        "Android": -0.0241,
+        ".NET": -0.0145,
+        "A/B testi": -0.0276,
+        "AWS": -0.7978,
+        "Airflow": -0.0326,
+        "Android": -0.0227,
         "Angular": -0.0048,
-        "Azure": -0.26,
-        "Ağ bilgisi": -0.7812,
-        "BI araçları": -0.0128,
-        "C#": -0.029,
-        "C++": -0.1581,
-        "CI/CD": -0.5092,
-        "Dağıtık sistemler": -0.3873,
+        "Azure": -0.2603,
+        "Ağ bilgisi": -0.7732,
+        "BI araçları": -0.0129,
+        "C#": -0.0293,
+        "C++": -0.1576,
+        "CI/CD": -0.5013,
+        "Dağıtık sistemler": -0.3794,
         "Derin öğrenme": -0.0032,
-        "Django/FastAPI": -0.0112,
-        "Docker": -0.16,
+        "Django/FastAPI": -0.0113,
+        "Docker": -0.1595,
         "Excel": -0.0032,
         "Flutter": -0.0016,
-        "GCP": -0.3528,
-        "Git": -0.3042,
-        "Go": -0.5415,
-        "GraphQL": -0.0209,
-        "HTML/CSS": -0.0128,
-        "Java": -0.1379,
-        "JavaScript": -0.0589,
-        "Kafka": -0.0708,
-        "Kimlik yönetimi": -0.2039,
-        "Kotlin": -0.0241,
-        "Kubernetes": -0.947,
-        "LLM": -0.1415,
-        "Linux": -0.5066,
-        "Makine öğrenmesi": -0.1433,
-        "Mikroservis": -0.0777,
+        "GCP": -0.3494,
+        "Git": -0.2941,
+        "Go": -0.5363,
+        "GraphQL": -0.0211,
+        "HTML/CSS": -0.0129,
+        "Java": -0.1372,
+        "JavaScript": -0.0594,
+        "Kafka": -0.0697,
+        "Kimlik yönetimi": -0.1978,
+        "Kotlin": -0.0243,
+        "Kubernetes": -0.9349,
+        "LLM": -0.1427,
+        "Linux": -0.5013,
+        "Makine öğrenmesi": -0.1409,
+        "Mikroservis": -0.0783,
         "NLP": -0.0032,
-        "Next.js": -0.0112,
-        "NoSQL": -0.0725,
-        "Node.js": -0.0406,
-        "OWASP": -0.0032,
-        "Olay müdahalesi": -0.4015,
+        "Next.js": -0.0113,
+        "NoSQL": -0.0731,
+        "Node.js": -0.0409,
+        "OWASP": -0.0016,
+        "Olay müdahalesi": -0.3935,
         "PHP": -0.0064,
         "PyTorch": -0.008,
-        "Python": -1.0236,
-        "RAG": -0.0225,
-        "REST API": -0.0573,
-        "React": -0.0556,
-        "React Native": -0.0209,
-        "Redis": -0.0589,
-        "Ruby": -0.0422,
-        "Rust": -0.127,
-        "SIEM": -0.0356,
-        "SQL": -0.2477,
+        "Python": -1.02,
+        "RAG": -0.0227,
+        "REST API": -0.0577,
+        "React": -0.056,
+        "React Native": -0.0211,
+        "Redis": -0.0594,
+        "Ruby": -0.0426,
+        "Rust": -0.1262,
+        "SIEM": -0.0342,
+        "SQL": -0.2417,
         "Scala": -0.0064,
-        "Spark": -0.0258,
-        "Spring": -0.0112,
-        "Swift": -0.0193,
+        "Spark": -0.026,
+        "Spring": -0.0113,
+        "Swift": -0.0194,
         "Sızma testi": -0.0032,
         "Tehdit modelleme": -0.0064,
         "TensorFlow": -0.0064,
-        "Terraform": -0.7271,
-        "Test otomasyonu": -0.0522,
-        "TypeScript": -0.1526,
-        "Unity": -0.0032,
-        "Veri ambarı": -0.0759,
+        "Terraform": -0.7191,
+        "Test otomasyonu": -0.0526,
+        "TypeScript": -0.1539,
+        "Unity": -0.0016,
+        "Veri ambarı": -0.0748,
         "Vue": -0.0032,
-        "Yapay zekâ araçları": -0.2235,
-        "dbt": -0.0209,
-        "gRPC": -0.0096,
-        "iOS": -0.0193,
-        "İstatistik": -0.0193,
-        "İzleme araçları": -0.8457
+        "Yapay zekâ araçları": -0.2195,
+        "dbt": -0.0211,
+        "gRPC": -0.0097,
+        "iOS": -0.0178,
+        "İstatistik": -0.0194,
+        "İzleme araçları": -0.8377
       },
       "mobil": {
-        ".NET": -0.0062,
-        "A/B testi": -0.1116,
-        "AWS": -0.038,
-        "Airflow": -0.0062,
-        "Android": -1.5261,
-        "Angular": -0.0062,
-        "Azure": -0.0125,
-        "Ağ bilgisi": -0.1186,
-        "BI araçları": -0.0062,
-        "C#": -0.0062,
-        "C++": -0.0575,
-        "CI/CD": -0.3365,
-        "Dağıtık sistemler": -0.051,
-        "Derin öğrenme": -0.0062,
-        "Django/FastAPI": -0.0125,
-        "Docker": -0.0062,
-        "Excel": -0.0062,
-        "Flutter": -0.2294,
-        "GCP": -0.0125,
-        "Git": -0.1986,
-        "Go": -0.0641,
-        "GraphQL": -0.0641,
-        "HTML/CSS": -0.0062,
-        "Java": -0.2692,
-        "JavaScript": -0.1186,
-        "Kafka": -0.0252,
-        "Kimlik yönetimi": -0.0188,
-        "Kotlin": -1.2102,
-        "Kubernetes": -0.0252,
-        "LLM": -0.2062,
-        "Linux": -0.0315,
-        "Makine öğrenmesi": -0.091,
-        "Mikroservis": -0.0125,
-        "NLP": -0.0062,
-        "Next.js": -0.0062,
-        "NoSQL": -0.0252,
-        "Node.js": -0.0188,
-        "OWASP": -0.0062,
-        "Olay müdahalesi": -0.0125,
-        "PHP": -0.0062,
-        "PyTorch": -0.0062,
-        "Python": -0.0842,
-        "RAG": -0.038,
-        "REST API": -0.1761,
-        "React": -0.1398,
-        "React Native": -0.3452,
-        "Redis": -0.0125,
-        "Ruby": -0.0252,
-        "Rust": -0.1116,
-        "SIEM": -0.0062,
-        "SQL": -0.051,
-        "Scala": -0.0062,
-        "Spark": -0.0125,
-        "Spring": -0.0125,
-        "Swift": -0.9543,
-        "Sızma testi": -0.0062,
-        "Tehdit modelleme": -0.0125,
-        "TensorFlow": -0.0062,
-        "Terraform": -0.0252,
-        "Test otomasyonu": -0.2216,
-        "TypeScript": -0.1542,
-        "Unity": -0.0188,
-        "Veri ambarı": -0.0188,
-        "Vue": -0.0125,
-        "Yapay zekâ araçları": -0.3809,
-        "dbt": -0.0125,
-        "gRPC": -0.0188,
-        "iOS": -1.2313,
-        "İstatistik": -0.0062,
-        "İzleme araçları": -0.1836
+        ".NET": -0.0064,
+        "A/B testi": -0.1154,
+        "AWS": -0.0392,
+        "Airflow": -0.0064,
+        "Android": -1.4945,
+        "Angular": -0.0064,
+        "Azure": -0.0129,
+        "Ağ bilgisi": -0.1226,
+        "BI araçları": -0.0064,
+        "C#": -0.0064,
+        "C++": -0.0594,
+        "CI/CD": -0.3494,
+        "Dağıtık sistemler": -0.0526,
+        "Derin öğrenme": -0.0064,
+        "Django/FastAPI": -0.0129,
+        "Docker": -0.0064,
+        "Excel": -0.0064,
+        "Flutter": -0.1978,
+        "GCP": -0.0129,
+        "Git": -0.1671,
+        "Go": -0.0662,
+        "GraphQL": -0.0662,
+        "HTML/CSS": -0.0064,
+        "Java": -0.2792,
+        "JavaScript": -0.1226,
+        "Kafka": -0.026,
+        "Kimlik yönetimi": -0.0194,
+        "Kotlin": -1.1787,
+        "Kubernetes": -0.026,
+        "LLM": -0.2136,
+        "Linux": -0.0326,
+        "Makine öğrenmesi": -0.094,
+        "Mikroservis": -0.0129,
+        "NLP": -0.0064,
+        "Next.js": -0.0064,
+        "NoSQL": -0.026,
+        "Node.js": -0.0194,
+        "OWASP": -0.0064,
+        "Olay müdahalesi": -0.0129,
+        "PHP": -0.0064,
+        "PyTorch": -0.0064,
+        "Python": -0.087,
+        "RAG": -0.0392,
+        "REST API": -0.1446,
+        "React": -0.1446,
+        "React Native": -0.3585,
+        "Redis": -0.0129,
+        "Ruby": -0.026,
+        "Rust": -0.1154,
+        "SIEM": -0.0064,
+        "SQL": -0.0526,
+        "Scala": -0.0064,
+        "Spark": -0.0129,
+        "Spring": -0.0129,
+        "Swift": -0.9227,
+        "Sızma testi": -0.0064,
+        "Tehdit modelleme": -0.0129,
+        "TensorFlow": -0.0064,
+        "Terraform": -0.026,
+        "Test otomasyonu": -0.2296,
+        "TypeScript": -0.1595,
+        "Unity": -0.0194,
+        "Veri ambarı": -0.0194,
+        "Vue": -0.0129,
+        "Yapay zekâ araçları": -0.3959,
+        "dbt": -0.0129,
+        "gRPC": -0.0194,
+        "iOS": -1.1997,
+        "İstatistik": -0.0064,
+        "İzleme araçları": -0.19
       },
       "oyun": {
-        ".NET": -0.0408,
-        "A/B testi": -0.0834,
-        "AWS": -0.0408,
-        "Airflow": -0.0202,
-        "Android": -0.4463,
-        "Angular": -0.0202,
-        "Azure": -0.0202,
-        "Ağ bilgisi": -0.3011,
-        "BI araçları": -0.0408,
-        "C#": -0.6539,
-        "C++": -0.5447,
-        "CI/CD": -0.1744,
-        "Dağıtık sistemler": -0.0619,
-        "Derin öğrenme": -0.0202,
-        "Django/FastAPI": -0.0202,
-        "Docker": -0.0408,
-        "Excel": -0.0619,
-        "Flutter": -0.0202,
-        "GCP": -0.0408,
-        "Git": -0.1744,
-        "Go": -0.0834,
-        "GraphQL": -0.0202,
-        "HTML/CSS": -0.0202,
-        "Java": -0.1054,
-        "JavaScript": -0.0202,
-        "Kafka": -0.0202,
-        "Kimlik yönetimi": -0.0202,
-        "Kotlin": -0.0619,
-        "Kubernetes": -0.0834,
-        "LLM": -0.0619,
-        "Linux": -0.0834,
-        "Makine öğrenmesi": -0.0202,
-        "Mikroservis": -0.0202,
-        "NLP": -0.0202,
-        "Next.js": -0.0202,
-        "NoSQL": -0.0408,
-        "Node.js": -0.0202,
-        "OWASP": -0.0202,
-        "Olay müdahalesi": -0.0408,
-        "PHP": -0.0202,
-        "PyTorch": -0.0202,
-        "Python": -0.0834,
-        "RAG": -0.0202,
-        "REST API": -0.0202,
-        "React": -0.0202,
-        "React Native": -0.0202,
-        "Redis": -0.0408,
-        "Ruby": -0.0202,
-        "Rust": -0.0834,
-        "SIEM": -0.0202,
-        "SQL": -0.0834,
-        "Scala": -0.0202,
-        "Spark": -0.0202,
-        "Spring": -0.0202,
-        "Swift": -0.0408,
-        "Sızma testi": -0.0202,
-        "Tehdit modelleme": -0.0202,
-        "TensorFlow": -0.0202,
-        "Terraform": -0.0202,
-        "Test otomasyonu": -0.0834,
-        "TypeScript": -0.0202,
-        "Unity": -0.9163,
-        "Veri ambarı": -0.0619,
-        "Vue": -0.0202,
-        "Yapay zekâ araçları": -0.3857,
-        "dbt": -0.0202,
-        "gRPC": -0.0202,
-        "iOS": -0.4155,
-        "İstatistik": -0.0408,
-        "İzleme araçları": -0.0619
+        ".NET": -0.023,
+        "A/B testi": -0.0465,
+        "AWS": -0.0465,
+        "Airflow": -0.023,
+        "Android": -0.4169,
+        "Angular": -0.023,
+        "Azure": -0.023,
+        "Ağ bilgisi": -0.2877,
+        "BI araçları": -0.023,
+        "C#": -0.6487,
+        "C++": -0.6487,
+        "CI/CD": -0.2007,
+        "Dağıtık sistemler": -0.0706,
+        "Derin öğrenme": -0.023,
+        "Django/FastAPI": -0.023,
+        "Docker": -0.0465,
+        "Excel": -0.0706,
+        "Flutter": -0.023,
+        "GCP": -0.0465,
+        "Git": -0.1733,
+        "Go": -0.0953,
+        "GraphQL": -0.023,
+        "HTML/CSS": -0.023,
+        "Java": -0.0953,
+        "JavaScript": -0.023,
+        "Kafka": -0.023,
+        "Kimlik yönetimi": -0.023,
+        "Kotlin": -0.0465,
+        "Kubernetes": -0.0953,
+        "LLM": -0.0465,
+        "Linux": -0.0953,
+        "Makine öğrenmesi": -0.023,
+        "Mikroservis": -0.023,
+        "NLP": -0.023,
+        "Next.js": -0.023,
+        "NoSQL": -0.0465,
+        "Node.js": -0.023,
+        "OWASP": -0.023,
+        "Olay müdahalesi": -0.0465,
+        "PHP": -0.023,
+        "PyTorch": -0.023,
+        "Python": -0.0953,
+        "RAG": -0.023,
+        "REST API": -0.023,
+        "React": -0.023,
+        "React Native": -0.023,
+        "Redis": -0.0465,
+        "Ruby": -0.023,
+        "Rust": -0.0953,
+        "SIEM": -0.023,
+        "SQL": -0.0465,
+        "Scala": -0.023,
+        "Spark": -0.023,
+        "Spring": -0.023,
+        "Swift": -0.023,
+        "Sızma testi": -0.023,
+        "Tehdit modelleme": -0.023,
+        "TensorFlow": -0.023,
+        "Terraform": -0.023,
+        "Test otomasyonu": -0.0953,
+        "TypeScript": -0.023,
+        "Unity": -0.8938,
+        "Veri ambarı": -0.023,
+        "Vue": -0.023,
+        "Yapay zekâ araçları": -0.383,
+        "dbt": -0.023,
+        "gRPC": -0.023,
+        "iOS": -0.383,
+        "İstatistik": -0.0465,
+        "İzleme araçları": -0.0706
       },
       "qa": {
-        ".NET": -0.0138,
-        "A/B testi": -0.0138,
-        "AWS": -0.23,
-        "Airflow": -0.0138,
-        "Android": -0.1633,
-        "Angular": -0.0138,
-        "Azure": -0.071,
-        "Ağ bilgisi": -0.1473,
-        "BI araçları": -0.042,
-        "C#": -0.042,
-        "C++": -0.2831,
-        "CI/CD": -0.8565,
-        "Dağıtık sistemler": -0.1161,
-        "Derin öğrenme": -0.0138,
-        "Django/FastAPI": -0.0138,
-        "Docker": -0.2474,
-        "Excel": -0.071,
-        "Flutter": -0.0138,
-        "GCP": -0.071,
-        "Git": -0.4838,
-        "Go": -0.042,
-        "GraphQL": -0.0278,
-        "HTML/CSS": -0.0138,
-        "Java": -0.3986,
-        "JavaScript": -0.1633,
-        "Kafka": -0.0138,
-        "Kimlik yönetimi": -0.0138,
-        "Kotlin": -0.0278,
-        "Kubernetes": -0.2129,
-        "LLM": -0.2474,
-        "Linux": -0.3986,
-        "Makine öğrenmesi": -0.1961,
-        "Mikroservis": -0.1161,
-        "NLP": -0.0138,
-        "Next.js": -0.0278,
-        "NoSQL": -0.071,
-        "Node.js": -0.0138,
-        "OWASP": -0.0278,
-        "Olay müdahalesi": -0.0138,
-        "PHP": -0.0138,
-        "PyTorch": -0.0278,
-        "Python": -1.155,
-        "RAG": -0.0278,
-        "REST API": -0.2474,
-        "React": -0.0278,
-        "React Native": -0.0278,
-        "Redis": -0.0564,
-        "Ruby": -0.0278,
-        "Rust": -0.0278,
-        "SIEM": -0.0564,
-        "SQL": -0.3202,
-        "Scala": -0.0138,
-        "Spark": -0.0278,
-        "Spring": -0.0138,
-        "Swift": -0.0278,
-        "Sızma testi": -0.0138,
-        "Tehdit modelleme": -0.0138,
-        "TensorFlow": -0.0138,
-        "Terraform": -0.042,
-        "Test otomasyonu": -1.4572,
-        "TypeScript": -0.1161,
-        "Unity": -0.0138,
-        "Veri ambarı": -0.0138,
-        "Vue": -0.0138,
-        "Yapay zekâ araçları": -0.23,
-        "dbt": -0.0138,
-        "gRPC": -0.042,
-        "iOS": -0.1633,
-        "İstatistik": -0.042,
-        "İzleme araçları": -0.1633
+        ".NET": -0.0136,
+        "A/B testi": -0.0136,
+        "AWS": -0.2265,
+        "Airflow": -0.0136,
+        "Android": -0.1609,
+        "Angular": -0.0136,
+        "Azure": -0.07,
+        "Ağ bilgisi": -0.1452,
+        "BI araçları": -0.0556,
+        "C#": -0.0414,
+        "C++": -0.2787,
+        "CI/CD": -0.8383,
+        "Dağıtık sistemler": -0.1144,
+        "Derin öğrenme": -0.0136,
+        "Django/FastAPI": -0.0136,
+        "Docker": -0.2436,
+        "Excel": -0.07,
+        "Flutter": -0.0136,
+        "GCP": -0.07,
+        "Git": -0.4754,
+        "Go": -0.0414,
+        "GraphQL": -0.0274,
+        "HTML/CSS": -0.0136,
+        "Java": -0.392,
+        "JavaScript": -0.1609,
+        "Kafka": -0.0136,
+        "Kimlik yönetimi": -0.0136,
+        "Kotlin": -0.0274,
+        "Kubernetes": -0.2097,
+        "LLM": -0.2436,
+        "Linux": -0.392,
+        "Makine öğrenmesi": -0.1932,
+        "Mikroservis": -0.1144,
+        "NLP": -0.0136,
+        "Next.js": -0.0274,
+        "NoSQL": -0.07,
+        "Node.js": -0.0136,
+        "OWASP": -0.0274,
+        "Olay müdahalesi": -0.0136,
+        "PHP": -0.0136,
+        "PyTorch": -0.0274,
+        "Python": -1.126,
+        "RAG": -0.0274,
+        "REST API": -0.2436,
+        "React": -0.0274,
+        "React Native": -0.0274,
+        "Redis": -0.0556,
+        "Ruby": -0.0274,
+        "Rust": -0.0274,
+        "SIEM": -0.0556,
+        "SQL": -0.3338,
+        "Scala": -0.0136,
+        "Spark": -0.0274,
+        "Spring": -0.0136,
+        "Swift": -0.0274,
+        "Sızma testi": -0.0136,
+        "Tehdit modelleme": -0.0136,
+        "TensorFlow": -0.0136,
+        "Terraform": -0.0414,
+        "Test otomasyonu": -1.4137,
+        "TypeScript": -0.1144,
+        "Unity": -0.0136,
+        "Veri ambarı": -0.0136,
+        "Vue": -0.0136,
+        "Yapay zekâ araçları": -0.2265,
+        "dbt": -0.0136,
+        "gRPC": -0.0414,
+        "iOS": -0.1609,
+        "İstatistik": -0.0556,
+        "İzleme araçları": -0.1609
       },
       "gomulu": {
-        ".NET": -0.0088,
-        "A/B testi": -0.0541,
-        "AWS": -0.0541,
-        "Airflow": -0.0177,
-        "Android": -0.0357,
-        "Angular": -0.0088,
-        "Azure": -0.0177,
-        "Ağ bilgisi": -0.1719,
-        "BI araçları": -0.0267,
-        "C#": -0.0088,
-        "C++": -1.9636,
-        "CI/CD": -0.3417,
-        "Dağıtık sistemler": -0.1512,
-        "Derin öğrenme": -0.1823,
-        "Django/FastAPI": -0.0267,
-        "Docker": -0.1112,
-        "Excel": -0.0088,
-        "Flutter": -0.0088,
-        "GCP": -0.0177,
-        "Git": -0.2253,
-        "Go": -0.131,
-        "GraphQL": -0.0177,
-        "HTML/CSS": -0.0088,
-        "Java": -0.0918,
-        "JavaScript": -0.0177,
-        "Kafka": -0.0088,
-        "Kimlik yönetimi": -0.0088,
-        "Kotlin": -0.0267,
-        "Kubernetes": -0.0541,
-        "LLM": -0.1512,
-        "Linux": -0.5931,
-        "Makine öğrenmesi": -0.4187,
-        "Mikroservis": -0.0267,
-        "NLP": -0.0088,
-        "Next.js": -0.0177,
-        "NoSQL": -0.0088,
-        "Node.js": -0.0088,
-        "OWASP": -0.0088,
-        "Olay müdahalesi": -0.0177,
-        "PHP": -0.0088,
-        "PyTorch": -0.1211,
-        "Python": -1.2098,
-        "RAG": -0.0357,
-        "REST API": -0.0267,
-        "React": -0.0634,
-        "React Native": -0.0177,
-        "Redis": -0.0088,
-        "Ruby": -0.0357,
-        "Rust": -0.2476,
-        "SIEM": -0.0088,
-        "SQL": -0.0541,
-        "Scala": -0.0088,
-        "Spark": -0.0177,
-        "Spring": -0.0634,
-        "Swift": -0.0088,
-        "Sızma testi": -0.0177,
-        "Tehdit modelleme": -0.0088,
-        "TensorFlow": -0.0822,
-        "Terraform": -0.0088,
-        "Test otomasyonu": -0.2144,
-        "TypeScript": -0.0634,
-        "Unity": -0.0267,
-        "Veri ambarı": -0.0177,
-        "Vue": -0.0088,
-        "Yapay zekâ araçları": -0.0541,
-        "dbt": -0.0088,
-        "gRPC": -0.0088,
-        "iOS": -0.0088,
-        "İstatistik": -0.0541,
-        "İzleme araçları": -0.1015
+        ".NET": -0.0089,
+        "A/B testi": -0.0546,
+        "AWS": -0.0546,
+        "Airflow": -0.0179,
+        "Android": -0.036,
+        "Angular": -0.0089,
+        "Azure": -0.0179,
+        "Ağ bilgisi": -0.1735,
+        "BI araçları": -0.0269,
+        "C#": -0.0089,
+        "C++": -1.9548,
+        "CI/CD": -0.3329,
+        "Dağıtık sistemler": -0.1527,
+        "Derin öğrenme": -0.1841,
+        "Django/FastAPI": -0.0269,
+        "Docker": -0.1123,
+        "Excel": -0.0089,
+        "Flutter": -0.0089,
+        "GCP": -0.0179,
+        "Git": -0.2276,
+        "Go": -0.1323,
+        "GraphQL": -0.0179,
+        "HTML/CSS": -0.0089,
+        "Java": -0.0927,
+        "JavaScript": -0.0179,
+        "Kafka": -0.0089,
+        "Kimlik yönetimi": -0.0089,
+        "Kotlin": -0.0269,
+        "Kubernetes": -0.0546,
+        "LLM": -0.1527,
+        "Linux": -0.5843,
+        "Makine öğrenmesi": -0.4233,
+        "Mikroservis": -0.0269,
+        "NLP": -0.0089,
+        "Next.js": -0.0179,
+        "NoSQL": -0.0089,
+        "Node.js": -0.0089,
+        "OWASP": -0.0089,
+        "Olay müdahalesi": -0.0179,
+        "PHP": -0.0089,
+        "PyTorch": -0.1222,
+        "Python": -1.2309,
+        "RAG": -0.036,
+        "REST API": -0.0269,
+        "React": -0.0639,
+        "React Native": -0.0179,
+        "Redis": -0.0089,
+        "Ruby": -0.036,
+        "Rust": -0.2501,
+        "SIEM": -0.0089,
+        "SQL": -0.0546,
+        "Scala": -0.0089,
+        "Spark": -0.0179,
+        "Spring": -0.0639,
+        "Swift": -0.0089,
+        "Sızma testi": -0.0179,
+        "Tehdit modelleme": -0.0089,
+        "TensorFlow": -0.083,
+        "Terraform": -0.0089,
+        "Test otomasyonu": -0.2165,
+        "TypeScript": -0.0639,
+        "Unity": -0.0269,
+        "Veri ambarı": -0.0179,
+        "Vue": -0.0089,
+        "Yapay zekâ araçları": -0.0546,
+        "dbt": -0.0089,
+        "gRPC": -0.0089,
+        "iOS": -0.0089,
+        "İstatistik": -0.0546,
+        "İzleme araçları": -0.1024
       }
     }
   },
   "modelMeta": {
-    "n": 6452,
-    "companies": 451,
+    "n": 6412,
+    "companies": 434,
     "capPerCompany": 60,
     "cvMode": "company-group-kfold",
     "kFolds": 5,
-    "accuracy": 0.5682,
-    "top2Accuracy": 0.8078,
-    "baselineAccuracy": 0.411,
-    "macroF1": 0.5169,
-    "brier": 0.5862,
-    "brierBaseline": 0.7715,
+    "accuracy": 0.5678,
+    "top2Accuracy": 0.8065,
+    "baselineAccuracy": 0.4127,
+    "macroF1": 0.5151,
+    "brier": 0.5885,
+    "brierBaseline": 0.7703,
     "brierDefinition": "çok sınıflı, sınıflar üzerinden toplam (0 en iyi, 2 en kötü)",
     "labelSource": "başlıktan kural tabanlı alan etiketi (doğruluk = kural etiketiyle uyum)",
     "perField": {
       "web": {
-        "precision": 0.628,
-        "recall": 0.512,
-        "f1": 0.564
+        "precision": 0.631,
+        "recall": 0.514,
+        "f1": 0.566
       },
       "backend": {
         "precision": 0.254,
-        "recall": 0.21,
+        "recall": 0.209,
         "f1": 0.23
       },
       "frontend": {
-        "precision": 0.3,
-        "recall": 0.685,
-        "f1": 0.418
+        "precision": 0.294,
+        "recall": 0.694,
+        "f1": 0.413
       },
       "ai": {
-        "precision": 0.64,
-        "recall": 0.602,
-        "f1": 0.62
+        "precision": 0.639,
+        "recall": 0.597,
+        "f1": 0.617
       },
       "veri": {
-        "precision": 0.619,
-        "recall": 0.786,
-        "f1": 0.693
+        "precision": 0.617,
+        "recall": 0.795,
+        "f1": 0.695
       },
       "guvenlik": {
-        "precision": 0.792,
-        "recall": 0.662,
-        "f1": 0.721
+        "precision": 0.796,
+        "recall": 0.663,
+        "f1": 0.724
       },
       "devops": {
-        "precision": 0.457,
-        "recall": 0.596,
-        "f1": 0.517
+        "precision": 0.453,
+        "recall": 0.592,
+        "f1": 0.513
       },
       "mobil": {
-        "precision": 0.664,
-        "recall": 0.893,
-        "f1": 0.761
+        "precision": 0.668,
+        "recall": 0.89,
+        "f1": 0.763
       },
       "oyun": {
-        "precision": 0.469,
-        "recall": 0.625,
-        "f1": 0.536
+        "precision": 0.481,
+        "recall": 0.595,
+        "f1": 0.532
       },
       "qa": {
-        "precision": 0.352,
-        "recall": 0.268,
-        "f1": 0.304
+        "precision": 0.308,
+        "recall": 0.278,
+        "f1": 0.292
       },
       "gomulu": {
         "precision": 0.218,
-        "recall": 0.616,
+        "recall": 0.613,
         "f1": 0.322
       }
     }

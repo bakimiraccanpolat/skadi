@@ -140,33 +140,45 @@ def workable_tr(queries):
     Türkiye'deki şirketlerin çoğu ilanını Lever/Greenhouse gibi panolarda değil Workable'da açar.
     Arama yalnızca şu an yayında olan ilanları verir; her sorgu sayfa sayfa gezilir, ilanlar kimliğe göre tekilleşir.
     """
-    seen = {}
+    seen, errors, cut = {}, [], []
     for q in queries:
         token, n = None, 0
         while True:
             params = {"query": q, "location": "Turkey", **({"pageToken": token} if token else {})}
             try:
                 d = get(WK_SEARCH.format(urllib.parse.urlencode(params)))
-            except Exception:
+            except Exception as e:  # sessizce yutma: hangi sorgunun düştüğü günlükte görünsün
+                errors.append(f"{q}: {e}")
                 break
             for j in d.get("jobs") or []:
                 seen[j["id"]] = j
             n += len(d.get("jobs") or [])
             token = d.get("nextPageToken")
             if not token or n >= 500:
+                if token:
+                    cut.append(q)
                 break
             time.sleep(0.3)
         time.sleep(0.2)
-    rows = {}
+    if errors:
+        print("Workable: hata veren sorgular:", "; ".join(errors[:10]))
+    if cut:
+        print("Workable: 500 ilanda kesilen sorgular:", ", ".join(cut))
+    rows, dup = {}, set()
     for j in seen.values():
         locs = j.get("locations") or []
         lo = j.get("location") or {}
-        loc = ", ".join(dict.fromkeys([*locs, lo.get("countryName") or ""])).strip(", ")
-        if not TR.search(loc):
+        # Yalnızca ana konumu Türkiye olan ilanlar: başka ülkedeki bir işin konum listesinde İstanbul geçmesi yetmez.
+        if (lo.get("countryName") or "").lower() not in ("turkey", "türkiye", "turkiye"):
             continue
+        loc = ", ".join(dict.fromkeys([*locs, lo.get("countryName") or ""])).strip(", ")
         comp = ((j.get("company") or {}).get("title") or "workable").strip()
         if comp.lower() in WK_SKIP:
             continue
+        key = (comp.lower(), re.sub(r"\W+", " ", (j.get("title") or "").lower()).strip())
+        if key in dup:  # aynı şirketin aynı başlıklı ilanı farklı şehirlerde tekrar açılmış
+            continue
+        dup.add(key)
         text = " ".join([j.get("description") or "", j.get("requirementsSection") or ""])
         rows.setdefault(comp, []).append((j.get("title") or "", loc, (j.get("created") or "")[:10], j.get("url") or "", text))
     return rows
@@ -229,7 +241,10 @@ def collect(source, companies, hq=None, today=None):
         for idx, (title, loc, day, url, text) in enumerate(rows):
             if company in hq and (not loc.strip(", ") or same(loc, company) or loc.strip().lower() in ("full-time", "part-time")):
                 loc = hq[company]
-            region = "tr" if TR.search(loc) else "dunya"
+            # Çok şehirli ilanlarda (ör. 18 şehir arasında İstanbul) ilan Türkiye'ye ait sayılmaz:
+            # Türkiye ya ilk konumda geçmeli ya da konum listesi kısa olmalı.
+            places = [x for x in re.split(r"\s*[,;/|]\s*", loc) if x.strip()]
+            region = "tr" if TR.search(loc) and (len(places) <= 4 or TR.search(places[0])) else "dunya"
             tr += region == "tr"
             field = fields[idx]
             # API yalnızca şu an açık ilanları verir. Türkiye'de stüdyolar aynı ilanı yıllarca açık tuttuğu için
@@ -370,7 +385,8 @@ def main():
               "giriş seviyesi:", sum(p["junior"] for p in items if p["region"] == region))
 
     import ai_engine
-    ai_payload = ai_engine.generate(found, DATA, day=today)
+    # Workable'ın robots.txt'si "ai-train=no" diyor: bu ilanlar modeli eğitmekte kullanılmaz.
+    ai_payload = ai_engine.generate([p for p in found if p["source"] != "workable"], DATA, day=today)
     m = ai_payload["modelMeta"]
     print(f"AI analiz: {len(ai_payload['skillGraph'])} düğüm, NB ({m['cvMode']}) acc={m['accuracy']*100:.1f}%, macroF1={m['macroF1']*100:.1f}%, brier={m['brier']}")
 

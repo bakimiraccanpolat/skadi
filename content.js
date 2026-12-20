@@ -14,7 +14,7 @@ const FACTS = {
   bitIs: { n: "%76,7", t: "bilişim lisans mezunlarının kayıtlı istihdam oranı. Bütün lisans mezunlarında %73,9", s: "TÜİK 2025, Ekonomist", u: EKO },
   bitSure: { n: "11,4 ay", t: "bilişim lisans mezunlarının ilk işini bulma süresi, ortalama. Bütün lisans mezunlarında 14,2 ay", s: "TÜİK 2025, Ekonomist", u: EKO },
   bitUyum: { n: "%56,1", t: "ücretli çalışan bilişim mezunlarından alanıyla uyumlu bir işte olanlar. Bütün lisans mezunlarında %56,7", s: "TÜİK 2025, Ekonomist", u: EKO },
-  ogrenci: { n: "87.788", t: "Türkiye'de bilgisayar mühendisliği lisans öğrencisi. Önlisans bilgisayar programcılığında ayrıca 56.615", s: "YÖK, Kasım 2025", u: "https://www.cumhuriyet.com.tr/egitim/yok-turkiye-de-6-7-milyon-yuksekogretim-ogrencisi-187-bin-ogretim-elemani-bulunuyor-2450609" },
+  ogrenci: { n: "87.788", t: "öğrenciyle bilgisayar mühendisliği, YÖK verisinde lisans düzeyindeki uygulamalı programların en kalabalığı. Önlisans bilgisayar programcılığında ayrıca 56.615", s: "YÖK, Kasım 2025", u: "https://www.cumhuriyet.com.tr/egitim/yok-turkiye-de-6-7-milyon-yuksekogretim-ogrencisi-187-bin-ogretim-elemani-bulunuyor-2450609" },
   ilo: { n: "3 gençten 2'si", t: "dünyada işini kaybetmekten endişeli", s: "ILO 2024", u: "https://www.ilo.org/resource/article/global-employment-trends-youth-2024-figures" },
 };
 
@@ -277,7 +277,7 @@ const WEF = { u: "https://www.weforum.org/stories/2025/01/future-of-jobs-report-
 
 // Açılıştan sonraki "sorun" bölümü. Rakamlar FACTS'ten gelir, kaynaksız rakam eklemeyin.
 const PROBLEM = { h: "İş var, yol belirsiz", facts: ["emin", "bitIs", "bitSure", "bitUyum"],
-  text: "Bilişim mezunları ilk işi lisans ortalamasından (14,2 ay) daha çabuk, 11,4 ayda buluyor. Yine de her on mezundan dördü alanıyla uyumlu bir işte değil ve öğrencilerin yarısına yakını geleceğinden emin değil. Eksik olan iş değil, yön." };
+  text: "Bilişim mezunları ilk işi lisans ortalamasından (14,2 ay) daha çabuk, 11,4 ayda buluyor. Yine de her on mezundan dördü alanıyla uyumlu bir işte değil ve öğrencilerin yarısına yakını mezuniyetten sonraki 6 ayda iş bulabileceğinden emin değil. Eksik olan iş değil, yön." };
 
 // Nasıl çalışır: üç adım.
 const HOW = [
@@ -335,7 +335,7 @@ const STUDIES = [
   { era: "Geçmiş → Bugün", y: "2019 → 2026", org: "SignalFire State of Talent", scope: "Büyük teknoloji ve girişimler", find: "Büyük teknoloji şirketlerinde yeni mezun alımı 2019'a göre %65, erken aşama girişimlerde %76 azaldı.", u: "https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026" },
   { era: "Gelecek", y: "2027 → 2032", org: "WEF Future of Jobs 2027", scope: "1.500+ işveren, 55 ekonomi", find: "2032'ye kadar 217 milyon iş doğacak, 128 milyonu yer değiştirecek: net 89 milyon. Temel becerilerin %40'ı değişecek; 100 çalışandan 64'ü eğitime ihtiyaç duyacak.", u: "https://www.weforum.org/publications/the-future-of-jobs-report-2027" },
   { era: "Geçmiş → Bugün", y: "2022 → 2025", org: "TÜİK Yükseköğretim İstihdam", scope: "Türkiye lisans mezunları", find: "Lisans kayıtlı istihdamı %75,1'den %73,9'a geriledi; bilişimde %76,7 ve ilk iş süresi 11,4 ay.", u: ALO },
-  { era: "Geçmiş → Bugün", y: "2025", org: "Youthall Gençlik Raporu", scope: "3.600 genç, 197 üniversite", find: "Mezuniyetten sonra 6 ay içinde iş bulabileceğine inanan öğrenciler %41,8'de kaldı ve geçen yıla göre düştü; %46,6'sı emin değil.", u: "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda" },
+  { era: "Geçmiş → Bugün", y: "2025", org: "Youthall Gençlik Raporu", scope: "2.763 üniversite öğrencisi", find: "Mezuniyetten sonra 6 ay içinde iş bulabileceğine inanan öğrenciler %41,8'de kaldı ve geçen yıla göre düştü; %46,6'sı emin değil.", u: "https://www.youthall.com/en/company/blog/detail/genclerin-beklenti-ve-yonelimleri-arastirma-raporu-2025-yayinda" },
   { era: "Bugün", y: "2025", org: "OECD Education at a Glance", scope: "OECD ülkeleri, 18–24 yaş", find: "Türkiye'de ne eğitimde ne istihdamda olan gençler %31,3 (OECD ortalaması %14,1). Üniversite mezunu istihdamı %75,4.", u: "https://bianet.org/haber/turkeys-neet-rate-more-than-twice-oecd-average-report-reveals-311542" },
   { era: "Bugün", y: "2025", org: "TÜBİSAD BİT Raporu", scope: "Türkiye bilişim sektörü", find: "Sektör 2,13 trilyon TL'ye, istihdam %17 artışla 289 bine ulaştı; yazılım %124 büyüdü.", u: "https://www.haberturk.com/turkiyenin-teknoloji-sektoru-2-1-trilyon-tlye-ulasti-tubisad-bit-2025-raporunu-yayinladi-3890416-teknoloji" },
   { era: "Bugün", y: "2026", org: "ManpowerGroup Yetenek Açığı", scope: "39.063 işveren, 41 ülke", find: "İşverenlerin %72'si aradığı yeteneği bulamıyor. En zor bulunan ilk beceri yapay zekâ.", u: "https://investor.manpowergroup.com/node/68796" },

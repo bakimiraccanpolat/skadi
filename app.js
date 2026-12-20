@@ -147,17 +147,17 @@ function leaderboard() {
   const cell = (w, label, tip, cls = "") => `<span class="lb-bar ${cls}" tabindex="0" data-tip="${esc(tip)}"><u style="width:${Math.max(w, 1)}%"></u><b>${label}</b></span>`;
   // Bu bölümlerin yazılım dışı ana yolları ilan verimizin kapsamında değil; öğrenci bunu açıkça görsün.
   const scope = { end: "Endüstri mühendisliğinin üretim planlama, tedarik zinciri ve süreç yönetimi gibi ana yolları yazılım ilanlarımızın kapsamı dışında. Burada yalnızca veri ve yazılım tarafındaki meslekleri görüyorsun.", eem: "Enerji, güç sistemleri ve donanım tasarımı gibi yollar yazılım ilanlarımızın kapsamı dışında. Burada yazılım, gömülü sistemler ve veri tarafındaki meslekleri görüyorsun.", ybs: "İş analistliği ve kurumsal yazılım danışmanlığı (SAP, ERP) ilanları kapsamımızda az. Burada veri ve yazılım tarafındaki meslekleri görüyorsun." }[dept.id];
-  const bar = `${scope && !LB.all ? `<p class="lb-scope">${scope}</p>` : ""}<div class="lb-dept"><p>${LB.all ? `Tüm meslekler gösteriliyor. <b>${dept.t}</b> için öne çıkanlar işaretli.` : `<b>${dept.t}</b> mezunlarının en sık yöneldiği <b>${fit.length}</b> meslek.`}</p>
+  const bar = `${scope && !LB.all ? `<p class="lb-scope">${scope}</p>` : ""}<div class="lb-dept"><p>${LB.all ? `Tüm meslekler gösteriliyor. <b>${dept.t}</b> için öne çıkanlar işaretli.` : `<b>${dept.t}</b> derslerinin en doğrudan hazırladığı <b>${fit.length}</b> meslek (ders içeriğine göre ekip değerlendirmesi).`}</p>
     <div><button type="button" class="ghost sm" data-lball>${LB.all ? "Yalnızca bu bölüme uyanlar" : `Tüm meslekleri göster (${Object.keys(ROLES).length})`}</button>
     <button type="button" class="go sm" data-enter="bolum-${dept.id}" data-dept="${dept.id}">Bölüm sayfasını aç →</button></div></div>`;
   return `${bar}<div class="lb-wrap"><table class="lb"><thead><tr>${th("t", "Meslek")}${th("g", "ABD büyüme 2025–35")}${th("w", "Dünya beklentisi 2027–32 (WEF)")}${th("n", "Dünya ilanı")}${th("tr", "Türkiye ilanı", "num")}${th("jr", "Yeni mezun payı", "num")}<th scope="col">En çok istenen</th>${you ? th("you", "Yakınlığın", "num") : ""}</tr></thead>
-    <tbody>${rows.map(x => `<tr data-role="${x.k}"${LB.all && fit.includes(x.k) ? ' class="fit"' : ""}><th scope="row"><a href="#m-${x.k}">${x.r.t}</a>${x.r.bls.near ? `<sup title="${esc(x.r.bls.near)}">*</sup>` : ""}<small>${why[x.k] && !LB.all ? esc(why[x.k]) : x.r.e}</small></th>
+    <tbody>${rows.map(x => `<tr data-role="${x.k}"${LB.all && fit.includes(x.k) ? ' class="fit"' : ""}><th scope="row"><a href="#m-${x.k}">${x.r.t}</a>${x.r.bls.near ? `<sup tabindex="0" data-tip="${esc("ABD büyüme oranı için en yakın BLS kategorisi: " + x.r.bls.near)}" title="${esc(x.r.bls.near)}">*</sup>` : ""}<small>${why[x.k] && !LB.all ? esc(why[x.k]) : x.r.e}</small></th>
       <td>${cell(100 * x.g / gmax, "+%" + x.g, `${x.r.bls.n}: 2025-35 arasında %${x.g} büyüme bekleniyor. Bütün mesleklerin ortalaması %${BLS_ALL}.`)}</td>
       <td>${x.w === null ? `<span class="lb-none" tabindex="0" data-tip="${esc(`WEF 2027 raporunun en hızlı büyüyen ve küçülen 15 meslek listesinde ${x.r.t} için ayrı bir satır yok.`)}">listede yok</span>` : cell(100 * Math.abs(x.w) / 44, (x.w > 0 ? "+%" : "−%") + Math.abs(x.w), `${WEF27[x.k][1]}: WEF'e göre 2027–2032 arasında ${x.w > 0 ? "%" + x.w + " büyüme" : "%" + Math.abs(x.w) + " küçülme"} bekleniyor (işveren anketi).`, x.w < 0 ? "down" : "wef")}</td>
       <td>${cell(100 * x.n / nmax, x.n, `${x.r.t}: topladığımız dünya ilanlarından ${x.n} tanesi`, "n")}</td>
       <td class="num">${x.tr}</td><td class="num">${x.n < SMALL ? "–" : "%" + x.jr}</td>
       <td class="skills">${x.top.map(esc).join(", ")}</td>${you ? `<td class="num">${x.n < SMALL ? "az veri" : "%" + x.yk}</td>` : ""}</tr>`).join("")}</tbody></table></div>
-    <p class="note">Dünya beklentisi: <a href="${WEF27_URL}" target="_blank" rel="noopener">WEF Future of Jobs 2027</a>, 55 ekonomide 1.500'den fazla işverenin beklentisi.</p>`;
+    <p class="note">Dünya beklentisi: <a href="${WEF27_URL}" target="_blank" rel="noopener">WEF Future of Jobs 2027</a>, 55 ekonomide 1.500'den fazla işverenin beklentisi. Yıldızlı mesleklerin ABD'deki (BLS) birebir karşılığı yok; en yakın kategori kullanıldı.</p>`;
 }
 let ROLE = "web";
 function meslekView() {
@@ -276,9 +276,9 @@ const views = {
             <ul class="emp-rows">${[["Kayıtlı istihdam oranı", 76.7, 73.9, v => "%" + tr(v), 100, "Yüksek olan iyi"], ["İlk işi bulma süresi", 11.4, 14.2, v => tr(v) + " ay", 18, "Kısa olan iyi"], ["Alanıyla uyumlu işte çalışan", 56.1, 56.7, v => "%" + tr(v), 100, "Ücretli çalışanlar içinde"]].map(([t, a, b, f, m, n]) =>
               `<li><p><b>${t}</b><small>${n}</small></p><span class="emp-bar k1"><u style="width:${100 * a / m}%"></u><b>${f(a)}</b></span><span class="emp-bar k2"><u style="width:${100 * b / m}%"></u><b>${f(b)}</b></span></li>`).join("")}</ul>
             <p class="src">Kaynak: <a href="${FACTS.bitIs.u}" target="_blank" rel="noopener">TÜİK 2025, Ekonomist</a></p></div>
-          <div class="emp-card"><h3>Öğrenciler ne düşünüyor?</h3>${share100([["Emin değil", 46.6], ["İnanıyor", 41.8], ["Diğer cevaplar", 11.6]], ["%46,6", "emin değil"])}
+          <div class="emp-card"><h3>Öğrenciler ne düşünüyor?</h3>${share100([["Emin değil", 46.6], ["İnanıyor", 41.8], ["Bulamayacağını düşünüyor", 11.6]], ["%58,2", "emin değil ya da umutsuz"])}
             <p class="emp-q">“Mezun olduktan sonra 6 ay içinde iş bulabilecek miyim?”</p>
-            <p class="src">Kaynak: <a href="${SRC.youthall[1]}" target="_blank" rel="noopener">Youthall Gençlik Raporu 2025</a>, 3.600 genç</p></div>
+            <p class="src">Kaynak: <a href="${SRC.youthall[1]}" target="_blank" rel="noopener">Youthall Gençlik Raporu 2025</a>, soruyu yanıtlayan 2.763 üniversite öğrencisi</p></div>
           <div class="emp-card emp-n"><b>${FACTS.ogrenci.n}</b><p>${FACTS.ogrenci.t}.</p><p class="src">Kaynak: <a href="${FACTS.ogrenci.u}" target="_blank" rel="noopener">${FACTS.ogrenci.s}</a></p>
             <b>${FACTS.ilo.n}</b><p>Dünyada işini kaybetmekten endişe ediyor.</p><p class="src">Kaynak: <a href="${FACTS.ilo.u}" target="_blank" rel="noopener">${FACTS.ilo.s}</a></p></div>
         </div>

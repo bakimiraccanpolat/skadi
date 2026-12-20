@@ -4,7 +4,7 @@ Bu belge, Gebru ve ark. (2021) *"Datasheets for Datasets"* çerçevesini izleyer
 
 ## 1. Amaç ve Kapsam
 - **Amaç:** Bilgisayar/yazılım mühendisliği öğrencileri, eğitimciler ve işgücü piyasası araştırmacıları için şirketlerin doğrudan kendi açık ilan panolarından türetilmiş, tekrarlanabilir, şeffaf ve günlük güncellenen bir teknik beceri ve ilan arşivi sunmak.
-- **Kapsam:** Herkese açık ATS (Applicant Tracking System) JSON uç noktaları sunan teknoloji şirketleri (`collector/companies.json`: Greenhouse, Lever, Ashby, Recruitee ve Türkiye için SmartRecruiters).
+- **Kapsam:** Herkese açık ATS (Applicant Tracking System) JSON uç noktaları sunan teknoloji şirketleri (`collector/companies.json`: Greenhouse, Lever, Ashby, Recruitee ve Türkiye için SmartRecruiters). 20 Aralık 2026'dan beri Türkiye için ayrıca Workable'ın herkese açık iş aramasının kullandığı JSON uç noktası (`jobs.workable.com/api/v1/jobs`, `location=Turkey`) sorgulanır: yalnızca ana konumu Türkiye olan ilanlar alınır, aynı şirketin aynı başlıklı kopyaları tekilleşir. Workable'ın robots.txt dosyası arama sayfalarını kısıtlar ve `ai-train=no` der; bu nedenle istekler günde bir kez ve düşük hızla atılır, Workable ilanları ML modelinin eğitiminde kullanılmaz. Workable'dan gelen işverenlerin bir kısmı aracı/işe alım firmasıdır.
 - **Kapsam dışı:** Üçüncü parti iş ilanı toplayıcıları (LinkedIn, Kariyer.net, Indeed vb.) taranmaz; giriş duvarı veya anti-bot koruması aşılmaz.
 
 ## 2. Veri Yapısı ve Dosyalar

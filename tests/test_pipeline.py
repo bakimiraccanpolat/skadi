@@ -277,7 +277,8 @@ class TestDataIntegrity(unittest.TestCase):
         # AI analiz çıktısı tutarlılığı
         ai_data = json.loads((data / "ai_analiz.js").read_text("utf-8").split("=", 1)[1].rstrip(";\n"))
         self.assertEqual(ai_data["updated"], oz["updated"])
-        self.assertEqual(ai_data["n"], oz["n"])
+        # Workable ilanları (robots.txt: ai-train=no) modeli eğitmekte kullanılmaz.
+        self.assertEqual(ai_data["n"], oz["n"] - sum(r["kaynak"] == "workable" for r in arch_rows))
         self.assertIn("nbModel", ai_data)
         # Mutlak eşik yerine taban çizgisine göre: model "hep en kalabalık alan"dan anlamlı ölçüde iyi olmalı.
         mm = ai_data["modelMeta"]

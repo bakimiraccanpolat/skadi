@@ -1,4 +1,4 @@
-// Skadi AI: Agentic kariyer danışmanı (DeepSeek V4.1 Flash JSON aksiyon protokolü + 10.558 gerçek ilan + çevrimdışı ML yedeği).
+// Skadi AI: Agentic kariyer danışmanı (DeepSeek V4.1 Flash JSON aksiyon protokolü + 10.497 gerçek ilan + çevrimdışı ML yedeği).
 (() => {
   const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
   const OR_MODEL = "deepseek/deepseek-v4.1-flash-1214";
@@ -224,6 +224,21 @@
     if (INTENT.thanks.test(t)) {
       return say("Rica ederim. İstersen bir saatlik küçük bir denemeyle başla; sonunda hoşuna gidip gitmediğine bak, gerisini birlikte düşünürüz.",
         f ? ["1 saatlik başlangıç projesi öner", "Başka bir alan öner"] : ["Alanımı birlikte bulalım"], f ? [go(f)] : []);
+    }
+    // Verinin sınırı soruluyorsa dürüst cevap: kör nokta ve harmanlanan kaynaklar.
+    if (/(türkiye|turkiye|veri|ilan).{0,40}(neden az|az mı|yetersiz|çok az|güvenilir mi)|neden (bu kadar )?az/i.test(t)) {
+      const n = typeof DATA !== "undefined" ? DATA.items.filter(p => p.region === "tr").length : null;
+      return say(`Haklı bir soru. Türkiye'deki teknik ilanların önemli bir kısmı Kariyer.net ve LinkedIn gibi kazınmasına izin verilmeyen sitelerde; biz yalnızca şirketlerin herkese açık ilan panolarını ve Workable'ın açık aramasını kullanıyoruz${n ? `, bu yüzden eşleştirmede ${n} Türkiye ilanı var` : ""}. Açık ilanlar zaten piyasanın görünen kısmı. Bu yüzden ilan verisini "ne isteniyor" sorusu için, TÜİK'in kayıtlı istihdam verisini "mezunlar gerçekte nerede" sorusu için, WEF ve anketleri de "gelecek ne getiriyor" sorusu için birlikte okuyoruz.`,
+        ["Türkiye'de staj ilanları", "Yapay zekâ ve gelecek"], [{ type: "navigate", label: "Verinin kör noktasını oku", hash: "#veri" }]);
+    }
+    // Bölüm adı geçiyorsa: o bölümün dersleriyle en doğrudan bağlı meslekler ve verinin kapsamı.
+    const deptHit = typeof DEPTS !== "undefined" ? DEPTS.find(d => new RegExp({ bm: "bilgisayar mühendis", ym: "yazılım mühendis", bb: "bilgisayar bilim|matematik", ybs: "yönetim bilişim|\\bybs\\b", eem: "elektrik|elektronik", end: "endüstri" }[d.id], "i").test(t)) : null;
+    if (deptHit && !lastInfo.typed.length && typeof DEPT_INFO !== "undefined" && DEPT_INFO[deptHit.id]) {
+      const roles = (DEPT_INFO[deptHit.id].roles || []).filter(r => FIELDS[r[0]]).slice(0, 4);
+      const limit = { end: " Dürüst olayım: Endüstri mühendisliğinin üretim, tedarik zinciri ve süreç yönetimi gibi ana yolları topladığımız yazılım ilanlarının kapsamında değil; burada yalnızca veri ve yazılım tarafını gösterebiliyorum.", eem: " Enerji ve donanım tasarımı gibi yollar ilan verimizin kapsamında değil; yazılım, gömülü sistemler ve veri tarafını gösterebiliyorum.", ybs: " İş analistliği ve ERP danışmanlığı ilanları verimizde az; veri ve yazılım tarafını gösterebiliyorum." }[deptHit.id] || "";
+      chat.focus = roles[0] ? roles[0][0] : chat.focus;
+      return say(`${deptHit.t} derslerinin en doğrudan hazırladığı teknik meslekler: ${roles.map(r => fname(r[0])).join(", ")}.${limit} Bildiğin birkaç beceriyi yazarsan hangisine ne kadar yakın olduğunu söylerim.`,
+        roles.slice(0, 3).map(r => `${fname(r[0])} için ne öğrenmeliyim?`), [{ type: "navigate", label: `${deptHit.t} sayfasını aç`, hash: `#v-bolum-${deptHit.id}` }]);
     }
     if (/genişletilmiş|genisletilmis|534 pano|111 beceri|pilot ilan/i.test(t) && window.SKADI_EXTENDED) {
       const m = window.SKADI_EXTENDED.meta;
@@ -492,7 +507,7 @@
     const mm = window.SKADI_AI && SKADI_AI.modelMeta;
     const hasKey = Boolean(getApiKey());
     popup("Skadi AI hakkında", `
-      <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.558"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 463} şirket, ${OZ && OZ.countryCount ? OZ.countryCount : 53} ülke, 11 uzmanlık alanı) dayandırır.</p>
+      <p>Skadi AI, yanıtlarını <b>${OZ ? Number(OZ.n).toLocaleString("tr") : "10.497"} gerçek açık iş ilanına</b> (${OZ ? OZ.companies : 461} şirket, ${OZ && OZ.countryCount ? OZ.countryCount : 53} ülke, 11 uzmanlık alanı) dayandırır.</p>
       <p><b>Agentic mod:</b> Önerilen seçenekler tıklanabilir buton olarak çıkar; profiline beceri ekleyebilir ve ilgili Skadi ekranlarını tek tıkla açabilir.</p>
       <p><b>Model:</b> DeepSeek V4.1 Flash (OpenRouter). İnternet yoksa tarayıcı içi <b>çevrimdışı Bernoulli Naive Bayes</b> modeli${mm ? ` (görmediği şirketlerde %${Math.round(mm.accuracy * 100)} doğru; hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)})` : ""} devreye girer.</p>
       <p class="note">Sohbet geçmişin yalnızca bu sekmede tutulur. <a href="#veri">Açık veri ve yöntem →</a></p>

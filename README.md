@@ -37,7 +37,7 @@ Biz de bilgisayar mühendisliği öğrencisiyiz. "Mezun olunca ne olacak?" sorus
 | ABD'de 2025–35 büyümesi: veri bilimciler %35, bilgi güvenliği analistleri %21, yazılım geliştiriciler %10; bütün meslekler %3 | [BLS Meslek Görünümü El Kitabı](https://www.bls.gov/ooh/) |
 | Öğrencilerin %46,6'sı mezun olduktan sonra 6 ayda iş bulacağından emin değil | [Youthall anketi, BirGün](https://www.birgun.net/haber/kriz-pahalilik-guvencesizlik-ulke-kaygi-cenneti-655296) |
 | Lisans mezunlarının ilk işini bulması ortalama 14,2 ay sürüyor | [TÜİK 2025, Ekonomist](https://www.ekonomist.com.tr/egitim/tuik-verileri-aciklandi-en-hizli-is-bulan-ve-en-cok-kazandiran-bolumler-belli-oldu-77098) |
-| Türkiye'de 87.788 bilgisayar mühendisliği lisans öğrencisi (önlisans bilgisayar programcılığında ayrıca 56.615) | [YÖK, Kasım 2025, Cumhuriyet](https://www.cumhuriyet.com.tr/egitim/yok-turkiye-de-6-7-milyon-yuksekogretim-ogrencisi-187-bin-ogretim-elemani-bulunuyor-2450609) |
+| YÖK verisinde lisans düzeyindeki uygulamalı programların en kalabalığı bilgisayar mühendisliği: 87.788 öğrenci (önlisans bilgisayar programcılığında ayrıca 56.615) | [YÖK, Kasım 2025, Cumhuriyet](https://www.cumhuriyet.com.tr/egitim/yok-turkiye-de-6-7-milyon-yuksekogretim-ogrencisi-187-bin-ogretim-elemani-bulunuyor-2450609) |
 | 15–24 yaş işsizliği %14,4 (Ekim 2026); atıl işgücü %31,6 | [TÜİK, Alomaliye](https://www.alomaliye.com/2026/11/30/issizlik-orani-aciklandi-ekim-2026/) |
 | Ücretli çalışan lisans mezunlarının %56,7'si alanına uygun bir işte | [TÜİK 2025, Alomaliye](https://www.alomaliye.com/2026/07/23/yuksekogretim-istihdam-gostergeleri-2025/) |
 | Dünyada her 3 gençten 2'si işini kaybetmekten endişeli | [ILO 2024](https://www.ilo.org/resource/article/global-employment-trends-youth-2024-figures) |
@@ -85,7 +85,7 @@ Skadi bir tedavi veya teşhis aracı değildir. Kaygı ağırlaştığında nere
 
 ### Neden şimdi? Etki
 
-- **Kaç kişi?** Türkiye'de 87.788 bilgisayar mühendisliği lisans öğrencisi ve 56.615 bilgisayar programcılığı önlisans öğrencisi var (YÖK, Kasım 2025). Dünyada her 3 gençten 2'si işini kaybetmekten endişe ediyor (ILO 2024).
+- **Kaç kişi?** YÖK verisinde lisans düzeyindeki uygulamalı programların en kalabalığı 87.788 öğrenciyle bilgisayar mühendisliği; önlisans bilgisayar programcılığında 56.615 öğrenci var (YÖK, Kasım 2025, Cumhuriyet). Dünyada her 3 gençten 2'si işini kaybetmekten endişe ediyor (ILO 2024).
 - **Kayıp ne kadar?** Bir lisans mezunu ilk işini ortalama 14,2 ayda, bilişim mezunu 11,4 ayda buluyor (TÜİK 2025). 2026 net asgari ücretiyle (28.075,50 TL, [BloombergHT](https://www.bloomberght.com/2026-asgari-ucreti-3764576)) bu, bilişim mezunu başına en az **≈320 bin TL**, ortalama lisans mezunu başına **≈399 bin TL** kaçan gelir demek. Bekleme süresini bir ay kısaltmak bile mezun başına ≈28 bin TL eder.
 - **Neden şimdi?** Giriş seviyesi yazılım ilanlarında en çok 2 yıl deneyim isteyenlerin payı %19,3'ten %14,1'e indi (Burning Glass Institute, Fortune). İlanlarda yapay zekâ becerileri hızla yayılıyor. Öğrencinin "bu hafta ne öğreneyim" sorusunun cevabı her ay değişiyor; Skadi bu yüzden veriyi her sabah yeniler.
 - **Başarıyı nasıl ölçüyoruz?** Kaygı akışının başında ve sonunda "bu hafta ne öğreneceğin konusunda ne kadar netsin?" (1–5) sorulur. Hedef: ortalama en az 1 puan artış ve öğrencinin tek adımı 2 dakikanın altında bulması. Ölçüm yalnızca cihazda tutulur; toplu sonuç için anonim kısa anket kullanılır.
@@ -120,12 +120,12 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 ## Mimari
 
 ```
-Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR ve Workable'ın açık Türkiye araması (20 Aralık'ta 463 şirketten ilan geldi)
+Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR ve Workable'ın açık Türkiye araması (20 Aralık'ta 461 şirketten ilan geldi)
         |
 collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, 11 alana ve 70 beceriye ayırır
 collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold Bernoulli NB modeli
         |
-data/postings.*       eşleştirme örneklemi (2.717 ilan, 96'sı Türkiye)
+data/postings.*       eşleştirme örneklemi (2.712 ilan, 89'u Türkiye)
 data/ozet.js          günlük özet + Wilson %95 GA + kaynak/eksik veri dağılımı
 data/ai_analiz.*      çevrimdışı ML modeli ve beceri grafı (window.SKADI_AI)
 data/istatistik.csv   bölge × alan × beceri Wilson %95 güven aralıkları
@@ -183,9 +183,9 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 ## Veri ve Akademik Standartlar
 
-20 Aralık 2026 [arşiv özetinde](data/ozet.js) **463 aktif şirketten 10.558 teknik ilan** ve **53 ülke** bulunuyor (544 ilanın ülkesi konumdan okunamadı) (6 açık kaynak: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR, Workable Türkiye araması; Türkiye'de 125 teknik ilan). [Eşleştirme örnekleminde](data/postings.csv) **2.673 ilan** (2.617 dünya, 56 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
+20 Aralık 2026 [arşiv özetinde](data/ozet.js) **461 aktif şirketten 10.497 teknik ilan** ve **53 ülke** bulunuyor (544 ilanın ülkesi konumdan okunamadı) (6 açık kaynak: Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters TR, Workable Türkiye araması; Türkiye'de 109 teknik ilan). [Eşleştirme örnekleminde](data/postings.csv) **2.712 ilan** (2.623 dünya, 89 Türkiye) ve [günlük gündemde](data/gundem.js) **32 kayıt** (8 lider, 8 dünya, 8 Türkiye, 8 Hacker News) yer alıyor.
 
-- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 463 teknoloji şirketinin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
+- **Örnekleme çerçevesi şeffaflığı:** İstatistikler tüm ulusal iş piyasasını değil, izlenen 461 teknoloji şirketinin açık ATS panolarını temsil eder. Bu çerçeve [data/DATASHEET.md](data/DATASHEET.md) belgesinde, [data/istatistik.csv](data/istatistik.csv) Wilson %95 güven aralıklarında ve `ozet.js` içindeki `sourceMix` / `missingness` alanlarında açıkça raporlanır.
 - **FAIR & Tekrarlanabilirlik:** Makinece okunabilir şema [data/datapackage.json](data/datapackage.json), dosya bütünlüğü [data/manifest.json](data/manifest.json) (SHA-256), akademik atıf [CITATION.cff](CITATION.cff), otomatik bütünlük testleri [tests/test_pipeline.py](tests/test_pipeline.py) (`python -m unittest discover -s tests -v`) ve insan doğrulama hesaplayıcısı [collector/degerlendir.py](collector/degerlendir.py).
 - **Kaynak etiği:** Kariyer.net, LinkedIn gibi üçüncü parti ilan siteleri kazınmaz; kişisel veri ve ham ilan gövdesi saklanmaz.
 - **Eşleştirme kuralları:** Dünya setinde kıdemli/yönetici ilanları çıkarılır (başlığı aynı zamanda giriş seviyesi diyenler, örneğin "Senior/Junior", kalır), şirket başına en çok 60 ilan alınır ve 365 günden eski ilanlar dışlanır. Türkiye setinde kota uygulanmaz; 2 yıldan eski ilanlar dışlanır (19 Aralık toplamasında bu kural 14 eski Türkiye ilanını çıkardı).
@@ -255,7 +255,7 @@ Celal Bayar Üniversitesi Bilgisayar Mühendisliği öğrencileri.
 
 ## Lisans ve kaynaklar
 
-Kod ve veri [MIT lisansı](LICENSE) ile açıktır.
+Kod [MIT lisansı](LICENSE) ile açıktır. Skadi'nin ürettiği veri (özetler, beceri sayıları, arşiv CSV'leri) CC BY 4.0 ile kullanılabilir. Üçüncü taraf veriler kendi lisanslarına tabidir: O*NET (CC BY 4.0), Wikimedia fotoğrafları (CC BY-SA 4.0), ilan başlıkları ve bağlantıları ilgili şirketlere aittir.
 
 Çizimler, harita arka planı ve simge proje için kodla hazırlandı. İlan verisi şirketlerin herkese açık ilan sayfalarından alınır; her ilan kendi sayfasına bağlanır.
 
