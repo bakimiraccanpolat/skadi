@@ -679,3 +679,4 @@ dialog.guide-pop{width:min(640px,calc(100% - 24px))}
 .dr-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--on-btn);font-weight:700;font-size:14px}
 .dr-steps b{font-size:17px}
 .dr-steps p{margin:4px 0 0;font-size:16px;line-height:1.55}
+.kamu-t{min-width:860px}.kamu-t td,.kamu-t th{font-size:15px;line-height:1.45}.kamu-t td b{color:var(--ink)}.kamu-t tbody th{white-space:normal;min-width:120px}
