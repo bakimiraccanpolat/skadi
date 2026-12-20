@@ -302,9 +302,9 @@ const QUESTIONS = [
   { id: "is", scene: "is", tab: "Mezun olunca", show: ["sans", "kamu", "yz"], q: "Mezun olunca beni ne bekliyor?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İstihdam, bekleme süresi, yapay zekânın etkisi ve yurt dışı. Gerçek rakamlarla.",
     parts: [["sans", "İş bulabilecek miyim?"], ["sure", "Ne kadar beklerim?"], ["uyum", "Kendi alanımda mı çalışırım?"], ["kamu", "Özel sektör mü, kamu mu?"], ["geri", "Herkes benden ileride mi?"], ["yz", "Yapay zekâ işimi alacak mı?"], ["yurtdisi", "Yurt dışında şansım var mı?"]] },
   { id: "yol", scene: "alan", tab: "Nereden başlamalı?", q: "Nereden başlamalıyım?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ve teknolojilerin karşılaştırması. Topladığımız iş ilanlarından hesaplandı.",
-    parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["kararsiz", "Kararsızım, ne yapmalıyım?"], ["staj", "Staj ve yeni mezun ilanları ne istiyor?"]] },
+    parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["kararsiz", "Kararsızım, ne yapmalıyım?"], ["proje", "Kendi projemi geliştirmeli miyim?"], ["staj", "Staj ve yeni mezun ilanları ne istiyor?"]] },
   { id: "gundem", scene: "yz", tab: "Gelişmeler", q: "Yazılım dünyasında neler oluyor?", punch: "Geçmiş veriler, araştırmalar, lider röportajları ve her gün güncellenen akış. Her biri kaynağıyla.", text: "",
-    parts: [["arastirma", "Araştırmalar ne diyor?"], ["rakam", "Rakamlarla yapay zekâ"], ["paylasim", "Uzmanlar ne diyor?"], ["haber", "Son haberler"]] },
+    parts: [["kime", "Herkes farklı şey söylüyor, hangisi doğru?"], ["arastirma", "Araştırmalar ne diyor?"], ["rakam", "Rakamlarla yapay zekâ"], ["paylasim", "Uzmanlar ne diyor?"], ["haber", "Son haberler"]] },
 ];
 
 // Soruların altındaki "Kendine bak" bölümü ve menüsü. Şimdilik yalnızca "psy: true" olanlar görünür; diğerleri sayfa olarak açık kalır.
@@ -382,7 +382,6 @@ const MENU = [
   { t: "Meslekler", go: "s-meslekler" },
   { t: "Kendine bak", go: "s-araclar" },
   { t: "Beceri Sihirbazı", go: "endeks" },
-  { t: "Skadi AI", go: "sohbet" },
   { t: "Açık veri", go: "veri" },
   { t: "Raporlar", items: [["Araştırma raporları", "arastirma"], ["Akademik beceriler", "akademik"], ["Genişletilmiş ilan pilotu", "kanit"], ["Günlük gelişmeler", "v-gundem"]] },
   { t: "Nasıl kullanılır?", guide: true },

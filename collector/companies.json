@@ -1,5 +1,5 @@
 {
-  "_not": "Her ad, o şirketin herkese açık ilan sayfasındaki kısa adıdır. Türkiye ilanı veren şirketler önce gelir. hq: konum alanına şehir yerine şirket adı/çalışma tipi yazan şirketler. smartrecruiters_tr: SmartRecruiters açık API üzerinden yalnızca Türkiye (country=tr) ilanları çekilen şirketler. 19 Aralık 2026: 449 aktif/doğrulanmış pano.",
+  "_not": "Her ad, o şirketin herkese açık ilan sayfasındaki kısa adıdır. Türkiye ilanı veren şirketler önce gelir. hq: konum alanına şehir yerine şirket adı/çalışma tipi yazan şirketler. smartrecruiters_tr: SmartRecruiters açık API üzerinden yalnızca Türkiye (country=tr) ilanları çekilen şirketler. 19 Aralık 2026: 449 aktif/doğrulanmış pano. workable_tr: Workable'ın herkese açık iş aramasında location=Turkey ile sorgulanan anahtar kelimeler (şirket değil); bulunan ilanlar şirket adına göre gruplanır. 20 Aralık 2026.",
   "lever": [
     "trendyol",
     "dreamgames",
@@ -461,6 +461,48 @@
   },
   "smartrecruiters_tr": [
     "BoschGroup",
-    "DeliveryHero"
+    "DeliveryHero",
+    "AveryDennison"
+  ],
+  "workable_tr": [
+    "software",
+    "developer",
+    "engineer",
+    "yazılım",
+    "geliştirici",
+    "mühendis",
+    "data",
+    "veri",
+    "frontend",
+    "backend",
+    "full stack",
+    "devops",
+    "cloud",
+    "mobile",
+    "android",
+    "ios",
+    "qa",
+    "test",
+    "security",
+    "siber",
+    "machine learning",
+    "yapay zeka",
+    "ai",
+    "analyst",
+    "intern",
+    "stajyer",
+    "game",
+    "unity",
+    "embedded",
+    "gömülü",
+    "java",
+    ".net",
+    "python",
+    "react",
+    "sap",
+    "erp",
+    "network",
+    "sistem",
+    "it"
   ]
 }

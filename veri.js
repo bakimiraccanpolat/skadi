@@ -88,6 +88,46 @@ function nabiz() {
        <p class="nb-more"><a href="#endeks">Beceri Sihirbazı →</a> <a href="#veri">Araştırmacılar için açık veri →</a></p>`, "wide")}</div></section>`;
 }
 
+/* Kaynak arşivi: açık veri setleri + araştırma kütüphanesi + sitede rakamı kullanılan her kaynak, tek tabloda. */
+const KA_TUR = { veri: "Veri seti", istatistik: "Resmî istatistik", anket: "Anket", rapor: "Araştırma raporu", sozluk: "Sınıflandırma", site: "Sitede kullanılan" };
+function kaynakRows() {
+  const rows = [], seen = new Set(), add = r => { const k = (r.url || "").replace(/[#?].*$/, "").replace(/\/$/, ""); if (!k || seen.has(k)) return; seen.add(k); rows.push(r); };
+  (window.SKADI_KAYNAK || []).forEach(add);
+  ((window.SKADI_RESEARCH || {}).reports || []).forEach(r => add({ ad: r.title, kurum: r.org, tur: "rapor", bolge: r.region || "", ne: r.method ? `${r.method}${r.scope ? ". " + r.scope : ""}` : "", erisim: "Rapor", url: r.url, lib: true }));
+  if (typeof SRC === "object") Object.values(SRC).forEach(([t, u]) => add({ ad: t, kurum: "", tur: "site", bolge: "", ne: "Sitede bir rakamın kaynağı olarak kullanılıyor.", erisim: "Web", url: u }));
+  return rows;
+}
+function kaynakArsiv() {
+  const rows = kaynakRows(), n = t => rows.filter(r => r.tur === t).length;
+  return `<section class="ka" id="ka" aria-labelledby="ka-h"><h2 id="ka-h">Kaynak arşivi: ${rows.length} kaynak tek yerde</h2>
+    <p class="lead-s">Bilgisayar mühendisliği ve yazılım iş piyasası üzerine bulduğumuz resmî istatistikler, açık veri setleri, geniş anketler ve araştırma raporları. Her satırda kaynağın ne ölçtüğü, hangi bölgeyi kapsadığı ve nasıl indirileceği var. Araştırmacılar, öğrenciler ve akademisyenler için.</p>
+    <div class="ka-bar"><input class="ka-q" type="search" placeholder="Kaynak ara: TÜİK, yapay zekâ, Avrupa…" aria-label="Kaynak ara">
+      <div class="chips" role="group" aria-label="Türe göre süz"><button type="button" data-ka="" aria-pressed="true">Hepsi (${rows.length})</button>${Object.entries(KA_TUR).filter(([k]) => n(k)).map(([k, t]) => `<button type="button" data-ka="${k}" aria-pressed="false">${t} (${n(k)})</button>`).join("")}</div></div>
+    <div class="lb-wrap"><table class="lb vt ka-t"><thead><tr><th scope="col">Kaynak</th><th scope="col">Tür</th><th scope="col">Kapsam</th><th scope="col">Ne ölçüyor?</th><th scope="col">Erişim</th></tr></thead><tbody>
+    ${rows.map(r => `<tr data-tur="${r.tur}" data-q="${esc((r.ad + " " + r.kurum + " " + r.bolge + " " + r.ne).toLocaleLowerCase("tr"))}"><th scope="row"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.ad)}</a>${r.kurum ? `<small>${esc(r.kurum)}</small>` : ""}</th><td>${KA_TUR[r.tur] || ""}</td><td>${esc(r.bolge || "–")}</td><td>${esc(r.ne)}${r.lib ? ` <a href="#arastirma">Özeti</a>` : ""}</td><td>${esc(r.erisim || "")}</td></tr>`).join("")}</tbody></table></div>
+    <p class="ka-none" hidden>Bu aramaya uyan kaynak yok.</p></section>`;
+}
+function korNokta() {
+  return `<section class="kor" aria-labelledby="kor-h"><h2 id="kor-h">Verimizin kör noktası ve onu nasıl kapatıyoruz</h2>
+    <p>İkinci Dünya Savaşı'nda dönen uçakların kurşun izlerine bakılıp en çok delinen yerlerin güçlendirilmesi önerilmişti. İstatistikçi Abraham Wald tersini söyledi: Motorundan vurulan uçaklar zaten geri dönemiyordu. Görünmeyen veri, görünenden daha önemliydi.</p>
+    <p>Açık ilanlar da yalnızca görünen kısım. Birçok işe ilan açılmadan, tanıdık ya da staj üzerinden alım yapılıyor. Türkiye'deki ilanların çoğu ise kazınmasına izin verilmeyen Kariyer.net ve LinkedIn'de. Bu yüzden Skadi tek bir kaynağa yaslanmıyor:</p>
+    <ol class="kor-l"><li><b>İlanlar ne istiyor?</b> Şirketlerin kendi sayfalarından ve Workable'ın açık aramasından topladığımız ilanlar: becerilerin göreli payı.</li>
+      <li><b>Mezunlar gerçekte nerede?</b> TÜİK'in kayıtlı istihdam verisi: ilanı görünmeyen işler de burada sayılır.</li>
+      <li><b>İşverenler ne bekliyor?</b> WEF ve ManpowerGroup işveren anketleri: gelecek beş yılın beklentisi.</li>
+      <li><b>Çalışanlar ne yaşıyor?</b> Stack Overflow ve Handshake anketleri: araç kullanımı ve kaygı.</li></ol>
+    <p>Bir sonuç bu kaynakların birden fazlasında aynı yönü gösteriyorsa ona güveniyoruz. Tek kaynağa dayanan rakamları sitede kaynağıyla birlikte, öyle olduğunu belirterek veriyoruz.</p></section>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ka]"); if (!b) return;
+  document.querySelectorAll("[data-ka]").forEach(x => x.setAttribute("aria-pressed", x === b)); kaFilter();
+});
+document.addEventListener("input", e => { if (e.target.matches(".ka-q")) kaFilter(); });
+function kaFilter() {
+  const t = document.querySelector("[data-ka][aria-pressed=true]")?.dataset.ka || "", q = (document.querySelector(".ka-q")?.value || "").trim().toLocaleLowerCase("tr");
+  let shown = 0;
+  document.querySelectorAll(".ka-t tbody tr").forEach(r => { const on = (!t || r.dataset.tur === t) && (!q || r.dataset.q.includes(q)); r.hidden = !on; shown += on; });
+  const none = document.querySelector(".ka-none"); if (none) none.hidden = shown > 0;
+}
 function veriView() {
   if (!OZ) return `<h1>Açık veri</h1><p class="lead">Özet dosyası henüz üretilmedi. <code>python collector/run.py</code> komutunu çalıştırın.</p>`;
   const A = OZ.all, F = Object.entries(OZ.fields).sort((a, b) => b[1].n - a[1].n);
@@ -170,11 +210,12 @@ function veriView() {
       ${vcard("İstenen deneyim", `Yıl yazan ${nf(A.deneyim.n)} ilanda anılan en düşük yıl`, yrs)}${vcard("Anılan en düşük derece", `${nf(withDeg)} ilan derece anıyor; bunların %${pct(A.dengi, withDeg)} kadarı “veya dengi deneyim” de kabul ediyor`, dg)}
       ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}${aiCard}${srcCard}${wilsonCard}
       ${vcard("Alanlara göre özet", "Bütün sütunlar bugünkü ilanlardan", table, "wide")}${sigCard}</div>
+    ${kaynakArsiv()}${korNokta()}
     <p class="rs-callout"><a href="#arastirma">Dış araştırma kütüphanesi</a> · <a href="#kanit">Genişletilmiş pilot</a> · <a href="#akademik">Akademik beceriler ve O*NET</a>. Dış araştırma kapsamları günlük ilan örneklemine dahil edilmez.</p><h2>Dosyalar</h2><p>CSV, sıkıştırılmış arşiv, JSON ve Markdown dosyaları doğrudan indirilebilir veya depodan geçmişiyle alınabilir.</p>
     <div class="lb-wrap"><table class="lb vt files"><thead><tr><th scope="col">Dosya</th><th scope="col">İçerik</th><th scope="col">Sütunlar</th></tr></thead><tbody>
       ${files.map(([f, d, c]) => `<tr><th scope="row"><a href="${f}" download>${f}</a></th><td>${d}</td><td><code>${c}</code></td></tr>`).join("")}</tbody></table></div>
     <h2>Yöntem ve sınırlar</h2>
-    <ul class="limits"><li><b>Kaynak:</b> Lever, Greenhouse, Ashby, Recruitee ve SmartRecruiters'taki şirket panoları. Kazıma yok, ilan sitelerine istek yok.</li>
+    <ul class="limits"><li><b>Kaynak:</b> Lever, Greenhouse, Ashby, Recruitee ve SmartRecruiters'taki şirket panoları ile Workable'ın herkese açık iş araması (Türkiye konumlu ilanlar). Yalnızca herkese açık JSON uç noktaları; Kariyer.net, LinkedIn gibi kazımaya izin vermeyen sitelere istek yok.</li>
       <li><b>Çıkarım kural tabanlıdır.</b> Seviye başlıktan, çalışma biçimi konumdan, deneyim yılı “3+ years of experience” gibi kalıplardan, ücret “$120,000 – $160,000” gibi aralıklardan okunur. Yazmıyorsa “belirtilmemiş” kalır, tahmin edilmez.</li>
       <li><b>Kapsam:</b> Teknoloji şirketleri ağırlıkta, ABD şirketleri fazla. Türkiye ilanı ${OZ.regions.tr || 0}. Sonuçlar bütün iş piyasasını değil bu şirketleri temsil eder.</li>
       <li><b>İlan ömrü:</b> Kayıt ${day(OZ.days[0])} günü başladı. O gün açık olan ilanların gerçek açılış günü bilinmiyor; ilk görülme günü arşivin başlangıcıdır.</li>

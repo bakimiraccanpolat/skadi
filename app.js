@@ -132,18 +132,26 @@ function roleStats(k) {
 // Listede karşılığı olmayan alanlar boş kalır; uydurma eşleştirme yapılmaz.
 const WEF27 = { guvenlik: [44, "Güvenlik yönetimi uzmanları"], ai: [38, "Yapay zekâ ve makine öğrenmesi uzmanları"], gomulu: [35, "Nesnelerin interneti (IoT) uzmanları"], web: [32, "Full-stack mühendisleri"], veri: [31, "Büyük veri uzmanları"], qa: [-16, "Yazılım test uzmanları"], frontend: [-22, "Web geliştiricileri"] };
 const WEF27_URL = "https://www.weforum.org/publications/the-future-of-jobs-report-2027";
-const LB = { sort: "g", dir: -1 };
+const LB = { sort: "g", dir: -1, all: false };
 function leaderboard() {
   const you = state.skills.length > 0;
-  const rows = Object.entries(ROLES).map(([k, r]) => ({ k, r, ...roleStats(k), g: r.bls.g, w: WEF27[k] ? WEF27[k][0] : null }));
+  const dept = DEPTS.find(d => d.id === state.dept) || DEPTS[0], fit = (DEPT_INFO[dept.id]?.roles || []).map(x => x[0]).filter(k => ROLES[k]);
+  const why = Object.fromEntries((DEPT_INFO[dept.id]?.roles || []).map(x => [x[0], x[1]]));
+  const shown = LB.all || !fit.length ? Object.keys(ROLES) : fit;
+  const rows = Object.entries(ROLES).filter(([k]) => shown.includes(k)).map(([k, r]) => ({ k, r, ...roleStats(k), g: r.bls.g, w: WEF27[k] ? WEF27[k][0] : null }));
   const key = { t: x => x.r.t, g: x => x.g, w: x => x.w ?? -999, n: x => x.n, tr: x => x.tr, jr: x => x.n < SMALL ? -1 : x.jr, you: x => x.r_ }[LB.sort] || (x => x.g);
   rows.forEach(x => x.r_ = x.n < SMALL ? -1 : x.yk);
   rows.sort((a, b) => { const x = key(a), y = key(b); return (typeof x === "string" ? x.localeCompare(y, "tr") : x - y) * LB.dir; });
   const gmax = Math.max(...rows.map(x => x.g)), nmax = Math.max(...rows.map(x => x.n));
   const th = (k, t, cls = "") => `<th scope="col" class="${cls}" aria-sort="${LB.sort === k ? (LB.dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-lbs="${k}">${t}${LB.sort === k ? (LB.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
   const cell = (w, label, tip, cls = "") => `<span class="lb-bar ${cls}" tabindex="0" data-tip="${esc(tip)}"><u style="width:${Math.max(w, 1)}%"></u><b>${label}</b></span>`;
-  return `<div class="lb-wrap"><table class="lb"><thead><tr>${th("t", "Meslek")}${th("g", "ABD büyüme 2025–35")}${th("w", "Dünya beklentisi 2027–32 (WEF)")}${th("n", "Dünya ilanı")}${th("tr", "Türkiye ilanı", "num")}${th("jr", "Yeni mezun payı", "num")}<th scope="col">En çok istenen</th>${you ? th("you", "Yakınlığın", "num") : ""}</tr></thead>
-    <tbody>${rows.map(x => `<tr data-role="${x.k}"><th scope="row"><a href="#m-${x.k}">${x.r.t}</a>${x.r.bls.near ? `<sup title="${esc(x.r.bls.near)}">*</sup>` : ""}<small>${x.r.e}</small></th>
+  // Bu bölümlerin yazılım dışı ana yolları ilan verimizin kapsamında değil; öğrenci bunu açıkça görsün.
+  const scope = { end: "Endüstri mühendisliğinin üretim planlama, tedarik zinciri ve süreç yönetimi gibi ana yolları yazılım ilanlarımızın kapsamı dışında. Burada yalnızca veri ve yazılım tarafındaki meslekleri görüyorsun.", eem: "Enerji, güç sistemleri ve donanım tasarımı gibi yollar yazılım ilanlarımızın kapsamı dışında. Burada yazılım, gömülü sistemler ve veri tarafındaki meslekleri görüyorsun.", ybs: "İş analistliği ve kurumsal yazılım danışmanlığı (SAP, ERP) ilanları kapsamımızda az. Burada veri ve yazılım tarafındaki meslekleri görüyorsun." }[dept.id];
+  const bar = `${scope && !LB.all ? `<p class="lb-scope">${scope}</p>` : ""}<div class="lb-dept"><p>${LB.all ? `Tüm meslekler gösteriliyor. <b>${dept.t}</b> için öne çıkanlar işaretli.` : `<b>${dept.t}</b> mezunlarının en sık yöneldiği <b>${fit.length}</b> meslek.`}</p>
+    <div><button type="button" class="ghost sm" data-lball>${LB.all ? "Yalnızca bu bölüme uyanlar" : `Tüm meslekleri göster (${Object.keys(ROLES).length})`}</button>
+    <button type="button" class="go sm" data-enter="bolum-${dept.id}" data-dept="${dept.id}">Bölüm sayfasını aç →</button></div></div>`;
+  return `${bar}<div class="lb-wrap"><table class="lb"><thead><tr>${th("t", "Meslek")}${th("g", "ABD büyüme 2025–35")}${th("w", "Dünya beklentisi 2027–32 (WEF)")}${th("n", "Dünya ilanı")}${th("tr", "Türkiye ilanı", "num")}${th("jr", "Yeni mezun payı", "num")}<th scope="col">En çok istenen</th>${you ? th("you", "Yakınlığın", "num") : ""}</tr></thead>
+    <tbody>${rows.map(x => `<tr data-role="${x.k}"${LB.all && fit.includes(x.k) ? ' class="fit"' : ""}><th scope="row"><a href="#m-${x.k}">${x.r.t}</a>${x.r.bls.near ? `<sup title="${esc(x.r.bls.near)}">*</sup>` : ""}<small>${why[x.k] && !LB.all ? esc(why[x.k]) : x.r.e}</small></th>
       <td>${cell(100 * x.g / gmax, "+%" + x.g, `${x.r.bls.n}: 2025-35 arasında %${x.g} büyüme bekleniyor. Bütün mesleklerin ortalaması %${BLS_ALL}.`)}</td>
       <td>${x.w === null ? `<span class="lb-none" tabindex="0" data-tip="${esc(`WEF 2027 raporunun en hızlı büyüyen ve küçülen 15 meslek listesinde ${x.r.t} için ayrı bir satır yok.`)}">listede yok</span>` : cell(100 * Math.abs(x.w) / 44, (x.w > 0 ? "+%" : "−%") + Math.abs(x.w), `${WEF27[x.k][1]}: WEF'e göre 2027–2032 arasında ${x.w > 0 ? "%" + x.w + " büyüme" : "%" + Math.abs(x.w) + " küçülme"} bekleniyor (işveren anketi).`, x.w < 0 ? "down" : "wef")}</td>
       <td>${cell(100 * x.n / nmax, x.n, `${x.r.t}: topladığımız dünya ilanlarından ${x.n} tanesi`, "n")}</td>
@@ -241,15 +249,19 @@ const views = {
       `<a href="#${id}" title="${t}"${i === 0 ? ' aria-current="true"' : ""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></a>`).join("")}</nav>`;
     return `${rail}${qs}
 
-      <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Mesleğini seç", `${dept.t} mezunu ne iş yapar?`, "Bir meslek seç ya da tabloda yan yana karşılaştır. İlan verisi bizim topladığımız açık ilanlardan, büyüme ve ücret ABD Çalışma İstatistikleri Bürosu'ndan.")}
+      <section class="sec" id="s-meslekler" aria-labelledby="h-meslekler">${head("meslekler", "Mesleğini seç", `${dept.t} mezunu ne iş yapar?`, "Bölümünü seç, tablo o bölümden en sık gidilen mesleklere göre değişsin. Bir mesleğe dokununca sayfası açılır.")}
         <div class="pick wide" role="group" aria-label="Bölüm ve meslek">
-          <p class="depts-h">Bölümüne dokun: mezunların ne yaptığını ve nasıl ilerlediğini gör. Aşağıdaki tabloda bir mesleğe dokununca sayfası açılır.</p>
-          <div class="depts">${DEPTS.map(d => `<button type="button" id="s-bolum-${d.id}" class="dept${d.live ? "" : " later"}" data-enter="bolum-${d.id}" data-dept="${d.id}"${d.id === dept.id ? ' aria-current="true"' : ""}><span class="portal-dot" aria-hidden="true"></span>${d.t}${d.live ? "" : " <small>veri yakında</small>"}</button>`).join("")}</div>
+          <div class="depts">${DEPTS.map(d => `<button type="button" id="s-bolum-${d.id}" class="dept${d.live ? "" : " later"}" data-dept="${d.id}" aria-pressed="${d.id === dept.id}"${d.id === dept.id ? ' aria-current="true"' : ""}><span class="portal-dot" aria-hidden="true"></span>${d.t}${d.live ? "" : " <small>veri yakında</small>"}</button>`).join("")}</div>
         </div>
         <div id="lb">${leaderboard()}</div></section>
 
 
       <section class="sec" id="s-nasil" aria-labelledby="h-nasil">${head("nasil", "Nasıl çalışır", "Meslekten tek bir adıma, iki dakikada")}
+        <div class="doors3" role="list" aria-label="Nereden başlamalı">${[
+          ["Hiç bilmiyorum", "Henüz kod yazmadıysan ya da hangi alanın sana uyduğunu bilmiyorsan: 12 soruluk ilgi testi seni meslek alanlarıyla eşleştirir.", "#ilgi", "İlgi testine başla"],
+          ["Biraz biliyorum", "Derste birkaç şey gördüysen: bildiklerini işaretle, hangi alana ne kadar yakın olduğunu ve öğrenmen gereken sıradaki beceriyi gör.", "#endeks", "Beceri Sihirbazı'nı aç"],
+          ["Kendi projemi yapmak istiyorum", "Seviyene göre proje fikirleri ve öğrenciyken projeni büyütebileceğin destekler.", "#v-yol", "Proje fikirlerine bak"],
+        ].map(([t, d, h, c], i) => `<a role="listitem" class="door3" href="${h}"${i === 2 ? ' data-enter="yol" data-at="proje"' : ""}><small>${["Yeni başlayan", "Biraz bilen", "Üretmek isteyen"][i]}</small><h3>${t}</h3><p>${d}</p><span class="go">${c} →</span></a>`).join("")}</div>
         <ol class="how">${HOW.map((x, i) => `<li><b>${i + 1}</b><h3>${x.t}</h3><p>${x.d}</p></li>`).join("")}</ol>
 </section>
 
@@ -270,6 +282,8 @@ const views = {
           <div class="emp-card emp-n"><b>${FACTS.ogrenci.n}</b><p>${FACTS.ogrenci.t}.</p><p class="src">Kaynak: <a href="${FACTS.ogrenci.u}" target="_blank" rel="noopener">${FACTS.ogrenci.s}</a></p>
             <b>${FACTS.ilo.n}</b><p>Dünyada işini kaybetmekten endişe ediyor.</p><p class="src">Kaynak: <a href="${FACTS.ilo.u}" target="_blank" rel="noopener">${FACTS.ilo.s}</a></p></div>
         </div>
+        <h3 class="voices-h">Herkes farklı şey söylüyor: Yazılım bitti mi, bitmedi mi?</h3>
+        ${typeof voicesHtml === "function" ? voicesHtml() : ""}
         <div class="emp-go"><p>Ayrıntısı, grafikleri ve kaynaklarıyla:</p>${QUESTIONS[0].parts.map(([at, t]) => `<a href="#v-is" data-enter="is" data-at="${at}">${t}</a>`).join("")}</div></section>
 
       <section class="sec" id="s-fark" aria-labelledby="h-fark">${head("fark", "Neden Skadi", "Bugün öğrencinin elinde ne var?")}
@@ -409,13 +423,13 @@ const views = {
       <p class="trmeta">${name(p.company)} · ${FIELDS[p.field].name}${have.size ? ` · istenen ${p.skills.length} beceriden ${known(p, have)} tanesini biliyorsun` : ""}</p>
       <div class="chips mini">${p.skills.map(s => `<span class="${have.has(s) ? "have" : ""}">${esc(s)}${have.has(s) ? " ✓" : ""}</span>`).join("")}</div></li>`).join("")}</ul>`
       : `<p>Bu seçimde ilan yok.</p>`}
-    <p class="note">Kaynak: şirketlerin kendi ilan sayfaları (Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters). Kariyer.net, LinkedIn gibi sitelerdeki ilanlar burada yok. <a href="#nasil">Yöntem</a></p>`;
+    <p class="note">Kaynak: şirketlerin kendi ilan sayfaları (Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters) ve Workable'ın herkese açık Türkiye araması. Kariyer.net, LinkedIn gibi sitelerdeki ilanlar burada yok. <a href="#nasil">Yöntem</a></p>`;
   },
   nasil() {
     const m = DATA.meta, n = r => pool(r).length;
     return `<h1>Nasıl çalışır?</h1>
     <p class="lead">Skadi bildiklerini şirketlerin açık iş ilanlarıyla karşılaştırır. Burada verinin nereden geldiğini, hesabın nasıl yapıldığını, ne kadar doğru olduğunu ve neyi bilmediğimizi yazıyoruz.</p>
-    <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse, Ashby, Recruitee ve SmartRecruiters'ın şirketlerin kendi ilanlarını yayınladığı herkese açık kaynaklarından geliyor. İlan sitelerini kazımıyoruz.</p>
+    <div class="prose"><h2>Veri</h2><p>${m.companies} şirketten ${n("dunya")} dünya ve ${n("tr")} Türkiye ilanı. Son güncelleme: ${m.updated.split("-").reverse().join(".")}. İlanlar Lever, Greenhouse, Ashby, Recruitee ve SmartRecruiters'ın şirketlerin kendi ilanlarını yayınladığı herkese açık kaynaklarından ve Workable'ın herkese açık Türkiye aramasından geliyor. Kazınmasına izin verilmeyen ilan sitelerine istek atmıyoruz. Açık ilanlar piyasanın yalnızca görünen kısmı; bu yüzden sonuçları TÜİK ve geniş anketlerle birlikte okuyoruz (<a href="#veri">Açık veri</a> sayfasında “kör nokta” bölümü).</p>
     <h2>Resmî istatistikler</h2><p>Meslek büyümesi ve ücret ABD Çalışma İstatistikleri Bürosu'nun (BLS) <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Meslek Görünümü El Kitabı</a>'ndan: 2025-35 projeksiyonu ve Mayıs 2025 medyan yıllık ücret. ABD verisidir; Türkiye'yi göstermez, meslekleri birbiriyle kıyaslamak için kullanıyoruz. ${Object.values(ROLES).filter(r => r.bls.near).map(r => r.t).join(", ")} için BLS'de birebir karşılık olmadığından en yakın meslek kullanıldı ve bu her yerde belirtildi.</p>
     <p>Türkiye rakamları TÜİK'in Yükseköğretim İstihdam Göstergeleri 2025 çalışmasından. TÜİK'in veri portalını otomatik okuyamadığımız için rakamları bu bülteni aktaran <a href="${FACTS.bitIs.u}" target="_blank" rel="noopener">habere</a> dayanarak yazdık.</p>
     <h2>Hesap</h2><p>Her ilan için istenen becerilerin kaçını bildiğine bakar, bütün ilanların ortalamasını alırız. Sana önerilen beceri, bu ortalamayı en çok artıran beceridir.</p><p>Her ilanda bir becerinin katkısı, o ilanın istediği beceri sayısına bölünmüş eşit bir paydır. Katkılar birbirinden bağımsız toplandığı için en büyük katkıyı seçmek kesin en iyi seçimdir. İlk üç öneri de, üç becerilik bütün seçenekler arasında en iyisidir.</p>
@@ -457,7 +471,7 @@ const menu = (() => {
   document.addEventListener("click", e => { if (!e.target.closest("header")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { const b = $(".m.open button"); close(); if (b && b.parentNode.contains(document.activeElement)) b.focus(); } });
   nav.addEventListener("focusout", e => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && wide.matches) open(null); });
-  return { mark: v => nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + (v === "meslek" ? "m-" + ROLE : v); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); a.closest(".m").classList.toggle("here", !!a.closest(".m").querySelector("[aria-current]")); }) };
+  return { mark: v => (document.querySelector(".ai-btn")?.toggleAttribute("aria-current", v === "sohbet"), nav.querySelectorAll("a").forEach(a => { const on = a.hash === "#" + (v === "meslek" ? "m-" + ROLE : v); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); a.closest(".m").classList.toggle("here", !!a.closest(".m").querySelector("[aria-current]")); })) };
 })();
 
 /* ---------- kayan sahneler: yeni sahne hep sağdan gelir ---------- */
@@ -640,6 +654,14 @@ $("#app").addEventListener("click", e => {
   }
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
+  if (d.dept && b.classList.contains("dept")) {
+    const dp = DEPTS.find(x => x.id === d.dept); if (!dp) return;
+    state.dept = dp.id; LB.all = false; save();
+    const h = $("#h-meslekler"); if (h) h.textContent = `${dp.t} mezunu ne iş yapar?`;
+    document.querySelectorAll(".depts .dept").forEach(x => { const on = x === b; x.setAttribute("aria-pressed", on); on ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"); });
+    $("#lb").innerHTML = leaderboard(); return;
+  }
+  if ("lball" in d) { LB.all = !LB.all; $("#lb").innerHTML = leaderboard(); $("[data-lball]")?.focus({ preventScroll: true }); return; }
   if (d.pop) { popup(...POPS[d.pop]); return; }
   if ("restore" in d && state.backup) { state = { ...state, ...state.backup, backup: null }; save(); render(); return; }
   if ("keep" in d) { state.backup = null; save(); render(); return; }
@@ -676,3 +698,27 @@ $("#app").addEventListener("click", e => {
 // Çevrimdışı açılabilsin ve telefona uygulama gibi eklenebilsin.
 // Çevrimdışı önbellek, sayfa tamamen açıldıktan sonra kurulur; ilk açılışla aynı anda indirme yapıp onu yavaşlatmasın.
 if ("serviceWorker" in navigator && location.protocol !== "file:") addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("sw.js").catch(() => { /* desteklenmiyorsa site yine çalışır */ }), 4000));
+
+/* ---------- kaynak notları: küçük (i) düğmesinin arkasında ----------
+   Kaynak satırları ve yıldızlı açıklamalar sayfayı kalabalıklaştırmasın; (i) ile açılır. Ardışık notlar tek düğmede toplanır. */
+const INFO_RE = /^\s*(Kaynak|Kaynaklar|\*|Dünya beklentisi|Fotoğraf|Veri kaynağı|Hesap:|Yöntem:|Not:)/i;
+const isInfo = el => el.nodeType === 1 && !el.closest(".info-box,.popup,dialog,.like-why,.sk-info") && el.matches("p.src,p.note") && (el.matches(".src") || INFO_RE.test(el.textContent));
+function infoize(root) {
+  root.querySelectorAll?.("p.src,p.note").forEach(el => {
+    if (!el.isConnected || el.dataset.inf || !isInfo(el)) return;
+    const group = [el];
+    for (let n = el.nextElementSibling; n && isInfo(n); n = n.nextElementSibling) group.push(n);
+    group.forEach(x => x.dataset.inf = 1);
+    const id = "inf-" + Math.random().toString(36).slice(2, 8);
+    const wrap = document.createElement("div"); wrap.className = "info-wrap";
+    wrap.innerHTML = `<button type="button" class="info-i" aria-expanded="false" aria-controls="${id}" title="Kaynak ve açıklama"><span aria-hidden="true">i</span><em>Kaynak</em></button><div class="info-box" id="${id}" hidden></div>`;
+    el.before(wrap); wrap.lastChild.append(...group);
+  });
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (isInfo(n) ? infoize(n.parentNode) : infoize(n))))).observe(document.body, { childList: true, subtree: true });
+infoize(document.body);
+document.addEventListener("click", e => {
+  const b = e.target.closest(".info-i"); if (!b) return;
+  const box = document.getElementById(b.getAttribute("aria-controls")), on = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", on); box.hidden = !on;
+});

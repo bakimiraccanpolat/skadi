@@ -19,6 +19,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -36,7 +37,7 @@ CAP = 60              # dünya setinde tek şirket sonucu belirlemesin
 MAX_AGE = 365         # günden eski ilanlar alınmaz (dünya)
 MAX_AGE_TR = 730      # Türkiye'de stüdyolar ilanı uzun süre açık tutar; yine de 2 yıldan eski ilan "açık" sayılmaz
 MAX_FAIL_RATIO = 0.35 # şirketlerin bu oranından fazlası hata verirse yazma
-WORKERS = {"greenhouse": 14, "ashby": 14, "lever": 8, "recruitee": 4, "smartrecruiters_tr": 2}
+WORKERS = {"greenhouse": 14, "ashby": 14, "lever": 8, "recruitee": 4, "smartrecruiters_tr": 2, "workable_tr": 4}
 URLS = {
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
@@ -127,6 +128,50 @@ def normalize(source, d):
             yield p["title"], ", ".join(locs), (p.get("publishedAt") or "")[:10], p["jobUrl"], p.get("descriptionHtml")
 
 
+WK_SEARCH = "https://jobs.workable.com/api/v1/jobs?{}"
+WK_ROWS = {}  # Workable arama sonuçları şirket adına göre: {şirket: [(başlık, konum, tarih, url, metin)]}
+# İşveren değil, yapay zekâ eğitimi için serbest çalışan toplayan platformlar: aynı ilanı her ülkeye açtıkları için Türkiye payını şişirir.
+WK_SKIP = {"mindrift"}
+
+
+def workable_tr(queries):
+    """Workable'ın herkese açık iş aramasında Türkiye konumlu ilanları toplar.
+
+    Türkiye'deki şirketlerin çoğu ilanını Lever/Greenhouse gibi panolarda değil Workable'da açar.
+    Arama yalnızca şu an yayında olan ilanları verir; her sorgu sayfa sayfa gezilir, ilanlar kimliğe göre tekilleşir.
+    """
+    seen = {}
+    for q in queries:
+        token, n = None, 0
+        while True:
+            params = {"query": q, "location": "Turkey", **({"pageToken": token} if token else {})}
+            try:
+                d = get(WK_SEARCH.format(urllib.parse.urlencode(params)))
+            except Exception:
+                break
+            for j in d.get("jobs") or []:
+                seen[j["id"]] = j
+            n += len(d.get("jobs") or [])
+            token = d.get("nextPageToken")
+            if not token or n >= 500:
+                break
+            time.sleep(0.3)
+        time.sleep(0.2)
+    rows = {}
+    for j in seen.values():
+        locs = j.get("locations") or []
+        lo = j.get("location") or {}
+        loc = ", ".join(dict.fromkeys([*locs, lo.get("countryName") or ""])).strip(", ")
+        if not TR.search(loc):
+            continue
+        comp = ((j.get("company") or {}).get("title") or "workable").strip()
+        if comp.lower() in WK_SKIP:
+            continue
+        text = " ".join([j.get("description") or "", j.get("requirementsSection") or ""])
+        rows.setdefault(comp, []).append((j.get("title") or "", loc, (j.get("created") or "")[:10], j.get("url") or "", text))
+    return rows
+
+
 def same(a, b):
     return re.sub(r"[\W_]+", "", a.lower()) == re.sub(r"[\W_]+", "", b.lower())
 
@@ -142,7 +187,7 @@ def collect(source, companies, hq=None, today=None):
     out, log = [], []
     for company in companies:
         try:
-            rows = list(normalize(source, get(URLS[source].format(company))))
+            rows = WK_ROWS.get(company, []) if source == "workable_tr" else list(normalize(source, get(URLS[source].format(company))))
         except (urllib.error.URLError, TimeoutError, http.client.HTTPException, OSError, ValueError, KeyError, AttributeError) as e:
             log.append((source, company, f"hata: {e}", 0, 0))
             continue
@@ -193,7 +238,7 @@ def collect(source, companies, hq=None, today=None):
                 continue
             kept += 1
             body, sk = _body_skills(idx)
-            src_label = "smartrecruiters" if source == "smartrecruiters_tr" else source
+            src_label = {"smartrecruiters_tr": "smartrecruiters", "workable_tr": "workable"}.get(source, source)
             url = re.sub(r"^http://", "https://", url or "")  # birkaç pano http veriyor; site yalnızca https bağlantı açar
             out.append({"source": src_label, "company": company, "title": title.strip(), "location": loc.strip(", "),
                         "date": day, "url": url, "region": region, "field": field,
@@ -241,6 +286,10 @@ def main():
     cfg = json.loads((Path(__file__).parent / "companies.json").read_text("utf-8"))
     hq = cfg.pop("hq", {})
     cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
+    if cfg.get("workable_tr"):
+        WK_ROWS.update(workable_tr(cfg["workable_tr"]))
+        cfg["workable_tr"] = sorted(WK_ROWS)
+        print(f"Workable Türkiye araması: {len(WK_ROWS)} şirket, {sum(map(len, WK_ROWS.values()))} ilan")
     total_boards = sum(len(v) for v in cfg.values())
     batches = [(src, names[i::WORKERS.get(src, 5)], hq, today)
                for src, names in cfg.items()
