@@ -264,6 +264,20 @@ const POSTS = [
   { d: "2025-02-02", kind: "x", stance: "yontem", who: "Andrej Karpathy", role: "OpenAI kurucu ekibinden", where: "X · @karpathy", gist: "“Vibe coding” kavramının doğduğu, yapay zekâyla yazılım geliştirme biçiminin değiştiğini anlatan paylaşım.", u: "https://x.com/karpathy/status/1886192184808149383", src: "X paylaşımı" },
 ];
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
+// "Nasıl kullanılır?" rehberi: menüdeki bölümleri kullanım sırasıyla anlatır.
+const GUIDE = {
+  title: "Skadi'yi nasıl kullanırım?",
+  intro: "Skadi'yi, bölümünün geleceği hakkında kaygı taşıyan üniversite öğrencileri, yeni mezunlar ve aday öğrenciler için hazırladık. Amacımız kafandaki soru işaretlerini gerçek verilerle gidermek. Menüdeki bölümleri, kullanman için önerdiğimiz sırayla dizdik:",
+  steps: [
+    ["ana", "Keşfet", "Sık sorulan sorulara kaynaklı cevaplar bul: Mezun olunca beni ne bekliyor? Nereden başlamalıyım? Yapay zekâ işimi alacak mı?"],
+    ["s-meslekler", "Meslekler", "Bölümünle ilgili meslekleri yan yana karşılaştır: ne iş yapılıyor, kaç açık ilan var, dünyada nasıl bir gelecek bekleniyor."],
+    ["s-araclar", "Kendine bak", "Kısa bir testle seni neyin heyecanlandırdığını keşfet. Kaygın varsa küçük bir adımla başla."],
+    ["endeks", "Beceri Sihirbazı", "Bildiğin becerileri işaretle; hangi alana ne kadar yakın olduğunu ve sırada ne öğrenmen gerektiğini anında gör."],
+    ["sohbet", "Skadi AI", "Aklına takılan her şeyi sor. Yanıtlarını topladığımız gerçek ilan verisine dayandırır."],
+  ],
+  extra: "<b>Açık veri</b> ve <b>Raporlar</b> bölümleri, kaygı taşıyanlardan çok bu alanda akademik bilgi edinmek isteyenler için hazırlandı: ham veri, yöntem ve kaynaklı araştırmalar.",
+  note: "Hesap açman gerekmez. Seçimlerin yalnızca kendi cihazında saklanır.",
+};
 const MENU = [
   { t: "Keşfet", go: "ana", items: [["Ana sayfa", "ana"], ["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id])] },
   { t: "Meslekler", go: "s-meslekler" },
@@ -272,6 +286,7 @@ const MENU = [
   { t: "Skadi AI", go: "sohbet" },
   { t: "Açık veri", go: "veri" },
   { t: "Raporlar", items: [["Araştırma raporları", "arastirma"], ["Akademik beceriler", "akademik"], ["Genişletilmiş ilan pilotu", "kanit"], ["Günlük gelişmeler", "v-gundem"]] },
+  { t: "Nasıl kullanılır?", guide: true },
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Kaygın ağırlaştıysa", "yardim"], ["Projeye destek", "destek"], ["Ekip", "ekip"]] },
 ];
 const PAGES = {

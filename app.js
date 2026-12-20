@@ -58,7 +58,7 @@ const fact = k => { const f = FACTS[k]; return `<p class="fact"><b>${f.n}</b> ${
 
 /* ---------- açılır pencere ---------- */
 const pop = $("#pop");
-function popup(title, body) { $("#pop-t").textContent = title; $("#pop-b").innerHTML = body; if (!pop.open) pop.showModal(); pop.scrollTop = 0; }
+function popup(title, body) { pop.classList.remove("guide-pop"); $("#pop-t").textContent = title; $("#pop-b").innerHTML = body; if (!pop.open) pop.showModal(); pop.scrollTop = 0; }
 pop.addEventListener("click", e => {
   const r = pop.getBoundingClientRect(), out = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   if (e.target.closest(".x") || (e.target === pop && out)) pop.close();
@@ -101,6 +101,15 @@ function skillPopup(s) {
     ${relHtml}
     <h3>İsteyen ilanlardan örnekler</h3><ul class="jobs">${[...new Map(hit.slice().sort((a, b) => b.junior - a.junior).map(p => [p.title, p])).values()].slice(0, 4).map(p => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span>${firm(p.company)}</span></li>`).join("")}</ul>`);
 }
+function showGuide() {
+  popup(GUIDE.title, `<p class="g-intro">${GUIDE.intro}</p>
+    <ol class="g-steps">${GUIDE.steps.map(([go, t, d]) => `<li><a href="#${go}" data-gclose><b>${t}</b><span>${d}</span></a></li>`).join("")}</ol>
+    <p class="g-extra">${GUIDE.extra}</p><p class="g-note">${GUIDE.note}</p>
+    <p class="g-acts"><a class="go" href="#ana" data-gclose>Keşfetmeye başla →</a></p>`);
+  $("#pop").classList.add("guide-pop");
+}
+// Rehberdeki bir adıma basınca kutu kapanır (ana sayfa içi bağlantılarda sayfa yeniden çizilmediği için elle).
+document.addEventListener("click", e => { if (e.target.closest("#pop [data-gclose]")) pop.close(); });
 const POPS = {
   yuzde: ["Bu yüzde ne demek?", "<p>O alandaki her ilanın istediği becerilerden kaçını bildiğine bakıp ortalamasını alıyoruz.</p><p>İşe alınma ihtimalin <b>değil</b>. İlanlar çoğu zaman birbirinin yerine geçen becerileri birlikte sayar: “Python, Java veya Go” gibi. Bu yüzden kimseden %100 beklenmez.</p>"],
 };
@@ -420,6 +429,7 @@ const menu = (() => {
   const nav = $("#menu"), burger = $(".burger"), wide = matchMedia("(min-width:1081px)");
   nav.innerHTML = MENU.map((m, i) => m.items
     ? `<div class="m${m.go ? " split" : ""}">${m.go ? `<a href="#${m.go}" data-t="menu-${i}">${m.t}</a><button type="button" class="caret" aria-expanded="false" aria-controls="sub-${i}" aria-label="${m.t} alt menüsü"></button>` : `<button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button>`}<div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
+    : m.guide ? `<div class="m guide"><a href="#" data-guide role="button" data-t="menu-${i}">${m.t}</a></div>`
     : `<div class="m"><a href="#${m.go}" data-t="menu-${i}">${m.t}</a></div>`).join("");
   const groups = [...nav.querySelectorAll(".m")];
   const open = g => groups.forEach(x => { x.classList.toggle("open", x === g); x.querySelector("button")?.setAttribute("aria-expanded", x === g); });
@@ -433,6 +443,7 @@ const menu = (() => {
   burger.addEventListener("click", () => drawer(!nav.classList.contains("show")));
   nav.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
+    if ("guide" in a.dataset) { e.preventDefault(); close(); showGuide(); return; }
     if (a.hash.startsWith("#v-") && document.body.dataset.view === "ana") { e.preventDefault(); portal.enter(a.hash.slice(3)); }
     if (a.hash === "#ekip") { e.preventDefault(); $("#ekip").scrollIntoView({ behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth" }); }
     close();
