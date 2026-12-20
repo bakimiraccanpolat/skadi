@@ -1,7 +1,7 @@
 // Çevrimdışı çalışma: önce ağdan dener, ağ yoksa son kaydedilen kopyayı verir.
 // Böylece veri hep güncel kalır, internet kesilse de site açılır.
-const CACHE = "skadi-v79";
-const SHELL = ["./", "index.html", "style.css", "uzay.css", "uzay.js", "SkadiAI/skadi-ai.css", "SkadiAI/skadi-chat.js", "SkadiAI/skadi-ai.svg", "SkadiAI/skadi-ai-mini.svg", "SkadiAI/skadi-ai-dusunuyor.svg", "SkadiAI/skadi-ai-mutlu.svg", "ufuk.webp", "is.webp", "yol.webp", "gundem.webp", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "data/ai_analiz.js", "data/research.js", "data/academic.js", "extended.js", "research.js", "research.css", "icon.svg", "manifest.webmanifest"];
+const CACHE = "skadi-v80";
+const SHELL = ["./", "index.html", "style.css", "uzay.css", "uzay.js", "SkadiAI/skadi-ai.css", "SkadiAI/skadi-chat.js", "SkadiAI/skadi-ai.svg", "SkadiAI/skadi-ai-mini.svg", "SkadiAI/skadi-ai-dusunuyor.svg", "SkadiAI/skadi-ai-mutlu.svg", "ufuk.webp", "is.webp", "yol.webp", "gundem.webp", "theme.js", "map.js", "content.js", "scenes.js", "endeks.js", "veri.js", "app.js", "detail.js", "portal.js", "design.js", "data/postings.js", "data/ozet.js", "data/gundem.js", "data/ai_analiz.js", "data/research.js", "data/academic.js", "extended.js", "research.js", "research.css", "icon.svg", "manifest.webmanifest", "tanitim.html", "tanitim.css"];
 
 // Kurulumda yalnızca siteyi açmaya yetecek dosyalar indirilir. CSV, arşiv ve büyük veriler
 // ziyaret edildikçe aşağıdaki fetch adımında önbelleğe alınır; ilk açılış böylece yavaşlamaz.

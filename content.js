@@ -393,6 +393,7 @@ const PAGES = {
     <p>Skadi bu soruları küçümsemeden ele alır. Dünya Ekonomik Forumu, OECD, Stanford ve TÜİK gibi kurumların 25 araştırmasının ne gösterdiğini çizimlerle ve sade bir dille anlatır.</p>
     <p>Sonra kaygıyı somut bir adıma çevirir: Bildiklerin, bugün aranan becerilere ne kadar yakın? Bunu her gün güncellenen gerçek iş ilanlarıyla sınar ve sana öğrenmen gereken bir sonraki beceriyi söyler. Hesap yok, ücret yok, verin cihazından çıkmaz.</p>
     <p>Araştırmacılar için de açık: 70 kaynaklık arşiv ve her gün büyüyen ilan verisi indirilebilir.</p>
+    <p><a href="tanitim.html">Skadi'yi adım adım, ekran görüntüleriyle anlatan tanıtım sayfası →</a></p>
     <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
     <p>Celal Bayar Üniversitesi'nde bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },

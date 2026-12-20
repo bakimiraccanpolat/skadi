@@ -115,7 +115,7 @@ function showGuide() {
   popup(GUIDE.title, `<p class="g-intro">${GUIDE.intro}</p>
     <ol class="g-steps">${GUIDE.steps.map(([go, t, d]) => `<li><a href="#${go}" data-gclose><b>${t}</b><span>${d}</span></a></li>`).join("")}</ol>
     <p class="g-extra">${GUIDE.extra}</p><p class="g-note">${GUIDE.note}</p>
-    <p class="g-acts"><a class="go" href="#ana" data-gclose>Keşfetmeye başla →</a></p>`);
+    <p class="g-acts"><a class="go" href="#ana" data-gclose>Keşfetmeye başla →</a> <a class="g-more" href="tanitim.html">Resimli tanıtım sayfası →</a></p>`);
   $("#pop").classList.add("guide-pop");
 }
 // Rehberdeki bir adıma basınca kutu kapanır (ana sayfa içi bağlantılarda sayfa yeniden çizilmediği için elle).

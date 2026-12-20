@@ -6,7 +6,7 @@ Yapay zekâ bu kadar hızlı gelişirken bilgisayar mühendisliği öğrencileri
 
 CampusHack 2026 için Celal Bayar Üniversitesi Bilgisayar Mühendisliği öğrencileri Miraç ve Deniz tarafından geliştirildi.
 
-**Demo videosu (37 sn):** [`docs/demo.webm`](docs/demo.webm) · Siteyi yerelde açmak için aşağıdaki [Kurulum](#kurulum) bölümü (tek komut, kurulum gerektirmez).
+**Canlı site:** https://bakimiraccanpolat.github.io/skadi/ · **Tanıtım ve kullanım rehberi:** [`tanitim.html`](https://bakimiraccanpolat.github.io/skadi/tanitim.html) · Siteyi yerelde açmak için aşağıdaki [Kurulum](#kurulum) bölümü (tek komut, kurulum gerektirmez).
 
 ![Skadi açılış ekranı](docs/giris.jpg)
 
