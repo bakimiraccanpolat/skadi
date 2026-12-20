@@ -165,7 +165,7 @@ function veriView() {
   ];
   return `<p class="said">Araştırmacılar için</p><h1 class="reveal">Açık veri</h1>
     <p class="lead">Skadi her sabah ${OZ.companies} şirketin herkese açık ilan sayfasındaki bütün teknik ilanları toplar, becerilere ve olgulara ayırır, günü arşive ekler. İlan metni saklanmaz; yalnızca ilanda açıkça yazanlardan çıkarılan olgular ve ilanın bağlantısı saklanır.</p>
-    <div class="ix-stats">${vstat("Arşivdeki gün", OZ.days.length, `${day(OZ.days[0])}'den beri`)}${vstat("Bugün açık ilan", nf(OZ.n), `${OZ.companies} şirket`)}${vstat("Kayıttaki farklı ilan", nf(OZ.ever), "her gün büyür")}${vstat("Dün kapanan / bugün yeni", OZ.days.length > 1 ? `${nf(OZ.closed)} / ${nf(OZ.new)}` : "–", OZ.days.length > 1 ? "kayıttan" : "ikinci günden itibaren")}</div>
+    <div class="ix-stats">${vstat("Arşivdeki gün", OZ.days.length, `${day(OZ.days[0])}'den beri`)}${vstat("Bugün açık ilan", nf(OZ.n), `${OZ.companies} şirket`)}${vstat("Kayıttaki farklı ilan", nf(OZ.ever), "her gün büyür")}${OZ.days.length > 1 ? vstat("Dün kapanan / bugün yeni", `${nf(OZ.closed)} / ${nf(OZ.new)}`, "kayıttan") : ""}</div>
     <div class="ix-grid">${vcard("İlanların seviyesi", "Başlıkta yazana göre", lv)}${vcard("Çalışma biçimi", "Konumda ya da metinde açıkça yazana göre", md)}
       ${vcard("İstenen deneyim", `Yıl yazan ${nf(A.deneyim.n)} ilanda anılan en düşük yıl`, yrs)}${vcard("Anılan en düşük derece", `${nf(withDeg)} ilan derece anıyor; bunların %${pct(A.dengi, withDeg)} kadarı “veya dengi deneyim” de kabul ediyor`, dg)}
       ${vcard("Ücret, alanlara göre", "ABD, ücret aralığı yazan ilanlar", salCard)}${vcard("Ülkeler", "İlanın konumuna göre", ctry)}${aiCard}${srcCard}${wilsonCard}

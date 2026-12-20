@@ -58,3 +58,18 @@
 .rs-report .rs-more{border-top:0;padding:6px 0}
 .rs-report .rs-more summary{display:inline-block;width:auto;padding:6px 12px;font-size:14px;font-weight:600}
 .rs-metric span{font-size:14px}
+
+/* Raporlar ve açık veri: okunaklı yazı boyutları (en küçük 14 px) */
+.rs p{font-size:17px}
+.rs-area p,.rs-skill p{font-size:16px}
+.rs-meta,.rs-feature>span{font-size:14px}
+.rs-metric span{font-size:15px}
+.rs-result,.rs-filter label,.rs-nav{font-size:15px}
+.rs-table{font-size:15px}
+.rs-details dt{font-size:14px}.rs-details dd{font-size:16px}
+.rs-metric small,.rs-table small,.rs-software small,.rs-skill small{font-size:14px}
+.rs .note,.rs .src{font-size:15px}
+[data-view=veri] main :is(small,.note,.src){font-size:14px}
+[data-view=veri] main code{font-size:13px}
+.pfoot .ptag{font-size:13px}
+[data-view=veri] main .ix-stats span,[data-view=veri] main .eyebrow,[data-view=veri] main .said{font-size:14px}

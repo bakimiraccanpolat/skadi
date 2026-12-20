@@ -419,7 +419,7 @@ if (SHOW_SPEAKERS) for (const [k, v] of Object.entries(VOICES)) views["kisi-" + 
 const menu = (() => {
   const nav = $("#menu"), burger = $(".burger"), wide = matchMedia("(min-width:1081px)");
   nav.innerHTML = MENU.map((m, i) => m.items
-    ? `<div class="m"><button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button><div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
+    ? `<div class="m"${m.go ? ` data-home="${m.go}"` : ""}><button type="button" aria-expanded="false" aria-controls="sub-${i}" data-t="menu-${i}">${m.t}</button><div class="sub" id="sub-${i}">${m.items.map(([l, v]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`
     : `<div class="m"><a href="#${m.go}" data-t="menu-${i}">${m.t}</a></div>`).join("");
   const groups = [...nav.querySelectorAll(".m")];
   const open = g => groups.forEach(x => { x.classList.toggle("open", x === g); x.querySelector("button")?.setAttribute("aria-expanded", x === g); });
@@ -428,7 +428,11 @@ const menu = (() => {
   groups.forEach(g => {
     g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && wide.matches) open(g); });
     g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && wide.matches) open(null); });
-    g.querySelector("button")?.addEventListener("click", e => open(e.pointerType === "mouse" && wide.matches || !g.classList.contains("open") ? g : null));
+    g.querySelector("button")?.addEventListener("click", e => {
+      // Keşfet'in kendisine fareyle basınca ana sayfanın başına gider; alt menü üstüne gelince açılır. Dokunmatikte önce menüyü açar.
+      if (g.dataset.home && e.pointerType === "mouse" && wide.matches) { close(); if (location.hash.slice(1) === g.dataset.home || !location.hash) { homeScrollY = 0; scrollTo({ top: 0, behavior: "instant" }); } else { homeScrollY = 0; location.hash = g.dataset.home; } return; }
+      open(e.pointerType === "mouse" && wide.matches || !g.classList.contains("open") ? g : null);
+    });
   });
   burger.addEventListener("click", () => drawer(!nav.classList.contains("show")));
   nav.addEventListener("click", e => {

@@ -11,13 +11,13 @@ const matchQuery = (q, text) => searchKey(q).split(/\s+/).filter(Boolean).every(
 const reportById = id => RESEARCH?.reports.find(r => r.id === id);
 const academicByName = name => ACADEMIC?.skills.find(s => s.name === name);
 const areaById = id => ACADEMIC?.areas.find(a => a.id === id);
-const rstate = {tag:"all", search:"", voice:"all", field:"all", area:"all", skill:"", coverage:"all"};
+const rstate = {tag:"all", search:"", voice:"all", field:"all", area:"all", skill:"", coverage:"all", allSkills:false};
 const sortedReports = () => [...(RESEARCH?.reports || [])].sort((a,b) => b.date.localeCompare(a.date));
 const combinedVoices = () => [...(RESEARCH?.voices || []), ...POSTS].sort((a,b) => b.d.localeCompare(a.d));
 
 function metricMarkup(metric) {
   const n = NUMBER_TR.format(metric.value);
-  return `<div class="rs-metric"><strong>${metric.unit === "%" ? "%" + n : n + " " + researchText(metric.unit)}</strong><span>${researchText(metric.label)}</span><small>${researchText(metric.base)}</small></div>`;
+  return `<div class="rs-metric"><strong>${metric.unit === "%" ? "%" + n : n + " " + researchText(metric.unit)}</strong><span>${researchText(metric.label)}</span></div>`;
 }
 
 function reportCard(report) {
@@ -105,7 +105,7 @@ function onetReference(field, full = false) {
 }
 function academicAreas() {
   const areas = ACADEMIC.areas.filter(a => rstate.field === "all" || a.fields.includes(rstate.field));
-  return `<div class="rs-area-grid">${areas.map(a => `<article class="rs-area"><span>${a.id}</span><h3>${researchText(a.title)}</h3><p>${researchText(a.topics)}</p><p class="note"><b>Uygulama:</b> ${researchText(a.project)}</p><button type="button" class="ghost" data-rs-area="${a.id}">İlgili becerileri göster</button></article>`).join("")}</div>`;
+  return `<div class="rs-area-grid">${areas.map(a => `<article class="rs-area"><h3>${researchText(a.title)}</h3><p>${researchText(a.topics)}</p><p class="note"><b>Uygulama:</b> ${researchText(a.project)}</p><button type="button" class="ghost" data-rs-area="${a.id}">İlgili becerileri göster</button></article>`).join("")}</div>`;
 }
 function academicResults() {
   const filtered = ACADEMIC.skills.filter(s => {
@@ -115,18 +115,20 @@ function academicResults() {
       (rstate.field === "all" || s.areas.some(k => areaById(k).fields.includes(rstate.field))) &&
       matchQuery(rstate.skill,[s.name,...s.areas.map(k => areaById(k).title),s.project].join(" "));
   });
-  return `<p class="rs-result" role="status">${filtered.length} beceri</p><div class="rs-skills">${filtered.map(s => {
+  const narrowed = rstate.area !== "all" || rstate.field !== "all" || rstate.skill || rstate.coverage !== "all";
+  const shown = narrowed || rstate.allSkills ? filtered : filtered.slice(0, 24);
+  return `<p class="rs-result" role="status">${filtered.length} beceri${shown.length < filtered.length ? ` · ilk ${shown.length} tanesi gösteriliyor` : ""}</p><div class="rs-skills">${shown.map(s => {
     const observed = Object.hasOwn(DATA.skills,s.name);
     const have = state.skills.includes(s.name);
-    return `<article class="rs-skill"><div class="rs-meta"><span>${observed ? "Günlük ilan sözlüğünde" : EXTENDED?.skills.includes(s.name) ? "Genişletilmiş pilotta ölçüldü" : "Akademik tamamlayıcı"}${have ? " · Seçtin ✓" : ""}</span></div><h3>${researchText(s.name)}</h3><p class="rs-skill-area">${s.areas.map(k => researchText(areaById(k).title)).join(" · ")}</p><p>${researchText(s.project)}</p>${extraSkillEvidence(s.name)}${observed ? `<button type="button" class="plain" data-info="${researchText(s.name)}">Günlük ilan kanıtını incele</button>` : '<small>Günlük ilan puanına dahil değildir.</small>'}</article>`;
-  }).join("")}</div>`;
+    return `<article class="rs-skill"><div class="rs-meta"><span>${observed ? "Günlük ilan sözlüğünde" : EXTENDED?.skills.includes(s.name) ? "Genişletilmiş pilotta ölçüldü" : "Akademik tamamlayıcı"}${have ? " · Seçtin ✓" : ""}</span></div><h3>${researchText(s.name)}</h3><p class="rs-skill-area">${s.areas.map(k => researchText(areaById(k).title)).join(" · ")}</p><p>${researchText(s.project)}</p>${extraSkillEvidence(s.name)}${observed ? `<button type="button" class="plain" data-info="${researchText(s.name)}">Günlük ilan kanıtını incele</button>` : ""}</article>`;
+  }).join("")}</div>${shown.length < filtered.length ? `<p><button type="button" class="plain" data-rs-allskills>Bütün becerileri göster (${filtered.length})</button></p>` : ""}`;
 }
 function academicView() {
   if (!ACADEMIC) return "<h1>Akademik beceriler</h1><p>Kaynak dosyası yüklenemedi.</p>";
   return `<div class="rs"><p class="eyebrow">BİLGİ, UYGULAMA VE MESLEK YETKİNLİĞİ</p><h1>Akademik beceri kütüphanesi</h1>
     <p class="lead">Bir araç adını bilmekle, bir problemi bağımsız çözebilmek arasındaki farkı gör. Müfredat, meslek ölçümleri ve pratik çıktıları birlikte incele.</p>
     <div class="rs-hero"><div class="rs-feature"><strong>${ACADEMIC.areas.length}</strong><p>CS2023 bilgi alanı</p></div><div class="rs-feature"><strong>${ACADEMIC.skills.length}</strong><p>Türkçe beceri ve uygulama kaydı</p></div><div class="rs-feature"><strong>${ONET ? NUMBER_TR.format(ONET.ratingRows) : "—"}</strong><p>O*NET meslek yetkinliği ölçümü</p></div></div>
-    <p class="rs-callout"><b>Akademik kapsam.</b> ${Object.keys(DATA.skills).length} beceri günlük ilan sözlüğünde var. Genişletilmiş pilotta toplam 111 beceri ölçüldü. Akademik tamamlayıcı konular ve pilot veri günlük eşleştirmeyi değiştirmez. CS2023 eşleştirmeleri ve uygulama örnekleri ekibin yorumu, O*NET değerleri bağımsız ABD kaynağıdır.</p>
+    <p class="rs-callout">Her beceri için hangi derse/bilgi alanına dayandığını ve kendini sınamak için yapabileceğin küçük bir çalışmayı yazdık. Ders eşleştirmeleri ve çalışma örnekleri ekibin önerisidir; O*NET puanları ABD Çalışma Bakanlığı'nın bağımsız ölçümüdür.</p>
     <nav class="rs-nav"><a href="#endeks">Beceri Sihirbazı'nda becerilerimi seç</a><a href="#kanit">111 becerilik genişletilmiş ilan kanıtı</a><a href="#arastirma">Dış araştırmalar</a><a href="data/academic.json" download>Akademik JSON</a><a href="data/bls-skills.json" download>BLS meslek verisi</a><a href="data/onet-yetkinlik.csv" download>O*NET puanları CSV</a><a href="data/onet-yazilim.csv" download>O*NET yazılımları CSV</a></nav>
     <div class="rs-filter"><label>Mesleğe göre<select id="rs-field">${selectOptions([["all","Bütün alanlar"],...roleFields()],rstate.field)}</select></label></div>
     <div id="rs-onet">${rstate.field === "all" ? "<p>Bir meslek seçerek O*NET önem/düzey puanlarını ve ölçüm kapsamını gör.</p>" : onetReference(rstate.field,true)}</div>
@@ -164,6 +166,7 @@ document.addEventListener("change", event => {
   if (el.id === "rs-coverage") {rstate.coverage=el.value; $("#rs-skills").innerHTML=academicResults();}
 });
 document.addEventListener("click", event => {
+  if (event.target.closest("[data-rs-allskills]")) { rstate.allSkills = true; $("#rs-skills").innerHTML = academicResults(); return; }
   const tag = event.target.closest("[data-rs-tag]");
   if (tag) { rstate.tag = tag.dataset.rsTag; document.querySelectorAll("[data-rs-tag]").forEach(b => b.setAttribute("aria-pressed", b === tag)); $("#rs-results").innerHTML = reportResults(); return; }
   const el = event.target.closest("[data-academic-field],[data-academic-skill],[data-rs-area]");

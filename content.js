@@ -265,11 +265,11 @@ const POSTS = [
 ];
 // Üst menü: [görünen ad, sayfa]. Yeni sayfa eklemek için PAGES'e yazıp buraya bağlayın.
 const MENU = [
-  { t: "Keşfet", items: [["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id])] },
-  { t: "Kendine bak", go: "s-araclar" },
-  { t: "Skadi AI", go: "sohbet" },
+  { t: "Keşfet", go: "ana", items: [["Ana sayfa", "ana"], ["Tüm sorular", "s-sorular"], ...QUESTIONS.map(q => [q.q, "v-" + q.id])] },
   { t: "Meslekler", go: "s-meslekler" },
+  { t: "Kendine bak", go: "s-araclar" },
   { t: "Beceri Sihirbazı", go: "endeks" },
+  { t: "Skadi AI", go: "sohbet" },
   { t: "Açık veri", go: "veri" },
   { t: "Raporlar", items: [["Araştırma raporları", "arastirma"], ["Akademik beceriler", "akademik"], ["Genişletilmiş ilan pilotu", "kanit"], ["Günlük gelişmeler", "v-gundem"]] },
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Kaygın ağırlaştıysa", "yardim"], ["Projeye destek", "destek"], ["Ekip", "ekip"]] },
