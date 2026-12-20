@@ -168,5 +168,5 @@ body:has(.skadi-ai-link) .d-open{bottom:100px}
 @media(prefers-reduced-motion:reduce){.sai-bars .b u{transition:none}.sai-dots span{animation:none;opacity:.7}}
 
 /* Sohbet sayfasında genel içerik kartı yerine uygulamanın kendi panelleri görünsün */
-[data-view=sohbet] #app{background:none;border-color:transparent;box-shadow:none;padding-top:24px;max-width:1280px}
+[data-view=sohbet] #app{width:min(1240px,100% - 32px);background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;padding:24px 0 0}
 @media(max-width:640px){.sai-bars li{grid-template-columns:minmax(0,1fr) 48px;row-gap:3px}.sai-bars .l{grid-column:1/-1}.sai-log{padding:18px 12px 10px}.sai-chart{padding:14px 12px 10px}.sai-av{display:none}[data-view=sohbet] #app{padding-inline:8px}}
