@@ -56,7 +56,7 @@ const portal = (() => {
     return {
       cv,
       draw(p, at, go, time) {
-        const k = Math.min(1, 1280 / innerWidth), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
+        const k = Math.min(1, 1280 / innerWidth) * (matchMedia("(pointer:coarse)").matches ? .6 : 1), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         const src = null, sw = 0; // harita saydam bir katman; girdap tema renkleriyle çizilir
         // Sayfa dosyadan açılırsa tarayıcı videoyu okutmaz; o zaman tema renkleri kullanılır.

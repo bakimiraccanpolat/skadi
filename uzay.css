@@ -661,3 +661,11 @@ dialog.guide-pop{width:min(640px,calc(100% - 24px))}
 .g-extra{font-size:15px;line-height:1.55;padding:12px 14px;border-left:3px solid var(--accent);background:#ffffff06;border-radius:0 10px 10px 0;margin:0 0 10px}
 .g-note{font-size:14px;color:var(--soft);margin:0 0 14px}
 .g-acts{margin:0}
+/* Telefon performansı: hareketli yıldızların üstünde pahalı bulanıklaştırma yok, sürekli animasyonlar durur */
+@media (pointer:coarse),(max-width:760px){
+  .pbody,.home-rail,header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .door .pbody{background-color:color-mix(in srgb,var(--sheet,#12101f) 96%,transparent)}
+  .home-rail{background:#0d0a1bf2}
+  .sky canvas+canvas{animation:none;opacity:.85;transition:none}
+  .sky i{display:none}
+}

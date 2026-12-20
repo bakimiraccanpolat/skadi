@@ -1,5 +1,5 @@
 /* Aynı günün farklı kapsam ve sınıflandırma kurallarına sahip pilot ilan arşivi. */
-const EXTENDED = window.SKADI_EXTENDED;
+let EXTENDED = window.SKADI_EXTENDED; // data/extended.js sonradan yüklenir
 const extState = {region:"dunya", field:"*", group:"all", search:"", order:"count"};
 const extRegions = [["dunya","Türkiye dışı / belirsiz"], ["tr","Türkiye odaklı"]];
 const extGroups = [["all","Tüm teknik ilanlar"], ["entry","Başlığa göre staj ve giriş"], ["matching","Eşleştirme koşullarını karşılayan"]];
@@ -29,7 +29,7 @@ function extendedResults() {
     ${rows.map(r=>`<tr><th scope="row"><a href="#akademik" data-academic-skill="${researchText(r[0])}">${researchText(r[0])}</a></th><td>${r[1]} / ${cohort.n}</td><td>${r[2]}</td>${large ? `<td>${extPercent(r[3])}</td><td>${extPercent(r[4])} – ${extPercent(r[5])}</td><td>${extPercent(r[6])}</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
 }
 function extendedView() {
-  if (!EXTENDED) return "<h1>Genişletilmiş ilan kanıtı</h1><p>Veri dosyası yüklenemedi.</p>";
+  if (!EXTENDED) return "<h1>Genişletilmiş ilan pilotu</h1><p class=\"lead\">Veri yükleniyor…</p>";
   const m = EXTENDED.meta;
   return `<div class="rs"><p class="eyebrow">Pilot veri · 19 Aralık 2026</p><h1>Genişletilmiş ilan pilotu</h1>
     <p class="lead">Daha geniş bir beceri listesiyle (111 beceri) ve daha çok şirketle yapılmış tek günlük deneme toplaması. Sitedeki günlük veriden ayrıdır; Skadi büyüdüğünde nelerin ölçülebileceğini gösterir.</p>

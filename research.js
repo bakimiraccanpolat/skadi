@@ -1,7 +1,7 @@
 /* Dış kanıt ve akademik beceriler. İlan oranlarından ayrı göstergeler. */
 const RESEARCH = window.SKADI_RESEARCH;
 const ACADEMIC = window.SKADI_ACADEMIC;
-const ONET = window.SKADI_ONET;
+let ONET = window.SKADI_ONET; // data/onet.js sonradan yüklenir
 const RESEARCH_TAGS = [["all", "Tümü"], ["jobs", "İstihdam ve ilan"], ["skills", "Beceri"], ["ai", "Yapay zekâ"], ["tr", "Türkiye"], ["future", "Projeksiyon"], ["framework", "Sınıflandırmalar"], ["equity", "Eşitlik"]];
 const NUMBER_TR = new Intl.NumberFormat("tr-TR", {maximumFractionDigits: 2});
 const researchText = value => esc(String(value ?? ""));

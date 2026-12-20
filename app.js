@@ -502,6 +502,9 @@ function startPanels() {
   // Yaklaşınca açılır; ekrandan çıkınca çizim durur, böylece bilgisayar yorulmaz.
   const io = panelObserver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("open"); e.target.classList.toggle("live", e.isIntersecting); }), { rootMargin: "0px 0px -22% 0px" });
   panels.forEach(p => io.observe(p));
+  // Güvenlik ağı: gözlemci geç tetiklenen tarayıcılarda (uygulama içi tarayıcılar) ekrandaki kartlar boş kalmasın.
+  const showVisible = () => panels.forEach(p => { if (p.getBoundingClientRect().top < innerHeight) p.classList.add("open"); });
+  requestAnimationFrame(showVisible); setTimeout(showVisible, 1200);
   if (strip) {
     const here = new IntersectionObserver(es => es.forEach(e => {
       const a = strip.querySelector(`[href="#${e.target.id}"]`);
@@ -552,6 +555,20 @@ function restoreHome(y) {
   let moved = false; const off = () => { moved = true; }; addEventListener("wheel", off, { once: true, passive: true }); addEventListener("touchstart", off, { once: true, passive: true });
   [120, 400, 900].forEach(t => setTimeout(() => { if (!moved && document.body.dataset.view === "ana" && Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: "instant" }); }, t));
 }
+// Açılışta gerekmeyen ağır veriler (O*NET ve genişletilmiş pilot, ~700 KB) sayfa açıldıktan sonra arka planda yüklenir.
+let lazyStarted = false;
+function loadLazyData() {
+  if (lazyStarted) return; lazyStarted = true;
+  const v = (document.querySelector('script[src*="app.js?v="]')?.src.split("v=")[1]) || "";
+  let left = 2;
+  for (const src of ["data/onet.js", "data/extended.js"]) {
+    const s = document.createElement("script"); s.src = src + "?v=" + v;
+    s.onload = s.onerror = () => { ONET = window.SKADI_ONET; EXTENDED = window.SKADI_EXTENDED;
+      if (--left === 0 && ["meslek", "akademik", "kanit", "adim", "sonuc"].includes(document.body.dataset.view) && !pop.open) render(); };
+    document.head.append(s);
+  }
+}
+addEventListener("load", () => setTimeout(loadLazyData, 800));
 function render(focus) {
   const app = $("#app");
   if (!DATA) { app.innerHTML = `<h1>İlan verisi henüz toplanmadı</h1><p class="lead">Proje klasöründe <code>python collector/run.py</code> komutunu çalıştırıp sayfayı yenile.</p>`; return; }
@@ -569,6 +586,7 @@ function render(focus) {
   document.body.dataset.view = v;
   panelObserver?.disconnect();
   railObserver?.disconnect();
+  if (["meslek", "akademik", "kanit"].includes(v)) loadLazyData();
   app.innerHTML = views[v]();
   document.title = v === "ana" ? "Skadi" : `${$("#app h1").textContent} | Skadi`;
   slider.start(v === "ana"); menu.mark(v);
@@ -650,4 +668,5 @@ $("#app").addEventListener("click", e => {
 });
 
 // Çevrimdışı açılabilsin ve telefona uygulama gibi eklenebilsin.
-if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => { /* desteklenmiyorsa site yine çalışır */ });
+// Çevrimdışı önbellek, sayfa tamamen açıldıktan sonra kurulur; ilk açılışla aynı anda indirme yapıp onu yavaşlatmasın.
+if ("serviceWorker" in navigator && location.protocol !== "file:") addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("sw.js").catch(() => { /* desteklenmiyorsa site yine çalışır */ }), 4000));
