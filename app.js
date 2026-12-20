@@ -63,8 +63,18 @@ pop.addEventListener("click", e => {
   const r = pop.getBoundingClientRect(), out = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   if (e.target.closest(".x") || (e.target === pop && out)) pop.close();
 });
-// Çevrimdışı Bernoulli Naive Bayes alan tahmini (window.SKADI_AI.nbModel).
+// Çevrimdışı alan tahmini: çok sınıflı lojistik regresyon (window.SKADI_AI.fieldModel); eski veride Naive Bayes.
 function predictFieldAI(have) {
+  const fm = AI && AI.fieldModel;
+  if (fm && fm.type === "ensemble" && have.size) {
+    // Naive Bayes ve lojistik regresyon olasılıklarının ortalaması (collector/ai_engine.py ile aynı hesap)
+    const soft = sc => { const mx = Math.max(...Object.values(sc)), ex = Object.fromEntries(Object.entries(sc).map(([f, v]) => [f, Math.exp(v - mx)])); const z = Object.values(ex).reduce((a, b) => a + b, 0) || 1; return Object.fromEntries(Object.entries(ex).map(([f, v]) => [f, v / z])); };
+    const nb = fm.nb, lr = fm.lr, T = nb.temperature || 1;
+    const a = soft(Object.fromEntries(Object.keys(nb.priors).map(f => [f, (nb.priors[f] + nb.vocab.reduce((t, s) => t + (have.has(s) ? nb.present[f][s] : nb.absent[f][s]), 0)) / T])));
+    const b = soft(Object.fromEntries(Object.keys(lr.bias).map(f => [f, lr.bias[f] + lr.vocab.reduce((t, s) => t + (have.has(s) ? lr.weights[f][s] : 0), 0)])));
+    const w = fm.w ?? .5;
+    return Object.keys(a).map(f => ({ f, p: Math.round(100 * (w * a[f] + (1 - w) * b[f])) })).sort((x, y) => y.p - x.p);
+  }
   const m = AI && AI.nbModel;
   if (!m || !have.size) return null;
   const fs = Object.keys(m.priors || {}), sc = {};
@@ -367,7 +377,7 @@ const views = {
     const mlHtml = mlProbs ? (() => {
       const mm = AI.modelMeta || {};
       const top3 = mlProbs.slice(0, 3).map(x => `<b>${FIELDS[x.f].name}</b> %${x.p}`).join(" · ");
-      return `<p class="fact"><b>ML alan tahmini (çevrimdışı):</b> Seçtiğin beceriler istatistiksel olarak en çok ${top3} profillerine benziyor. <span class="note">(Kaba bir ipucu: model, görmediği şirketlerin ilanlarında alanı %${Math.round((mm.accuracy || 0) * 100)} doğru buluyor. Hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)} tutturur. İlk iki tahmin %${Math.round((mm.top2Accuracy || 0) * 100)} isabetli.)</span></p>`;
+      return `<p class="fact"><b>ML alan tahmini (çevrimdışı):</b> Seçtiğin beceriler istatistiksel olarak en çok ${top3} profillerine benziyor. <span class="note">(Model, 11 alan arasından görmediği şirketlerin ilanlarında doğru alanı %${Math.round((mm.accuracy || 0) * 100)} oranında ilk sırada, %${Math.round((mm.top2Accuracy || 0) * 100)} oranında ilk iki tahmininde buluyor. Rastgele tahmin %9, hep en kalabalık alanı söylemek %${Math.round((mm.baselineAccuracy || 0) * 100)} tutturur. Bu yüzden tek alan değil ilk üç alan gösteriliyor.)</span></p>`;
     })() : "";
     const restore = state.backup ? `<p class="fact">Paylaşılan bir sonucu görüyorsun. Kendi ${state.backup.skills.length} becerin saklı. <button type="button" class="link" data-restore>Kendi seçimlerime dön</button> <button type="button" class="link" data-keep>Bunu benimki yap</button></p>` : "";
     return `<p class="said">Meraklısına</p><h1>Bildiklerin nereye yakın?</h1>${restore}${ai}${mlHtml}    <h2>Bildiklerinle yollara yakınlığın</h2><p class="note">Yüzde, o alandaki ilanların istediği becerilerden ortalama ne kadarını bildiğin. İşe alınma ihtimalin değil. <button type="button" class="link" data-pop="yuzde">Bu yüzde ne demek?</button></p>

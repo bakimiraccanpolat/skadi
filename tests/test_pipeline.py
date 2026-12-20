@@ -212,8 +212,8 @@ class TestAIEngine(unittest.TestCase):
             self.assertGreater(payload["modelMeta"]["accuracy"], 0.85)
             self.assertIsNotNone(payload["modelMeta"]["brier"])
             # Yinelenen beceriler olasılığı bozmamalı
-            p1 = ai_engine.predict_nb(payload["nbModel"], ["PyTorch", "LLM", "Python"])
-            p2 = ai_engine.predict_nb(payload["nbModel"], ["PyTorch", "PyTorch", "LLM", "Python"])
+            p1 = ai_engine.predict_field(payload["fieldModel"], ["PyTorch", "LLM", "Python"])
+            p2 = ai_engine.predict_field(payload["fieldModel"], ["PyTorch", "PyTorch", "LLM", "Python"])
             self.assertEqual(p1, p2)
             self.assertEqual(max(p1, key=p1.get), "ai")
             self.assertAlmostEqual(sum(p1.values()), 1.0, places=2)
@@ -279,7 +279,10 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertEqual(ai_data["updated"], oz["updated"])
         # Workable ilanları (robots.txt: ai-train=no) modeli eğitmekte kullanılmaz.
         self.assertEqual(ai_data["n"], oz["n"] - sum(r["kaynak"] == "workable" for r in arch_rows))
-        self.assertIn("nbModel", ai_data)
+        self.assertIn("fieldModel", ai_data)
+        # Seçilen model, aynı katlarda ölçülen Naive Bayes karşılaştırmasından kötü olmamalı.
+        nb = next(c for c in ai_data["modelMeta"]["comparison"] if "Naive" in c["model"])
+        self.assertGreaterEqual(ai_data["modelMeta"]["accuracy"], nb["accuracy"])
         # Mutlak eşik yerine taban çizgisine göre: model "hep en kalabalık alan"dan anlamlı ölçüde iyi olmalı.
         mm = ai_data["modelMeta"]
         self.assertGreater(mm["accuracy"], mm["baselineAccuracy"] + 0.05)

@@ -111,7 +111,7 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 - **Site:** HTML, CSS ve JavaScript. Çatı veya paket kullanılmıyor. Yıldızlar tarayıcıda çiziliyor. Gezegenler ve ufuk yerel WebP dosyalarından yükleniyor.
 - **Çevrimdışı:** Service worker ve web uygulama bildirimi (manifest). Telefona uygulama gibi eklenebilir.
 - **Veri toplayıcı:** Python 3.12, yalnızca standart kütüphane.
-- **Makine öğrenmesi:** Bernoulli Naive Bayes (sıcaklık ölçekli), NPMI beceri grafı. Python'da eğitilir, tarayıcıda çevrimdışı çalışır.
+- **Makine öğrenmesi:** Bernoulli Naive Bayes ile çok sınıflı lojistik regresyonun ortalaması (alan tahmini), NPMI beceri grafı. Python'da eğitilir, tarayıcıda çevrimdışı çalışır.
 - **Dil modeli (isteğe bağlı):** OpenRouter üzerinden DeepSeek V4.1 Flash, JSON eylem protokolü. Anahtar yoksa çevrimdışı kural motoru.
 - **Test:** `unittest`, 32 test (veri bütünlüğü, kesinti koruması, satır sonu/SHA-256 tekrarlanabilirliği, ML taban çizgisi).
 - **Otomasyon:** GitHub Actions ilan verisini her gün yeniler (`.github/workflows/veri.yml`).
@@ -123,7 +123,7 @@ Bütün hesap kullanıcının tarayıcısında yapılır, veri statik dosyalard�
 Lever, Greenhouse, Ashby, Recruitee, SmartRecruiters TR ve Workable'ın açık Türkiye araması (20 Aralık'ta 458 işverenden ilan geldi; 15'i Workable aramasından)
         |
 collector/run.py      her gün GitHub Actions ile çalışır: ilanları çeker, eler, 11 alana ve 70 beceriye ayırır
-collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold Bernoulli NB modeli
+collector/ai_engine.py NPMI beceri grafı, alan imza becerileri, öğrenme yolları ve GroupKFold ile ölçülen alan tahmin modeli (Naive Bayes + lojistik regresyon)
         |
 data/postings.*       eşleştirme örneklemi (2.705 ilan, 88'i Türkiye)
 data/ozet.js          günlük özet + Wilson %95 GA + kaynak/eksik veri dağılımı
@@ -189,7 +189,7 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 - **FAIR & Tekrarlanabilirlik:** Makinece okunabilir şema [data/datapackage.json](data/datapackage.json), dosya bütünlüğü [data/manifest.json](data/manifest.json) (SHA-256), akademik atıf [CITATION.cff](CITATION.cff), otomatik bütünlük testleri [tests/test_pipeline.py](tests/test_pipeline.py) (`python -m unittest discover -s tests -v`) ve doğrulama hesaplayıcısı [collector/degerlendir.py](collector/degerlendir.py) (etiketler şu an tek etiketleyici olarak yapay zekâ tarafından konuldu; ikinci, insan etiketleyici yol haritasında).
 - **Kaynak etiği:** Kariyer.net, LinkedIn gibi üçüncü parti ilan siteleri kazınmaz; kişisel veri ve ham ilan gövdesi saklanmaz.
 - **Eşleştirme kuralları:** Dünya setinde kıdemli/yönetici ilanları çıkarılır (başlığı aynı zamanda giriş seviyesi diyenler, örneğin "Senior/Junior", kalır), şirket başına en çok 60 ilan alınır ve 365 günden eski ilanlar dışlanır. Türkiye setinde kota uygulanmaz; 2 yıldan eski ilanlar dışlanır (19 Aralık toplamasında bu kural 14 eski Türkiye ilanını çıkardı).
-- **Çevrimdışı alan tahmini:** Bernoulli Naive Bayes, şirket bazlı 5-katlı GroupKFold ile değerlendirilir. Alanı %57 doğru tahmin eder; hep en kalabalık alanı (web) söylemek %41 tutturur, ilk iki tahmin %81 isabetlidir. Brier (çok sınıflı, sınıflar üzerinden toplam) 0,59; yalnız alan paylarıyla 0,77. Etiketler başlıktan kuralla çıkarıldığı için bu ölçü kural etiketleriyle uyumdur. Sitede "kaba ipucu" olarak sunulur.
+- **Çevrimdışı alan tahmini:** Bernoulli Naive Bayes ile çok sınıflı lojistik regresyonun (softmax, L2) olasılık ortalaması; ağırlık ayarlanmadı (0,5 / 0,5). Şirket bazlı 5-katlı GroupKFold'da (model test edildiği şirketi eğitimde görmez) 11 alan arasından doğru alanı %61 oranında ilk sırada, %84 oranında ilk iki tahmininde bulur. Karşılaştırma: rastgele %9, hep en kalabalık alan %41, Naive Bayes tek başına %56, lojistik regresyon tek başına %62 (ama küçük alanlarda daha zayıf: macro-F1 %47; ortalama %50). Brier 0,54; yalnız alan paylarıyla 0,77. Hataların çoğu genel yazılım, backend, DevOps ve yapay zekâ gibi iç içe geçen alanlar arasında; bu yüzden site ilk üç alanı gösterir. Etiketler başlıktan kuralla çıkarıldığı için bu ölçü kural etiketleriyle uyumdur.
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
 

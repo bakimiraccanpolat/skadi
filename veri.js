@@ -141,7 +141,7 @@ function veriView() {
   const wkN = (OZ.sourceMix && OZ.sourceMix.workable && OZ.sourceMix.workable.sirket) || 0;
   const top = Array.isArray(OZ.topCompanies) ? OZ.topCompanies : [];
   const sal = F.filter(([, p]) => p.ucret.n >= 5).map(([f, p]) => [fname(f), p.ucret]);
-  const salCard = sal.length ? `<ol class="ix-bars">${sal.map(([t, u]) => { const max = Math.max(...sal.map(x => x[1].medyan)); return `<li><span class="ix-l">${t}</span><span class="ix-b" tabindex="0" data-tip="${esc(`${t}: medyan ${usdK(u.medyan)}, ${u.n} ilan${u.p25 ? `, çeyrekler ${usdK(u.p25)}–${usdK(u.p75)}` : ""}`)}"><u style="width:${100 * u.medyan / max}%"></u></span><b>${usdK(u.medyan)} <small>(${u.n} ilan)</small></b></li>`; }).join("")}</ol>
+  const salCard = sal.length ? `<ol class="ix-bars">${sal.map(([t, u]) => { const max = Math.max(...sal.map(x => x[1].medyan)); return `<li><span class="ix-l">${t} <small>(${nf(u.n)} ilan)</small></span><span class="ix-b" tabindex="0" data-tip="${esc(`${t}: medyan ${usdK(u.medyan)}, ${u.n} ilan${u.p25 ? `, çeyrekler ${usdK(u.p25)}–${usdK(u.p75)}` : ""}`)}"><u style="width:${100 * u.medyan / max}%"></u></span><b>${usdK(u.medyan)}</b></li>`; }).join("")}</ol>
       <p class="note">Yıllık brüt aralığın ortası, yalnızca ABD konumlu ilanlar, dolar. Ücret yazmayı zorunlu kılan eyalet yasaları sayesinde ${nf(A.ucret.n)} ilanda ücret var. Bu şirketler piyasa ortalamasının üstünde öder; bütün ABD için genelleme değildir.</p>` : `<p class="note">Ücret yazan ilan sayısı alan başına 5'in altında.</p>`;
   const table = `<div class="lb-wrap"><table class="lb vt"><thead><tr><th scope="col">Alan</th><th scope="col" class="num">İlan</th><th scope="col" class="num">Staj + giriş</th><th scope="col" class="num">Uzaktan</th><th scope="col" class="num">Deneyim medyanı</th><th scope="col" class="num">Lisans anan</th><th scope="col" class="num">Dengi deneyim kabul</th><th scope="col" class="num">Ücret medyanı (n)</th></tr></thead><tbody>
     ${F.map(([f, p]) => `<tr><th scope="row">${fname(f)}</th><td class="num">${nf(p.n)}</td><td class="num">%${pct((p.seviye["staj"] || 0) + (p.seviye["giriş"] || 0), p.n)}</td><td class="num">%${pct(p.calisma["uzaktan"] || 0, p.n)}</td>
@@ -149,16 +149,18 @@ function veriView() {
   const aiCard = window.SKADI_AI && SKADI_AI.modelMeta ? (() => {
     const mm = SKADI_AI.modelMeta, miss = OZ.missingness || {};
     const rows = [
-      ["Doğruluk (5-katlı GroupKFold)", Math.round((mm.accuracy || 0) * 100)],
-      ["Taban çizgisi: hep en kalabalık alan", Math.round((mm.baselineAccuracy || 0) * 100)],
-      ["İlk iki tahminde doğru alan", Math.round((mm.top2Accuracy || 0) * 100)],
+      ["Rastgele tahmin (11 alan)", Math.round((mm.randomAccuracy || 1 / 11) * 100)],
+      ["Hep en kalabalık alanı söylemek", Math.round((mm.baselineAccuracy || 0) * 100)],
+      ...(Array.isArray(mm.comparison) ? mm.comparison.map(c => [c.model.replace(/ \(.*\)$/, "") + " tek başına", Math.round(c.accuracy * 100)]) : []),
+      ["Skadi modeli: doğru alan ilk sırada", Math.round((mm.accuracy || 0) * 100)],
+      ["Skadi modeli: doğru alan ilk iki tahminde", Math.round((mm.top2Accuracy || 0) * 100)],
       ["Macro-F1 (" + Object.keys(FIELDS).length + " alan)", Math.round((mm.macroF1 || 0) * 100)],
       ["Konum doluluğu", Math.round((1 - (miss.ulke || 0)) * 100)],
       ["Deneyim yılı doluluğu", Math.round((1 - (miss.deneyim_yil || 0)) * 100)],
     ];
     return vcard("Çevrimdışı ML modeli ve veri doluluğu",
-      `Bernoulli Naive Bayes (${nf(mm.n)} ilan, ${mm.companies} şirket · Brier ${String(mm.brier ?? "–").replace(".", ",")}, yalnız alan payıyla ${String(mm.brierBaseline ?? "–").replace(".", ",")}; düşük daha iyi)`,
-      vbars(rows, 100, "puan") + `<p class="note">Model sıfır dış bağımlılıkla, şirket bazlı GroupKFold çapraz doğrulamayla eğitilir ve tarayıcıda çevrimdışı çalışır. Etiketler ilan başlığından kurallarla çıkarıldığı için doğruluk, bu kural etiketleriyle uyumu ölçer; gerçek mesleği değil.</p>`);
+      `${mm.model || "Alan tahmin modeli"} (${nf(mm.n)} ilan, ${mm.companies} şirket · Brier ${String(mm.brier ?? "–").replace(".", ",")}, yalnız alan payıyla ${String(mm.brierBaseline ?? "–").replace(".", ",")}; düşük daha iyi)`,
+      vbars(rows, 100, "puan") + `<p class="note">Model sıfır dış bağımlılıkla, şirket bazlı GroupKFold çapraz doğrulamayla eğitilir ve tarayıcıda çevrimdışı çalışır. Etiketler ilan başlığından kurallarla çıkarıldığı için doğruluk, bu kural etiketleriyle uyumu ölçer; gerçek mesleği değil. Hataların çoğu genel yazılım ile backend, DevOps ve yapay zekâ gibi zaten iç içe geçen alanlar arasında; bu yüzden site tek alan değil ilk üç alanı gösterir.</p>`);
   })() : "";
   const wilsonCard = Array.isArray(OZ.wilson95) && OZ.wilson95.length ? vcard(
     "Wilson %95 güven aralıkları (ilk 12 beceri)",
@@ -192,7 +194,7 @@ function veriView() {
     ["data/kayit.csv", "Görülen her ilanın ilk ve son görüldüğü gün. İlan ömrü ve kapanma analizi için.", "id, sirket, kaynak, baslik, bolge, alan, ilk_gorulme, son_gorulme"],
     [`data/arsiv/${OZ.updated}.csv.gz`, "O gün açık olan bütün teknik ilanlar ve çıkarılan olgular. Her gün için ayrı dosya.", "id, tarih, kaynak, sirket, baslik, konum, ulke, bolge, alan, seviye, calisma, deneyim_yil, derece, dengi_kabul, ucret_min, ucret_max, para, ilan_tarihi, beceriler, url"],
     ["data/postings.csv", "Sitenin eşleştirmede kullandığı örneklem (en az 3 beceri, şirket başına en çok 60).", "source, company, title, location, date, url, region, field, junior, senior, skills"],
-    ["data/ai_analiz.json", "NPMI beceri birliktelik ağı, alan imza becerileri, öğrenme yolları ve Bernoulli NB modeli.", "JSON (skillGraph, fieldSignatures, learningPaths, nbModel, modelMeta)"],
+    ["data/ai_analiz.json", "NPMI beceri birliktelik ağı, alan imza becerileri, öğrenme yolları ve alan tahmin modeli (Naive Bayes + lojistik regresyon).", "JSON (skillGraph, fieldSignatures, learningPaths, fieldModel, modelMeta)"],
     ["data/datapackage.json", "Frictionless Data Package standardında makinece okunabilir veri şeması.", "JSON Schema (tabular-data-package)"],
     ["data/extended/kanit.csv", "Genişletilmiş pilot 111 becerinin bölge, grup, alan ve şirket ağırlığına göre ham hesaplamaları.", "CSV"],
     ["data/extended/kaynak_durumu.csv", "Genişletilmiş pilot pano erişimi ve gözlem sayıları.", "CSV"],

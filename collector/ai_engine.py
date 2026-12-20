@@ -5,7 +5,8 @@ tamamen deterministik ve açıklanabilir istatistiksel ML/NLP çıktıları üre
   1. Beceri birliktelik ağı (şirket başına ≤60 ilanla dengelenmiş PMI, Lift, cond >= 0.10)
   2. Alan imza becerileri (Laplace log-odds ayırt edicilik, şirket kotası uygulanmış)
   3. Öğrenci odaklı öğrenme yolları (kıdemli hariç, şirket kotası ≤60 havuzundan en yüksek marjinal getiri)
-  4. Şirket bazlı GroupKFold 5-katlı CV ile Bernoulli Naive Bayes alan sınıflandırıcısı + Brier kalibrasyon skoru
+  4. Şirket bazlı GroupKFold 5-katlı CV ile alan sınıflandırıcısı: Bernoulli Naive Bayes ile çok sınıflı lojistik
+     regresyonun (softmax, L2) olasılık ortalaması. Her iki model de aynı katlarda ayrı ölçülür ve raporlanır; Brier skoru
   5. Çevrimiçi LLM entegrasyonu için halüsinasyon-korumalı (grounded) bağlam üreticisi
 
 Çıktılar (tamamen geriye uyumlu, isteğe bağlı):
@@ -67,6 +68,7 @@ def load_archive(data_dir=DATA, day=None):
                 # run.py ile aynı tanım: kıdem başlıktan okunur, böylece arşivden yeniden üretim birebir aynı çıkar.
                 "senior": is_senior(r.get("baslik") or "") if is_senior else seviye == "kıdemli",
                 "url": r.get("url") or "",
+                "source": r.get("kaynak") or "",
                 "skills": sk,
             })
     return day, rows
@@ -249,6 +251,65 @@ def predict_nb(model, user_skills, temperature=None):
     return {f: round(exps[f] / z, 4) for f in FIELDS}
 
 
+# Çok sınıflı lojistik regresyon (softmax, L2, SGD); deterministik (sabit tohum), dış kütüphane gerektirmez.
+# Tek başına daha isabetli ama küçük alanları daha az tanıyor; Naive Bayes tersini yapıyor. Site ikisinin
+# olasılıklarının düz ortalamasını kullanır (ağırlık ayarlanmadı: 0,5 / 0,5).
+ENSEMBLE_W = 0.5
+LR_EPOCHS, LR_RATE, LR_DECAY, LR_L2, LR_SEED = 30, 0.1, 0.9, 1e-4, 1
+
+
+def _fit_softmax_lr(docs, vocab):
+    vocab = sorted(vocab)
+    vi = {s: k for k, s in enumerate(vocab)}
+    bias_k = len(vocab)
+    W = [[0.0] * (len(vocab) + 1) for _ in FIELDS]
+    data = [(FIELDS.index(f), [vi[s] for s in sorted(set(sk)) if s in vi] + [bias_k]) for f, sk in docs if f in FIELDS]
+    data.sort(key=lambda x: (x[0], x[1]))
+    rng = random.Random(LR_SEED)
+    rate = LR_RATE
+    for _ in range(LR_EPOCHS):
+        rng.shuffle(data)
+        for y, idx in data:
+            z = [sum(w[k] for k in idx) for w in W]
+            mx = max(z)
+            e = [math.exp(v - mx) for v in z]
+            Z = sum(e)
+            for c, w in enumerate(W):
+                g = e[c] / Z - (1.0 if c == y else 0.0)
+                for k in idx:
+                    w[k] -= rate * (g + LR_L2 * w[k])
+        rate *= LR_DECAY
+    return {
+        "type": "softmax-logistic-regression",
+        "vocab": vocab,
+        "bias": {f: round(W[c][bias_k], 4) for c, f in enumerate(FIELDS)},
+        "weights": {f: {s: round(W[c][vi[s]], 4) for s in vocab} for c, f in enumerate(FIELDS)},
+    }
+
+
+def predict_lr(model, user_skills):
+    have = set(user_skills)
+    sc = {f: model["bias"][f] + sum(model["weights"][f][s] for s in model["vocab"] if s in have) for f in FIELDS}
+    mx = max(sc.values())
+    ex = {f: math.exp(v - mx) for f, v in sc.items()}
+    z = sum(ex.values()) or 1.0
+    return {f: round(ex[f] / z, 4) for f in FIELDS}
+
+
+def predict_ensemble(nb, lr, user_skills, w=ENSEMBLE_W):
+    a, b = predict_nb(nb, user_skills), predict_lr(lr, user_skills)
+    return {f: round(w * a[f] + (1 - w) * b[f], 4) for f in FIELDS}
+
+
+def predict_field(model, user_skills):
+    """Modelin türüne göre 11 alanın olasılık dağılımı."""
+    if model.get("type") == "ensemble":
+        return predict_ensemble(model["nb"], model["lr"], user_skills, model.get("w", ENSEMBLE_W))
+    if model.get("type") == "softmax-logistic-regression":
+        return predict_lr(model, user_skills)
+    return predict_nb(model, user_skills)
+
+
 def _group_kfold_indices(docs_with_comp, k_folds=5, seed=42):
     """Aynı şirketin tüm ilanlarını aynı katta tutan dengeli GroupKFold bölünmesi."""
     by_comp = defaultdict(list)
@@ -287,6 +348,10 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
     fn = Counter()
     correct = 0
     top2 = 0
+    nb_correct = 0
+    nb_top2 = 0
+    lr_correct = 0
+    lr_top2 = 0
     brier_sum = 0.0
     brier_prior_sum = 0.0
     majority_hits = 0
@@ -300,13 +365,22 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
         # Veri sızıntısını önlemek için sözlük yalnızca eğitim katından çıkarılır
         fold_vocab = sorted({s for _, sk in train_docs for s in sk})
         priors, present, absent = _fit_bernoulli_nb(train_docs, set(fold_vocab))
-        tmp_model = {"vocab": fold_vocab, "priors": priors, "present": present, "absent": absent, "temperature": TEMPERATURE}
+        nb_model = {"vocab": fold_vocab, "priors": priors, "present": present, "absent": absent, "temperature": TEMPERATURE}
+        lr_model = _fit_softmax_lr(train_docs, set(fold_vocab))
         # Taban çizgileri yalnızca eğitim katından: hep en kalabalık alanı söyle / alan paylarını olasılık say.
         train_counts = Counter(f for f, _ in train_docs)
         majority_f = train_counts.most_common(1)[0][0]
         prior_p = {f: train_counts[f] / len(train_docs) for f in FIELDS}
         for true_f, sk in test_docs:
-            probs = predict_nb(tmp_model, sk)
+            nb_p = predict_nb(nb_model, sk)
+            nb_r = sorted(nb_p, key=lambda f: -nb_p[f])
+            nb_correct += nb_r[0] == true_f
+            nb_top2 += true_f in nb_r[:2]
+            lr_p = predict_lr(lr_model, sk)
+            lr_r = sorted(lr_p, key=lambda f: -lr_p[f])
+            lr_correct += lr_r[0] == true_f
+            lr_top2 += true_f in lr_r[:2]
+            probs = {f: ENSEMBLE_W * nb_p[f] + (1 - ENSEMBLE_W) * lr_p[f] for f in FIELDS}
             ranked_f = sorted(probs, key=lambda f: -probs[f])
             pred_f = ranked_f[0]
             top2 += true_f in ranked_f[:2]
@@ -333,7 +407,7 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
     full_docs = [(f, sk) for _, f, sk in docs_with_comp]
     vocab = sorted({s for _, sk in full_docs for s in sk})
     priors, present, absent = _fit_bernoulli_nb(full_docs, set(vocab))
-    model = {
+    nb_full = {
         "type": "bernoulli-naive-bayes",
         "temperature": TEMPERATURE,
         "vocab": vocab,
@@ -341,6 +415,7 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
         "present": {f: {s: round(v, 4) for s, v in present[f].items()} for f in FIELDS},
         "absent": {f: {s: round(v, 4) for s, v in absent[f].items()} for f in FIELDS},
     }
+    model = {"type": "ensemble", "w": ENSEMBLE_W, "nb": nb_full, "lr": _fit_softmax_lr(full_docs, set(vocab))}
     metrics = {
         "n": len(docs_with_comp),
         "companies": n_companies,
@@ -350,6 +425,12 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
         "accuracy": round(correct / len(docs_with_comp), 4),
         "top2Accuracy": round(top2 / len(docs_with_comp), 4),
         "baselineAccuracy": round(majority_hits / len(docs_with_comp), 4),
+        "model": "Naive Bayes ve lojistik regresyon ortalaması",
+        "comparison": [
+            {"model": "Bernoulli Naive Bayes", "accuracy": round(nb_correct / len(docs_with_comp), 4), "top2Accuracy": round(nb_top2 / len(docs_with_comp), 4)},
+            {"model": "Lojistik regresyon (softmax, L2)", "accuracy": round(lr_correct / len(docs_with_comp), 4), "top2Accuracy": round(lr_top2 / len(docs_with_comp), 4)},
+        ],
+        "randomAccuracy": round(1 / len(FIELDS), 4),
         "macroF1": round(sum(f1s) / len(f1s), 4),
         "brier": round(brier_sum / len(docs_with_comp), 4),
         "brierBaseline": round(brier_prior_sum / len(docs_with_comp), 4),
@@ -363,8 +444,8 @@ def train_and_evaluate_nb(rows, k_folds=5, seed=42):
 def build_prompt_context(user_skills, target_field, ai_payload):
     """İleride çevrimiçi LLM bağlandığında yalnızca doğrulanmış istatistiklerle besleyen şablon."""
     uniq_skills = list(dict.fromkeys(user_skills))
-    model = ai_payload.get("nbModel")
-    probs = predict_nb(model, uniq_skills) if model else {}
+    model = ai_payload.get("fieldModel") or ai_payload.get("nbModel")
+    probs = predict_field(model, uniq_skills) if model else {}
     graph = ai_payload.get("skillGraph", {})
     related = {}
     for s in uniq_skills:
@@ -388,6 +469,7 @@ def generate(rows=None, data_dir=DATA, day=None):
     data_dir = Path(data_dir)
     if rows is None:
         day, rows = load_archive(data_dir, day=day)
+        rows = [r for r in rows if r.get("source") != "workable"]  # robots.txt: ai-train=no (run.py ile aynı kural)
     else:
         day = day or dt.datetime.now(dt.timezone.utc).date().isoformat()
 
@@ -399,7 +481,7 @@ def generate(rows=None, data_dir=DATA, day=None):
         "skillGraph": skill_graph(rows),
         "fieldSignatures": field_signatures(rows),
         "learningPaths": learning_paths(rows),
-        "nbModel": model,
+        "fieldModel": model,
         "modelMeta": metrics,
     }
     _atomic_text(

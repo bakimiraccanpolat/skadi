@@ -16,7 +16,7 @@ Makinece okunabilir tam şema `data/datapackage.json`, her üretimin dosya bazl�
 | `data/kayit.csv` | Her ilanın ilk ve son görüldüğü gün (`id` = URL SHA-1 ilk 12 hane) | İlan ömrü (duration) ve kapanma analizi |
 | `data/seri.csv` | Gün × bölge × alan × beceri sayıları (uzun biçim) | Zaman serisi analizi |
 | `data/istatistik.csv` | Bölge × alan × beceri payları ve **Wilson %95 güven aralıkları** | İstatistiksel çıkarım ve karşılaştırma |
-| `data/ai_analiz.json` / `ai_analiz.js` | Beceri birliktelik ağı (NPMI/Lift), alan imza becerileri, öğrenci öğrenme yolları ve GroupKFold CV'li Bernoulli Naive Bayes modeli | Çevrimdışı açıklanabilir ML çıkarımı ve beceri grafı analizi |
+| `data/ai_analiz.json` / `ai_analiz.js` | Beceri birliktelik ağı (NPMI/Lift), alan imza becerileri, öğrenci öğrenme yolları ve GroupKFold CV ile ölçülen alan tahmin modeli (Bernoulli Naive Bayes + çok sınıflı lojistik regresyon ortalaması) | Çevrimdışı açıklanabilir ML çıkarımı ve beceri grafı analizi |
 | `data/postings.csv` / `postings.js` | Eşleştirme ve Beceri Endeksi örneklemi (≥3 beceri, dünya kotası ≤60, kıdemli hariç) | Öğrenci/giriş seviyesi beceri analizi |
 | `data/dogrulama.csv` | Bölge × alan tabakalı 40 ilanlık doğrulama kuyruğu (şu an tek etiketleyici yapay zekâ; ikinci, insan etiketleyici yol haritasında) | Precision/Recall/F1 ve Cohen's κ ölçümü (`collector/degerlendir.py`) |
 | `data/manifest.json` | Üretim UTC zamanı, Python sürümü, pano hata sayısı ve SHA-256 özetleri | Bütünlük ve tekrarlanabilirlik doğrulaması |
