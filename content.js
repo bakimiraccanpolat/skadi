@@ -250,7 +250,7 @@ const COMPARE = {
   ],
 };
 const QUESTIONS = [
-  { id: "is", scene: "is", tab: "Mezun olunca", q: "Mezun olunca beni ne bekliyor?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İstihdam, bekleme süresi, yapay zekânın etkisi ve yurt dışı. Gerçek rakamlarla.",
+  { id: "is", scene: "is", tab: "Mezun olunca", show: ["sans", "kamu", "yz"], q: "Mezun olunca beni ne bekliyor?", punch: "Bir kapı kapalı diye koridor bitmiyor.", text: "İstihdam, bekleme süresi, yapay zekânın etkisi ve yurt dışı. Gerçek rakamlarla.",
     parts: [["sans", "İş bulabilecek miyim?"], ["sure", "Ne kadar beklerim?"], ["uyum", "Kendi alanımda mı çalışırım?"], ["kamu", "Özel sektör mü, kamu mu?"], ["geri", "Herkes benden ileride mi?"], ["yz", "Yapay zekâ işimi alacak mı?"], ["yurtdisi", "Yurt dışında şansım var mı?"]] },
   { id: "yol", scene: "alan", tab: "Nereden başlamalı?", q: "Nereden başlamalıyım?", punch: "Bugün seçtiğin yol, ömür boyu seçtiğin yol değil.", text: "Alanların ve teknolojilerin karşılaştırması. Topladığımız iş ilanlarından hesaplandı.",
     parts: [["alan", "Hangi alan bana göre?"], ["ders", "Derslerim yeterli mi?"], ["teknoloji", "Hangi teknolojiyle başlamalıyım?"], ["kararsiz", "Kararsızım, ne yapmalıyım?"], ["staj", "Staj ve yeni mezun ilanları ne istiyor?"]] },

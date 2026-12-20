@@ -224,7 +224,7 @@ const views = {
     const door = q => `<section class="panel door" id="s-${q.id}" data-enter="${q.id}" aria-labelledby="h-${q.id}">
       <div class="pbody"><div class="art"><img src="${q.id}.webp" width="880" height="400" loading="lazy" alt=""></div>
       <h2 id="h-${q.id}" data-t="s-${q.id}-soru">${q.q}</h2><p data-t="s-${q.id}-metin">${q.text || q.punch}</p>
-      <ul class="parts">${q.parts.slice(0, 3).map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>
+      <ul class="parts">${(q.show ? q.show.map(a => q.parts.find(p => p[0] === a)).filter(Boolean) : q.parts.slice(0, 3)).map(([at, t]) => `<li><a href="#v-${q.id}" data-enter="${q.id}" data-at="${at}">${t}</a></li>`).join("")}</ul>
       <a class="enter" href="#v-${q.id}" data-enter="${q.id}">Tümünü keşfet ${icon("M4 12h16m-7-7 7 7-7 7")}</a></div>
     </section>`;
     const qs = `<section class="sec qs" id="s-sorular" aria-labelledby="h-sorular"><div class="qs-top"><div class="horizon" aria-hidden="true"></div><div class="sechead"><p class="eyebrow">${HERO.eyebrow}</p><h1 id="h-sorular">Aklında hangi soru var?</h1><p class="lead">${HERO.pitch}</p><a class="skadi-ai-link" href="#sohbet" aria-label="Skadi AI ile konuşarak yönünü bul"><img src="SkadiAI/skadi-ai-mini.svg" width="46" height="46" alt=""><span>Skadi <strong>AI</strong> ile konuş</span></a></div></div>
