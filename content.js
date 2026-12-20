@@ -154,7 +154,7 @@ const INTERESTS = [
 // Ana sayfanın en üstündeki soru kartlarının başlığı.
 const HERO = {
   eyebrow: "Bilgisayar mühendisliği ve yakın alanlar",
-  pitch: "Becerilerini gerçek iş ilanlarıyla karşılaştır. Sana en yakın alanı ve sırada ne öğrenmen gerektiğini keşfet."
+  pitch: "Yapay zekâ çağında “işsiz mi kalacağım?” sorusuna dedikoduyla değil, araştırmalarla cevap ver. Sana en yakın alanı ve sıradaki adımını iki dakikada öğren."
 };
 
 // Meslek seçimi. Bu prototip bilgisayar mühendisliği ve yakın bölümler içindir; diğer bölümler sonra eklenecek.
@@ -388,10 +388,11 @@ const MENU = [
   { t: "Hakkında", items: [["Skadi nedir?", "hakkinda"], ["Neden bu konu?", "neden"], ["Veri ve yöntem", "nasil"], ["Kaygın ağırlaştıysa", "yardim"], ["Projeye destek", "destek"], ["Ekip", "ekip"]] },
 ];
 const PAGES = {
-  hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısı yaşayan üniversite öğrencileri için hazırlanan bir site.</p>
+  hakkinda: { group: "Hakkında", h: "Skadi nedir?", body: `<p class="lead">Gelecek kaygısını veriye dayalı bir yol haritasına çeviren, öğrencilerin öğrenciler için yaptığı açık kaynak bir rehber.</p>
     <p>Mezuniyet yaklaştıkça aynı sorular dönüp duruyor: İş bulabilecek miyim? Doğru bölümde miyim? Herkes benden ileride mi?</p>
-    <p>Skadi bu soruları küçümsemeden ele alır. Güvenilir kaynakların ne gösterdiğini çizimlerle ve sade bir dille anlatır.</p>
-    <p>Sonra kaygıyı somut bir soruya çevirir: Bildiklerin, şirketlerin bugün aradığı becerilere ne kadar yakın? Bunu şirketlerin kendi sitelerinde yayınladığı açık iş ilanlarından hesaplar ve sana öğrenmen gereken tek bir sonraki beceriyi söyler.</p>
+    <p>Skadi bu soruları küçümsemeden ele alır. Dünya Ekonomik Forumu, OECD, Stanford ve TÜİK gibi kurumların 25 araştırmasının ne gösterdiğini çizimlerle ve sade bir dille anlatır.</p>
+    <p>Sonra kaygıyı somut bir adıma çevirir: Bildiklerin, bugün aranan becerilere ne kadar yakın? Bunu her gün güncellenen gerçek iş ilanlarıyla sınar ve sana öğrenmen gereken bir sonraki beceriyi söyler. Hesap yok, ücret yok, verin cihazından çıkmaz.</p>
+    <p>Araştırmacılar için de açık: 70 kaynaklık arşiv ve her gün büyüyen ilan verisi indirilebilir.</p>
     <p>Skadi bir tedavi veya teşhis aracı değildir.</p>` },
   neden: { group: "Hakkında", h: "Neden bu konu?", facts: ["emin", "ilo"], body: `<p class="lead">Çünkü bunu biz de yaşıyoruz.</p>
     <p>Celal Bayar Üniversitesi'nde bilgisayar mühendisliği öğrencisiyiz. Aynı kaygıyı hem kendimizde hem başka bölümlerdeki arkadaşlarımızda görüyoruz. Çoğumuz bunu yalnızca kendisi yaşıyor sanıyor.</p>` },

@@ -1,6 +1,8 @@
 # Skadi
 
-Gelecek kaygısı yaşayan bilişim öğrencileri için açık kaynak bir web uygulaması. Bildiğin becerileri şirketlerin bugün açık olan gerçek iş ilanlarıyla karşılaştırır. Hangi alana ne kadar yakın olduğunu ve bu hafta öğrenmen gereken tek beceriyi söyler.
+**Gelecek kaygısını veriye dayalı bir yol haritasına çeviriyoruz.**
+
+Yapay zekâ bu kadar hızlı gelişirken bilgisayar mühendisliği öğrencilerinin aklındaki soru aynı: "İleride işsiz mi kalacağız?" İnternette herkes farklı bir şey söylüyor. Skadi bu sesleri konunun en kapsamlı araştırmalarıyla (Dünya Ekonomik Forumu, OECD, Stanford, TÜİK ve 21 araştırma daha) yan yana koyar, her gün güncellenen gerçek iş ilanlarıyla sınar ve öğrenciye **hangi alana ne kadar yakın olduğunu ve öğrenmesi gereken bir sonraki beceriyi** söyler. Hesap yok, ücret yok, veri cihazdan çıkmaz. Grafikle cevap veren bir yapay zekâ asistanı ve araştırmacılar için 70 kaynaklık açık veri arşivi de içinde.
 
 CampusHack 2026 için Celal Bayar Üniversitesi Bilgisayar Mühendisliği öğrencileri Miraç ve Deniz tarafından geliştirildi.
 
