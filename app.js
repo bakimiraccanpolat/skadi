@@ -307,21 +307,27 @@ const views = {
       <p class="quiz-acts">${i ? `<button type="button" class="plain" data-like-back>← Önceki soru</button>` : ""}<button type="button" class="plain" data-like-skip>Bu soruyu geç</button><button type="button" class="go" data-like-next ${sel.length ? "" : "disabled"}>${i === n - 1 ? "Sonucu gör" : "Devam"} →</button></p></section>
       <p class="note">Bu bir kişilik testi değil. Cevaplarını yalnızca ilanlardaki alanlarla eşleştiriyoruz.</p>`;
     }
-    const score = {};
-    likes.forEach((js, k) => js.forEach(j => (INTERESTS[k].o[j]?.[1] || []).forEach(f => score[f] = (score[f] || 0) + 1)));
-    const order = Object.keys(FIELDS).filter(f => score[f]).sort((a, b) => score[b] - score[a]);
+    // Dengeli puan: bir alan kaç soruda seçenek olarak çıktıysa o kadar soruda seçilebilir; işaret sayısı bu olasılığa bölünür.
+    // Böylece seçeneklerde daha sık geçen alanlar (ör. yapay zekâ) sonuca kendiliğinden ağır basmaz.
+    const score = {}, why = {}, poss = {};
+    INTERESTS.forEach(Q => new Set(Q.o.flatMap(o => o[1])).forEach(f => poss[f] = (poss[f] || 0) + 1));
+    likes.forEach((js, k) => js.forEach(j => { const o = INTERESTS[k].o[j]; if (!o) return; o[1].forEach(f => { score[f] = (score[f] || 0) + 1; (why[f] ||= []).push(o[0]); }); }));
+    const fit = f => (score[f] || 0) / (poss[f] || 1);
+    const order = Object.keys(FIELDS).filter(f => score[f]).sort((a, b) => fit(b) - fit(a) || score[b] - score[a]);
     const shown = order.length ? order.slice(0, 3) : Object.keys(FIELDS);
-    const max = Math.max(1, ...Object.values(score));
-    const meter = f => `<li><span>${FIELDS[f].name}</span><i aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<b class="${k < Math.round(5 * (score[f] || 0) / max) ? "on" : ""}"></b>`).join("")}</i><small>${score[f] ? `${score[f]} işaret` : "işaret yok"}</small></li>`;
+    const max = Math.max(.01, ...Object.keys(FIELDS).map(fit));
+    const answered = likes.filter(x => x.length).length;
+    const meter = f => `<li><span>${FIELDS[f].name}</span><i aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<b class="${k < Math.round(5 * fit(f) / max) ? "on" : ""}"></b>`).join("")}</i><small>${score[f] ? `${score[f]} işaret` : "işaret yok"}</small></li>`;
     const card = (f, k) => { const R = ROLES[f], F = FIELDS[f], ps = pool("dunya", f), top = topSkills(ps).slice(0, 4).map(x => x[0]);
       return `<article class="like-card"><div class="like-n" aria-hidden="true">${k + 1}</div><div class="like-body">
         <h2>${F.name}</h2><p class="like-role">${R.t}</p><p>${R.d}</p>
+        ${why[f] ? `<div class="like-why"><b>Bu sonucu neden aldın?</b><ul>${[...new Set(why[f])].slice(0, 4).map(x => `<li>“${x}”</li>`).join("")}</ul>${new Set(why[f]).size > 4 ? `<p class="note">ve ${new Set(why[f]).size - 4} cevabın daha bu yönü işaret etti.</p>` : ""}</div>` : ""}
         ${top.length ? `<div class="like-skills"><span>İlanlarda en sık geçenler</span><div>${top.map(s => `<button type="button" class="chip-i" data-info="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
         <div class="like-try"><b>Bir saat dene</b><p>${F.trial}</p><p class="q">Sonunda kendine sor: ${F.like}</p></div>
         <p class="like-acts"><a class="go" href="#m-${f}">Mesleğe bak →</a></p></div></article>`; };
     return `<p class="said">Kendine bak</p><h1>${!order.length ? "Her yöne bir göz atabilirsin" : order.length === 1 ? "Merakın bu yöne işaret ediyor" : "Merakın bu yönlere işaret ediyor"}</h1>
     <p class="lead">${order.length ? "Cevaplarında en çok öne çıkan alanlar aşağıda. Bunlar bir karar değil, bakmaya değer yönler." : "Henüz bir yön seçmemen çok normal. Aşağıdaki alanlardan hangisi ilgini çekerse ona bir saat ayırabilirsin."}</p>
-    ${order.length ? `<section class="like-map" aria-label="Cevaplarının alanlara dağılımı"><h2>Cevapların hangi alanları işaret etti?</h2><ul>${Object.keys(FIELDS).sort((a, b) => (score[b] || 0) - (score[a] || 0)).map(meter).join("")}</ul></section>` : ""}
+    ${order.length ? `<section class="like-map" aria-label="Cevaplarının alanlara dağılımı"><h2>Cevapların hangi alanları işaret etti?</h2><p class="note">${answered} soruya cevap verdin. Noktalar, her alanın seçeneklerde kaç kez yer aldığına göre dengelendi; hiçbir alan sırf daha sık seçenek olduğu için öne çıkmaz.</p><ul>${Object.keys(FIELDS).sort((a, b) => fit(b) - fit(a) || (score[b] || 0) - (score[a] || 0)).map(meter).join("")}</ul></section>` : ""}
     <div class="like-list">${shown.map(card).join("")}</div>
     <p class="note">Programını ve hızını sen belirlersin; biz yalnızca yön gösteriyoruz.</p>
     <p class="row-acts"><button type="button" class="plain" data-like-reset>Testi yeniden çöz</button></p>`;

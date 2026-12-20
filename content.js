@@ -100,6 +100,55 @@ const INTERESTS = [
     ["Web teknolojileri, kullanıcı arayüzü ve yazılım mimarisi", ["frontend", "web"]],
     ["Yazılım testi, kalite güvence ve nesneye yönelik tasarım", ["qa", "mobil"]],
     ["Bilgisayar grafiği, oyun programlama ve mikroişlemciler", ["oyun", "gomulu"]]] },
+  { q: "Bir hatayla karşılaştığında en çok neyi merak edersin?", o: [
+    ["Ekranda neyin yanlış göründüğünü ve kullanıcının ne yaşadığını", ["frontend", "mobil"]],
+    ["İsteğin sunucuda hangi adımda takıldığını", ["backend", "web"]],
+    ["Hatanın hangi koşullarda ve ne sıklıkla tekrarlandığını", ["veri", "qa"]],
+    ["Modelin neden yanlış tahmin ettiğini", ["ai"]],
+    ["Birinin bu hatayı kötüye kullanıp kullanamayacağını", ["guvenlik"]],
+    ["Suçlunun kod mu, sunucu mu, yoksa donanım mı olduğunu", ["devops", "gomulu"]]] },
+  { q: "Bir hafta sonunu hangi araçla geçirmek istersin?", o: [
+    ["Bir tasarım aracı ve bir React projesiyle", ["frontend", "web"]],
+    ["Linux terminali, Docker ve bir bulut hesabıyla", ["devops", "backend"]],
+    ["Python, Jupyter ve büyük bir veri setiyle", ["veri", "ai"]],
+    ["Unity ya da Unreal oyun motoruyla", ["oyun"]],
+    ["Arduino ya da Raspberry Pi ve birkaç sensörle", ["gomulu"]],
+    ["Bir güvenlik yarışması (CTF) sorusuyla", ["guvenlik"]]] },
+  { q: "Çalışırken seni en çok ne motive eder?", o: [
+    ["Yaptığımı hemen görmek ve kullanıcıların tepkisini almak", ["frontend", "mobil", "web"]],
+    ["Görünmeyen ama her şeyi ayakta tutan sağlam bir sistem kurmak", ["backend", "devops"]],
+    ["Bir sorunun cevabını sayılarla kanıtlamak", ["veri"]],
+    ["Bilimin sınırında yeni bir şey denemek", ["ai"]],
+    ["Her şeyin kusursuz ve güvenli çalıştığından emin olmak", ["qa", "guvenlik"]],
+    ["Eğlenceli, oynanabilir ya da fiziksel bir şey üretmek", ["oyun", "gomulu"]]] },
+  { q: "Hangi tür problem seni daha çok çeker?", o: [
+    ["Karmaşık bir ekranı sade ve kullanışlı hâle getirmek", ["frontend", "mobil"]],
+    ["Milyonlarca kullanıcıya ölçeklenen bir mimari kurmak", ["backend", "devops", "web"]],
+    ["Dağınık veriden anlamlı bir sonuç çıkarmak", ["veri"]],
+    ["Bir makineye görmeyi, konuşmayı ya da tahmin etmeyi öğretmek", ["ai"]],
+    ["Bir saldırganın nasıl düşündüğünü çözmek", ["guvenlik"]],
+    ["Kısıtlı bellek ve işlemciyle gerçek zamanlı çalışan kod yazmak", ["gomulu", "oyun"]]] },
+  { q: "Hangi ekipte çalışmak istersin?", o: [
+    ["Tasarımcılarla yan yana, kullanıcı deneyimi ekibinde", ["frontend", "mobil"]],
+    ["Ürünün her yerine dokunan küçük bir girişim ekibinde", ["web"]],
+    ["Analist ve araştırmacılarla, veri ve yapay zekâ ekibinde", ["veri", "ai"]],
+    ["Altyapıdan ve kesintisiz çalışmadan sorumlu platform ekibinde", ["devops", "backend"]],
+    ["Güvenlik operasyon merkezinde ya da saldırı testi ekibinde", ["guvenlik"]],
+    ["Bir oyun stüdyosunda ya da robotik laboratuvarında", ["oyun", "gomulu"]]] },
+  { q: "Detayla mı, büyük resimle mi uğraşmayı seversin?", o: [
+    ["Pikseli pikseline doğru olan bir arayüzle", ["frontend"]],
+    ["Her uç durumunun test edildiği bir kodla", ["qa"]],
+    ["Parçaların birbirine nasıl bağlandığını gösteren sistem mimarisiyle", ["backend", "devops"]],
+    ["Bir eğilimi ortaya koyan genel resim ve grafiklerle", ["veri"]],
+    ["Modelin genel başarısı ve nerede yanıldığıyla", ["ai"]],
+    ["Bir cihazın ya da oyunun gerçek zamanlı akıcılığıyla", ["gomulu", "oyun", "mobil"]]] },
+  { q: "Mezun olduktan beş yıl sonra kendini nerede görmek istersin?", o: [
+    ["Milyonların kullandığı bir uygulamanın ön yüzünü geliştirirken", ["frontend", "mobil"]],
+    ["Bir ürünü baştan sona kurabilen kıdemli bir geliştirici olarak", ["web", "backend"]],
+    ["Şirketin kararlarını veriye dayandıran bir veri uzmanı olarak", ["veri"]],
+    ["Yapay zekâ ürünleri geliştiren bir makine öğrenmesi mühendisi olarak", ["ai"]],
+    ["Bir kurumun siber güvenliğinden ya da yazılım kalitesinden sorumlu olarak", ["guvenlik", "qa"]],
+    ["Savunma, otomotiv ya da oyun sektöründe sistem geliştirirken", ["gomulu", "oyun"]]] },
 ];
 
 // Ana sayfanın en üstündeki soru kartlarının başlığı.
@@ -266,7 +315,7 @@ const CHECK = { date: "19.12.2026", n: 30, tr: 10, skills: 168, right: 161, fiel
   by: "Her eşleşme, ilan metninde geçtiği cümleyle birlikte okunarak değerlendirildi." };
 
 const TOOLS = [
-  { go: "ilgi", psy: true, t: "Nelere ilgin var?", d: "Henüz pek bir şey bilmiyorsan buradan başla. Beş kısa soruyla merak ettiğin şeyleri ilan alanlarıyla eşleştir. Puan ya da yüzde yok.", cta: "Teste başla" },
+  { go: "ilgi", psy: true, t: "Nelere ilgin var?", d: "Henüz pek bir şey bilmiyorsan buradan başla. 12 kısa soruyla merak ettiğin şeyleri 11 meslek alanıyla eşleştir. Puan ya da yüzde yok.", cta: "Teste başla" },
   { go: "endeks", t: "Bildiklerimi ilanlarla karşılaştır", d: "Bildiğin becerileri seç. Hangi alana ne kadar yakın olduğunu ve önce neyi öğrenmenin en çok işe yarayacağını gör.", cta: "Karşılaştır" },
   { go: "endeks", t: "Beceri Sihirbazı", d: "Bildiklerini işaretle, hangi alana ne kadar yakın olduğun anında değişsin. Piyasanın istediği beceriler, alanlar ve yeni mezun ilanları tek sayfada.", cta: "Sihirbazı aç" },
   { go: "turkiye", t: "Türkiye'deki açık ilanlar", d: "Türkiye'de şu an açık olan teknik ilanlar, istedikleri becerilerle birlikte. Yeni mezuna açık olanlar işaretli.", cta: "İlanlara bak" },
