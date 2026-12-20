@@ -8,11 +8,11 @@ CampusHack 2026 için Celal Bayar Üniversitesi Bilgisayar Mühendisliği öğre
 
 **Canlı site:** https://bakimiraccanpolat.github.io/skadi/ · **Tanıtım ve kullanım rehberi:** [`tanitim.html`](https://bakimiraccanpolat.github.io/skadi/tanitim.html) · Siteyi yerelde açmak için aşağıdaki [Kurulum](#kurulum) bölümü (tek komut, kurulum gerektirmez).
 
-![Skadi açılış ekranı](docs/giris.jpg)
+![Skadi açılış ekranı](tanitim/ana.webp)
 
 ## Jüri için 60 saniyelik tur
 
-1. Örnek öğrenciyle açın: adresin sonuna `#sonuc?b=Python|Git|SQL` ekleyin (yerelde `http://127.0.0.1:8787/#sonuc?b=Python|Git|SQL`). Python, Git ve SQL bilen bir öğrencinin **11 alana** yakınlığı ve çevrimdışı alan tahmini görünür. Kendi becerilerinizi **Beceri Sihirbazı**'nda kutularını işaretleyerek seçebilirsiniz.
+1. Örnek öğrenciyle açın: [bakimiraccanpolat.github.io/skadi/#sonuc?b=Python|Git|SQL](https://bakimiraccanpolat.github.io/skadi/#sonuc?b=Python%7CGit%7CSQL) (yerelde `http://127.0.0.1:8787/#sonuc?b=Python|Git|SQL`). Python, Git ve SQL bilen bir öğrencinin **11 alana** yakınlığı ve çevrimdışı alan tahmini görünür. Kendi becerilerinizi **Beceri Sihirbazı**'nda kutularını işaretleyerek seçebilirsiniz.
 2. **Bu sonucu paylaş** ile aynı sonucu açan bağlantıyı alın. Seçimler yalnızca bağlantının `#` kısmında kalır, sunucuya gitmez.
 3. **Adımımı göster** ile yakınlığı en çok artıran beceriyi, bir saatlik denemeyi ve başta/sonda "ne kadar netsin?" ölçeğini görün.
 4. Skadi simgesiyle ana sayfaya dönün. Soldaki akış rayından **Meslekler**'e inip bir meslek seçin: ABD büyüme/ücret (BLS), en çok istenen 15 beceri, Türkiye ilanları.
@@ -63,9 +63,9 @@ Bunların yanında:
 - **Kaygını adım adım ele al:** Başta "ne kadar netsin?" (1–5) sorusunu işaretlersin, kaygı cümleni seçersin, kısa bir cevap okursun, bir saatlik deneme ve tek adımı görürsün. Sonda aynı soruyu tekrar işaretleyip farkı görürsün. Bu ölçek ürünün başarı ölçütüdür; yalnızca cihazında tutulur.
 - **Skadi AI:** Sohbetle yön bulma. Kendi OpenRouter anahtarınla bir dil modeline (DeepSeek) bağlanır ve yalnızca sitenin verisiyle beslenir; anahtarsız modda gerçek ilan verisinden kurallarla yanıt verir. Kriz ifadelerinde kariyer önerisi vermez, 112'ye ve üniversitenin psikolojik danışma birimine yönlendirir.
 
-| Sonuç: 11 alana yakınlık ve alan tahmini | Meslek sayfası | Skadi AI (çevrimdışı mod) |
+| Sıradaki adım: yakınlığı en çok artıran beceri | Meslek sayfası | Skadi AI: grafikli cevap (çevrimdışı mod) |
 |---|---|---|
-| ![Sonuç ekranı](docs/sonuc.jpg) | ![Meslek sayfası](docs/meslek.jpg) | ![Skadi AI](docs/sohbet.jpg) |
+| ![Sıradaki adım ekranı](tanitim/adim.webp) | ![Meslek sayfası](docs/meslek.jpg) | ![Skadi AI grafikli cevap](tanitim/sohbet.webp) |
 
 Skadi bir tedavi veya teşhis aracı değildir. Kaygı ağırlaştığında nereye başvurulacağı sitedeki **Kaygın ağırlaştıysa** sayfasındadır.
 
@@ -195,7 +195,7 @@ Yeni veri öncekinin %60'ından küçük gelirse (örneğin bir kaynak çalışm
 
 **Yakınlık** yüzdesi, bir alandaki ilanların istediği becerilerden ortalama kaçını bildiğinizdir. İşe alınma ihtimali değildir.
 
-![Beceri Sihirbazı](docs/endeks.jpg)
+![Beceri Sihirbazı](tanitim/sihirbaz.webp)
 
 ![Türkiye'deki açık ilanlar](docs/turkiye.jpg)
 
