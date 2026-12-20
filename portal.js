@@ -115,9 +115,9 @@ const portal = (() => {
     if (inside) {
       body.classList.add("inside"); box.classList.add("here"); film?.pause();
       $("#portal-t").classList.add("reveal"); $("#portal-t").focus({ preventScroll: true }); wakeEmbeds(box);
-      // Belirli bir bölüme gelindiyse (ör. "Özel sektör mü, kamu mu?") o bölümün başlığına iner; yoksa en üstten başlar.
+      // Portal her zaman en üstten başlar. İstenen bölüm içindekiler listesinde vurgulanır; düğmesine basınca o bölüme inilir.
       const at = want; want = "";
-      place(at); setTimeout(() => { if (id && box.classList.contains("here")) place(at); }, 160);
+      place(""); setTimeout(() => { if (id && box.classList.contains("here")) place(""); }, 160);
       if (at) $(`.toc [data-to="${at}"]`, box)?.classList.add("want");
     } else {
       anims.forEach(a => a.cancel()); anims = []; body.classList.remove("warp"); root.classList.remove("lock"); box.hidden = true; box.innerHTML = "";
